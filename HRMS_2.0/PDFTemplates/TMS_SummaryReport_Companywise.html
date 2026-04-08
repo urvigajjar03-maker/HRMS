@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    <div style="font-family: Arial; color: #333; text-align:center;">
+        <div style="width: 100%; padding-top: 20px; padding-bottom: 20px;">
+            <h2 style="color: #007bff;text-align:center;">Summary Company Wise [FromDate] To [FromTo]</h2>
+        </div>
+        <table style="width: 100%; border-collapse: collapse; border: 1px solid #000;">
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td colspan="10" style="background-color: #000000; color: #ffffff; font-size: 11px; border-left: 1px solid #000; padding: 5px;">
+                    STATUS
+                </td>
+                <td colspan="4" style="background-color: #000000; color: #ffffff; font-size: 11px; border-left: 1px solid #000; padding: 5px;">
+                    VARIANCE
+                </td>
+            </tr>
+            <tr>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 5%; border-top: 1px solid #000000;">SrNo</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 5%; border-top: 1px solid #000000;">Com.</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 12%; border-top: 1px solid #000000;">Dept.</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 9%; border-top: 1px solid #000000;">Date</td>
+
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 5%; border-top: 1px solid #000000;">Total</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 4%; border-top: 1px solid #000000;">PR</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 5%; border-top: 1px solid #000000;">PR 1</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 5%; border-top: 1px solid #000000;">PR 2</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 4%; border-top: 1px solid #000000;">WO</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 4%; border-top: 1px solid #000000;">PH</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 4%; border-top: 1px solid #000000;">AB</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 4%; border-top: 1px solid #000000;">OL</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 4%; border-top: 1px solid #000000;">OD</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 4%; border-top: 1px solid #000000;">OT</td>
+
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 6%; border-top: 1px solid #000000;">LateIn</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 6%; border-top: 1px solid #000000;">EarlyOut</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 6%; border-top: 1px solid #000000;">Both</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 7%; border-top: 1px solid #000000;">Overall_ve</td>
+            </tr>
+            [TableDataCompany]
+            <!--<tr>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 41%; padding: 5px;" colspan="4">Total</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 5%; padding: 5px;">[GTotal]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 4%; padding: 5px;">[GT_PR]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 4%; padding: 5px;">[GT_PR1]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 4%; padding: 5px;">[GT_PR2]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 5%; padding: 5px;">[GT_WO]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 4%; padding: 5px;">[GT_PH]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 4%; padding: 5px;">[GT_AB]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 4%; padding: 5px;">[GT_OL]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 4%; padding: 5px;">[GT_OD]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 4%; padding: 5px;">[GT_OT]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 6%; padding: 5px;">[GT_Total]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 6%; padding: 5px;">[GT_EarlyOut]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 6%; padding: 5px;">[GT_Both]</td>
+                <td style="font-size: 11px; border-top: 1px solid #000000; width: 7%; padding: 5px;">[GT_Overall]</td>
+            </tr>-->
+        </table>
+    </div>
+</body>
+</html>

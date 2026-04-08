@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    <div style="width: 100%; padding-top: 20px;">
+        <h3 style="color: #007bff; text-align: left">Monthwise Attendance Summary : [CurrentFyear]</h3>
+    </div>
+    <table style="width:100%">
+        <tr>
+            <td style="width: 55%">
+                <table style="width:100%; border-collapse: collapse; border:1px solid #000;">
+                    <tr>
+                        <td colspan="7" style="font-weight: bold; font-size: 11px; padding: 5px; text-align:center;">
+                            Monthly Attendance Summary
+                        </td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" style="font-size: 11px; font-weight: bold; border-top: 1px solid #000; border-bottom: 1px solid #000000; width: 13%; padding: 5px;">Month</td>
+                        <td rowspan="2" style="font-size: 11px; font-weight: bold; border-top: 1px solid #000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; width: 7%; text-align: center;">Present Days</td>
+                        <td rowspan="2" style="font-size: 11px; font-weight: bold; border-top: 1px solid #000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; width: 7%; text-align: center;">Weekly Off</td>
+                        <td rowspan="2" style="font-size: 11px; font-weight: bold; border-top: 1px solid #000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; width: 7%; text-align: center;">Paid Holidays</td>
+                        <td colspan="2" style="font-size: 11px; font-weight: bold; border-top: 1px solid #000; padding: 5px; border-left: 1px solid #000000; text-align: center;">
+                            Leave
+                        </td>
+                        <td rowspan="2" style="font-size: 11px; font-weight: bold; border-top: 1px solid #000; width: 7%; border-bottom: 1px solid #000000; border-left: 1px solid #000000; text-align: center; ">Total Days</td>
+                    </tr>
+                    <tr>
+                        <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 7%; border-top: 1px solid #000000; border-left: 1px solid #000000; text-align: center; ">Leave With Pay</td>
+                        <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 7%; border-top: 1px solid #000000; border-left: 1px solid #000000; text-align: center;">Loss of Pay</td>
+                    </tr>
+                    [MonthWiseData]
+                    <tr>
+                        <td style="font-size: 11px; width: 13%; padding: 5px; font-weight: bold; text-align: right;">Total:</td>
+                        <td style="font-size: 11px; width: 7%; padding: 5px; border-left: 1px solid #000000; text-align: right; font-weight: bold; ">[TotalPresentDays]</td>
+                        <td style="font-size: 11px; width: 7%; padding: 5px; border-left: 1px solid #000000; text-align: right; font-weight: bold; ">[TotalWeeklyOff]</td>
+                        <td style="font-size: 11px; width: 7%; padding: 5px; border-left: 1px solid #000000; text-align: right; font-weight: bold; ">[TotalPaidHolidays]</td>
+                        <td style="font-size: 11px; width: 7%; padding: 5px; border-left: 1px solid #000000; text-align: right; font-weight: bold; ">[TotalLeaveWithPay]</td>
+                        <td style="font-size: 11px; width: 7%; padding: 5px; border-left: 1px solid #000000; text-align: right; font-weight: bold; ">[TotalLossofPay]</td>
+                        <td style="font-size: 11px; width: 7%; padding: 5px; border-left: 1px solid #000000; text-align: right; font-weight: bold; ">[TotalDays]</td>
+                    </tr>
+                </table>
+            </td>
+            <td style="width:45%">
+                <table style="width:100%; border-collapse: collapse; border:1px solid #000;">
+                    <tr>
+                        <td colspan="5" style="font-weight: bold; font-size: 11px; padding: 5px; text-align: center;">
+                            Break up of Leave (LWP + LOP) - No. of Days
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="font-weight: bold; font-size: 11px; border-top: 1px solid #000; padding: 5px; width: 11%; text-align: center; ">
+                            Leave
+                        </td>
+                        <td colspan="2" style="font-weight: bold; font-size: 11px; border-top: 1px solid #000; border-left: 1px solid #000; padding: 5px; width: 10%; border-left: 1px solid #000000; text-align: center; ">
+                            Attendance Policy
+                        </td>
+                        <td rowspan="2" style="font-weight: bold; font-size: 11px; border-top: 1px solid #000; border-left: 1px solid #000; border-bottom: 1px solid #000000; padding: 5px; width: 3%; border-left: 1px solid #000000; text-align: center; ">
+                            Total
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-size: 11px; font-weight: bold; border-top: 1px solid #000; border-bottom: 1px solid #000000; width: 11%; text-align: center; padding: 5px; ">With Permission</td>
+                        <td style="font-size: 11px; font-weight: bold; border-top: 1px solid #000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; width: 11%; text-align: center; padding: 5px; ">W/O Permission</td>
+                        <td style="font-size: 11px; font-weight: bold; border-top: 1px solid #000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; width: 10%; text-align: center; padding: 5px; ">Personal Minutes</td>
+                        <td style="font-size: 11px; font-weight: bold; border-top: 1px solid #000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; width: 10%; text-align: center; padding: 5px; ">W/off & PH Calc.</td>
+                    </tr>
+                    [BreakUpLeaves]
+                    <tr>
+                        <td style="font-size: 11px; width: 11%; padding: 5px; font-weight: bold; text-align: right;">[TotalWithPermission]</td>
+                        <td style="font-size: 11px; width: 11%; padding: 5px; border-left: 1px solid #000000; text-align: right; font-weight: bold; ">[TotalWOPermission]</td>
+                        <td style="font-size: 11px; width: 10%; padding: 5px; border-left: 1px solid #000000; text-align: right; font-weight: bold; ">[TotalPersonalMinutes]</td>
+                        <td style="font-size: 11px; width: 10%; padding: 5px; border-left: 1px solid #000000; text-align: right; font-weight: bold; ">[TotalWoffCalc]</td>
+                        <td style="font-size: 11px; width: 3%; padding: 5px; border-left: 1px solid #000000; text-align: right; font-weight: bold; ">[GrandTotal]</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <div style="width:100%; padding-top:30px;">
+        <p style="text-align: left; font-weight: bold; font-size: 20px; ">Notes:</p>
+        <ul>
+            <li style="font-size: 15px;">
+                Leave with permission should be first compulsorily adjusted against Credit leaves in account
+            </li>
+            <li style="font-size: 15px;">
+                Leave w/o permission & leave due to company policy of late in/early out, etc. should be considered as LOP until and unless the employee files a form to adjust the same against his credit leaves outstanding.
+            </li>
+        </ul>
+    </div>
+</body>
+</html> 

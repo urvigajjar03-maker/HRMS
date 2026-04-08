@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Factory Employee Monthly Attendance</title>
+</head>
+<body>
+    <div style="font-family: Arial; color: #333; text-align:center;">
+        <div style="width: 100%; padding-top: 20px; padding-bottom: 20px;">
+            <h2 style="color: #007bff;text-align:center;">Factory Employee Monthly Attendance</h2>
+        </div>
+        <table style="width:100%;padding-bottom:5px;">
+            <tr>
+                <td style="text-align: left">
+                    <p style="font-size: 12px; float: left;">Employee Code :<span style="font-weight: bold;"> [EmpCode]</span></p>
+                </td>
+                <td style="text-align:right">
+                    <p style="font-size: 12px; float: right;">Print Date :<span style="font-weight: bold;"> [PrintDate]</span></p>
+                </td>
+            </tr>
+        </table>
+        <table style="width: 100%;">
+            <tr>
+                <td style="width: 40%; text-align: left">
+                    <p style="margin-bottom: 0px; font-size: 12px;">Employee Name :<span style="font-weight: bold;"> [EmployeeName]</span></p>
+                </td>
+                <td style="width: 30%; text-align: left">
+                    <p style="margin-bottom: 0px; font-size: 12px;">Report Month :<span style="font-weight: bold;"> [ReportMonth]</span></p>
+                </td>
+                <td style="width: 30%; text-align: right">
+                    <p style="margin-bottom: 0px; font-size: 12px;">Department :<span style="font-weight: bold;"> [Department]</span></p>
+                </td>
+            </tr>
+        </table>
+        <div style="padding-top: 20px;"></div>
+        <table style="width: 100%; border-collapse: collapse; border: 1px solid #000;">
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td colspan="3" style="background-color: #000000; color: #ffffff; font-size: 11px; border-left: 1px solid #000; padding: 5px;">
+                    In-Time
+                </td>
+                <td colspan="3" style="background-color: #000000; color: #ffffff; font-size: 11px; border-left: 1px solid #000; padding: 5px;">
+                    Out-Time
+                </td>
+                <!--<td></td>-->
+                <td></td>
+            </tr>
+            <tr>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 3%; border-top: 1px solid #000000;">Sr.No</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 10%; border-top: 1px solid #000000;">Date</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 5%; border-top: 1px solid #000000; ">Day</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 6%; border-top: 1px solid #000000; ">Status</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 6%; border-top: 1px solid #000000; ">Count</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 8%; border-right: 1px solid #000000; border-left: 1px solid #000000; ">Std.</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 8%; border-right: 1px solid #000000; ">Actual</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 8%; ">Variance</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 8%; border-right: 1px solid #000000; border-left: 1px solid #000000; ">Std.</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 8%; border-right: 1px solid #000000; ">Actual</td>
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 8%; border-right: 1px solid #000000; ">Variance</td>
+                <!--<td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 8%; border-right: 1px solid #000000; border-top: 1px solid #000000; ">Personal Work Min.</td>-->
+                <td style="font-size: 11px; font-weight: bold; border-bottom: 1px solid #000000; padding: 5px; width: 15%; border-top: 1px solid #000000; ">Remarks</td>
+            </tr>
+            [TableData]
+            <!--<tr>
+                <td style="font-size: 11px; width: 3%; padding: 5px;"></td>
+                <td style="font-size: 11px; width: 10%; padding: 5px;"></td>
+                <td style="font-size: 11px; width: 5%; padding: 5px;"></td>
+                <td style="font-size: 11px; width: 6%; padding: 5px;"></td>
+                <td style="font-size: 11px; width: 6%; padding: 5px;">Total</td>
+                <td style="font-size: 11px; border-left: 1px solid #000000; width: 8%; padding: 5px;"></td>
+                <td style="font-size: 11px; width: 8%; padding: 5px;"></td>
+                <td style="font-size: 11px; text-align: right; width: 8%; padding: 5px;">[TotalInVarValue]</td>
+                <td style="font-size: 11px; border-left: 1px solid #000000; width: 8%; padding: 5px;"></td>
+                <td style="font-size: 11px; width: 8%; padding: 5px;"></td>
+                <td style="font-size: 11px; text-align: right; border-right: 1px solid #000000; width: 8%; padding: 5px;">[TotalOutVarValue]</td>-->
+            <!--<td style="font-size: 11px; border-right: 1px solid #000000; width: 8%; text-align: right; padding: 5px;">[PerWorkMinValue]</td>-->
+            <!--<td style="font-size: 11px; width: 15%; padding: 5px;"></td>
+            </tr>-->
+        </table>
+    </div>
+</body>
+</html>

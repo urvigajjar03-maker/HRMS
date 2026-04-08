@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    <div style="font-family: Arial; color: #333; text-align:center;">
+        <style>
+            table, td {
+                border: 1px solid #000;
+                border-collapse: collapse;
+            }
+
+            p {
+                margin: 3px 0;
+                padding: 2px;
+            }
+
+            .classtd1 {
+                text-align: left;
+                color: #007bff;
+                padding: 10px;
+                width: 50%;
+                vertical-align: middle;
+                border-left: none;
+                border-right: none;
+                border-left-width: 0px;
+                border-right-width: 0px;
+            }
+
+            .classtd2 {
+                text-align: right;
+                color: #007bff;
+                padding: 10px;
+                width: 50%;
+                vertical-align: middle;
+                border-left: none;
+                border-right: none;
+                border-left-width: 0px;
+                border-right-width: 0px;
+            }
+
+            .pdtd {
+                padding: 5px;
+            }
+
+            .ptdclass {
+                text-align: left;
+                border-right: none;
+                border-right-width: 0px;
+                vertical-align: middle
+            }
+
+            .ptdclass1 {
+                text-align: right;
+                border-right: none;
+                border-right-width: 0px;
+                vertical-align: middle
+            }
+
+            .tdHeader {
+                text-align: left;
+                color: #007bff;
+                padding: 10px;
+                text-align: center;
+                background-color: lightgray
+            }
+
+            .tdcenter {
+                text-align: center;
+                font-weight: bold;
+                padding: 5px;
+            }
+
+            .tdbold {
+                font-size: 15px;
+                font-weight: bold;
+            }
+
+            .borderNoneLeft {
+                border-left: none;
+                border-left-width: 0px;
+            }
+
+            .borderNoneRight {
+                border-right: none;
+                border-right-width: 0px;
+            }
+
+            .borderNoneTop {
+                border-top: none;
+                border-top-width: 0px;
+            }
+
+            .borderNonebottom {
+                border-bottom: none;
+                border-bottom-width: 0px;
+            }
+
+            .heights {
+                height: 10%;
+            }
+        </style>
+        <table style="width: 100%; margin-bottom: 10px; border-collapse: collapse; font-size: 17px;">
+            <!-- Application Details -->
+            <tr>
+                <td class="classtd1">Attendance Application</td>
+                <td class="classtd2">[AppTypeName]</td>
+            </tr>
+            <tr>
+                <td class="pdtd borderNoneRight">
+                    <p class="ptdclass">App. Number : <span class="tdbold">[AppNumber]</span></p>
+                </td>
+                <td class="pdtd borderNoneLeft">
+                    <p class="ptdclass1">Date : <span class="tdbold">[PrintDate]</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td class="pdtd borderNoneRight">
+                    <p class="ptdclass">Company : <span class="tdbold">[Company]</span></p>
+                </td>
+                <td class="pdtd borderNoneLeft">
+                    <p class="ptdclass1">Department : <span class="tdbold">[_Department]</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td class="pdtd borderNoneRight">
+                    <p class="ptdclass">Employee Name : <span class="tdbold">[EmployeeName]</span></p>
+                </td>
+                <td class="pdtd borderNoneLeft">
+                    <p class="ptdclass1">Designation : <span class="tdbold">[_Designation]</span></p>
+                </td>
+            </tr>
+            <!-- Time Section -->
+            <tr>
+                <td colspan="2" class="tdHeader">Time</td>
+            </tr>
+            <tr>
+                <td class="pdtd borderNoneRight">
+                    <p class="ptdclass">Late Coming : <span class="tdbold">[LateComing]</span></p>
+                </td>
+                <td class="pdtd borderNoneLeft">
+                    <p class="ptdclass">Early Out : <span class="tdbold">[EarlyOut]</span></p>
+                </td>
+            </tr>
+            <!-- On Duty -->
+            <tr>
+                <td colspan="2" class="tdHeader">On Duty</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="pdtd">
+                    <p style="text-align: left; vertical-align: middle ">Place of Visit : <span class="tdbold">[PlaceofVisit]</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td class="pdtd borderNoneRight">
+                    <p class="ptdclass">E.T.D : <span class="tdbold">[ETD]</span></p>
+                </td>
+                <td class="pdtd borderNoneLeft">
+                    <p class="ptdclass">E.T.R : <span class="tdbold">[ETR]</span></p>
+                </td>
+            </tr>
+            <!-- On Tour -->
+            <tr>
+                <td colspan="2" class="tdHeader">On Tour</td>
+            </tr>
+            <tr>
+                <td class="pdtd borderNonebottom">
+                    <p class="ptdclass">From - Date : <span class="tdbold">[FromDate]</span></p>
+                </td>
+                <td class="pdtd borderNonebottom borderNoneLeft">
+                    <p class="ptdclass">To - Date : <span class="tdbold">[ToDate]</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td class="tdcenter borderNonebottom">Department</td>
+                <td class="tdcenter borderNonebottom borderNoneLeft">Arrival</td>
+            </tr>
+            <tr>
+                <td class="pdtd borderNonebottom">
+                    <p class="ptdclass">Mode : <span class="tdbold">[DepartMode]</span></p>
+                </td>
+                <td class="pdtd borderNonebottom borderNoneLeft">
+                    <p class="ptdclass">Mode : <span class="tdbold">[ArrivalMode]</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td class="pdtd borderNonebottom">
+                    <p class="ptdclass">Timing : <span class="tdbold">[DepartTiming]</span></p>
+                </td>
+                <td class="pdtd borderNonebottom borderNoneLeft">
+                    <p class="ptdclass">Timing : <span class="tdbold">[ArrivalTiming]</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td class="pdtd">
+                    <p class="ptdclass">Place of Visit : <span class="tdbold">[DepartPlaceofVisit]</span></p>
+                </td>
+                <td class="pdtd borderNoneLeft"></td>
+            </tr>
+            <!-- No Punch -->
+            <tr>
+                <td colspan="2" class="tdHeader">No Punch</td>
+            </tr>
+            <tr>
+                <td class="pdtd borderNoneRight">
+                    <p class="ptdclass">Reason : <span class="tdbold">[NoPunchReason]</span></p>
+                </td>
+                <td class="pdtd borderNoneLeft">
+                    <p class="ptdclass">No Punch for : <span class="tdbold">[NoPunchFor] : [NoPunchForTimee]</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td class="pdtd borderNonebottom" colspan="2">
+                    <p class="ptdclass">Remarks : <span class="tdbold">[Remarks]</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td class="heights borderNoneTop borderNoneRight" style="vertical-align: bottom;">
+                    <p class="ptdclass tdbold" style=" text-align: center">Employee's Sign.</p>
+                </td>
+                <td class="heights borderNoneTop borderNoneLeft" style="vertical-align: bottom;">
+                    <p class="ptdclass tdbold" style=" text-align: center">HOD - Sign.</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

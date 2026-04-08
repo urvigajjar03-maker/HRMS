@@ -1,0 +1,342 @@
+﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Bibliography;
+using DocumentFormat.OpenXml.Wordprocessing;
+using HRMS_2._0.Models;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace HRMS_2._0
+{
+    public partial class FactoryMonthlySummaryReport : System.Web.UI.Page
+    {
+        Common dataService = new Common();
+        UIHelper UIMessage = new UIHelper();
+        public int EmpRowID;
+        public int Session_RoleID;
+        public int Session_MasterDivisionRowIDSelected;
+        public string EmpRowIDStr;
+        public string TodayDate = DateTime.Now.ToString("MMddyyyyHHmmss");
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (HttpContext.Current.Session["Session_EmployeeRowID"] != null)
+            {
+                if ((int)HttpContext.Current.Session["Session_EmployeeCompanyRowID"] == 3 && (int)HttpContext.Current.Session["Session_DivisionRowID"] == 2)
+                {
+                    Response.Redirect("~/Default.aspx");
+                }
+                else
+                {
+                    litMessage.Visible = false;
+                    EmpRowID = Convert.ToInt32(HttpContext.Current.Session["Session_EmployeeRowID"]);
+                    Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
+                    Session_RoleID = (HttpContext.Current.Session["Session_RoleID"] != null) ? Convert.ToInt32(HttpContext.Current.Session["Session_RoleID"]) : 0;
+                    if (!IsPostBack)
+                    {
+                        dataService.FillComboRadioList("Select RowID,MainDivisionName From Master_MainDivisionMaster Order by RowID", rdoMasterDivisionList);
+                        rdoMasterDivisionList.SelectedValue = Session_MasterDivisionRowIDSelected.ToString();
+                        BindDropdown();
+                    }
+                }
+            }
+            else
+            {
+                Response.Redirect("Default.aspx", false);
+            }
+        }
+        protected void rdoMasterDivisionList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+
+                //session Store 
+                HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"] = rdoMasterDivisionList.SelectedValue;
+                Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
+                rdoMasterDivisionList.SelectedValue = Session_MasterDivisionRowIDSelected.ToString();
+                BindDropdown();
+            }
+            catch (Exception ex)
+            {
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        public void BindDropdown()
+        {
+            try
+            {
+                litMessage.Visible = false;
+                DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
+                dataService.FillComboDT(BindDropDowns.Tables[1], drpReport_Month);
+                drpReport_Month.SelectedValue = DateTime.Now.Month.ToString();
+
+                dataService.FillComboDT(BindDropDowns.Tables[5], drpReport_Year);
+                drpReport_Year.SelectedValue = DateTime.Now.Year.ToString();
+
+            }
+            catch (Exception ex)
+            {
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        protected void btnPDFDownload_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+
+                DataTable TBTemp = new DataTable();
+                SqlParameter[] _DTEmpList = {
+                    new SqlParameter("@Month", SqlDbType.Int) { Value = Convert.ToInt32(drpReport_Month.SelectedValue) },
+                    new SqlParameter("@Year", SqlDbType.Int) { Value = Convert.ToInt32(drpReport_Year.SelectedValue) },
+                    new SqlParameter("@MasterDivision", SqlDbType.Int) { Value = Convert.ToInt32(rdoMasterDivisionList.SelectedValue)}
+                };
+                TBTemp = dataService.CallStoredProcedureDataTable("HRMS2_FactoryMonthlyAttendanceSummary", _DTEmpList);
+                if (TBTemp.Rows.Count > 0)
+                {
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        int IntR = TBTemp.Rows.Count;
+                        int row = 1;
+                        int col = 1;
+                        int lastCol = 50;
+
+                        int month = Convert.ToInt32(drpReport_Month.SelectedValue);
+                        int year = Convert.ToInt32(drpReport_Year.SelectedItem.Text);
+                        int totalDays = DateTime.DaysInMonth(year, month);
+
+                        var worksheet = wb.Worksheets.Add("Factory - Monthly Attendance");
+                        string ReportTitle1 = "ATTENDENCE  SHEET  FOR  THE  MONTH OF ";
+
+                        worksheet.Style.Font.FontName = "Calibri";
+                        worksheet.Style.Font.FontSize = 9;
+
+                        worksheet.Row(row).Height = 15;
+                        row++; //1
+
+                        //New Row  Title Row
+                        worksheet.Cell(row, col).Value = TBTemp.Rows[0]["CompanyName"].ToString() + " - " + rdoMasterDivisionList.SelectedItem.Text.Trim();
+                        worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Font.SetFontSize(11).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
+                        worksheet.Row(row).Height = 15;
+                        row++; //2
+
+                        //New Row  Sub-Title Row 2
+                        worksheet.Cell(row, col).Value = ReportTitle1 + drpReport_Month.SelectedItem.Text.ToString() + " - " + drpReport_Year.SelectedItem.Text.ToString();
+                        worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Font.SetFontSize(11).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
+                        worksheet.Row(row).Height = 15;
+                        row++; //3
+
+                        //-------------------------------------------------------- Download ExcelSheets --------------------------------------------------------------------------------------------------------------
+                        col = 1;
+                        worksheet.Cell(row, col).Value = "Sr. No.";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 5;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Master\nDivision";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
+                        worksheet.Column(col).Width = 6;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "EmpCode";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 8;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "EMPLOYEE NAME";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 38;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Department";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 20;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Weekoff";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 11;
+                        col++;
+
+                        col = col + totalDays + totalDays;
+
+                        worksheet.Cell(row, col).Value = "Present\nDays";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
+                        worksheet.Column(col).Width = 7;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Rest\nDays";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
+                        worksheet.Column(col).Width = 7;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "TOTAL LEAVE";
+                        worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 10;
+                        col = col + 1;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Total\nDays";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
+                        worksheet.Column(col).Width = 7;
+                        col++;
+
+                        worksheet.Row(row).Height = 15;
+                        row++;
+
+                        //-------------------------------------------------------------- New Row Header 02 ---------------------------------------------------------------------------------------------------
+                        int headerRow1 = 4;
+                        int headerRow2 = 5;
+                        col = 7;
+
+                        for (int i = 10; i < TBTemp.Columns.Count; i++)
+                        {
+                            DataColumn dc = TBTemp.Columns[i];
+                            if (int.TryParse(dc.ColumnName, out int day))
+                            {
+                                DateTime dt = new DateTime(year, month, day);
+                                worksheet.Cell(headerRow1, col).Value = dt.ToString("ddd");
+                                worksheet.Cell(headerRow2, col).Value = day;
+                                worksheet.Cell(headerRow1, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                                    .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
+                                worksheet.Cell(headerRow2, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                                    .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
+                                worksheet.Column(col).Width = 5;
+                                col++;
+                            }
+                        }
+
+                        int SecCol = 10 + totalDays;
+
+                        for (int i = SecCol; i < TBTemp.Columns.Count; i++)
+                        {
+                            string colName = TBTemp.Columns[i].ColumnName;
+                            colName = colName.Replace("OT", "");
+                            if (int.TryParse(colName, out int day1))
+                            {
+                                DateTime dt = new DateTime(year, month, day1);
+                                worksheet.Cell(headerRow1, col).Value = dt.ToString("ddd");
+                                worksheet.Cell(headerRow2, col).Value = day1;
+                                worksheet.Cell(headerRow1, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                                    .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
+                                worksheet.Cell(headerRow2, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                                    .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
+                                worksheet.Column(col).Width = 5;
+                                col++;
+                            }
+                        }
+
+                        col = col + 1;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "LWP";
+                        worksheet.Range(headerRow2, col, headerRow2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 5;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "LOP";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 5;
+
+                        worksheet.Row(row).Height = 15;
+                        row++;
+
+                        //------------------------------------------------------------- Data Loop ---------------------------------------------------------------------------------------------------------------
+                        int dataStartRow = row;
+                        for (int i = 0; i < TBTemp.Rows.Count; i++)
+                        {
+                            col = 1;
+                            worksheet.Cell(row, col).Value = i + 1;
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["MasterDivisionName"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Convert.ToInt32(TBTemp.Rows[i]["EmpCode"]);
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["EmpName"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["DeptName"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["WeekOffDayName"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            for (int j = 10; j < TBTemp.Columns.Count; j++)
+                            {
+                                var cellValue = TBTemp.Rows[i][j]?.ToString();
+
+                                var cell = worksheet.Cell(row, col);
+                                cell.Value = cellValue;
+
+                                cell.Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin).
+                                    Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+
+                                if (cellValue == "WO")
+                                {
+                                    cell.Style.Fill.SetBackgroundColor(XLColor.LightGray);
+                                    cell.Style.Font.Bold = true;
+                                }
+
+                                if (cellValue == "AB")
+                                {
+                                    cell.Style.Fill.SetBackgroundColor(XLColor.LightSalmon);
+                                    cell.Style.Font.Bold = true;
+                                }
+
+                                if (cellValue == "L")
+                                {
+                                    cell.Style.Fill.SetBackgroundColor(XLColor.LightGreen);
+                                    cell.Style.Font.Bold = true;
+                                }
+                                col++;
+                            }
+
+                            worksheet.Row(row).Height = 15;
+                            row++;
+                        }
+
+                        //-------------------------------------------------------- Download ExcelSheets --------------------------------------------------------------------------------------------------------------
+                        string ReportName = "FactoryMonthlyAttendance_" + drpReport_Month.SelectedItem.Text + "_" + drpReport_Year.SelectedItem.Text;
+                        dataService.DownloadExcels(wb, ReportName);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+    }
+}
