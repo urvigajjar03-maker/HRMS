@@ -27,6 +27,7 @@
                 initialCountry: "in",
                 preferredCountries: ["in"],
                 separateDialCode: true,
+                formatOnDisplay: false,
                 utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"
             });
            <%-- var input = document.querySelector("#<%= txtEmergencyContactNo.ClientID %>");
