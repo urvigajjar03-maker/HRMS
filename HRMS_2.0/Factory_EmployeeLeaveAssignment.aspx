@@ -119,7 +119,7 @@
                     <div class="card-body">
                         <div class="row align-items-center">
                             <div class="row mb-3 mt-2">
-                                <div class="col-lg-3">
+                                <div class="col-lg-4">
                                     <label class="form-label fw-bold">Master Division</label>
                                     <div class="border rounded p-2 bg-white">
                                         <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1"
@@ -172,6 +172,8 @@
                                                 <asp:BoundField DataField="InTime" HeaderText="In Time" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
                                                 <asp:BoundField DataField="OutTime" HeaderText="Out Time" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="WorkingHours" HeaderText="Working Hours" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
                                                 <asp:TemplateField HeaderText="Leave Assignment" ItemStyle-Width="150px" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center"
                                                     HeaderStyle-BackColor="LightGray">
