@@ -33,6 +33,20 @@
             $(".datepicker").each(function () {
                 initializeDatePicker($(this).attr("id"));
             });
+
+            //// Show loader on any button click
+            //$("input[type=submit], button").click(function () {
+            //    $("#pageLoader").show();
+            //});
+
+            //// Loader functions
+            //function showLoader() {
+            //    $("#pageLoader").show();
+            //}
+
+            //function hideLoader() {
+            //    $("#pageLoader").hide();
+            //}
         });
     </script>
     <script>
@@ -61,6 +75,11 @@
             z-index: 9999 !important;
         }
     </style>
+  <%--  <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
+        <div class="d-flex justify-content-center align-items-center h-100">
+            <div class="spinner-border text-light" style="width: 3rem; height: 3rem;"></div>
+        </div>
+    </div>--%>
     <main id="main" class="main">
         <div class="pagetitle">
             <h1>Payment</h1>
@@ -80,18 +99,18 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="row align-items-center mt-3">
-                                <div class="col-lg-3 d-flex flex-column">
+                                <div class="col-lg-4 d-flex flex-column">
                                     <label class="fw-bold">Master Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
                                         <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow"
-                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" />
+                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged"  />
                                     </div>
                                 </div>
                                 <div class="col-lg-2 d-flex flex-column">
                                     <label class="fw-bold">Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
                                         <asp:CheckBoxList ID="ChkDivisionOptions" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow"
-                                            AutoPostBack="true" OnSelectedIndexChanged="ChkDivisionOptions_SelectedIndexChanged" />
+                                            AutoPostBack="true" OnSelectedIndexChanged="ChkDivisionOptions_SelectedIndexChanged"  />
                                     </div>
                                 </div>
                             </div>
@@ -100,19 +119,19 @@
                                     <asp:HiddenField ID="hdnActiveTab" runat="server" ClientIDMode="Static" />
                                     <div class="nav nav-tabs" id="borderedTab" role="tablist">
                                         <button class="nav-link w-15 active" id="btnBonusExgratia" runat="server" data-bs-toggle="tab" data-bs-target="#DivBonusExgratia" type="button" role="tab" aria-selected="true"
-                                            aria-controls="DivBonusExgratia" clientidmode="Static">
+                                            aria-controls="DivBonusExgratia" clientidmode="Static" >
                                             Bonus / Exgratia
                                         </button>
                                         <button class="nav-link w-15 " id="btnLTA" runat="server" data-bs-toggle="tab" data-bs-target="#DivLTA" type="button" role="tab" aria-controls="DivLTA"
-                                            aria-selected="true" clientidmode="Static">
+                                            aria-selected="true" clientidmode="Static" >
                                             LTA
                                         </button>
                                         <button class="nav-link w-15 " id="btnLeaveEncash" runat="server" data-bs-toggle="tab" data-bs-target="#DivLeaveEncash" type="button" role="tab" aria-controls="DivLeaveEncash"
-                                            aria-selected="true" clientidmode="Static">
+                                            aria-selected="true" clientidmode="Static" >
                                             Leave Encash
                                         </button>
                                         <button class="nav-link w-15 " id="btnGratuity" runat="server" data-bs-toggle="tab" data-bs-target="#DivGratuity" type="button" role="tab" aria-controls="DivGratuity"
-                                            aria-selected="true" clientidmode="Static">
+                                            aria-selected="true" clientidmode="Static" >
                                             Gratuity
                                         </button>
                                     </div>
@@ -122,18 +141,18 @@
                                         <div class="row g-2 mt-3">
                                             <div class="col-12 col-md-2">
                                                 <label class="fw-semibold">FYear</label>
-                                                <asp:DropDownList ID="CboBonusFYear" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboBonusFYear_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                                <asp:DropDownList ID="CboBonusFYear" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboBonusFYear_SelectedIndexChanged" AutoPostBack="true" ></asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
                                                 <label class="fw-semibold">Part</label>
-                                                <asp:DropDownList ID="CboBonusFYearPart" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusFYearPart_SelectedIndexChanged">
+                                                <asp:DropDownList ID="CboBonusFYearPart" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusFYearPart_SelectedIndexChanged" >
                                                     <asp:ListItem Value="1">APR To SEP</asp:ListItem>
                                                     <asp:ListItem Value="2">OCT To MAR</asp:ListItem>
                                                 </asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
                                                 <label class="fw-semibold">Select Company</label>
-                                                <asp:DropDownList ID="CboBonusCompany" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusCompany_SelectedIndexChanged">
+                                                <asp:DropDownList ID="CboBonusCompany" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusCompany_SelectedIndexChanged" >
                                                 </asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
@@ -212,11 +231,11 @@
                                         <div class="row g-2 mt-3">
                                             <div class="col-12 col-md-2">
                                                 <label class="fw-semibold">FYear</label>
-                                                <asp:DropDownList ID="CboBonusFYearLTA" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboBonusFYearLTA_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                                <asp:DropDownList ID="CboBonusFYearLTA" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboBonusFYearLTA_SelectedIndexChanged" AutoPostBack="true" ></asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
                                                 <label class="fw-semibold">Select Company</label>
-                                                <asp:DropDownList ID="CboBonusCompanyLTA" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusCompanyLTA_SelectedIndexChanged">
+                                                <asp:DropDownList ID="CboBonusCompanyLTA" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusCompanyLTA_SelectedIndexChanged" >
                                                 </asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
@@ -284,9 +303,9 @@
                                     <div class="tab-pane fade profile-overview " id="DivLeaveEncash" runat="server" role="tabpanel" aria-labelledby="btnLeaveEncash" clientidmode="Static">
                                         <div class="row g-2 mt-3">
                                             <div class="col-md-12 text-center bg-warning-light text-dark p-2 rounded-1">
-                                                <asp:RadioButton ID="rdo_EncashFANDF" runat="server" GroupName="AllLeave" Checked="true" OnCheckedChanged="rdo_EncashFANDF_CheckedChanged" AutoPostBack="true" />
+                                                <asp:RadioButton ID="rdo_EncashFANDF" runat="server" GroupName="AllLeave" Checked="true" OnCheckedChanged="rdo_EncashFANDF_CheckedChanged" AutoPostBack="true"  />
                                                 <label class="form-check-label me-5" for="rdo_EncashFANDF">Encash - F&F</label>
-                                                <asp:RadioButton ID="rdo_EncashYearEnd" runat="server" GroupName="AllLeave" Checked="false" OnCheckedChanged="rdo_EncashYearEnd_CheckedChanged" AutoPostBack="true" />
+                                                <asp:RadioButton ID="rdo_EncashYearEnd" runat="server" GroupName="AllLeave" Checked="false" OnCheckedChanged="rdo_EncashYearEnd_CheckedChanged" AutoPostBack="true"  />
                                                 <label class="form-check-label me-2" for="rdo_EncashYearEnd">Encash - YearEnd</label>
                                             </div>
                                             <div id="divEncash_FANDF" runat="server" class="d-block">
@@ -355,20 +374,20 @@
                                                         <div class="row mt-3">
                                                             <div class="col-6 col-md-2">
                                                                 <label class="fw-semibold">Month</label>
-                                                                <asp:DropDownList ID="CboLeaveMonth" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveMonth_SelectedIndexChanged"></asp:DropDownList>
+                                                                <asp:DropDownList ID="CboLeaveMonth" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveMonth_SelectedIndexChanged" ></asp:DropDownList>
                                                             </div>
                                                             <div class="col-6 col-md-1">
                                                                 <label class="fw-semibold">Year</label>
-                                                                <asp:DropDownList ID="CboLeaveYear" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveYear_SelectedIndexChanged"></asp:DropDownList>
+                                                                <asp:DropDownList ID="CboLeaveYear" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveYear_SelectedIndexChanged" ></asp:DropDownList>
                                                             </div>
                                                             <div class="col-6 col-md-1">
                                                                 <label class="fw-semibold">Days</label>
                                                                 <asp:TextBox ID="TxtLeaveDays" runat="server" AutoPostBack="True" MaxLength="5" SetUpperLower="General" SetValueType="Numeric"
-                                                                    CssClass="form-control form-control-sm" OnTextChanged="TxtLeaveDays_TextChanged"></asp:TextBox>
+                                                                    CssClass="form-control form-control-sm" OnTextChanged="TxtLeaveDays_TextChanged" onchange="showLoader()"></asp:TextBox>
                                                             </div>
                                                             <div class="col-6 col-md-2">
                                                                 <label class="fw-semibold">Reason</label>
-                                                                <asp:DropDownList ID="CboLeaveReason" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveReason_SelectedIndexChanged"></asp:DropDownList>
+                                                                <asp:DropDownList ID="CboLeaveReason" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveReason_SelectedIndexChanged" ></asp:DropDownList>
                                                             </div>
                                                             <div class="col-6 col-md-2">
                                                                 <label class="fw-semibold">Amount</label>
@@ -471,7 +490,7 @@
                                                     <div class="col-12 col-md-2">
                                                         <label class="fw-semibold">FYear</label>
                                                         <asp:DropDownList ID="drp_FYearLeaveEncashYearEnd" runat="server" CssClass="form-select" OnSelectedIndexChanged="drp_FYearLeaveEncashYearEnd_SelectedIndexChanged"
-                                                            AutoPostBack="true">
+                                                            AutoPostBack="true" >
                                                         </asp:DropDownList>
                                                     </div>
                                                     <div class="col-6 col-md-2">
@@ -571,7 +590,7 @@
                                                 <label class="fw-semibold">Employee</label>
                                             </div>
                                             <div class="col-12 col-md-3">
-                                                <asp:DropDownList ID="CboGratuityEmployee" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboGratuityEmployee_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                                <asp:DropDownList ID="CboGratuityEmployee" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboGratuityEmployee_SelectedIndexChanged" AutoPostBack="true" ></asp:DropDownList>
                                             </div>
                                             <div class="col-md-4">
                                                 <asp:Button ID="BtnGratuityList" runat="server" Text="Refresh List" CssClass="btn btn-outline-primary" OnClick="BtnGratuityList_Click" />

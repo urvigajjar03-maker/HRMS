@@ -160,11 +160,15 @@ namespace HRMS_2._0
                 string activeTab = hdnActiveTab.Value;
                 if (activeTab == "LTA")
                 {
-                    FillCompanyBonusLTA();
+                    TxtApplyDateLTA.Text = "";
+                    CboBonusFYearLTA.SelectedIndex = 0;
+                    GridView1LTA.DataSource = null;
+                    GridView1LTA.DataBind();
+                    //FillCompanyBonusLTA();
                 }
                 else if (activeTab == "BONUS")
                 {
-                    FillCompanyBonus();
+                    //FillCompanyBonus();
                 }
             }
             catch (Exception ex)
@@ -461,7 +465,7 @@ namespace HRMS_2._0
                     if (VPaymentDate != "")
                     {
                         int PMS_Payment_ID = 0;
-                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE CAST(PaymentDate AS DATE)='" + Convert.ToDateTime(VPaymentDate).ToString("dd/MMM/yyyy") + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
+                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
                             " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
                             " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
                         DataTable DTFind = dataService.GetDataTable(sqlFind);
@@ -557,9 +561,12 @@ namespace HRMS_2._0
                     if (VPaymentDate != "")
                     {
                         int PMS_Payment_ID = 0;
-                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE CAST(PaymentDate AS DATE) ='" + Convert.ToDateTime(VPaymentDate).ToString("dd/MMM/yyyy") + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
-                            " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
-                            " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
+                        //string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE CAST(PaymentDate AS DATE) ='" + Convert.ToDateTime(VPaymentDate).ToString("dd/MMM/yyyy") + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
+                        //    " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
+                        //    " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
+                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
+                          " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
+                          " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
                         DataTable DTFind = dataService.GetDataTable(sqlFind);
 
                         if (DTFind.Rows.Count <= 0)
@@ -602,7 +609,7 @@ namespace HRMS_2._0
                         }
                     }
                     GetBonusPaymentDetails();
-                    ShowError("Bonus - Payment date added Successfully..");
+                    ShowSuccess("Bonus - Payment date added Successfully..");
                 }
             }
             catch (Exception ex)
@@ -832,7 +839,7 @@ namespace HRMS_2._0
                     if (VPaymentDate != "")
                     {
                         int PMS_Payment_ID = 0;
-                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE CAST(PaymentDate AS DATE)='" + Convert.ToDateTime(VPaymentDate).ToString("dd/MMM/yyyy") + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
+                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
                             " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
                             " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
                         DataTable DTFind = dataService.GetDataTable(sqlFind);
@@ -928,7 +935,7 @@ namespace HRMS_2._0
                     if (VPaymentDate != "")
                     {
                         int PMS_Payment_ID = 0;
-                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE CAST(PaymentDate AS DATE)='" + Convert.ToDateTime(VPaymentDate).ToString("dd/MMM/yyyy") + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
+                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
                             " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
                             " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
                         DataTable DTFind = dataService.GetDataTable(sqlFind);
