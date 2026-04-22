@@ -135,8 +135,7 @@
                                                 <label for="drpUserPermission_CompName" class="form-label fw-normal text-black mb-0">Company Name <span class="text-danger">*</span></label>
                                             </div>
                                             <div class="col-lg-4 col-md-4">
-                                                <asp:DropDownList ID="drpUserPermission_CompName" runat="server" CssClass="form-select" AutoPostBack="true"
-                                                    OnSelectedIndexChanged="drpUserPermission_CompName_SelectedIndexChanged">
+                                                <asp:DropDownList ID="drpUserPermission_CompName" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="drpUserPermission_CompName_SelectedIndexChanged">
                                                 </asp:DropDownList>
                                             </div>
                                         </div>
@@ -154,7 +153,17 @@
                                             </div>
                                             <div class="col-lg-4">
                                                 <div class="col d-flex align-items-start gap-1">
-                                                    <asp:RadioButtonList ID="rdoRoleMaster" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" />
+                                                    <asp:RadioButtonList ID="rdoRoleMaster" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" AutoPostBack="true" OnSelectedIndexChanged="rdoRoleMaster_SelectedIndexChanged" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-3 mb-3" id="divModule" runat="server" visible="false">
+                                            <div class="col-lg-2">
+                                                <label for="drpModuleMaster" class="form-label fw-normal text-black mb-0">Module Name <span class="text-danger">*</span></label>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <div class="col d-flex align-items-start gap-1">
+                                                    <asp:DropDownList ID="drpModuleMaster" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="drpModuleMaster_SelectedIndexChanged" />
                                                 </div>
                                             </div>
                                         </div>
@@ -187,7 +196,7 @@
                                         <div class="row mt-4">
                                             <div class="col-md-6 p-0" style="height: 500px; overflow-y: auto;">
                                                 <asp:GridView ID="GridUserPermission" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" runat="server" AutoGenerateColumns="false"
-                                                    EmptyDataText="No Record Found" EmptyDataRowStyle-HorizontalAlign="Center" EmptyDataRowStyle-VerticalAlign="Middle">
+                                                    EmptyDataText="No Record Found" EmptyDataRowStyle-HorizontalAlign="Center" EmptyDataRowStyle-VerticalAlign="Middle" OnRowCommand="GridUserPermission_RowCommand">
                                                     <Columns>
                                                         <asp:TemplateField HeaderText="Sr. No." ItemStyle-Width="50px">
                                                             <ItemTemplate>

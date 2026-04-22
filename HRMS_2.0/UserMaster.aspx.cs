@@ -1,4 +1,5 @@
 ﻿using AjaxControlToolkit;
+using DocumentFormat.OpenXml.Office.Word;
 using HRMS_2._0.Models;
 using System;
 using System.Collections.Generic;
@@ -55,7 +56,7 @@ namespace HRMS_2._0
                         if (Request.QueryString["UserRowID"] != null)
                         {
                             string encryptedId = Request.QueryString["UserRowID"].ToString();
-                            string decryptedId = dataService.Decrypt(encryptedId);
+                            string decryptedId = dataService.DecryptNEW(encryptedId);
                             SelectedUserRowID = Convert.ToInt32(decryptedId);
                             Session["UserRowID"] = SelectedUserRowID.ToString();
                             SetCompany(SelectedUserRowID);
@@ -90,7 +91,10 @@ namespace HRMS_2._0
                 dataService.FillComboDT(BindDropDowns.Tables[0], drpUD_EmployeeCompany);
                 dataService.FillComboDT(BindDropDowns.Tables[9], drpUD_EmployeeName);
                 //dataService.FillCombo("Select RootID,DisplayName From HRMS_Menu_RootMaster Where RootID Not In(1,2,3,4,0) Order By DisplayName", drpUserPermission_ModuleName);
-                dataService.FillComboRadioListDivision("Select * From Master_UserRoleMaster Order by Rowid", rdoRoleMaster);
+                dataService.FillComboRadioListDivision("Select * From HRMS2_FactoryRoleMaster Order by Row_RoleID", rdoRoleMaster);
+                rdoRoleMaster.Items.Add(new ListItem("Custom", "0"));
+
+                dataService.FillCombo("Select RootID,DisplayName From Menu_RootMaster Where RootID Not In(1,2,3,4,0) Order By DisplayName", drpModuleMaster);
             }
             catch (Exception ex)
             {
@@ -398,6 +402,7 @@ namespace HRMS_2._0
         {
             try
             {
+                litMessage.Visible = false;
                 ShowTab(UserPermission, btnUserPermission);
                 SqlParameter[] parameters = {
                     new SqlParameter("@UserId", SqlDbType.Int) { Value = UserRowID }
@@ -415,6 +420,7 @@ namespace HRMS_2._0
         {
             try
             {
+                litMessage.Visible = false;
                 ShowTab(UserPermission, btnUserPermission);
                 int UserRowID = Session["UserRowID"] == null ? 0 : Convert.ToInt32(Session["UserRowID"]);
                 SqlParameter[] parameters = {
@@ -427,6 +433,14 @@ namespace HRMS_2._0
                     GridUserPermission.DataSource = DT;
                     GridUserPermission.DataBind();
                     rdoRoleMaster.SelectedValue = DT.Rows[0]["RoleID"].ToString();
+                    if (rdoRoleMaster.SelectedValue == "0")
+                    {
+                        divModule.Visible = true;
+                    }
+                    else
+                    {
+                        divModule.Visible = false;
+                    }
                 }
                 else
                 {
@@ -446,6 +460,50 @@ namespace HRMS_2._0
             {
                 ShowTab(UserPermission, btnUserPermission);
                 litMessage.Visible = false;
+                int UserRowID = Session["UserRowID"] == null ? 0 : Convert.ToInt32(Session["UserRowID"]);
+                if (UserRowID <= 0)
+                {
+                    ShowError("User Not Selected....");
+                    return;
+                }
+
+                if (rdoRoleMaster.SelectedValue == "0")
+                {
+                    divModule.Visible = true;
+
+                    if (!ChkAdd.Checked && !ChkModify.Checked && !ChkDelete.Checked)
+                    {
+                        ShowError("Select at least one permission for save....");
+                        return;
+                    }
+
+                    SqlParameter[] parameters = {
+                        new SqlParameter("@RowID", SqlDbType.Int) { Value = 0 },
+                        new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpUserPermission_CompName.SelectedValue) },
+                        new SqlParameter("@UserRowID", SqlDbType.Int) { Value = UserRowID },
+                        new SqlParameter("@ModuleRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpModuleMaster.SelectedValue) },
+                        new SqlParameter("@AddNew", SqlDbType.Int) { Value = ChkAdd.Checked ? 1 : 0 },
+                        new SqlParameter("@Modify", SqlDbType.Int) { Value = ChkModify.Checked ? 1 : 0 },
+                        new SqlParameter("@Delete", SqlDbType.Int) { Value = ChkDelete.Checked ? 1 : 0 },
+                        new SqlParameter("@OnlyView", SqlDbType.Int) { Value = (!ChkAdd.Checked && !ChkModify.Checked && !ChkDelete.Checked) ? 1 : 0 },
+                        new SqlParameter("@RoleID", SqlDbType.Int) { Value = 0 }
+                    };
+                    DataTable dt = dataService.CallStoredProcedureDataTable("HRMS2_Tran_UserPermission_Save", parameters);
+
+                    if (dt.Rows.Count > 0)
+                    {
+                        ShowSuccess(dt.Rows[0]["Msg"]?.ToString());
+                        SetUserPermissionGrid();
+                    }
+                    else
+                    {
+                        ShowError("Something went wrong while getting response...!");
+                    }
+                }
+                else
+                {
+
+                }
             }
             catch (Exception ex)
             {
@@ -477,7 +535,75 @@ namespace HRMS_2._0
                 ShowError(ex.Message);
             }
         }
+        protected void drpModuleMaster_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                ShowTab(UserPermission, btnUserPermission);
+                int UserRowID = Session["UserRowID"] == null ? 0 : Convert.ToInt32(Session["UserRowID"]);
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+        protected void rdoRoleMaster_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                ShowTab(UserPermission, btnUserPermission);
+                int UserRowID = Session["UserRowID"] == null ? 0 : Convert.ToInt32(Session["UserRowID"]);
+
+                if (rdoRoleMaster.SelectedValue == "0")
+                {
+                    divModule.Visible = true;
+                }
+                else
+                {
+                    divModule.Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
         #endregion
+
+        protected void GridUserPermission_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            try
+            {
+                ShowTab(UserPermission, btnUserPermission);
+                litMessage.Visible = false;
+
+                if (e.CommandName == "DeleteData")
+                {
+                    int Rowid = Convert.ToInt32(e.CommandArgument);
+                    if (Rowid > 0)
+                    {
+                        dataService.GetQueryWithoutDT("Delete From HRMS2_Tran_UserPermissionForNewVersion Where RowID = " + Rowid);
+                        ShowSuccess("Deleted successfully...!");
+                        SetUserPermissionGrid();
+                    }
+                }
+                else if (e.CommandName == "EditData")
+                {
+                    int Rowid = Convert.ToInt32(e.CommandArgument);
+                    if (Rowid > 0)
+                    {
+                        DataTable DT = dataService.GetDataTable("Select * From HRMS2_Tran_UserPermissionForNewVersion Where RowID = " + Rowid);
+                        drpModuleMaster.SelectedValue = DT.Rows[0]["ModuleRowID"].ToString();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
     }
 }
 

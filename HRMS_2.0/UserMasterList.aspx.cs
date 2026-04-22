@@ -105,7 +105,7 @@ namespace HRMS_2._0
                     int UserID = Convert.ToInt32(e.CommandArgument);
                     if (UserID != 0)
                     {
-                        string encryptedId = dataService.Encrypt(UserID.ToString());
+                        string encryptedId = dataService.EncryptNEW(UserID.ToString());
                         Response.Redirect("UserMaster.aspx?UserRowID=" + encryptedId, false);
                     }
                 }
