@@ -111,7 +111,7 @@
                         <div class="card-body">
                             <%--<h5 class="card-title">Month Close</h5>--%>
                             <div class="row align-items-center mt-3">
-                                <div class="col-lg-3 d-flex flex-column">
+                                <div class="col-lg-4 d-flex flex-column">
                                     <label class="fw-bold">Master Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
                                         <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow"
@@ -178,13 +178,13 @@
                                     <label for="inputEmail3" class="col-form-label col-form-label-sm fw-bold align-middle">Present Days:</label>
                                 </div>
                                 <div class="col-md-1">
-                                    <asp:TextBox ID="TxtPresentDays" runat="server" CssClass="form-control" AutoPostBack="true" OnTextChanged="TxtPresentDays_TextChanged"></asp:TextBox>
+                                    <asp:TextBox ID="TxtPresentDays" runat="server" CssClass="form-control" AutoPostBack="true" OnTextChanged="TxtPresentDays_TextChanged" onchange="showLoader()"></asp:TextBox>
                                 </div>
                                 <div class="col-md-1">
                                     <label for="inputEmail3" runat="server" class="col-form-label col-form-label-sm fw-bold align-middle">Weekoff: </label>
                                 </div>
                                 <div class="col-md-1">
-                                    <asp:TextBox ID="TxtWeekoff" runat="server" CssClass="form-control" AutoPostBack="true" OnTextChanged="TxtWeekoff_TextChanged"></asp:TextBox>
+                                    <asp:TextBox ID="TxtWeekoff" runat="server" CssClass="form-control" AutoPostBack="true" OnTextChanged="TxtWeekoff_TextChanged" onchange="showLoader()"></asp:TextBox>
                                 </div>
                                 <div class="col-md-1">
                                     <label for="inputEmail3" runat="server" class="col-form-label col-form-label-sm fw-bold align-middle">Holiday: </label>

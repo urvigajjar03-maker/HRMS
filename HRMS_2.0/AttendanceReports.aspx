@@ -93,7 +93,7 @@
                     <div class="card">
                         <div class="col-xl-12 ps-3 pb-3">
                             <div class="row align-items-center mt-3">
-                                <div class="col-lg-3 d-flex flex-column">
+                                <div class="col-lg-4 d-flex flex-column">
                                     <label class="fw-bold">Master Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
                                         <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow"
