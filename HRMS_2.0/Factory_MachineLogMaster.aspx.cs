@@ -398,7 +398,8 @@ namespace HRMS_2._0
         #region TEST
         private void SetEmpStrFactory_ICL()
         {
-            DataTable dt = dataService.GetDataTable("TMS_FillterEmployeeList_HavePunchNo '2','N',0");
+
+            DataTable dt = dataService.GetDataTable("TMS_FillterEmployeeList_HavePunchNo '" + rdoMasterDivisionList.SelectedValue + "','N',0");
             EmpRowIDStr = "";
             foreach (DataRow row in dt.Rows)
             {
