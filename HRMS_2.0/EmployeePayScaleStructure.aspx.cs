@@ -2817,8 +2817,11 @@ namespace HRMS_2._0
 
                     if (Convert.ToInt32(drpEmpList.SelectedValue) == 1)
                     {
-                        dtrow = dataService.GetDataTable("SELECT TOP 2 * FROM PMS_EmployeeSalStructure WHERE EmployeeRowID = " + Convert.ToInt32(hdfEmployeeRowID.Value) + " AND RowID <= (" +
-                                "SELECT PayStructureRowId FROM PMS_EmployeeStructureDTL_OnDateWithRequisition_Existing(" + Convert.ToInt32(hdfEmployeeRowID.Value) + ", GETDATE(), '" + VFromRequisition_Existing + "' ) ORDER BY RowID DESC");
+                        //dtrow = dataService.GetDataTable("SELECT TOP 2 * FROM PMS_EmployeeSalStructure WHERE EmployeeRowID = " + Convert.ToInt32(hdfEmployeeRowID.Value) + " AND RowID <= (" +
+                        //        "SELECT PayStructureRowId FROM PMS_EmployeeStructureDTL_OnDateWithRequisition_Existing(" + Convert.ToInt32(hdfEmployeeRowID.Value) + ", GETDATE(), '" + VFromRequisition_Existing + "' ) ORDER BY RowID DESC");
+                        dtrow = dataService.GetDataTable("SELECT TOP 2 *  FROM PMS_EmployeeSalStructure WHERE EmployeeRowID = " + Convert.ToInt32(hdfEmployeeRowID.Value) + " AND RowID <= (SELECT TOP 1 PayStructureRowId " +
+                                "FROM PMS_EmployeeStructureDTL_OnDateWithRequisition_Existing(" + Convert.ToInt32(hdfEmployeeRowID.Value) + ", GETDATE(), '" + VFromRequisition_Existing + "') ORDER BY RowID DESC) " +
+                                "ORDER BY RowID DESC");
 
                         if (Convert.ToInt32(drpEmpList.SelectedValue) == 1)
                         {
