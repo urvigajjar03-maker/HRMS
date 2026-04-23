@@ -16,6 +16,7 @@ namespace HRMS_2._0
         Common dataService = new Common();
         UIHelper UIMessage = new UIHelper();
         public int EmpRowID;
+        public int SessionEmpRowID;
         public string EmpRowIDStr;
         public int Session_MasterDivisionRowIDSelected;
         public string TodayDate = DateTime.Now.ToString("MMddyyyyHHmmss");
@@ -33,7 +34,7 @@ namespace HRMS_2._0
                 else
                 {
                     litMessage.Visible = false;
-                    EmpRowID = Convert.ToInt32(HttpContext.Current.Session["Session_EmployeeRowID"]);
+                    SessionEmpRowID = Convert.ToInt32(HttpContext.Current.Session["Session_EmployeeRowID"]);
                     Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
                     if (!IsPostBack)
                     {
@@ -299,7 +300,8 @@ namespace HRMS_2._0
                 SqlParameter[] param = {
                     new SqlParameter("@PunchNo", SqlDbType.Int) { Value = EmpPunchNo },
                     new SqlParameter("@LogDate", SqlDbType.DateTime) { Value = punchDateTime },
-                    new SqlParameter("@PunchStatus", SqlDbType.VarChar) { Value = "" }
+                    new SqlParameter("@PunchStatus", SqlDbType.VarChar) { Value = "" },
+                    new SqlParameter("@AddedByEmpRowiD", SqlDbType.VarChar) { Value = SessionEmpRowID }
                 };
                 int insertedRowID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_FactoryTMSMachineLOG_MissPunchInsert", param);
                 if (insertedRowID > 0)

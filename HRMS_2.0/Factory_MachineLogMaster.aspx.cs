@@ -23,6 +23,7 @@ namespace HRMS_2._0
         Common dataService = new Common();
         UIHelper UIMessage = new UIHelper();
         public int EmpRowID;
+        public int SessionEmpRowID;
         public string EmpRowIDStr;
         public int Session_MasterDivisionRowIDSelected;
         public string TodayDate = DateTime.Now.ToString("MMddyyyyHHmmss");
@@ -41,7 +42,7 @@ namespace HRMS_2._0
                 else
                 {
                     litMessage.Visible = false;
-                    EmpRowID = Convert.ToInt32(HttpContext.Current.Session["Session_EmployeeRowID"]);
+                    SessionEmpRowID = Convert.ToInt32(HttpContext.Current.Session["Session_EmployeeRowID"]);
                     Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
                     if (!IsPostBack)
                     {
@@ -231,7 +232,8 @@ namespace HRMS_2._0
                 SqlParameter[] param = {
                     new SqlParameter("@PunchNo", SqlDbType.Int) { Value = EmpPunchNo },
                     new SqlParameter("@LogDate", SqlDbType.DateTime) { Value = punchDateTime },
-                    new SqlParameter("@PunchStatus", SqlDbType.VarChar) { Value = "" }
+                    new SqlParameter("@PunchStatus", SqlDbType.VarChar) { Value = "" },
+                    new SqlParameter("@AddedByEmpRowiD", SqlDbType.VarChar) { Value = SessionEmpRowID }
                 };
                 int insertedRowID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_FactoryTMSMachineLOG_MissPunchInsert", param);
                 if (insertedRowID > 0)
@@ -363,9 +365,6 @@ namespace HRMS_2._0
 
                 // Reset Daily Attendance
                 DateTime toDate_Auto = DateTime.Today;
-                //string updateQuery = "UPDATE TMS_DailyAttendance SET InTime=NULL,OutTime=NULL WHERE EmpRowID=" + EmpRowID +
-                //                     " AND AttenDate >= '" + fromDate_Auto.ToString("yyyy-MM-dd") + "' AND AttenDate <= '" + toDate_Auto.ToString("yyyy-MM-dd") + "'";
-                //dataService.GetQueryWithoutDT(updateQuery);
 
                 for (DateTime dt = fromDate_Auto; dt <= toDate_Auto; dt = dt.AddDays(1))
                 {
@@ -376,7 +375,6 @@ namespace HRMS_2._0
                         new SqlParameter("@TransferType", SqlDbType.VarChar) { Value = "Transfer" }
                     };
                     DataTable DTMachine = dataService.CallStoredProcedureDataTable("TMS_GetDailyAttendance", _List);
-                    //DataTable DTMachine = dataService.CallStoredProcedureDataTable("TMS_GetDailyAttendance_Factory", _List);
                 }
 
                 //BindGrid
