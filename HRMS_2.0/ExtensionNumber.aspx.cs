@@ -172,6 +172,8 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
+                ShowTab(ExtensionMaster, btnExtensionMaster);
+                litMessage.Visible = false;
                 if (OptExistingEmployee.Checked)
                 {
                     if (CboEmployee.Items.Count > 0) CboEmployee.SelectedIndex = 0;
@@ -316,12 +318,13 @@ namespace HRMS_2._0
         }
         private void SaveRecord()
         {
+            litMessage.Visible = false;
             string Errror = ValidateApplication();
             if (Errror == "")
             {
                 int Rowid = 0;
 
-                if (Convert.ToInt32(TxtRowID.Text) <= 0)
+                if (TxtRowID.Text == "")
                 {
                     Rowid = 0;
                 }
