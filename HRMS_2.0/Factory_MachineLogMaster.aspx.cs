@@ -334,7 +334,7 @@ namespace HRMS_2._0
                 int EmpPunchNo = Convert.ToInt32(row.Cells[2].Text);
                 int EmpRowID = Convert.ToInt32(dataService.GetDataTable("SELECT DISTINCT EmployeeRowID FROM Master_EmployeePunchNo where PunchNo = " + EmpPunchNo).Rows[0][0]);
 
-                string query = "UPDATE HRMS2_FactoryTMSMachineLOG SET PunchStatus='" + action + "' WHERE RowID = " + rowID;
+                string query = "UPDATE HRMS2_FactoryTMSMachineLOG SET PunchStatus='" + action + "' , AddedByEmpRowID = " + SessionEmpRowID + " WHERE RowID = " + rowID;
                 dataService.GetQueryWithoutDT(query);
 
                 //Recaculate punch Status
