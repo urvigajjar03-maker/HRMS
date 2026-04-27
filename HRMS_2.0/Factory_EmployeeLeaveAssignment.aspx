@@ -202,6 +202,5 @@
         </section>
     </main>
 </asp:Content>
-
 <%--  <asp:BoundField DataField="Designation" HeaderText="Designation" ItemStyle-Width="100px" ApplyFormatInEditMode="false"
 ItemStyle-CssClass="align-middle" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />--%>

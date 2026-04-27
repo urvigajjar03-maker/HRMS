@@ -176,6 +176,12 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+        public bool IsMonthClosed(int month, int year,int EmpRowID)
+        {
+            DataTable dt = dataService.GetDataTable("SELECT COUNT(*) FROM PMS_Payroll WHERE PMonth = " + month + " AND PYear = " + year + " AND EmployeeRowId = " + EmpRowID);
+            int rowCount = Convert.ToInt32(dt.Rows[0][0]);
+            return rowCount > 0;
+        }
         protected void btnSaveAll_Click(object sender, EventArgs e)
         {
             try
@@ -197,6 +203,13 @@ namespace HRMS_2._0
                             int DailyAtten_RowID = Convert.ToInt32(_DailyAtten_RowID.Value);
                             string AttenDate = hfLogDate.Value;
 
+                            DateTime requestDate = Convert.ToDateTime(txtDate.Text);
+                            if (IsMonthClosed(requestDate.Month, requestDate.Year, EmpRowID))
+                            {
+                                litMessage.Visible = true;
+                                UIMessage.ShowMessage(this, litMessage, $"Payroll for {requestDate.Month:D2}/{requestDate.Year} is already closed...!", UIHelper.MessageType.Error);
+                                return;
+                            }
                             string query = "UPDATE TMS_DailyAttendance SET Factory_Manual_Remarks = '" + action.ToString() + "',OnLeave = 1 WHERE RowID = " + DailyAtten_RowID;
                             dataService.GetQueryWithoutDT(query);
                         }
@@ -293,7 +306,15 @@ namespace HRMS_2._0
 
                 int EmpRowID = Convert.ToInt32(drpEmpList.SelectedValue);
                 int EmpPunchNo = dataService.EmpPunchNo(EmpRowID);
-                
+
+                DateTime requestDate = Convert.ToDateTime(txtMPDate.Text);
+                if (IsMonthClosed(requestDate.Month, requestDate.Year, EmpRowID))
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, $"Payroll for {requestDate.Month:D2}/{requestDate.Year} is already closed...!", UIHelper.MessageType.Error);
+                    return;
+                }
+
                 DateTime punchDateTime = Convert.ToDateTime(txtMPDate.Text + " " + txtTime.Text);
                 //string punchType = drpInOut.SelectedItem.Text;
 
