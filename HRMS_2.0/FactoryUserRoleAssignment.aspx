@@ -55,7 +55,7 @@
                             </div>
                         </div>
                         <div class="mt-5 d-flex align-items-center gap-2">
-                            <asp:Button ID="btnBack" runat="server" Text="← Back to Dashboard" CssClass="btn btn-outline-secondary" PostBackUrl="~/Dashboard.aspx" />
+                            <asp:Button ID="btnBack" runat="server" Text="← Back to Dashboard" CssClass="btn btn-outline-secondary" PostBackUrl="~/DashboardFactory.aspx" />
                             <asp:Button ID="btnSave" runat="server" Text="Save" CssClass="btn btn-success px-4" OnClick="btnSave_Click" />
                         </div>
                     </div>
