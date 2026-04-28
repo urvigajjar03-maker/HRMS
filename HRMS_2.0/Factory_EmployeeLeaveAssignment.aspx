@@ -166,7 +166,7 @@
                                                 <asp:BoundField DataField="EmpName" HeaderText="Employee Name" ItemStyle-Width="300px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
                                                 <asp:BoundField DataField="DeptName" HeaderText="Department" ItemStyle-Width="120px" ApplyFormatInEditMode="false"
-                                                    ItemStyle-CssClass="align-middle" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                    ItemStyle-CssClass="align-middle" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" SortExpression="DeptName" />
                                                 <asp:BoundField DataField="AttenDate" HeaderText="Atten Date" DataFormatString="{0:dd/MM/yy}" ItemStyle-Width="90px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
                                                 <asp:BoundField DataField="InTime" HeaderText="In Time" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
