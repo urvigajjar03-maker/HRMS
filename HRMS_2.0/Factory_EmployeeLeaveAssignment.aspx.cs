@@ -360,7 +360,7 @@ namespace HRMS_2._0
 
                 // Reset Daily Attendance
                 DateTime toDate_Auto = DateTime.Today;
-
+                fromDate_Auto = fromDate_Auto.AddDays(-1);
                 for (DateTime dt = fromDate_Auto; dt <= toDate_Auto; dt = dt.AddDays(1))
                 {
                     string formattedDate = dt.ToString("ddMMMyyyy");
