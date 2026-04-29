@@ -133,7 +133,6 @@ namespace HRMS_2._0
                 }
 
                 //Month
-                DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
                 dataService.FillComboDT(BindDropDowns.Tables[1], drpMonth);
                 drpMonth.SelectedValue = DateTime.Now.Month.ToString();
             }

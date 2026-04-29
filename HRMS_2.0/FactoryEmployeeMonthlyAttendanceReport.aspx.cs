@@ -125,7 +125,6 @@ namespace HRMS_2._0
                     divMasterDivision.Attributes["class"] += " d-block";
                 }
 
-                DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
                 dataService.FillComboDT(BindDropDowns.Tables[1], drpReport_Month);
                 drpReport_Month.SelectedValue = DateTime.Now.Month.ToString();
 
