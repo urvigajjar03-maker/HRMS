@@ -39,14 +39,14 @@
             //    $("#pageLoader").show();
             //});
 
-            //// Loader functions
-            //function showLoader() {
-            //    $("#pageLoader").show();
-            //}
+            // Loader functions
+            function showLoader() {
+                $("#pageLoader").show();
+            }
 
-            //function hideLoader() {
-            //    $("#pageLoader").hide();
-            //}
+            function hideLoader() {
+                $("#pageLoader").hide();
+            }
         });
     </script>
     <script>
@@ -75,11 +75,11 @@
             z-index: 9999 !important;
         }
     </style>
-  <%--  <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
+    <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
         <div class="d-flex justify-content-center align-items-center h-100">
             <div class="spinner-border text-light" style="width: 3rem; height: 3rem;"></div>
         </div>
-    </div>--%>
+    </div>
     <main id="main" class="main">
         <div class="pagetitle">
             <h1>Payment</h1>
@@ -103,14 +103,14 @@
                                     <label class="fw-bold">Master Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
                                         <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow"
-                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged"  />
+                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" />
                                     </div>
                                 </div>
                                 <div class="col-lg-2 d-flex flex-column">
                                     <label class="fw-bold">Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
                                         <asp:CheckBoxList ID="ChkDivisionOptions" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow"
-                                            AutoPostBack="true" OnSelectedIndexChanged="ChkDivisionOptions_SelectedIndexChanged"  />
+                                            AutoPostBack="true" OnSelectedIndexChanged="ChkDivisionOptions_SelectedIndexChanged" />
                                     </div>
                                 </div>
                             </div>
@@ -119,19 +119,19 @@
                                     <asp:HiddenField ID="hdnActiveTab" runat="server" ClientIDMode="Static" />
                                     <div class="nav nav-tabs" id="borderedTab" role="tablist">
                                         <button class="nav-link w-15 active" id="btnBonusExgratia" runat="server" data-bs-toggle="tab" data-bs-target="#DivBonusExgratia" type="button" role="tab" aria-selected="true"
-                                            aria-controls="DivBonusExgratia" clientidmode="Static" >
+                                            aria-controls="DivBonusExgratia" clientidmode="Static">
                                             Bonus / Exgratia
                                         </button>
                                         <button class="nav-link w-15 " id="btnLTA" runat="server" data-bs-toggle="tab" data-bs-target="#DivLTA" type="button" role="tab" aria-controls="DivLTA"
-                                            aria-selected="true" clientidmode="Static" >
+                                            aria-selected="true" clientidmode="Static">
                                             LTA
                                         </button>
                                         <button class="nav-link w-15 " id="btnLeaveEncash" runat="server" data-bs-toggle="tab" data-bs-target="#DivLeaveEncash" type="button" role="tab" aria-controls="DivLeaveEncash"
-                                            aria-selected="true" clientidmode="Static" >
+                                            aria-selected="true" clientidmode="Static">
                                             Leave Encash
                                         </button>
                                         <button class="nav-link w-15 " id="btnGratuity" runat="server" data-bs-toggle="tab" data-bs-target="#DivGratuity" type="button" role="tab" aria-controls="DivGratuity"
-                                            aria-selected="true" clientidmode="Static" >
+                                            aria-selected="true" clientidmode="Static">
                                             Gratuity
                                         </button>
                                     </div>
@@ -141,18 +141,18 @@
                                         <div class="row g-2 mt-3">
                                             <div class="col-12 col-md-2">
                                                 <label class="fw-semibold">FYear</label>
-                                                <asp:DropDownList ID="CboBonusFYear" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboBonusFYear_SelectedIndexChanged" AutoPostBack="true" ></asp:DropDownList>
+                                                <asp:DropDownList ID="CboBonusFYear" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboBonusFYear_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
                                                 <label class="fw-semibold">Part</label>
-                                                <asp:DropDownList ID="CboBonusFYearPart" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusFYearPart_SelectedIndexChanged" >
+                                                <asp:DropDownList ID="CboBonusFYearPart" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusFYearPart_SelectedIndexChanged">
                                                     <asp:ListItem Value="1">APR To SEP</asp:ListItem>
                                                     <asp:ListItem Value="2">OCT To MAR</asp:ListItem>
                                                 </asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
                                                 <label class="fw-semibold">Select Company</label>
-                                                <asp:DropDownList ID="CboBonusCompany" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusCompany_SelectedIndexChanged" >
+                                                <asp:DropDownList ID="CboBonusCompany" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusCompany_SelectedIndexChanged">
                                                 </asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
@@ -160,13 +160,48 @@
                                                 <asp:TextBox ID="TxtApplyDate" runat="server" CssClass="form-control"></asp:TextBox>
                                             </div>
                                             <div class="col-md-4">
-                                                <asp:Button ID="BtnBonusApplyCurrentDate" runat="server" Text="Apply Date" CssClass="btn btn-outline-primary mt-4" OnClick="BtnBonusApplyCurrentDate_Click" />
-                                                <asp:Button ID="BtnBonusClearDate" runat="server" Text="X" CssClass="btn btn-outline-secondary mt-4" OnClick="BtnBonusClearDate_Click" />
+                                                <asp:Button ID="BtnBonusApplyCurrentDate" runat="server" Text="Apply Date" CssClass="btn btn-outline-primary mt-4" OnClick="BtnBonusApplyCurrentDate_Click" OnClientClick="showLoader();" />
+                                                <asp:Button ID="BtnBonusClearDate" runat="server" Text="X" CssClass="btn btn-outline-secondary mt-4" OnClick="BtnBonusClearDate_Click" OnClientClick="showLoader();" />
                                             </div>
                                         </div>
                                         <div class="row mt-3">
                                             <div class="col-md-12 p-0" style="height: 400px; overflow-y: auto;">
-                                                <asp:GridView ID="GridViewBonus" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false"
+                                                <asp:GridView ID="GridViewBonus" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false" EnableViewState="false"
+                                                    DataKeyNames="DivRowid,CompRowID,EmpRowId,PaymentRowID,ActualPaid,IsLeft,ReJoinMonthGroups" OnRowDataBound="GridViewBonus_RowDataBound"
+                                                    OnRowCommand="GridViewBonus_RowCommand">
+                                                    <Columns>
+                                                        <asp:TemplateField HeaderText="SrNo">
+                                                            <ItemTemplate>
+                                                                <asp:HiddenField ID="hdf_DivRowid" runat="server" Value='<%# Eval("DivRowid") %>' />
+                                                                <asp:HiddenField ID="hdf_CompRowID" runat="server" Value='<%# Eval("CompRowID") %>' />
+                                                                <asp:HiddenField ID="hdf_EmpRowId" runat="server" Value='<%# Eval("EmpRowId") %>' />
+                                                                <asp:HiddenField ID="HDF_ReJoinMonths" runat="server" Value='<%# Eval("ReJoinMonthGroups") %>' />
+                                                                <asp:HiddenField ID="Hdf_PaymentRowID" runat="server" Value='<%# Eval("PaymentRowID") %>' />
+                                                                <asp:HiddenField ID="hdf_ReJoinMonthGroups" runat="server" Value='<%# Eval("ReJoinMonthGroups") %>' />
+                                                                <asp:HiddenField ID="Hdf_ActualPaid" runat="server" Value='<%# Eval("ActualPaid") %>' />
+                                                                <asp:HiddenField ID="hdfLeft" runat="server" Value='<%# Eval("IsLeft") %>' />
+                                                                <%# Eval("SrNo") %>
+                                                            </ItemTemplate>
+                                                        </asp:TemplateField>
+                                                        <asp:BoundField HeaderText="Company" DataField="Company" />
+                                                        <asp:BoundField HeaderText="Employee" DataField="Employee" />
+                                                        <asp:BoundField HeaderText="Bonus" DataField="Bonus" />
+                                                        <asp:BoundField HeaderText="ExGratia" DataField="ExGratia" />
+                                                        <asp:BoundField HeaderText="Total" DataField="Total" />
+                                                        <asp:TemplateField HeaderText="Payment Date">
+                                                            <ItemTemplate>
+                                                                <asp:TextBox ID="TxtGRPaymentDate" runat="server" CssClass="form-control p-0 datepicker" Text='<%# Eval("PaymentDate") %>'></asp:TextBox>
+                                                            </ItemTemplate>
+                                                        </asp:TemplateField>
+                                                        <asp:TemplateField HeaderText="Action">
+                                                            <ItemTemplate>
+                                                                <asp:LinkButton ID="btnEdit" runat="server" Text="Save Row" CommandName="EditRow" CssClass="btn btn-sm btn-primary" OnClientClick="showLoader();" />
+                                                            </ItemTemplate>
+                                                        </asp:TemplateField>
+                                                    </Columns>
+                                                </asp:GridView>
+
+                                                <%--<asp:GridView ID="GridViewBonus" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false" EnableViewState="false"
                                                     OnRowDataBound="GridViewBonus_RowDataBound" OnRowCommand="GridViewBonus_RowCommand">
                                                     <Columns>
                                                         <asp:TemplateField HeaderText="SrNo">
@@ -218,12 +253,12 @@
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
                                                     </Columns>
-                                                </asp:GridView>
+                                                </asp:GridView>--%>
                                             </div>
                                         </div>
                                         <div class="row mt-3">
                                             <div class="col-md-12">
-                                                <asp:Button ID="CmdSaveInPaymentSelected" runat="server" Text="Save Payment" CssClass="btn btn-outline-success" OnClick="CmdSaveInPaymentSelected_Click" />
+                                                <asp:Button ID="CmdSaveInPaymentSelected" runat="server" Text="Save Payment" CssClass="btn btn-outline-success" OnClick="CmdSaveInPaymentSelected_Click" OnClientClick="showLoader();" />
                                             </div>
                                         </div>
                                     </div>
@@ -231,11 +266,11 @@
                                         <div class="row g-2 mt-3">
                                             <div class="col-12 col-md-2">
                                                 <label class="fw-semibold">FYear</label>
-                                                <asp:DropDownList ID="CboBonusFYearLTA" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboBonusFYearLTA_SelectedIndexChanged" AutoPostBack="true" ></asp:DropDownList>
+                                                <asp:DropDownList ID="CboBonusFYearLTA" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboBonusFYearLTA_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
                                                 <label class="fw-semibold">Select Company</label>
-                                                <asp:DropDownList ID="CboBonusCompanyLTA" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusCompanyLTA_SelectedIndexChanged" >
+                                                <asp:DropDownList ID="CboBonusCompanyLTA" runat="server" CssClass="form-select" AutoPostBack="True" OnSelectedIndexChanged="CboBonusCompanyLTA_SelectedIndexChanged">
                                                 </asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
@@ -243,13 +278,45 @@
                                                 <asp:TextBox ID="TxtApplyDateLTA" runat="server" CssClass="form-control"></asp:TextBox>
                                             </div>
                                             <div class="col-md-4">
-                                                <asp:Button ID="BtnBonusApplyCurrentDateLTA" runat="server" Text="Apply Date" CssClass="btn btn-outline-primary mt-4" OnClick="BtnBonusApplyCurrentDateLTA_Click" />
-                                                <asp:Button ID="BtnBonusClearDateLTA" runat="server" Text="X" CssClass="btn btn-outline-secondary mt-4" OnClick="BtnBonusClearDateLTA_Click" />
+                                                <asp:Button ID="BtnBonusApplyCurrentDateLTA" runat="server" Text="Apply Date" CssClass="btn btn-outline-primary mt-4" OnClick="BtnBonusApplyCurrentDateLTA_Click" OnClientClick="showLoader();" />
+                                                <asp:Button ID="BtnBonusClearDateLTA" runat="server" Text="X" CssClass="btn btn-outline-secondary mt-4" OnClick="BtnBonusClearDateLTA_Click" OnClientClick="showLoader();" />
                                             </div>
                                         </div>
                                         <div class="row mt-3">
                                             <div class="col-md-12 p-0" style="height: 400px; overflow-y: auto;">
                                                 <asp:GridView ID="GridView1LTA" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false"
+                                                    EnableViewState="false" OnRowDataBound="GridView1LTA_RowDataBound" OnRowCommand="GridView1LTA_RowCommand">
+                                                    <Columns>
+                                                        <asp:TemplateField HeaderText="SrNo">
+                                                            <ItemTemplate>
+                                                                <asp:HiddenField ID="hdf_DivRowid" runat="server" Value='<%# Eval("DivRowid") %>' />
+                                                                <asp:HiddenField ID="hdf_CompRowID" runat="server" Value='<%# Eval("CompRowID") %>' />
+                                                                <asp:HiddenField ID="hdf_EmpRowId" runat="server" Value='<%# Eval("EmpRowId") %>' />
+                                                                <asp:HiddenField ID="HDF_ReJoinMonths" runat="server" Value='<%# Eval("ReJoinMonths") %>' />
+                                                                <asp:HiddenField ID="Hdf_PaymentRowID" runat="server" Value='<%# Eval("PaymentRowID") %>' />
+                                                                <asp:HiddenField ID="hdf_ReJoinMonthGroups" runat="server" Value='<%# Eval("ReJoinMonthGroups") %>' />
+                                                                <asp:HiddenField ID="Hdf_ActualPaid" runat="server" Value='<%# Eval("ActualPaid") %>' />
+                                                                <asp:HiddenField ID="hdfLeft" runat="server" Value='<%# Eval("IsLeft") %>' />
+                                                                <%# Eval("SrNo") %>
+                                                            </ItemTemplate>
+                                                        </asp:TemplateField>
+                                                        <asp:BoundField HeaderText="Company" DataField="Company" />
+                                                        <asp:BoundField HeaderText="Employee" DataField="Employee" />
+                                                        <asp:BoundField HeaderText="LTA" DataField="LTA" />
+                                                        <asp:TemplateField HeaderText="Payment Date">
+                                                            <ItemTemplate>
+                                                                <asp:TextBox ID="TxtGRPaymentDate" runat="server" CssClass="form-control p-0 datepicker" Text='<%# Eval("PaymentDate") %>'>
+                                                            </asp:TextBox>
+                                                            </ItemTemplate>
+                                                        </asp:TemplateField>
+                                                        <asp:TemplateField HeaderText="Action">
+                                                            <ItemTemplate>
+                                                                <asp:LinkButton ID="btnEdit" runat="server" Text="Save Row" CommandName="EditRow" CssClass="btn btn-sm btn-primary" OnClientClick="showLoader();" />
+                                                            </ItemTemplate>
+                                                        </asp:TemplateField>
+                                                    </Columns>
+                                                </asp:GridView>
+                                                <%-- <asp:GridView ID="GridView1LTA" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false" EnableViewState="false"
                                                     OnRowDataBound="GridView1LTA_RowDataBound" OnRowCommand="GridView1LTA_RowCommand">
                                                     <Columns>
                                                         <asp:TemplateField HeaderText="SrNo">
@@ -291,21 +358,21 @@
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
                                                     </Columns>
-                                                </asp:GridView>
+                                                </asp:GridView>--%>
                                             </div>
                                         </div>
                                         <div class="row mt-3">
                                             <div class="col-md-12">
-                                                <asp:Button ID="BtnSavePaymentLTA" runat="server" Text="Save Payment" CssClass="btn btn-outline-success" OnClick="BtnSavePaymentLTA_Click" />
+                                                <asp:Button ID="BtnSavePaymentLTA" runat="server" Text="Save Payment" CssClass="btn btn-outline-success" OnClick="BtnSavePaymentLTA_Click" OnClientClick="showLoader();" />
                                             </div>
                                         </div>
                                     </div>
                                     <div class="tab-pane fade profile-overview " id="DivLeaveEncash" runat="server" role="tabpanel" aria-labelledby="btnLeaveEncash" clientidmode="Static">
                                         <div class="row g-2 mt-3">
                                             <div class="col-md-12 text-center bg-warning-light text-dark p-2 rounded-1">
-                                                <asp:RadioButton ID="rdo_EncashFANDF" runat="server" GroupName="AllLeave" Checked="true" OnCheckedChanged="rdo_EncashFANDF_CheckedChanged" AutoPostBack="true"  />
+                                                <asp:RadioButton ID="rdo_EncashFANDF" runat="server" GroupName="AllLeave" Checked="true" OnCheckedChanged="rdo_EncashFANDF_CheckedChanged" AutoPostBack="true" />
                                                 <label class="form-check-label me-5" for="rdo_EncashFANDF">Encash - F&F</label>
-                                                <asp:RadioButton ID="rdo_EncashYearEnd" runat="server" GroupName="AllLeave" Checked="false" OnCheckedChanged="rdo_EncashYearEnd_CheckedChanged" AutoPostBack="true"  />
+                                                <asp:RadioButton ID="rdo_EncashYearEnd" runat="server" GroupName="AllLeave" Checked="false" OnCheckedChanged="rdo_EncashYearEnd_CheckedChanged" AutoPostBack="true" />
                                                 <label class="form-check-label me-2" for="rdo_EncashYearEnd">Encash - YearEnd</label>
                                             </div>
                                             <div id="divEncash_FANDF" runat="server" class="d-block">
@@ -374,11 +441,11 @@
                                                         <div class="row mt-3">
                                                             <div class="col-6 col-md-2">
                                                                 <label class="fw-semibold">Month</label>
-                                                                <asp:DropDownList ID="CboLeaveMonth" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveMonth_SelectedIndexChanged" ></asp:DropDownList>
+                                                                <asp:DropDownList ID="CboLeaveMonth" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveMonth_SelectedIndexChanged"></asp:DropDownList>
                                                             </div>
                                                             <div class="col-6 col-md-1">
                                                                 <label class="fw-semibold">Year</label>
-                                                                <asp:DropDownList ID="CboLeaveYear" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveYear_SelectedIndexChanged" ></asp:DropDownList>
+                                                                <asp:DropDownList ID="CboLeaveYear" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveYear_SelectedIndexChanged"></asp:DropDownList>
                                                             </div>
                                                             <div class="col-6 col-md-1">
                                                                 <label class="fw-semibold">Days</label>
@@ -387,7 +454,7 @@
                                                             </div>
                                                             <div class="col-6 col-md-2">
                                                                 <label class="fw-semibold">Reason</label>
-                                                                <asp:DropDownList ID="CboLeaveReason" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveReason_SelectedIndexChanged" ></asp:DropDownList>
+                                                                <asp:DropDownList ID="CboLeaveReason" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true" OnSelectedIndexChanged="CboLeaveReason_SelectedIndexChanged"></asp:DropDownList>
                                                             </div>
                                                             <div class="col-6 col-md-2">
                                                                 <label class="fw-semibold">Amount</label>
@@ -399,8 +466,8 @@
                                                                 <asp:TextBox ID="TxtEnCashEmplyeewisePaymentDate" runat="server" CssClass="form-control form-control-sm"></asp:TextBox>
                                                             </div>
                                                             <div class="col-6 col-md-2">
-                                                                <asp:Button ID="CmdLeaveSaveEncash" runat="server" Text="Save" CssClass="btn btn-outline-primary mt-3" OnClick="CmdLeaveSaveEncash_Click" />
-                                                                <asp:Button ID="CmdLeaveDeleteEncash" runat="server" Text="Delete" CssClass="btn btn-outline-secondary mt-3" OnClick="CmdLeaveDeleteEncash_Click" />
+                                                                <asp:Button ID="CmdLeaveSaveEncash" runat="server" Text="Save" CssClass="btn btn-outline-primary mt-3" OnClick="CmdLeaveSaveEncash_Click" OnClientClick="showLoader();" />
+                                                                <asp:Button ID="CmdLeaveDeleteEncash" runat="server" Text="Delete" CssClass="btn btn-outline-secondary mt-3" OnClick="CmdLeaveDeleteEncash_Click" OnClientClick="showLoader();" />
                                                             </div>
                                                         </div>
                                                         <div class="row mt-3">
@@ -490,7 +557,7 @@
                                                     <div class="col-12 col-md-2">
                                                         <label class="fw-semibold">FYear</label>
                                                         <asp:DropDownList ID="drp_FYearLeaveEncashYearEnd" runat="server" CssClass="form-select" OnSelectedIndexChanged="drp_FYearLeaveEncashYearEnd_SelectedIndexChanged"
-                                                            AutoPostBack="true" >
+                                                            AutoPostBack="true">
                                                         </asp:DropDownList>
                                                     </div>
                                                     <div class="col-6 col-md-2">
@@ -498,8 +565,8 @@
                                                         <asp:TextBox ID="txt_PaidonLeaveEncashYearEnd" runat="server" CssClass="form-control"></asp:TextBox>
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <asp:Button ID="BtnMultiEncashSave" runat="server" Text="Save Selected" CssClass="btn btn-outline-success mt-4" OnClick="BtnMultiEncashSave_Click" />
-                                                        <asp:Button ID="BtnMultiEncashDelete" runat="server" Text="Delete Selected" CssClass="btn btn-outline-danger mt-4" OnClick="BtnMultiEncashDelete_Click" />
+                                                        <asp:Button ID="BtnMultiEncashSave" runat="server" Text="Save Selected" CssClass="btn btn-outline-success mt-4" OnClick="BtnMultiEncashSave_Click" OnClientClick="showLoader();" />
+                                                        <asp:Button ID="BtnMultiEncashDelete" runat="server" Text="Delete Selected" CssClass="btn btn-outline-danger mt-4" OnClick="BtnMultiEncashDelete_Click" OnClientClick="showLoader();" />
                                                     </div>
                                                 </div>
                                                 <div class="row mt-3">
@@ -590,10 +657,10 @@
                                                 <label class="fw-semibold">Employee</label>
                                             </div>
                                             <div class="col-12 col-md-3">
-                                                <asp:DropDownList ID="CboGratuityEmployee" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboGratuityEmployee_SelectedIndexChanged" AutoPostBack="true" ></asp:DropDownList>
+                                                <asp:DropDownList ID="CboGratuityEmployee" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboGratuityEmployee_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                             </div>
                                             <div class="col-md-4">
-                                                <asp:Button ID="BtnGratuityList" runat="server" Text="Refresh List" CssClass="btn btn-outline-primary" OnClick="BtnGratuityList_Click" />
+                                                <asp:Button ID="BtnGratuityList" runat="server" Text="Refresh List" CssClass="btn btn-outline-primary" OnClick="BtnGratuityList_Click" OnClientClick="showLoader();" />
                                             </div>
                                         </div>
                                         <div class="row mt-3">
@@ -678,7 +745,7 @@
                                         </div>
                                         <div class="row mt-3">
                                             <div class="col-md-12">
-                                                <asp:Button ID="BtnGratuitySaveSelected" runat="server" Text="Save Selected Gratuity" CssClass="btn btn-outline-success" OnClick="BtnGratuitySaveSelected_Click" />
+                                                <asp:Button ID="BtnGratuitySaveSelected" runat="server" Text="Save Selected Gratuity" CssClass="btn btn-outline-success" OnClick="BtnGratuitySaveSelected_Click" OnClientClick="showLoader();" />
                                             </div>
                                         </div>
                                     </div>

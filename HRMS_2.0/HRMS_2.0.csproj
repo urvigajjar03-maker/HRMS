@@ -1043,6 +1043,7 @@
     <Content Include="NewCss\images\icons\favicon.ico" />
     <Content Include="NewCss\images\icons\map-marker.png" />
     <Content Include="NewCss\images\Italia_Logo.bmp" />
+    <Content Include="NewCss\js\DashboardJS.js" />
     <Content Include="NewCss\js\main.js" />
     <Content Include="NewCss\js\map-custom.js" />
     <Content Include="NewCss\vendor\animate\animate.css" />

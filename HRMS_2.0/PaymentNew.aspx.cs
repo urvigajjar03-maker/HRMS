@@ -759,14 +759,16 @@ namespace HRMS_2._0
                         HiddenField _Hdf_ActualPaid = (HiddenField)GridView1LTA.Rows[i].FindControl("Hdf_ActualPaid");
                         Label lblTotal = (Label)GridView1LTA.Rows[i].FindControl("LblTotalLTA");
 
-                        if (txtPayDate.Text == "")
+                        if (txtPayDate != null && _Hdf_ActualPaid != null && lblTotal != null)
                         {
-                            txtPayDate.Text = applyDate.ToString("dd/MM/yy");
-                            _Hdf_ActualPaid.Value = lblTotal.Text;
+                            if (string.IsNullOrWhiteSpace(txtPayDate.Text))
+                            {
+                                txtPayDate.Text = applyDate.ToString("dd/MM/yy");
+                                _Hdf_ActualPaid.Value = lblTotal.Text;
+                            }
                         }
                     }
                 }
-
             }
             catch (Exception ex)
             {
@@ -839,7 +841,7 @@ namespace HRMS_2._0
                     if (VPaymentDate != "")
                     {
                         int PMS_Payment_ID = 0;
-                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
+                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYearLTA.SelectedValue) +
                             " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
                             " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
                         DataTable DTFind = dataService.GetDataTable(sqlFind);
@@ -859,7 +861,7 @@ namespace HRMS_2._0
                         SqlParameter[] _List = {
                             new SqlParameter("@RowID", SqlDbType.Int) { Value = PMS_Payment_ID },
                             new SqlParameter("@PaymentFor", SqlDbType.VarChar) { Value = VPaymentFor },
-                            new SqlParameter("@FYearRowID", SqlDbType.Int) { Value = Convert.ToInt32(CboBonusFYear.SelectedValue) },
+                            new SqlParameter("@FYearRowID", SqlDbType.Int) { Value = Convert.ToInt32(CboBonusFYearLTA.SelectedValue) },
                             new SqlParameter("@DivisionRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdfDivisionRowID.Value) },
                             new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_CompRowID.Value)  },
                             new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_EmpRowId.Value)  },
@@ -935,7 +937,7 @@ namespace HRMS_2._0
                     if (VPaymentDate != "")
                     {
                         int PMS_Payment_ID = 0;
-                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
+                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYearLTA.SelectedValue) +
                             " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
                             " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
                         DataTable DTFind = dataService.GetDataTable(sqlFind);
@@ -955,7 +957,7 @@ namespace HRMS_2._0
                         SqlParameter[] _List = {
                             new SqlParameter("@RowID", SqlDbType.Int) { Value = PMS_Payment_ID },
                             new SqlParameter("@PaymentFor", SqlDbType.VarChar) { Value = VPaymentFor },
-                            new SqlParameter("@FYearRowID", SqlDbType.Int) { Value = Convert.ToInt32(CboBonusFYear.SelectedValue) },
+                            new SqlParameter("@FYearRowID", SqlDbType.Int) { Value = Convert.ToInt32(CboBonusFYearLTA.SelectedValue) },
                             new SqlParameter("@DivisionRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdfDivisionRowID.Value) },
                             new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_CompRowID.Value)  },
                             new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_EmpRowId.Value)  },
