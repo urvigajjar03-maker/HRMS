@@ -342,18 +342,23 @@ namespace HRMS_2._0
             {
                 ShowTab(DivBonusExgratia, btnBonusExgratia);
                 litMessage.Visible = false;
+
                 if (DateTime.TryParse(TxtApplyDate.Text, out DateTime applyDate))
                 {
+                    string formattedDate = applyDate.ToString("dd/MM/yy");
                     for (int i = 0; i < GridViewBonus.Rows.Count; i++)
                     {
-                        TextBox txtPaymentDate = (TextBox)GridViewBonus.Rows[i].FindControl("TxtGRPaymentDate");
-                        HiddenField txtActualPaid = (HiddenField)GridViewBonus.Rows[i].FindControl("TxtActualPaid");
-                        Label lblTotal = (Label)GridViewBonus.Rows[i].FindControl("LblTotal");
+                        GridViewRow row = GridViewBonus.Rows[i];
+                        DataKey keys = GridViewBonus.DataKeys[i];
+
+                        TextBox txtPaymentDate = (TextBox)row.FindControl("TxtGRPaymentDate");
+                        decimal ActualPaid = keys["ActualPaid"] != DBNull.Value ? Convert.ToDecimal(keys["ActualPaid"]) : 0;
+                        decimal total = keys["Total"] != DBNull.Value ? Convert.ToDecimal(keys["Total"]) : 0;
 
                         if (txtPaymentDate != null && string.IsNullOrWhiteSpace(txtPaymentDate.Text))
                         {
-                            txtPaymentDate.Text = applyDate.ToString("dd/MM/yy");
-                            txtActualPaid.Value = lblTotal.Text;
+                            txtPaymentDate.Text = formattedDate;
+                            ActualPaid = total;
                         }
                     }
                 }
@@ -393,29 +398,19 @@ namespace HRMS_2._0
         {
             try
             {
-                if (e.Row.RowType == DataControlRowType.DataRow)
+                if (e.Row.RowType != DataControlRowType.DataRow)
+                    return;
+
+                string paymentDate = DataBinder.Eval(e.Row.DataItem, "PaymentDate")?.ToString();
+                string isLeft = DataBinder.Eval(e.Row.DataItem, "IsLeft")?.ToString();
+
+                if (isLeft == "Y")
                 {
-                    TextBox _TxtGRPaymentDate = (TextBox)e.Row.FindControl("TxtGRPaymentDate");
-                    HiddenField _hdfLeft = (HiddenField)e.Row.FindControl("hdfLeft");
-
-                    string paymentDateText = _TxtGRPaymentDate.Text;
-                    string isLeft = _hdfLeft.Value;
-
-                    System.Drawing.Color rowColor = System.Drawing.Color.White;
-
-                    if (!string.IsNullOrEmpty(paymentDateText) && paymentDateText != "&nbsp;")
-                    {
-                        rowColor = System.Drawing.Color.LightSeaGreen;
-                    }
-                    if (isLeft == "Y")
-                    {
-                        rowColor = System.Drawing.Color.LightPink;
-                    }
-
-                    foreach (TableCell cell in e.Row.Cells)
-                    {
-                        cell.BackColor = rowColor;
-                    }
+                    e.Row.CssClass = "leftRow";
+                }
+                else if (!string.IsNullOrEmpty(paymentDate))
+                {
+                    e.Row.CssClass = "paidRow";
                 }
             }
             catch (Exception ex)
@@ -423,6 +418,40 @@ namespace HRMS_2._0
                 ShowError(ex.Message);
             }
         }
+        //protected void GridViewBonus_RowDataBound(object sender, GridViewRowEventArgs e)
+        //{
+        //    try
+        //    {
+        //        if (e.Row.RowType == DataControlRowType.DataRow)
+        //        {
+        //            TextBox _TxtGRPaymentDate = (TextBox)e.Row.FindControl("TxtGRPaymentDate");
+        //            string paymentDateText = _TxtGRPaymentDate.Text;
+
+        //            DataKey keys = GridViewBonus.DataKeys[e.Row.RowIndex];
+        //            string isLeft = Convert.ToString(keys["IsLeft"]);
+
+        //            System.Drawing.Color rowColor = System.Drawing.Color.White;
+
+        //            if (!string.IsNullOrEmpty(paymentDateText) && paymentDateText != "&nbsp;")
+        //            {
+        //                rowColor = System.Drawing.Color.LightSeaGreen;
+        //            }
+        //            if (isLeft == "Y")
+        //            {
+        //                rowColor = System.Drawing.Color.LightPink;
+        //            }
+
+        //            foreach (TableCell cell in e.Row.Cells)
+        //            {
+        //                cell.BackColor = rowColor;
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ShowError(ex.Message);
+        //    }
+        //}
         protected void CmdSaveInPaymentSelected_Click(object sender, EventArgs e)
         {
             try
@@ -436,17 +465,18 @@ namespace HRMS_2._0
                 {
                     string VPaymentDate;
                     TextBox txtPayDate = (TextBox)gvr.FindControl("TxtGRPaymentDate");
-                    HiddenField _hdfDivisionRowID = (HiddenField)gvr.FindControl("hdf_DivRowid");
-                    HiddenField _hdf_EmpRowId = (HiddenField)gvr.FindControl("hdf_EmpRowId");
-                    HiddenField _hdf_CompRowID = (HiddenField)gvr.FindControl("hdf_CompRowID");
-                    HiddenField _hdf_ReJoinMonths = (HiddenField)gvr.FindControl("hdf_ReJoinMonthGroups");
-                    HiddenField _Hdf_PaymentRowID = (HiddenField)gvr.FindControl("Hdf_PaymentRowID");
 
-                    HiddenField _hdf_ReJoinMonthGroups = (HiddenField)gvr.FindControl("hdf_ReJoinMonthGroups");
-                    HiddenField _Hdf_ActualPaid = (HiddenField)gvr.FindControl("Hdf_ActualPaid");
-
-                    Label _LblBonus = (Label)gvr.FindControl("LblBonus");
-                    Label _LblExGratia = (Label)gvr.FindControl("LblExGratia");
+                    DataKey keys = GridViewBonus.DataKeys[gvr.RowIndex];
+                    int divRowId = keys["DivRowid"] != DBNull.Value ? Convert.ToInt32(keys["DivRowid"]) : 0;
+                    int empRowId = keys["EmpRowId"] != DBNull.Value ? Convert.ToInt32(keys["EmpRowId"]) : 0;
+                    int compRowId = keys["CompRowID"] != DBNull.Value ? Convert.ToInt32(keys["CompRowID"]) : 0;
+                    int paymentRowId = keys["PaymentRowID"] != DBNull.Value ? Convert.ToInt32(keys["PaymentRowID"]) : 0;
+                    decimal actualPaid = keys["ActualPaid"] != DBNull.Value ? Convert.ToDecimal(keys["ActualPaid"]) : 0;
+                    string isLeft = keys["IsLeft"] != DBNull.Value ? Convert.ToString(keys["IsLeft"]) : "N";
+                    int reJoinMonthGroups = keys["ReJoinMonthGroups"] != DBNull.Value ? Convert.ToInt32(keys["ReJoinMonthGroups"]) : 0;
+                    string reJoinMonths = keys["ReJoinMonths"] != DBNull.Value ? Convert.ToString(keys["ReJoinMonths"]) : "";
+                    decimal bonus = keys["Bonus"] != DBNull.Value ? Convert.ToDecimal(keys["Bonus"]) : 0;
+                    decimal exGratia = keys["ExGratia"] != DBNull.Value ? Convert.ToDecimal(keys["ExGratia"]) : 0;
 
                     if (txtPayDate.Text.Trim() == "")
                     {
@@ -465,9 +495,8 @@ namespace HRMS_2._0
                     if (VPaymentDate != "")
                     {
                         int PMS_Payment_ID = 0;
-                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
-                            " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
-                            " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
+                        string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) + " AND DivisionRowID=" + divRowId +
+                                         " AND CompanyRowID=" + compRowId + " AND EmployeeRowID=" + empRowId + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + reJoinMonthGroups.ToString();
                         DataTable DTFind = dataService.GetDataTable(sqlFind);
 
                         if (DTFind.Rows.Count <= 0)
@@ -479,36 +508,32 @@ namespace HRMS_2._0
                             PMS_Payment_ID = Convert.ToInt32(DTFind.Rows[0]["RowID"]);
                         }
 
-                        decimal actualPaid = 0;
-                        decimal.TryParse(_Hdf_ActualPaid.Value, out actualPaid);
-
                         SqlParameter[] _List = {
                             new SqlParameter("@RowID", SqlDbType.VarChar) { Value = PMS_Payment_ID },
                             new SqlParameter("@PaymentFor", SqlDbType.VarChar) { Value = VPaymentFor },
                             new SqlParameter("@FYearRowID", SqlDbType.Int) { Value = Convert.ToInt32(CboBonusFYear.SelectedValue) },
-                            new SqlParameter("@DivisionRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdfDivisionRowID.Value) },
-                            new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_CompRowID.Value)  },
-                            new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_EmpRowId.Value)  },
+                            new SqlParameter("@DivisionRowID", SqlDbType.Int) { Value = divRowId },
+                            new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = compRowId },
+                            new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = empRowId },
                             new SqlParameter("@FYearPartForBonus", SqlDbType.VarChar) { Value = VBonusPart },
-                            new SqlParameter("@Bonus", SqlDbType.Decimal) { Value = Convert.ToDecimal(_LblBonus.Text) },
-                            new SqlParameter("@ExGratia", SqlDbType.Decimal) { Value = Convert.ToDecimal(_LblExGratia.Text) },
+                            new SqlParameter("@Bonus", SqlDbType.Decimal) { Value = bonus },
+                            new SqlParameter("@ExGratia", SqlDbType.Decimal) { Value = exGratia },
                             new SqlParameter("@LTA", SqlDbType.Decimal) { Value = Convert.ToDecimal(0) },
                             new SqlParameter("@ActualPaid", SqlDbType.Decimal) { Value = actualPaid },
-                            new SqlParameter("@ReJoinMonthGroups", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_ReJoinMonthGroups.Value) },
-                            new SqlParameter("@ReJoinMonths", SqlDbType.VarChar) { Value = _hdf_ReJoinMonths.Value },
+                            new SqlParameter("@ReJoinMonthGroups", SqlDbType.Int) { Value = reJoinMonthGroups },
+                            new SqlParameter("@ReJoinMonths", SqlDbType.VarChar) { Value = reJoinMonths.ToString() },
                             new SqlParameter("@PaymentDate", SqlDbType.DateTime) { Value = string.IsNullOrWhiteSpace(VPaymentDate) ? (object)DBNull.Value : DateTime.Parse(VPaymentDate) },
                         };
                         dataService.CallStoredProcedureDataSet("HRMS2_PMS_Payment_InsertUpdate", _List);
                     }
                     else
                     {
-                        int rowId = Convert.ToInt32(_Hdf_PaymentRowID.Value);
-                        DataTable dt = dataService.GetDataTable("SELECT * FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowID=" + rowId);
+                        DataTable dt = dataService.GetDataTable("SELECT * FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowID=" + paymentRowId);
                         if (dt.Rows.Count > 0)
                         {
-                            dataService.GetQueryWithoutDT("DELETE FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowId=" + rowId);
+                            dataService.GetQueryWithoutDT("DELETE FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowId=" + paymentRowId);
                         }
-                    }  
+                    }
                 }
                 GetBonusPaymentDetails();
             }
@@ -532,17 +557,30 @@ namespace HRMS_2._0
 
                     GridViewRow gvr = (GridViewRow)((System.Web.UI.Control)e.CommandSource).NamingContainer;
                     TextBox txtPayDate = (TextBox)gvr.FindControl("TxtGRPaymentDate");
-                    HiddenField _hdfDivisionRowID = (HiddenField)gvr.FindControl("hdf_DivRowid");
-                    HiddenField _hdf_EmpRowId = (HiddenField)gvr.FindControl("hdf_EmpRowId");
-                    HiddenField _hdf_CompRowID = (HiddenField)gvr.FindControl("hdf_CompRowID");
-                    HiddenField _hdf_ReJoinMonths = (HiddenField)gvr.FindControl("hdf_ReJoinMonthGroups");
-                    HiddenField _Hdf_PaymentRowID = (HiddenField)gvr.FindControl("Hdf_PaymentRowID");
 
-                    HiddenField _hdf_ReJoinMonthGroups = (HiddenField)gvr.FindControl("hdf_ReJoinMonthGroups");
-                    HiddenField _Hdf_ActualPaid = (HiddenField)gvr.FindControl("Hdf_ActualPaid");
+                    DataKey keys = GridViewBonus.DataKeys[gvr.RowIndex];
+                    int divRowId = keys["DivRowid"] != DBNull.Value ? Convert.ToInt32(keys["DivRowid"]) : 0;
+                    int empRowId = keys["EmpRowId"] != DBNull.Value ? Convert.ToInt32(keys["EmpRowId"]) : 0;
+                    int compRowId = keys["CompRowID"] != DBNull.Value ? Convert.ToInt32(keys["CompRowID"]) : 0;
+                    int paymentRowId = keys["PaymentRowID"] != DBNull.Value ? Convert.ToInt32(keys["PaymentRowID"]) : 0;
+                    decimal actualPaid = keys["ActualPaid"] != DBNull.Value ? Convert.ToDecimal(keys["ActualPaid"]) : 0;
+                    string isLeft = keys["IsLeft"] != DBNull.Value ? Convert.ToString(keys["IsLeft"]) : "N";
+                    int reJoinMonthGroups = keys["ReJoinMonthGroups"] != DBNull.Value ? Convert.ToInt32(keys["ReJoinMonthGroups"]) : 0;
+                    string reJoinMonths = keys["ReJoinMonths"] != DBNull.Value ? Convert.ToString(keys["ReJoinMonths"]) : "";
+                    decimal bonus = keys["Bonus"] != DBNull.Value ? Convert.ToDecimal(keys["Bonus"]) : 0;
+                    decimal exGratia = keys["ExGratia"] != DBNull.Value ? Convert.ToDecimal(keys["ExGratia"]) : 0;
 
-                    Label _LblBonus = (Label)gvr.FindControl("LblBonus");
-                    Label _LblExGratia = (Label)gvr.FindControl("LblExGratia");
+                    //HiddenField _hdfDivisionRowID = (HiddenField)gvr.FindControl("hdf_DivRowid");
+                    //HiddenField _hdf_EmpRowId = (HiddenField)gvr.FindControl("hdf_EmpRowId");
+                    //HiddenField _hdf_CompRowID = (HiddenField)gvr.FindControl("hdf_CompRowID");
+                    //HiddenField _hdf_ReJoinMonths = (HiddenField)gvr.FindControl("hdf_ReJoinMonthGroups");
+                    //HiddenField _Hdf_PaymentRowID = (HiddenField)gvr.FindControl("Hdf_PaymentRowID");
+
+                    //HiddenField _hdf_ReJoinMonthGroups = (HiddenField)gvr.FindControl("hdf_ReJoinMonthGroups");
+                    //HiddenField _Hdf_ActualPaid = (HiddenField)gvr.FindControl("Hdf_ActualPaid");
+
+                    //Label _LblBonus = (Label)gvr.FindControl("LblBonus");
+                    //Label _LblExGratia = (Label)gvr.FindControl("LblExGratia");
 
                     if (txtPayDate.Text.Trim() == "")
                     {
@@ -565,8 +603,8 @@ namespace HRMS_2._0
                         //    " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
                         //    " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
                         string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYear.SelectedValue) +
-                          " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
-                          " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
+                          " AND DivisionRowID=" + divRowId + " AND CompanyRowID=" + compRowId +
+                          " AND EmployeeRowID=" + empRowId + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + reJoinMonthGroups.ToString();
                         DataTable DTFind = dataService.GetDataTable(sqlFind);
 
                         if (DTFind.Rows.Count <= 0)
@@ -578,34 +616,33 @@ namespace HRMS_2._0
                             PMS_Payment_ID = Convert.ToInt32(DTFind.Rows[0]["RowID"]);
                         }
 
-                        decimal actualPaid = 0;
-                        decimal.TryParse(_Hdf_ActualPaid.Value, out actualPaid);
+                        //decimal actualPaid = 0;
+                        //decimal.TryParse(_Hdf_ActualPaid.Value, out actualPaid);
 
                         SqlParameter[] _List = {
                             new SqlParameter("@RowID", SqlDbType.VarChar) { Value = PMS_Payment_ID },
                             new SqlParameter("@PaymentFor", SqlDbType.VarChar) { Value = VPaymentFor },
                             new SqlParameter("@FYearRowID", SqlDbType.Int) { Value = Convert.ToInt32(CboBonusFYear.SelectedValue) },
-                            new SqlParameter("@DivisionRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdfDivisionRowID.Value) },
-                            new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_CompRowID.Value)  },
-                            new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_EmpRowId.Value)  },
+                            new SqlParameter("@DivisionRowID", SqlDbType.Int) { Value = divRowId },
+                            new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = compRowId },
+                            new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = empRowId },
                             new SqlParameter("@FYearPartForBonus", SqlDbType.VarChar) { Value = VBonusPart },
-                            new SqlParameter("@Bonus", SqlDbType.Decimal) { Value = Convert.ToDecimal(_LblBonus.Text) },
-                            new SqlParameter("@ExGratia", SqlDbType.Decimal) { Value = Convert.ToDecimal(_LblExGratia.Text) },
+                            new SqlParameter("@Bonus", SqlDbType.Decimal) { Value = bonus },
+                            new SqlParameter("@ExGratia", SqlDbType.Decimal) { Value = exGratia },
                             new SqlParameter("@LTA", SqlDbType.Decimal) { Value = Convert.ToDecimal(0) },
                             new SqlParameter("@ActualPaid", SqlDbType.Decimal) { Value = actualPaid },
-                            new SqlParameter("@ReJoinMonthGroups", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_ReJoinMonthGroups.Value) },
-                            new SqlParameter("@ReJoinMonths", SqlDbType.VarChar) { Value = _hdf_ReJoinMonths.Value },
+                            new SqlParameter("@ReJoinMonthGroups", SqlDbType.Int) { Value = reJoinMonthGroups },
+                            new SqlParameter("@ReJoinMonths", SqlDbType.VarChar) { Value = reJoinMonths.ToString() },
                             new SqlParameter("@PaymentDate", SqlDbType.DateTime) { Value = string.IsNullOrWhiteSpace(VPaymentDate) ? (object)DBNull.Value : DateTime.Parse(VPaymentDate) },
                         };
                         dataService.CallStoredProcedureDataSet("HRMS2_PMS_Payment_InsertUpdate", _List);
                     }
                     else
                     {
-                        int rowId = Convert.ToInt32(_Hdf_PaymentRowID.Value);
-                        DataTable dt = dataService.GetDataTable("SELECT * FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowID=" + rowId);
+                        DataTable dt = dataService.GetDataTable("SELECT * FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowID=" + paymentRowId);
                         if (dt.Rows.Count > 0)
                         {
-                            dataService.GetQueryWithoutDT("DELETE FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowId=" + rowId);
+                            dataService.GetQueryWithoutDT("DELETE FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowId=" + paymentRowId);
                         }
                     }
                     GetBonusPaymentDetails();
@@ -687,35 +724,56 @@ namespace HRMS_2._0
         {
             try
             {
-                if (e.Row.RowType == DataControlRowType.DataRow)
+                if (e.Row.RowType != DataControlRowType.DataRow)
+                    return;
+
+                string paymentDate = DataBinder.Eval(e.Row.DataItem, "PaymentDate")?.ToString();
+                string isLeft = DataBinder.Eval(e.Row.DataItem, "IsLeft")?.ToString();
+
+                if (isLeft == "Y")
                 {
-                    TextBox _TxtGRPaymentDate = (TextBox)e.Row.FindControl("TxtGRPaymentDate");
-                    HiddenField _hdfLeft = (HiddenField)e.Row.FindControl("hdfLeft");
-
-                    string paymentDateText = _TxtGRPaymentDate.Text;
-                    string isLeft = _hdfLeft.Value;
-
-                    System.Drawing.Color rowColor = System.Drawing.Color.White;
-
-                    if (!string.IsNullOrEmpty(paymentDateText) && paymentDateText != "&nbsp;")
-                    {
-                        rowColor = System.Drawing.Color.LightSeaGreen;
-                    }
-                    if (isLeft == "Y")
-                    {
-                        rowColor = System.Drawing.Color.LightPink;
-                    }
-
-                    foreach (TableCell cell in e.Row.Cells)
-                    {
-                        cell.BackColor = rowColor;
-                    }
+                    e.Row.CssClass = "leftRow";
+                }
+                else if (!string.IsNullOrEmpty(paymentDate))
+                {
+                    e.Row.CssClass = "paidRow";
                 }
             }
             catch (Exception ex)
             {
                 ShowError(ex.Message);
             }
+            //try
+            //{
+            //    if (e.Row.RowType == DataControlRowType.DataRow)
+            //    {
+            //        TextBox _TxtGRPaymentDate = (TextBox)e.Row.FindControl("TxtGRPaymentDate");
+            //        string paymentDateText = _TxtGRPaymentDate.Text;
+
+            //        DataKey keys = GridView1LTA.DataKeys[e.Row.RowIndex];
+            //        string isLeft = Convert.ToString(keys["IsLeft"]);
+
+            //        System.Drawing.Color rowColor = System.Drawing.Color.White;
+
+            //        if (!string.IsNullOrEmpty(paymentDateText) && paymentDateText != "&nbsp;")
+            //        {
+            //            rowColor = System.Drawing.Color.LightSeaGreen;
+            //        }
+            //        if (isLeft == "Y")
+            //        {
+            //            rowColor = System.Drawing.Color.LightPink;
+            //        }
+
+            //        foreach (TableCell cell in e.Row.Cells)
+            //        {
+            //            cell.BackColor = rowColor;
+            //        }
+            //    }
+            //}
+            //catch (Exception ex)
+            //{
+            //    ShowError(ex.Message);
+            //}
         }
         protected void CboBonusFYearLTA_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -753,19 +811,20 @@ namespace HRMS_2._0
 
                 if (DateTime.TryParse(TxtApplyDateLTA.Text, out DateTime applyDate))
                 {
+                    string formattedDate = applyDate.ToString("dd/MM/yy");
                     for (int i = 0; i < GridView1LTA.Rows.Count; i++)
                     {
-                        TextBox txtPayDate = (TextBox)GridView1LTA.Rows[i].FindControl("TxtGRPaymentDateLTA");
-                        HiddenField _Hdf_ActualPaid = (HiddenField)GridView1LTA.Rows[i].FindControl("Hdf_ActualPaid");
-                        Label lblTotal = (Label)GridView1LTA.Rows[i].FindControl("LblTotalLTA");
+                        GridViewRow row = GridView1LTA.Rows[i];
+                        DataKey keys = GridView1LTA.DataKeys[i];
 
-                        if (txtPayDate != null && _Hdf_ActualPaid != null && lblTotal != null)
+                        TextBox txtPaymentDate = (TextBox)row.FindControl("TxtGRPaymentDateLTA");
+                        //decimal ActualPaid = keys["ActualPaid"] != DBNull.Value ? Convert.ToDecimal(keys["ActualPaid"]) : 0;
+                        //decimal total = keys["Total"] != DBNull.Value ? Convert.ToDecimal(keys["Total"]) : 0;
+
+                        if (txtPaymentDate != null && string.IsNullOrWhiteSpace(txtPaymentDate.Text))
                         {
-                            if (string.IsNullOrWhiteSpace(txtPayDate.Text))
-                            {
-                                txtPayDate.Text = applyDate.ToString("dd/MM/yy");
-                                _Hdf_ActualPaid.Value = lblTotal.Text;
-                            }
+                            txtPaymentDate.Text = formattedDate;
+                            //ActualPaid = total;
                         }
                     }
                 }
@@ -775,6 +834,30 @@ namespace HRMS_2._0
                 ShowError(ex.Message);
             }
         }
+        //protected void BtnBonusApplyCurrentDateLTA_Click(object sender, EventArgs e)
+        //{
+        //    try
+        //    {
+        //        litMessage.Visible = false;
+        //        ShowTab(DivLTA, btnLTA);
+
+        //        if (DateTime.TryParse(TxtApplyDateLTA.Text, out DateTime applyDate))
+        //        {
+        //            for (int i = 0; i < GridView1LTA.Rows.Count; i++)
+        //            {
+        //                TextBox txtPayDate = (TextBox)GridView1LTA.Rows[i].FindControl("TxtGRPaymentDateLTA");
+        //                HiddenField _Hdf_ActualPaid = (HiddenField)GridView1LTA.Rows[i].FindControl("Hdf_ActualPaid");
+        //                Label lblTotal = (Label)GridView1LTA.Rows[i].FindControl("LblTotalLTA");
+
+        //                if (txtPayDate != null && _Hdf_ActualPaid != null && lblTotal != null)
+        //                {
+        //                    if (string.IsNullOrWhiteSpace(txtPayDate.Text))
+        //                    {
+        //                        txtPayDate.Text = applyDate.ToString("dd/MM/yy");
+        //                        _Hdf_ActualPaid.Value = lblTotal.Text;
+        //                    }
+        //                }
+        //            }
         protected void BtnBonusClearDateLTA_Click(object sender, EventArgs e)
         {
             try
@@ -812,17 +895,28 @@ namespace HRMS_2._0
                 foreach (GridViewRow gvr in GridView1LTA.Rows)
                 {
                     string VPaymentDate;
-                    TextBox txtPayDate = (TextBox)gvr.FindControl("TxtGRPaymentDate");
-                    HiddenField _hdfDivisionRowID = (HiddenField)gvr.FindControl("hdf_DivRowid");
-                    HiddenField _hdf_EmpRowId = (HiddenField)gvr.FindControl("hdf_EmpRowId");
-                    HiddenField _hdf_CompRowID = (HiddenField)gvr.FindControl("hdf_CompRowID");
-                    HiddenField _hdf_ReJoinMonths = (HiddenField)gvr.FindControl("HDF_ReJoinMonths");
-                    HiddenField _Hdf_PaymentRowID = (HiddenField)gvr.FindControl("Hdf_PaymentRowID");
+                    TextBox txtPayDate = (TextBox)gvr.FindControl("TxtGRPaymentDateLTA");
+                    //HiddenField _hdfDivisionRowID = (HiddenField)gvr.FindControl("hdf_DivRowid");
+                    //HiddenField _hdf_EmpRowId = (HiddenField)gvr.FindControl("hdf_EmpRowId");
+                    //HiddenField _hdf_CompRowID = (HiddenField)gvr.FindControl("hdf_CompRowID");
+                    //HiddenField _hdf_ReJoinMonths = (HiddenField)gvr.FindControl("HDF_ReJoinMonths");
+                    //HiddenField _Hdf_PaymentRowID = (HiddenField)gvr.FindControl("Hdf_PaymentRowID");
 
-                    HiddenField _hdf_ReJoinMonthGroups = (HiddenField)gvr.FindControl("hdf_ReJoinMonthGroups");
-                    HiddenField _Hdf_ActualPaid = (HiddenField)gvr.FindControl("Hdf_ActualPaid");
+                    //HiddenField _hdf_ReJoinMonthGroups = (HiddenField)gvr.FindControl("hdf_ReJoinMonthGroups");
+                    //HiddenField _Hdf_ActualPaid = (HiddenField)gvr.FindControl("Hdf_ActualPaid");
 
-                    Label _LblLTA = (Label)gvr.FindControl("LblLTA");
+                    //Label _LblLTA = (Label)gvr.FindControl("LblLTA");
+
+                    DataKey keys = GridView1LTA.DataKeys[gvr.RowIndex];
+                    int divRowId = keys["DivRowid"] != DBNull.Value ? Convert.ToInt32(keys["DivRowid"]) : 0;
+                    int empRowId = keys["EmpRowId"] != DBNull.Value ? Convert.ToInt32(keys["EmpRowId"]) : 0;
+                    int compRowId = keys["CompRowID"] != DBNull.Value ? Convert.ToInt32(keys["CompRowID"]) : 0;
+                    string reJoinMonths = keys["ReJoinMonths"] != DBNull.Value ? Convert.ToString(keys["ReJoinMonths"]) : "";
+                    int paymentRowId = keys["PaymentRowID"] != DBNull.Value ? Convert.ToInt32(keys["PaymentRowID"]) : 0;
+                    int reJoinMonthGroups = keys["ReJoinMonthGroups"] != DBNull.Value ? Convert.ToInt32(keys["ReJoinMonthGroups"]) : 0;
+                    decimal actualPaid = keys["ActualPaid"] != DBNull.Value ? Convert.ToDecimal(keys["ActualPaid"]) : 0;
+                    string isLeft = keys["IsLeft"] != DBNull.Value ? Convert.ToString(keys["IsLeft"]) : "N";
+                    decimal lta = keys["LTA"] != DBNull.Value ? Convert.ToDecimal(keys["LTA"]) : 0;
 
                     if (txtPayDate.Text.Trim() == "")
                     {
@@ -842,8 +936,8 @@ namespace HRMS_2._0
                     {
                         int PMS_Payment_ID = 0;
                         string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYearLTA.SelectedValue) +
-                            " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
-                            " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
+                            " AND DivisionRowID=" + divRowId + " AND CompanyRowID=" + compRowId +
+                            " AND EmployeeRowID=" + empRowId + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + reJoinMonthGroups.ToString();
                         DataTable DTFind = dataService.GetDataTable(sqlFind);
 
                         if (DTFind.Rows.Count <= 0)
@@ -855,35 +949,30 @@ namespace HRMS_2._0
                             PMS_Payment_ID = Convert.ToInt32(DTFind.Rows[0]["RowID"]);
                         }
 
-                        decimal actualPaid = 0;
-                        decimal.TryParse(_Hdf_ActualPaid.Value, out actualPaid);
-
                         SqlParameter[] _List = {
                             new SqlParameter("@RowID", SqlDbType.Int) { Value = PMS_Payment_ID },
                             new SqlParameter("@PaymentFor", SqlDbType.VarChar) { Value = VPaymentFor },
                             new SqlParameter("@FYearRowID", SqlDbType.Int) { Value = Convert.ToInt32(CboBonusFYearLTA.SelectedValue) },
-                            new SqlParameter("@DivisionRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdfDivisionRowID.Value) },
-                            new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_CompRowID.Value)  },
-                            new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_EmpRowId.Value)  },
+                            new SqlParameter("@DivisionRowID", SqlDbType.Int) { Value = divRowId },
+                            new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = compRowId },
+                            new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = empRowId  },
                             new SqlParameter("@FYearPartForBonus", SqlDbType.Int) { Value = VBonusPart },
                             new SqlParameter("@Bonus", SqlDbType.Decimal) { Value = Convert.ToDecimal(0) },
                             new SqlParameter("@ExGratia", SqlDbType.Decimal) { Value = Convert.ToDecimal(0) },
-                            new SqlParameter("@LTA", SqlDbType.Decimal) { Value = Convert.ToDecimal(_LblLTA.Text) },
+                            new SqlParameter("@LTA", SqlDbType.Decimal) { Value = lta },
                             new SqlParameter("@ActualPaid", SqlDbType.Decimal) { Value = actualPaid },
-                            new SqlParameter("@ReJoinMonthGroups", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_ReJoinMonthGroups.Value) },
-                            new SqlParameter("@ReJoinMonths", SqlDbType.VarChar) { Value = _hdf_ReJoinMonths.Value },
+                            new SqlParameter("@ReJoinMonthGroups", SqlDbType.Int) { Value = reJoinMonthGroups },
+                            new SqlParameter("@ReJoinMonths", SqlDbType.VarChar) { Value = reJoinMonths.ToString() },
                             new SqlParameter("@PaymentDate", SqlDbType.Date) { Value = string.IsNullOrEmpty(Convert.ToDateTime(VPaymentDate).ToString("dd/MMM/yyyy")) ? (object)DBNull.Value : Convert.ToDateTime(Convert.ToDateTime(VPaymentDate).ToString("dd/MMM/yyyy")) },
                         };
                         dataService.CallStoredProcedureDataSet("HRMS2_PMS_Payment_InsertUpdate", _List);
-                       // GetBonusPaymentDetailsLTA();
                     }
                     else
                     {
-                        int rowId = Convert.ToInt32(_Hdf_PaymentRowID.Value);
-                        DataTable dt = dataService.GetDataTable("SELECT * FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowID=" + rowId);
+                        DataTable dt = dataService.GetDataTable("SELECT * FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowID=" + paymentRowId);
                         if (dt.Rows.Count > 0)
                         {
-                            dataService.GetQueryWithoutDT("DELETE FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowId=" + rowId);
+                            dataService.GetQueryWithoutDT("DELETE FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowId=" + paymentRowId);
                         }
                     }
                 }
@@ -908,38 +997,29 @@ namespace HRMS_2._0
                 {
                     GridViewRow gvr = (GridViewRow)((System.Web.UI.Control)e.CommandSource).NamingContainer;
                     string VPaymentDate;
-                    TextBox txtPayDate = (TextBox)gvr.FindControl("TxtGRPaymentDate");
-                    HiddenField _hdfDivisionRowID = (HiddenField)gvr.FindControl("hdf_DivRowid");
-                    HiddenField _hdf_EmpRowId = (HiddenField)gvr.FindControl("hdf_EmpRowId");
-                    HiddenField _hdf_CompRowID = (HiddenField)gvr.FindControl("hdf_CompRowID");
-                    HiddenField _hdf_ReJoinMonths = (HiddenField)gvr.FindControl("HDF_ReJoinMonths");
-                    HiddenField _Hdf_PaymentRowID = (HiddenField)gvr.FindControl("Hdf_PaymentRowID");
+                    DateTime paymentDate;
+                    TextBox txtPayDate = (TextBox)gvr.FindControl("TxtGRPaymentDateLTA");
 
-                    HiddenField _hdf_ReJoinMonthGroups = (HiddenField)gvr.FindControl("hdf_ReJoinMonthGroups");
-                    HiddenField _Hdf_ActualPaid = (HiddenField)gvr.FindControl("Hdf_ActualPaid");
+                    DataKey keys = GridView1LTA.DataKeys[gvr.RowIndex];
+                    int divRowId = keys["DivRowid"] != DBNull.Value ? Convert.ToInt32(keys["DivRowid"]) : 0;
+                    int empRowId = keys["EmpRowId"] != DBNull.Value ? Convert.ToInt32(keys["EmpRowId"]) : 0;
+                    int compRowId = keys["CompRowID"] != DBNull.Value ? Convert.ToInt32(keys["CompRowID"]) : 0;
+                    string reJoinMonths = keys["ReJoinMonths"] != DBNull.Value ? Convert.ToString(keys["ReJoinMonths"]) : "";
+                    int paymentRowId = keys["PaymentRowID"] != DBNull.Value ? Convert.ToInt32(keys["PaymentRowID"]) : 0;
+                    int reJoinMonthGroups = keys["ReJoinMonthGroups"] != DBNull.Value ? Convert.ToInt32(keys["ReJoinMonthGroups"]) : 0;
+                    decimal actualPaid = keys["ActualPaid"] != DBNull.Value ? Convert.ToDecimal(keys["ActualPaid"]) : 0;
+                    string isLeft = keys["IsLeft"] != DBNull.Value ? Convert.ToString(keys["IsLeft"]) : "N";
+                    decimal lta = keys["LTA"] != DBNull.Value ? Convert.ToDecimal(keys["LTA"]) : 0;
 
-                    Label _LblLTA = (Label)gvr.FindControl("LblLTA");
+                    VPaymentDate = txtPayDate.Text.Trim();
+                    bool isValidDate = DateTime.TryParse(VPaymentDate, out paymentDate);
 
-                    if (txtPayDate.Text.Trim() == "")
-                    {
-                        VPaymentDate = "";
-                    }
-                    else
-                    {
-                        VPaymentDate = txtPayDate.Text.Trim();
-                        DateTime tempDate;
-                        if (!DateTime.TryParse(VPaymentDate, out tempDate))
-                        {
-                            VPaymentDate = "";
-                        }
-                    }
-
-                    if (VPaymentDate != "")
+                    if (isValidDate)
                     {
                         int PMS_Payment_ID = 0;
                         string sqlFind = "SELECT TOP 1 * FROM PMS_Payment WHERE PaymentFor ='" + VPaymentFor + "' AND FYearRowID=" + Convert.ToInt32(CboBonusFYearLTA.SelectedValue) +
-                            " AND DivisionRowID=" + Convert.ToInt32(_hdfDivisionRowID.Value) + " AND CompanyRowID=" + Convert.ToInt32(_hdf_CompRowID.Value) +
-                            " AND EmployeeRowID=" + Convert.ToInt32(_hdf_EmpRowId.Value) + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + _hdf_ReJoinMonthGroups.Value.ToString();
+                            " AND DivisionRowID=" + divRowId + " AND CompanyRowID=" + compRowId +
+                            " AND EmployeeRowID=" + empRowId + " AND FYearPartForBonus=" + VBonusPart + " AND ReJoinMonthGroups=" + reJoinMonthGroups.ToString();
                         DataTable DTFind = dataService.GetDataTable(sqlFind);
 
                         if (DTFind.Rows.Count <= 0)
@@ -951,23 +1031,20 @@ namespace HRMS_2._0
                             PMS_Payment_ID = Convert.ToInt32(DTFind.Rows[0]["RowID"]);
                         }
 
-                        decimal actualPaid = 0;
-                        decimal.TryParse(_Hdf_ActualPaid.Value, out actualPaid);
-
                         SqlParameter[] _List = {
                             new SqlParameter("@RowID", SqlDbType.Int) { Value = PMS_Payment_ID },
                             new SqlParameter("@PaymentFor", SqlDbType.VarChar) { Value = VPaymentFor },
                             new SqlParameter("@FYearRowID", SqlDbType.Int) { Value = Convert.ToInt32(CboBonusFYearLTA.SelectedValue) },
-                            new SqlParameter("@DivisionRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdfDivisionRowID.Value) },
-                            new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_CompRowID.Value)  },
-                            new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_EmpRowId.Value)  },
+                            new SqlParameter("@DivisionRowID", SqlDbType.Int) { Value = divRowId },
+                            new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = compRowId },
+                            new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = empRowId },
                             new SqlParameter("@FYearPartForBonus", SqlDbType.Int) { Value = VBonusPart },
                             new SqlParameter("@Bonus", SqlDbType.Decimal) { Value = Convert.ToDecimal(0) },
                             new SqlParameter("@ExGratia", SqlDbType.Decimal) { Value = Convert.ToDecimal(0) },
-                            new SqlParameter("@LTA", SqlDbType.Decimal) { Value = Convert.ToDecimal(_LblLTA.Text) },
+                            new SqlParameter("@LTA", SqlDbType.Decimal) { Value = lta },
                             new SqlParameter("@ActualPaid", SqlDbType.Decimal) { Value = actualPaid },
-                            new SqlParameter("@ReJoinMonthGroups", SqlDbType.Int) { Value = Convert.ToInt32(_hdf_ReJoinMonthGroups.Value) },
-                            new SqlParameter("@ReJoinMonths", SqlDbType.VarChar) { Value = _hdf_ReJoinMonths.Value },
+                            new SqlParameter("@ReJoinMonthGroups", SqlDbType.Int) { Value = reJoinMonthGroups },
+                            new SqlParameter("@ReJoinMonths", SqlDbType.VarChar) { Value = reJoinMonths.ToString() },
                             new SqlParameter("@PaymentDate", SqlDbType.Date) { Value = string.IsNullOrEmpty(Convert.ToDateTime(VPaymentDate).ToString("dd/MMM/yyyy")) ? (object)DBNull.Value : Convert.ToDateTime(Convert.ToDateTime(VPaymentDate).ToString("dd/MMM/yyyy")) },
                         };
                         dataService.CallStoredProcedureDataSet("HRMS2_PMS_Payment_InsertUpdate", _List);
@@ -975,11 +1052,10 @@ namespace HRMS_2._0
                     }
                     else
                     {
-                        int rowId = Convert.ToInt32(_Hdf_PaymentRowID.Value);
-                        DataTable dt = dataService.GetDataTable("SELECT * FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowID=" + rowId);
+                        DataTable dt = dataService.GetDataTable("SELECT * FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowID=" + paymentRowId);
                         if (dt.Rows.Count > 0)
                         {
-                            dataService.GetQueryWithoutDT("DELETE FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowId=" + rowId);
+                            dataService.GetQueryWithoutDT("DELETE FROM PMS_Payment WHERE PaymentFor='" + VPaymentFor + "' AND RowId=" + paymentRowId);
                         }
                         GetBonusPaymentDetailsLTA();
                         ShowError("LTA - Payment date added Successfully..");
@@ -1846,6 +1922,6 @@ namespace HRMS_2._0
         }
 
         #endregion
-        
+
     }
 }

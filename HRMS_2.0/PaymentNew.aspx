@@ -41,11 +41,12 @@
 
             // Loader functions
             function showLoader() {
-                $("#pageLoader").show();
+                debugger
+                document.getElementById("pageLoader").style.display = "block";
             }
 
             function hideLoader() {
-                $("#pageLoader").hide();
+                document.getElementById("pageLoader").style.display = "none";
             }
         });
     </script>
@@ -73,6 +74,14 @@
     <style>
         .ui-datepicker {
             z-index: 9999 !important;
+        }
+
+        .leftRow td {
+            background-color: LightPink !important;
+        }
+
+        .paidRow td {
+            background-color: LightSeaGreen !important;
         }
     </style>
     <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
@@ -141,7 +150,7 @@
                                         <div class="row g-2 mt-3">
                                             <div class="col-12 col-md-2">
                                                 <label class="fw-semibold">FYear</label>
-                                                <asp:DropDownList ID="CboBonusFYear" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboBonusFYear_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                                <asp:DropDownList ID="CboBonusFYear" runat="server" CssClass="form-select" OnSelectedIndexChanged="CboBonusFYear_SelectedIndexChanged" AutoPostBack="true" OnClientClick="showLoader();"></asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
                                                 <label class="fw-semibold">Part</label>
@@ -166,20 +175,20 @@
                                         </div>
                                         <div class="row mt-3">
                                             <div class="col-md-12 p-0" style="height: 400px; overflow-y: auto;">
-                                                <asp:GridView ID="GridViewBonus" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false" EnableViewState="false"
-                                                    DataKeyNames="DivRowid,CompRowID,EmpRowId,PaymentRowID,ActualPaid,IsLeft,ReJoinMonthGroups" OnRowDataBound="GridViewBonus_RowDataBound"
-                                                    OnRowCommand="GridViewBonus_RowCommand">
+                                                <asp:GridView ID="GridViewBonus" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false"
+                                                    DataKeyNames="DivRowid,CompRowID,EmpRowId,PaymentRowID,ActualPaid,IsLeft,ReJoinMonthGroups,ReJoinMonths,Bonus,ExGratia,PaymentDate,Total"
+                                                    OnRowDataBound="GridViewBonus_RowDataBound" OnRowCommand="GridViewBonus_RowCommand">
                                                     <Columns>
                                                         <asp:TemplateField HeaderText="SrNo">
                                                             <ItemTemplate>
-                                                                <asp:HiddenField ID="hdf_DivRowid" runat="server" Value='<%# Eval("DivRowid") %>' />
+                                                                <%--  <asp:HiddenField ID="hdf_DivRowid" runat="server" Value='<%# Eval("DivRowid") %>' />
                                                                 <asp:HiddenField ID="hdf_CompRowID" runat="server" Value='<%# Eval("CompRowID") %>' />
                                                                 <asp:HiddenField ID="hdf_EmpRowId" runat="server" Value='<%# Eval("EmpRowId") %>' />
                                                                 <asp:HiddenField ID="HDF_ReJoinMonths" runat="server" Value='<%# Eval("ReJoinMonthGroups") %>' />
                                                                 <asp:HiddenField ID="Hdf_PaymentRowID" runat="server" Value='<%# Eval("PaymentRowID") %>' />
                                                                 <asp:HiddenField ID="hdf_ReJoinMonthGroups" runat="server" Value='<%# Eval("ReJoinMonthGroups") %>' />
                                                                 <asp:HiddenField ID="Hdf_ActualPaid" runat="server" Value='<%# Eval("ActualPaid") %>' />
-                                                                <asp:HiddenField ID="hdfLeft" runat="server" Value='<%# Eval("IsLeft") %>' />
+                                                                <asp:HiddenField ID="hdfLeft" runat="server" Value='<%# Eval("IsLeft") %>' />--%>
                                                                 <%# Eval("SrNo") %>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
@@ -285,18 +294,11 @@
                                         <div class="row mt-3">
                                             <div class="col-md-12 p-0" style="height: 400px; overflow-y: auto;">
                                                 <asp:GridView ID="GridView1LTA" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false"
-                                                    EnableViewState="false" OnRowDataBound="GridView1LTA_RowDataBound" OnRowCommand="GridView1LTA_RowCommand">
+                                                    DataKeyNames="DivRowid,CompRowID,EmpRowId,ReJoinMonths,PaymentRowID,ReJoinMonthGroups,ActualPaid,IsLeft,LTA,PaymentDate"
+                                                    OnRowDataBound="GridView1LTA_RowDataBound" OnRowCommand="GridView1LTA_RowCommand">
                                                     <Columns>
                                                         <asp:TemplateField HeaderText="SrNo">
                                                             <ItemTemplate>
-                                                                <asp:HiddenField ID="hdf_DivRowid" runat="server" Value='<%# Eval("DivRowid") %>' />
-                                                                <asp:HiddenField ID="hdf_CompRowID" runat="server" Value='<%# Eval("CompRowID") %>' />
-                                                                <asp:HiddenField ID="hdf_EmpRowId" runat="server" Value='<%# Eval("EmpRowId") %>' />
-                                                                <asp:HiddenField ID="HDF_ReJoinMonths" runat="server" Value='<%# Eval("ReJoinMonths") %>' />
-                                                                <asp:HiddenField ID="Hdf_PaymentRowID" runat="server" Value='<%# Eval("PaymentRowID") %>' />
-                                                                <asp:HiddenField ID="hdf_ReJoinMonthGroups" runat="server" Value='<%# Eval("ReJoinMonthGroups") %>' />
-                                                                <asp:HiddenField ID="Hdf_ActualPaid" runat="server" Value='<%# Eval("ActualPaid") %>' />
-                                                                <asp:HiddenField ID="hdfLeft" runat="server" Value='<%# Eval("IsLeft") %>' />
                                                                 <%# Eval("SrNo") %>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
@@ -305,13 +307,13 @@
                                                         <asp:BoundField HeaderText="LTA" DataField="LTA" />
                                                         <asp:TemplateField HeaderText="Payment Date">
                                                             <ItemTemplate>
-                                                                <asp:TextBox ID="TxtGRPaymentDate" runat="server" CssClass="form-control p-0 datepicker" Text='<%# Eval("PaymentDate") %>'>
+                                                                <asp:TextBox ID="TxtGRPaymentDateLTA" runat="server" CssClass="form-control p-0 datepicker" Text='<%# Eval("PaymentDate") %>'>
                                                             </asp:TextBox>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
                                                         <asp:TemplateField HeaderText="Action">
                                                             <ItemTemplate>
-                                                                <asp:LinkButton ID="btnEdit" runat="server" Text="Save Row" CommandName="EditRow" CssClass="btn btn-sm btn-primary" OnClientClick="showLoader();" />
+                                                                <asp:LinkButton ID="btnEdit" runat="server" Text="Save Row" CommandName="EditRow" CssClass="btn btn-sm btn-primary" CommandArgument='<%# Container.DataItemIndex %>' />
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
                                                     </Columns>
