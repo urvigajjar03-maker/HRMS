@@ -6,6 +6,18 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const rdoContainer = document.getElementById("ContentPlaceHolder1_rdoMasterDivisionList");
+            if (rdoContainer) {
+                const radios = rdoContainer.querySelectorAll('input[type="radio"]');
+                radios.forEach(rb => rb.classList.add('me-1'));
+
+                const labels = rdoContainer.querySelectorAll("label[for^='ContentPlaceHolder1_rdoMasterDivisionList']");
+                labels.forEach(label => label.classList.add('me-2'));
+            }
+        });
+    </script>
+    <script type="text/javascript">
         $(document).ready(function () {
             initializeDatePicker("<%= txtAppDate.ClientID %>");
             initializeDatePicker("<%= txtLeaveFrom.ClientID %>");
@@ -34,6 +46,10 @@
         .ui-datepicker {
             z-index: 9999 !important;
         }
+
+        .border-dotted {
+            border-style: dashed !important;
+        }
     </style>
     <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
         <div class="d-flex justify-content-center align-items-center h-100">
@@ -57,10 +73,24 @@
                 <div class="col-lg-7">
                     <div class="card">
                         <div class="card-body">
-                            <%--<form class="row g-3" id="form1" runat="server">--%>
-                            <div class="row g-3 pt-5">
+                            <div class="row mb-3 mt-2">
+                                <div class="col-lg-7">
+                                    <label class="form-label fw-bold">Master Division</label>
+                                    <div class="border rounded p-2 bg-white">
+                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1"
+                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" onclick="showLoader()" />
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="border border-dark border-1 opacity-75 border-dotted">
+                            <div class="row g-3 pt-2">
                                 <asp:Literal ID="litMessage" runat="server" Visible="false"></asp:Literal>
                                 <br />
+                                <div class="col-md-7">
+                                    <label for="inputName5" class="form-label">Employee List</label>
+                                    <asp:DropDownList CssClass="form-select" ID="drpEmpList" runat="server"></asp:DropDownList>
+                                </div>
+                                <div class="col-md-5"></div>
                                 <div class="col-md-4">
                                     <label for="inputName5" class="form-label">Application Number</label>
                                     <asp:TextBox CssClass="form-control" ID="txtAppNumber" runat="server" Enabled="false"></asp:TextBox>

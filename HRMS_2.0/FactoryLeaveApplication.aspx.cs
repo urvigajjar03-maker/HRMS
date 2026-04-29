@@ -14,9 +14,11 @@ namespace HRMS_2._0
 {
     public partial class FactoryLeaveApplication : System.Web.UI.Page
     {
+        UIHelper UIMessage = new UIHelper();
         Common dataService = new Common();
         public int EmpRowID;
         public int ReportingToEmpID;
+        public int Session_MasterDivisionRowIDSelected;
         public string domain = ConfigurationManager.AppSettings["WebsiteDomain"];
         public string WhatsAppAPI_URL = ConfigurationManager.AppSettings["WhatsAppAPIURL"];
         public string WhatsAppAPI_key = ConfigurationManager.AppSettings["WhatsAppAPIkey"];
@@ -32,12 +34,19 @@ namespace HRMS_2._0
                 {
                     EmpRowID = (int)HttpContext.Current.Session["Session_EmployeeRowID"];
                     ReportingToEmpID = (int)HttpContext.Current.Session["Session_ReportingTo"];
+                    Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
+
                     DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
                     dataService.FillComboDT(BindDropDowns.Tables[6], CboLeaveType);
                     CboLeaveType.SelectedIndex = 2;
 
                     if (!IsPostBack)
                     {
+                        dataService.FillComboRadioList("Select RowID,MainDivisionName From Master_MainDivisionMaster Order by RowID", rdoMasterDivisionList);
+                        rdoMasterDivisionList.SelectedValue = "0";
+
+                        dataService.FillComboDT(BindDropDowns.Tables[36], drpEmpList);
+
                         if (Request.QueryString["AppNumber"] != null)
                         {
                             string LeaveAppNumber = Request.QueryString["AppNumber"].ToString();
@@ -62,34 +71,6 @@ namespace HRMS_2._0
                                 txtLeaveFrom.Text = DateTime.Now.ToString("dd/MM/yy");
                                 txtLeaveTo.Text = DateTime.Now.ToString("dd/MM/yy");
                             }
-
-                            //string appNumber = Request.QueryString["AppNumber"];
-                            //string dateValue = Request.QueryString["AppDate"];
-
-                            //if (!string.IsNullOrEmpty(appNumber) && !string.IsNullOrEmpty(dateValue))
-                            //{
-                            //    FetchWiseAppNumberData(appNumber);
-                            //}
-                            //else
-                            //{
-                            //    GetMaxAppNumber();
-                            //    txtAppDate.Text = DateTime.Now.ToString("dd/MM/yy");
-                            //    CboLeaveType.SelectedIndex = 2;
-
-                            //    string AppDate = Request.QueryString["LeaveDate"];
-                            //    if (!string.IsNullOrEmpty(AppDate))
-                            //    {
-                            //        txtLeaveFrom.Text = Convert.ToDateTime(AppDate).ToString("dd/MM/yy");
-                            //        txtLeaveFrom.Enabled = false;
-                            //        txtLeaveFrom.CssClass += " form-control";
-                            //        txtLeaveTo.Text = Convert.ToDateTime(AppDate).ToString("dd/MM/yy");
-                            //    }
-                            //    else
-                            //    {
-                            //        txtLeaveFrom.Text = DateTime.Now.ToString("dd/MM/yy");
-                            //        txtLeaveTo.Text = DateTime.Now.ToString("dd/MM/yy");
-                            //    }
-                            //}
                         }
                     }
                     SetLeaveDays();
@@ -98,6 +79,41 @@ namespace HRMS_2._0
             else
             {
                 Response.Redirect("Default.aspx", false);
+            }
+        }
+        protected void rdoMasterDivisionList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"] = rdoMasterDivisionList.SelectedValue;
+                Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
+                rdoMasterDivisionList.SelectedValue = Session_MasterDivisionRowIDSelected.ToString();
+
+                DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
+                DataTable dtEmp = BindDropDowns.Tables[36];
+
+                string selected = rdoMasterDivisionList.SelectedValue;
+                if (selected != "0")
+                {
+                    int MDId = Convert.ToInt32(selected);
+                    var filteredRows = dtEmp.AsEnumerable().Where(r => r.Field<int>("MasterDivisionID") == MDId);
+
+                    if (filteredRows.Any())
+                    {
+                        dtEmp = filteredRows.CopyToDataTable();
+                    }
+                    else
+                    {
+                        dtEmp = dtEmp.Clone();
+                    }
+                }
+                dataService.FillComboDT(dtEmp, drpEmpList);
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         private void GetMaxAppNumber()
@@ -123,8 +139,8 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
                 litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         private void SetLeaveDays()
@@ -151,7 +167,8 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
                 //litMessage.Visible = true;
                 //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
@@ -175,8 +192,8 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
                 litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
             return dtTemp;
         }
@@ -189,7 +206,8 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
                 //litMessage.Visible = true;
                 //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
@@ -203,7 +221,8 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
                 //litMessage.Visible = true;
                 //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
@@ -217,7 +236,8 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
                 //litMessage.Visible = true;
                 //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
@@ -226,6 +246,7 @@ namespace HRMS_2._0
         {
             try
             {
+                litMessage.Visible = false;
                 DateTime leaveFromDate, leaveToDate;
                 if (DateTime.TryParse(txtLeaveFrom.Text, out leaveFromDate) && DateTime.TryParse(txtLeaveTo.Text, out leaveToDate))
                 {
@@ -244,7 +265,8 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
                 //litMessage.Visible = true;
                 //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
@@ -253,6 +275,7 @@ namespace HRMS_2._0
         {
             try
             {
+                litMessage.Visible = false;
                 int RdoSelectedValue = 0;
                 string DayLeaveType = "";
                 int EmpRowID_DirectApproval = 0;
@@ -374,7 +397,7 @@ namespace HRMS_2._0
             catch (Exception ex)
             {
                 litMessage.Visible = true;
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         protected void ClearData()
@@ -429,12 +452,13 @@ namespace HRMS_2._0
         {
             try
             {
-                //litMessage.Visible = false;
+                litMessage.Visible = false;
                 Response.Redirect("LeaveApplicationForm.aspx?Status=Leaves", false);
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
                 ////litMessage.Visible = true;
                 ////litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
@@ -443,6 +467,7 @@ namespace HRMS_2._0
         {
             try
             {
+                litMessage.Visible = false;
                 DataTable DTLeaveData = dataService.GetDataTable("select * from TMS_LeaveLogMaster where AppNumber=" + AppNumber);
                 if (DTLeaveData.Rows.Count > 0)
                 {
@@ -476,7 +501,8 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
                 //litMessage.Visible = true;
                 //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
@@ -485,6 +511,7 @@ namespace HRMS_2._0
         {
             try
             {
+                litMessage.Visible = false;
                 string DayLeaveType = "";
                 int _LeaveLogMasterID = Session["LeaveLogMasterID"] != null ? Convert.ToInt32(Session["LeaveLogMasterID"]) : 0;
                 btnEdit.Text = "Update Leave";
@@ -560,13 +587,15 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
                 //litMessage.Visible = true;
                 //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
         }
         public void MailSentForApproval(int EmpRowID, string AppNumber, string DayLeaveType)
         {
+            litMessage.Visible = false;
             string Body;
             MailMessage mail = new MailMessage();
             string MailFrom = "";
@@ -674,13 +703,14 @@ namespace HRMS_2._0
             {
                 MailLog(EmpRowID, MailFrom, MailTo, MailCC, MailBCC, ex.Message, "Fail", AppNumber, "", "");
                 litMessage.Visible = true;
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         private void MailLog(int EmpRowID, string MailFrom, string MailTo, string MailCC, string MailBCC, string MailLog, string Status, string AppNumber, string AppLeaveFrom, string AppLeaveTo)
         {
             try
             {
+                litMessage.Visible = false;
                 //InsertMailLog
                 SqlParameter[] parameters = {
                      new SqlParameter("@EmpRowID", SqlDbType.VarChar) { Value =  EmpRowID },
@@ -697,13 +727,15 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         public void SendMsgWhatsAPP(string AppNumber, string LeaveDays, string AppLeaveFrom, string AppLeaveTo, string Remarks, int EmpRowID)
         {
             try
             {
+                litMessage.Visible = false;
                 int EmpRowID_NottosendMail = 0;
                 //DTReportinggNoSendMail
                 SqlParameter[] _ReportinggNoSendMail = { new SqlParameter("@EmpRowID", SqlDbType.VarChar) { Value = ReportingToEmpID } };
@@ -722,7 +754,8 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         private void WhatsAPPLog(int EmpRowID, int ReportingToEmpID, string ContactNumber, string RequestURL, string RequestMessage, string ResponseMessage, string ResponseStatus, string json_msg, string statuscode)
@@ -745,7 +778,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         public DataTable GetDuplicate(string AppNumber, int Status)
@@ -773,7 +806,7 @@ namespace HRMS_2._0
             catch (Exception ex)
             {
                 litMessage.Visible = true;
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         public void DeleteData(string AppNumber)
@@ -810,7 +843,7 @@ namespace HRMS_2._0
             catch (Exception ex)
             {
                 litMessage.Visible = true;
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
     }

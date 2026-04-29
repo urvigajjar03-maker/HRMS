@@ -83,12 +83,32 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                string StrQuery = "Select RowID, CONCAT(EmpFirstName, ' ',ISNULL(EmpMiddleName + ' ', ''),EmpSurname, ' - ',[NewID]) AS EmployeeName,MasterDivisionID From Master_EmployeeMaster WHERE DivisionRowID = 2 and [Left] = 'N' AND MasterDivisionID = " + rdoMasterDivisionList.SelectedValue + " Order by EmpFirstName";
-                if (rdoMasterDivisionList.SelectedValue == "0")
+                //string StrQuery = "Select RowID, CONCAT(EmpFirstName, ' ',ISNULL(EmpMiddleName + ' ', ''),EmpSurname, ' - ',[NewID]) AS EmployeeName,MasterDivisionID From Master_EmployeeMaster WHERE DivisionRowID = 2 and [Left] = 'N' AND MasterDivisionID = " + rdoMasterDivisionList.SelectedValue + " Order by EmpFirstName";
+                //if (rdoMasterDivisionList.SelectedValue == "0")
+                //{
+                //    StrQuery = "Select RowID, CONCAT(EmpFirstName, ' ',ISNULL(EmpMiddleName + ' ', ''),EmpSurname, ' - ',[NewID]) AS EmployeeName,MasterDivisionID From Master_EmployeeMaster WHERE DivisionRowID = 2 and [Left] = 'N' Order by EmpFirstName";
+                //}
+                //dataService.FillCombo(StrQuery, drpEmpList);
+
+                DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
+                DataTable dtEmp = BindDropDowns.Tables[36];
+
+                string selected = rdoMasterDivisionList.SelectedValue;
+                if (selected != "0")
                 {
-                    StrQuery = "Select RowID, CONCAT(EmpFirstName, ' ',ISNULL(EmpMiddleName + ' ', ''),EmpSurname, ' - ',[NewID]) AS EmployeeName,MasterDivisionID From Master_EmployeeMaster WHERE DivisionRowID = 2 and [Left] = 'N' Order by EmpFirstName";
+                    int MDId = Convert.ToInt32(selected);
+                    var filteredRows = dtEmp.AsEnumerable().Where(r => r.Field<int>("MasterDivisionID") == MDId);
+
+                    if (filteredRows.Any())
+                    {
+                        dtEmp = filteredRows.CopyToDataTable();
+                    }
+                    else
+                    {
+                        dtEmp = dtEmp.Clone();
+                    }
                 }
-                dataService.FillCombo(StrQuery, drpEmpList);
+                dataService.FillComboDT(dtEmp, drpEmpList);
 
                 DateTime dt = DateTime.Now.AddDays(-1);
                 txtMultiPle_FDate.Text = dt.ToString("dd/MM/yy");

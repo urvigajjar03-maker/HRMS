@@ -38,11 +38,13 @@ namespace HRMS_2._0
                     Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
                     if (!IsPostBack)
                     {
+                        DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
                         dataService.FillComboRadioList("Select RowID,MainDivisionName From Master_MainDivisionMaster Order by RowID", rdoMasterDivisionList);
                         rdoMasterDivisionList.SelectedValue = "0";
 
-                        string StrQuery = "Select RowID, CONCAT(EmpFirstName, ' ',ISNULL(EmpMiddleName + ' ', ''),EmpSurname, ' - ',[NewID]) AS EmployeeName,MasterDivisionID From Master_EmployeeMaster WHERE DivisionRowID = 2 and [Left] = 'N' Order by EmpFirstName";
-                        dataService.FillCombo(StrQuery, drpEmpList);
+                        //string StrQuery = "Select RowID, CONCAT(EmpFirstName, ' ',ISNULL(EmpMiddleName + ' ', ''),EmpSurname, ' - ',[NewID]) AS EmployeeName,MasterDivisionID From Master_EmployeeMaster WHERE DivisionRowID = 2 and [Left] = 'N' Order by EmpFirstName";
+                        //dataService.FillCombo(StrQuery, drpEmpList);
+                        dataService.FillComboDT(BindDropDowns.Tables[36], drpEmpList);
 
                         DateTime dt = DateTime.Now.AddDays(-1);
                         txtDate.Text = dt.ToString("dd/MM/yy");
