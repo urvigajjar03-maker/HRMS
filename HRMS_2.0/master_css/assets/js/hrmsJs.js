@@ -36,3 +36,46 @@ function initializeDatePicker(clientId) {
         });
     }
 }
+
+
+// ======================
+// Common Loader Handling
+// ======================
+
+$(document).ready(function () {
+
+    // Show loader only for elements having .show-loader
+    $(document).on("click", ".show-loader", function (e) {
+        if ($(this).prop("disabled")) {
+            return;
+        }
+        $("#pageLoader").show();
+    });
+
+    $(document).on("change", ".loader-control, .loader-control input[type=radio]",
+        function () { $("#pageLoader").show(); }
+    );
+
+    // RadioButtonList loader
+    //$(document).on("change", ".radio-loader input[type=radio]", function () {
+    //    $("#pageLoader").show();
+    //});
+
+    //// Textbox loader
+    //$(document).on("change", ".text-loader", function () {
+    //    $("#pageLoader").show();
+    //});
+
+    //$(document).on("change", ".dropdown-loader", function () {
+    //    $("#pageLoader").show();
+    //});
+});
+
+// Global functions
+function showLoader() {
+    $("#pageLoader").show();
+}
+
+function hideLoader() {
+    $("#pageLoader").hide();
+}
