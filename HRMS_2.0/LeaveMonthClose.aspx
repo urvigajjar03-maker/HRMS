@@ -2,6 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script src="NewCss/vendor/jquery/jquery-3.2.1.min.js"></script>
+    <script src="master_css/assets/js/hrmsJs.js"></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script type="text/javascript">
@@ -23,33 +24,33 @@
                 labels.forEach(label => label.classList.add('me-2'));
             }
 
-           var companyListId = "<%= chkCompanyList.ClientID %>";
-           var departmentListId = "<%= chkDeartmentsList.ClientID %>";
+            var companyListId = "<%= chkCompanyList.ClientID %>";
+            var departmentListId = "<%= chkDeartmentsList.ClientID %>";
 
-           // Apply Bootstrap classes to Company List
-           var listItems = document.querySelectorAll("#" + companyListId + " li");
-           listItems.forEach(function (li) {
-               li.classList.add("list-group-item");
-           });
+            // Apply Bootstrap classes to Company List
+            var listItems = document.querySelectorAll("#" + companyListId + " li");
+            listItems.forEach(function (li) {
+                li.classList.add("list-group-item");
+            });
 
-           // Apply Bootstrap classes to checkboxes in Company List
-           var checkboxes = document.querySelectorAll("#" + companyListId + " input[type='checkbox']");
-           checkboxes.forEach(function (checkbox) {
-               checkbox.classList.add("form-check-input", "me-1");
-           });
+            // Apply Bootstrap classes to checkboxes in Company List
+            var checkboxes = document.querySelectorAll("#" + companyListId + " input[type='checkbox']");
+            checkboxes.forEach(function (checkbox) {
+                checkbox.classList.add("form-check-input", "me-1");
+            });
 
-           // Apply Bootstrap classes to Department List
-           var deptListItems = document.querySelectorAll("#" + departmentListId + " li");
-           deptListItems.forEach(function (li) {
-               li.classList.add("list-group-item");
-           });
+            // Apply Bootstrap classes to Department List
+            var deptListItems = document.querySelectorAll("#" + departmentListId + " li");
+            deptListItems.forEach(function (li) {
+                li.classList.add("list-group-item");
+            });
 
-           // Apply Bootstrap classes to checkboxes in Department List
-           var deptCheckboxes = document.querySelectorAll("#" + departmentListId + " input[type='checkbox']");
-           deptCheckboxes.forEach(function (checkbox) {
-               checkbox.classList.add("form-check-input", "me-1");
-           });
-       });
+            // Apply Bootstrap classes to checkboxes in Department List
+            var deptCheckboxes = document.querySelectorAll("#" + departmentListId + " input[type='checkbox']");
+            deptCheckboxes.forEach(function (checkbox) {
+                checkbox.classList.add("form-check-input", "me-1");
+            });
+        });
     </script>
     <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
         <div class="d-flex justify-content-center align-items-center h-100">
@@ -79,14 +80,14 @@
                                     <label class="fw-bold">Master Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
                                         <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="loader-control"
-                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged"/>
+                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" />
                                     </div>
                                 </div>
                                 <div class="col-lg-2 d-flex flex-column">
                                     <label class="fw-bold">Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
                                         <asp:CheckBoxList ID="ChkDivisionOptions" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="loader-control"
-                                            AutoPostBack="true" OnSelectedIndexChanged="ChkDivisionOptions_SelectedIndexChanged"/>
+                                            AutoPostBack="true" OnSelectedIndexChanged="ChkDivisionOptions_SelectedIndexChanged" />
                                     </div>
                                 </div>
                             </div>
@@ -129,7 +130,7 @@
                                         </li>
                                     </ul>
                                     <asp:CheckBoxList ID="chkDeartmentsList" runat="server" CssClass="list-group no-radius-list-group loader-control" RepeatLayout="UnorderedList" RepeatDirection="Vertical"
-                                        Style="height: 300px; overflow-y: auto; border-bottom: 1px solid #dee2e6;" AutoPostBack="true" OnSelectedIndexChanged="chkDeartmentsList_SelectedIndexChanged" >
+                                        Style="height: 300px; overflow-y: auto; border-bottom: 1px solid #dee2e6;" AutoPostBack="true" OnSelectedIndexChanged="chkDeartmentsList_SelectedIndexChanged">
                                     </asp:CheckBoxList>
                                 </div>
                             </div>
@@ -147,7 +148,7 @@
                                 </div>
                                 <div class="col-md-1">
                                     <label for="inputEmail4" class="form-label text-center fw-semibold">Avail</label>
-                                    <asp:TextBox ID="TxtAvail" runat="server" CssClass="form-control" MaxLength="4" AutoPostBack="true" OnTextChanged="TxtAvail_TextChanged"></asp:TextBox>
+                                    <asp:TextBox ID="TxtAvail" runat="server" CssClass="form-control loader-control" MaxLength="4" AutoPostBack="true" OnTextChanged="TxtAvail_TextChanged"></asp:TextBox>
                                 </div>
                                 <div class="col-md-1">
                                     <label for="inputEmail4" class="form-label text-center fw-semibold">Encash</label>
