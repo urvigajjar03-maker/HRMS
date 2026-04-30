@@ -16,7 +16,8 @@ namespace HRMS_2._0
     {
         UIHelper UIMessage = new UIHelper();
         Common dataService = new Common();
-        public int EmpRowID;
+        public int SessionEmpRowID;
+        public int Session_RoleID;
         public int ReportingToEmpID;
         public int Session_MasterDivisionRowIDSelected;
         public string domain = ConfigurationManager.AppSettings["WebsiteDomain"];
@@ -32,9 +33,10 @@ namespace HRMS_2._0
                 }
                 else
                 {
-                    EmpRowID = (int)HttpContext.Current.Session["Session_EmployeeRowID"];
+                    SessionEmpRowID = (int)HttpContext.Current.Session["Session_EmployeeRowID"];
                     ReportingToEmpID = (int)HttpContext.Current.Session["Session_ReportingTo"];
                     Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
+                    Session_RoleID = (HttpContext.Current.Session["Session_RoleID"] != null) ? Convert.ToInt32(HttpContext.Current.Session["Session_RoleID"]) : 0;
 
                     DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
                     dataService.FillComboDT(BindDropDowns.Tables[6], CboLeaveType);
@@ -42,10 +44,7 @@ namespace HRMS_2._0
 
                     if (!IsPostBack)
                     {
-                        dataService.FillComboRadioList("Select RowID,MainDivisionName From Master_MainDivisionMaster Order by RowID", rdoMasterDivisionList);
-                        rdoMasterDivisionList.SelectedValue = "0";
-
-                        dataService.FillComboDT(BindDropDowns.Tables[36], drpEmpList);
+                        BindDropDown();
 
                         if (Request.QueryString["AppNumber"] != null)
                         {
@@ -79,6 +78,50 @@ namespace HRMS_2._0
             else
             {
                 Response.Redirect("Default.aspx", false);
+            }
+        }
+        public void BindDropDown()
+        {
+            try
+            {
+                litMessage.Visible = false;
+                dataService.FillComboRadioList("Select RowID,MainDivisionName From Master_MainDivisionMaster Order by RowID", rdoMasterDivisionList);
+                rdoMasterDivisionList.SelectedValue = "0";
+
+                DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
+                dataService.FillComboDT(BindDropDowns.Tables[36], drpEmpList);
+
+                if (Session_RoleID == 3)
+                {
+                    drpEmpList.Enabled = false;
+                    drpEmpList.CssClass = "form-control disabled";
+                    divMasterDivision.Attributes["class"] += " d-none";
+                }
+                else
+                {
+                    drpEmpList.Enabled = true;
+                    drpEmpList.CssClass = "form-select";
+                    divMasterDivision.Attributes["class"] += " d-block";
+                }
+
+                ListItem empItem = drpEmpList.Items.FindByValue(SessionEmpRowID.ToString());
+                if (empItem != null)
+                {
+                    drpEmpList.SelectedValue = SessionEmpRowID.ToString();
+                }
+                else
+                {
+                    if (drpEmpList.Items.FindByValue("0") != null)
+                    {
+                        drpEmpList.SelectedValue = "0";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         protected void rdoMasterDivisionList_SelectedIndexChanged(object sender, EventArgs e)
@@ -186,7 +229,7 @@ namespace HRMS_2._0
                 new SqlParameter("@D1", SqlDbType.VarChar) { Value = DateTime.Parse(txtLeaveFrom.Text).ToString("dd/MMM/yyyy") },
                 new SqlParameter("@D2", SqlDbType.VarChar) { Value = DateTime.Parse(txtLeaveTo.Text).ToString("dd/MMM/yyyy") },
                 new SqlParameter("@LeaveOption", SqlDbType.VarChar) { Value = opt },
-                new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID }
+                new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = SessionEmpRowID }
                 };
                 dtTemp = dataService.CallStoredProcedureDataTable("TMS_GetLeaveDifference", parameters);
             }
@@ -208,8 +251,6 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-                //litMessage.Visible = true;
-                //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
         }
         protected void rdoHalfDay_CheckedChanged(object sender, EventArgs e)
@@ -223,8 +264,6 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-                //litMessage.Visible = true;
-                //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
         }
         protected void txtLeaveFrom_TextChanged(object sender, EventArgs e)
@@ -238,8 +277,6 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-                //litMessage.Visible = true;
-                //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
         }
         protected void txtLeaveTo_TextChanged(object sender, EventArgs e)
@@ -267,8 +304,6 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-                //litMessage.Visible = true;
-                //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
         }
         protected void btnSave_Click(object sender, EventArgs e)
@@ -280,12 +315,19 @@ namespace HRMS_2._0
                 string DayLeaveType = "";
                 int EmpRowID_DirectApproval = 0;
 
+                if (drpEmpList.SelectedValue == "0")
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, "Please Select Employee First...!", UIHelper.MessageType.Error);
+                    return;
+                }
+
+                int EmpRowID = Convert.ToInt32(drpEmpList.SelectedValue);
                 int RowCount = Convert.ToInt32(dataService.GetDataTable("SELECT COUNT(*) FROM TMS_LeaveLogMaster WHERE AppNumber = '" + txtAppNumber.Text.Trim() + "' AND EmployeeRowId = " + EmpRowID).Rows[0][0]);
                 if (RowCount > 0)
                 {
                     litMessage.Visible = true;
                     litMessage.Text = dataService.DisplayMessageTextdanger("Duplicate Leave Application Number. Already exists..!");
-                    //Response.Redirect("LeaveApplicationList.aspx", false);
                     return;
                 }
 
@@ -459,8 +501,6 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-                ////litMessage.Visible = true;
-                ////litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
         }
         public void FetchWiseAppNumberData(string AppNumber)
@@ -503,8 +543,6 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-                //litMessage.Visible = true;
-                //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
         }
         protected void btnEdit_Click(object sender, EventArgs e)
@@ -520,6 +558,16 @@ namespace HRMS_2._0
                 if (Errror == "")
                 {
                     litMessage.Visible = false;
+
+                    if (drpEmpList.SelectedValue == "0")
+                    {
+                        litMessage.Visible = true;
+                        UIMessage.ShowMessage(this, litMessage, "Please Select Employee First...!", UIHelper.MessageType.Error);
+                        return;
+                    }
+
+                    int EmpRowID = Convert.ToInt32(drpEmpList.SelectedValue);
+
                     if (rdoFullDay.Checked)
                     {
                         RdoSelectedValue = 1;
@@ -589,8 +637,6 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-                //litMessage.Visible = true;
-                //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
             }
         }
         public void MailSentForApproval(int EmpRowID, string AppNumber, string DayLeaveType)

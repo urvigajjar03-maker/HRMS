@@ -21,7 +21,9 @@ namespace HRMS_2._0
         public string WhatsAppAPI_URL = ConfigurationManager.AppSettings["WhatsAppAPIURL"];
         public string WhatsAppAPI_key = ConfigurationManager.AppSettings["WhatsAppAPIkey"];
         public int ReportingToEmpID;
-        public int EmpRowID;
+        public int SessionEmpRowID;
+        public int Session_RoleID;
+        public int Session_MasterDivisionRowIDSelected;
         protected void Page_Load(object sender, EventArgs e)
         {
             if (HttpContext.Current.Session["Session_EmployeeRowID"] != null)
@@ -33,11 +35,14 @@ namespace HRMS_2._0
                 else
                 {
                     litMessage.Visible = false;
-                    EmpRowID = (int)HttpContext.Current.Session["Session_EmployeeRowID"];
+                    SessionEmpRowID = (int)HttpContext.Current.Session["Session_EmployeeRowID"];
                     ReportingToEmpID = (int)HttpContext.Current.Session["Session_ReportingTo"];
+                    Session_RoleID = (HttpContext.Current.Session["Session_RoleID"] != null) ? Convert.ToInt32(HttpContext.Current.Session["Session_RoleID"]) : 0;
+                    Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
 
                     if (!IsPostBack)
                     {
+                        BindDropDown();
                         if (Request.QueryString["AppNumber"] != null)
                         {
                             string OnDutyAppNumber = Request.QueryString["AppNumber"].ToString();
@@ -54,6 +59,85 @@ namespace HRMS_2._0
             else
             {
                 Response.Redirect("Default.aspx", false);
+            }
+        }
+        protected void rdoMasterDivisionList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"] = rdoMasterDivisionList.SelectedValue;
+                Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
+                rdoMasterDivisionList.SelectedValue = Session_MasterDivisionRowIDSelected.ToString();
+
+                DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
+                DataTable dtEmp = BindDropDowns.Tables[36];
+
+                string selected = rdoMasterDivisionList.SelectedValue;
+                if (selected != "0")
+                {
+                    int MDId = Convert.ToInt32(selected);
+                    var filteredRows = dtEmp.AsEnumerable().Where(r => r.Field<int>("MasterDivisionID") == MDId);
+
+                    if (filteredRows.Any())
+                    {
+                        dtEmp = filteredRows.CopyToDataTable();
+                    }
+                    else
+                    {
+                        dtEmp = dtEmp.Clone();
+                    }
+                }
+                dataService.FillComboDT(dtEmp, drpEmpList);
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        public void BindDropDown()
+        {
+            try
+            {
+                litMessage.Visible = false;
+                dataService.FillComboRadioList("Select RowID,MainDivisionName From Master_MainDivisionMaster Order by RowID", rdoMasterDivisionList);
+                rdoMasterDivisionList.SelectedValue = "0";
+
+                DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
+                dataService.FillComboDT(BindDropDowns.Tables[36], drpEmpList);
+
+                if (Session_RoleID == 3)
+                {
+                    drpEmpList.Enabled = false;
+                    drpEmpList.CssClass = "form-control disabled";
+                    divMasterDivision.Attributes["class"] += " d-none";
+                }
+                else
+                {
+                    drpEmpList.Enabled = true;
+                    drpEmpList.CssClass = "form-select";
+                    divMasterDivision.Attributes["class"] += " d-block";
+                }
+
+                ListItem empItem = drpEmpList.Items.FindByValue(SessionEmpRowID.ToString());
+                if (empItem != null)
+                {
+                    drpEmpList.SelectedValue = SessionEmpRowID.ToString();
+                }
+                else
+                {
+                    if (drpEmpList.Items.FindByValue("0") != null)
+                    {
+                        drpEmpList.SelectedValue = "0";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
 
@@ -272,6 +356,15 @@ namespace HRMS_2._0
                 litMessage.Visible = false;
                 btnOnDutySave.Enabled = false;
 
+                if (drpEmpList.SelectedValue == "0")
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, "Please Select Employee First...!", UIHelper.MessageType.Error);
+                    return;
+                }
+
+                int EmpRowID = Convert.ToInt32(drpEmpList.SelectedValue);
+
                 int RowCount = Convert.ToInt32(dataService.GetDataTable("SELECT COUNT(*) FROM TMS_AttendanceApplication WHERE AppNumber = '" + txtOnDutyAppNumber.Text.Trim() + "' AND EmployeeRowId = " + EmpRowID).Rows[0][0]);
                 if (RowCount > 0)
                 {
@@ -402,14 +495,24 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = false;
                 litMessage.Visible = false;
-                DataTable DTLeaveData = dataService.GetDataTable("select * from TMS_AttendanceApplication where EmployeeRowId = " + (int)HttpContext.Current.Session["Session_EmployeeRowID"] + " and AppNumber=" + txtOnDutyAppNumber.Text);
+
+                if (drpEmpList.SelectedValue == "0")
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, "Please Select Employee First...!", UIHelper.MessageType.Error);
+                    return;
+                }
+
+                int EmpRowID = Convert.ToInt32(drpEmpList.SelectedValue);
+
+                DataTable DTLeaveData = dataService.GetDataTable("select * from TMS_AttendanceApplication where EmployeeRowId = " + EmpRowID + " and AppNumber=" + txtOnDutyAppNumber.Text);
                 if (DTLeaveData.Rows.Count > 0)
                 {
                     int LeaveRowID = Convert.ToInt32(DTLeaveData.Rows[0]["RowID"].ToString());
                     SqlParameter[] deleteLogMasterparameters =
                       {
                             new SqlParameter("@RowID", SqlDbType.Int) { Value = LeaveRowID },
-                            new SqlParameter("@EmpRowID", SqlDbType.Int) { Value = Convert.ToInt32(HttpContext.Current.Session["Session_EmployeeRowID"]) },
+                            new SqlParameter("@EmpRowID", SqlDbType.Int) { Value = EmpRowID },
                             new SqlParameter("@AppNumber", SqlDbType.VarChar) { Value = txtOnDutyAppNumber.Text.Trim()}
                       };
                     dataService.CallStoredProcedure("HRMS_TMS_AttendanceApplicationDelete", deleteLogMasterparameters);
@@ -435,6 +538,14 @@ namespace HRMS_2._0
                 string Errror = ValidateLeaveApplication();
                 if (Errror == "")
                 {
+                    if (drpEmpList.SelectedValue == "0")
+                    {
+                        litMessage.Visible = true;
+                        UIMessage.ShowMessage(this, litMessage, "Please Select Employee First...!", UIHelper.MessageType.Error);
+                        return;
+                    }
+
+                    int EmpRowID = Convert.ToInt32(drpEmpList.SelectedValue);
                     if (Convert.ToInt32(Session["OnDutyID"]) > 0)
                     {
                         string ETD = Convert.ToDateTime(txtOnDutyETD.Text).ToString("hh:mm") + " " + drpAmPmETD.SelectedItem.Text;
@@ -446,7 +557,7 @@ namespace HRMS_2._0
                             new SqlParameter("@AppLogDate", SqlDbType.VarChar) { Value = Convert.ToDateTime(txtOnDutyAppDate.Text).ToString("dd/MMM/yyyy") },
                             new SqlParameter("@AppNumber", SqlDbType.VarChar) { Value = txtOnDutyAppNumber.Text },
                             new SqlParameter("@AppDate", SqlDbType.VarChar) { Value = Convert.ToDateTime(txtOnDutyAppForDate1.Text).ToString("dd/MMM/yyyy") },
-                            new SqlParameter("@EmployeeRowId", SqlDbType.VarChar) { Value = (int)HttpContext.Current.Session["Session_EmployeeRowID"] },
+                            new SqlParameter("@EmployeeRowId", SqlDbType.VarChar) { Value = EmpRowID },
                             new SqlParameter("@AppTypeRowID", SqlDbType.VarChar) { Value = 2 },
                             new SqlParameter("@OnDutyPlace", SqlDbType.VarChar) { Value = txtOnDutyPalceVisit.Text },
                             new SqlParameter("@OnDutyETD", SqlDbType.VarChar) { Value = ETD },
@@ -654,5 +765,7 @@ namespace HRMS_2._0
             }
         }
         #endregion
+
+     
     }
 }

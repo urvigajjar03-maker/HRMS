@@ -15,6 +15,15 @@ namespace HRMS_2._0
     {
 
         /// <summary>
+        /// divMasterDivision control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divMasterDivision;
+
+        /// <summary>
         /// rdoMasterDivisionList control.
         /// </summary>
         /// <remarks>

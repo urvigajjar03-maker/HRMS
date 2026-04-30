@@ -22,21 +22,7 @@
             initializeDatePicker("<%= txtAppDate.ClientID %>");
             initializeDatePicker("<%= txtLeaveFrom.ClientID %>");
             initializeDatePicker("<%= txtLeaveTo.ClientID %>");
-
-            // Show loader on any button click
-            $("input[type=submit], button").click(function () {
-                $("#pageLoader").show();
-            });
         });
-
-        // Loader functions
-        function showLoader() {
-            $("#pageLoader").show();
-        }
-
-        function hideLoader() {
-            $("#pageLoader").hide();
-        }
     </script>
     <style>
         .mandatory {
@@ -73,16 +59,17 @@
                 <div class="col-lg-7">
                     <div class="card">
                         <div class="card-body">
-                            <div class="row mb-3 mt-2">
+                            <div id="divMasterDivision" runat="server" class="row align-items-center mt-3 mb-2">
                                 <div class="col-lg-7">
                                     <label class="form-label fw-bold">Master Division</label>
                                     <div class="border rounded p-2 bg-white">
-                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1"
-                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" onclick="showLoader()" />
+                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1 loader-control"
+                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" />
                                     </div>
                                 </div>
+                                <hr class="border border-dark border-1 opacity-75 border-dotted mt-3">
                             </div>
-                            <hr class="border border-dark border-1 opacity-75 border-dotted">
+
                             <div class="row g-3 pt-2">
                                 <asp:Literal ID="litMessage" runat="server" Visible="false"></asp:Literal>
                                 <br />
@@ -105,11 +92,11 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label for="inputDate" class="form-label">Leave From <span class="mandatory">*</span></label>
-                                    <asp:TextBox class="form-control" ID="txtLeaveFrom" runat="server" OnTextChanged="txtLeaveFrom_TextChanged" AutoPostBack="true" onchange="showLoader()"></asp:TextBox>
+                                    <asp:TextBox class="form-control loader-control" ID="txtLeaveFrom" runat="server" OnTextChanged="txtLeaveFrom_TextChanged" AutoPostBack="true"></asp:TextBox>
                                 </div>
                                 <div class="col-md-4">
                                     <label for="inputDate" class="form-label">Leave To <span class="mandatory">*</span></label>
-                                    <asp:TextBox class="form-control" ID="txtLeaveTo" runat="server" OnTextChanged="txtLeaveTo_TextChanged" AutoPostBack="true" onchange="showLoader()"></asp:TextBox>
+                                    <asp:TextBox class="form-control loader-control" ID="txtLeaveTo" runat="server" OnTextChanged="txtLeaveTo_TextChanged" AutoPostBack="true"></asp:TextBox>
                                 </div>
                                 <div class="col-md-4">
                                     <label for="inputName5" class="form-label">Consider as <span class="mandatory">*</span></label>
@@ -151,11 +138,11 @@
                                     <asp:TextBox CssClass="form-control" ID="txtadduringLeave" runat="server" TextMode="MultiLine"></asp:TextBox>
                                 </div>
                                 <div class="text-left">
-                                    <asp:Button ID="btnSave" runat="server" Text="Save" class="btn btn-success" OnClick="btnSave_Click"></asp:Button>
-                                    <asp:Button ID="btnEdit" runat="server" Text="Edit" class="btn btn-success" OnClick="btnEdit_Click" Visible="false"></asp:Button>
-                                    <asp:Button ID="btnDelete" runat="server" Text="Delete" class="btn btn-danger" OnClick="btnDelete_Click"></asp:Button>
-                                    <asp:Button ID="btnReset" runat="server" Text="Reset" class="btn btn-secondary" OnClick="btnReset_Click"></asp:Button>
-                                    <a href="FactoryLeaveApplicationList.aspx" class="btn btn-secondary">Back to List
+                                    <asp:Button ID="btnSave" runat="server" Text="Save" class="btn btn-success show-loader" OnClick="btnSave_Click"></asp:Button>
+                                    <asp:Button ID="btnEdit" runat="server" Text="Edit" class="btn btn-success show-loader" OnClick="btnEdit_Click" Visible="false"></asp:Button>
+                                    <asp:Button ID="btnDelete" runat="server" Text="Delete" class="btn btn-danger show-loader" OnClick="btnDelete_Click"></asp:Button>
+                                    <asp:Button ID="btnReset" runat="server" Text="Reset" class="btn btn-secondary show-loader" OnClick="btnReset_Click"></asp:Button>
+                                    <a href="FactoryLeaveApplicationList.aspx" class="btn btn-secondary show-loader">Back to List
                                     </a>
                                 </div>
                             </div>
