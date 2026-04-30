@@ -87,7 +87,6 @@ namespace HRMS_2._0
                         if (Request.QueryString["EmpRowiD"] != null)
                         {
                             string SelectedEmpRowiD = Request.QueryString["EmpRowiD"].ToString();
-                            //string decryptedId = dataService.DecryptNEW(encryptedId);
                             EmpRowId = Convert.ToInt32(SelectedEmpRowiD);
                             Session["EmpRowid"] = EmpRowId.ToString();
                             FetchEmployeeRowID(EmpRowId);
@@ -768,6 +767,8 @@ namespace HRMS_2._0
                     txtPFNo.Text = row["PFNo"].ToString();
                     txtPassportNo.Text = row["PassportNo"].ToString();
 
+                    chkIsdeath.Checked = Convert.ToBoolean(row["Isdeath"]);
+
                     if (row["PassportValidUpto"] == DBNull.Value)
                     {
                         txtPassportValidUpto.Text = string.Empty;
@@ -1094,6 +1095,8 @@ namespace HRMS_2._0
                     int.TryParse(hdfZodiacSignRowID.Value, out zodiacSignId);
                     DateTime dtDateOfBirth, dtActualDOB, dtJoining, dtAnniversary, dtGroupJoining, dtConformation, dtResignation, dtLeft, dtPassportValid, dtWorkingSince;
 
+                    int Isdeath = chkIsdeath.Checked ? 1 : 0;
+
                     SqlParameter[] Empparameters = {
                         new SqlParameter("@RowID", SqlDbType.Int) { Value = SelectedempRowId },
                         new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = int.TryParse(drpCompanyList.SelectedValue, out int companyId) ? companyId : 0 },
@@ -1168,7 +1171,10 @@ namespace HRMS_2._0
                         new SqlParameter("@RegionRowId", SqlDbType.Int) { Value = int.TryParse(CboRegion.SelectedValue, out int region) ? region : 0 },
                         new SqlParameter("@WorkingSince", SqlDbType.Date) { Value = DateTime.TryParse(txtWorkingSince.Text, out dtWorkingSince) ? (object)dtWorkingSince : DBNull.Value },
                         new SqlParameter("@VoterId", SqlDbType.VarChar) { Value = txtVoterIdNo.Text },
-                        new SqlParameter("@PlaceofVoting", SqlDbType.VarChar) { Value = txtPlaceofVoting.Text }
+                        new SqlParameter("@PlaceofVoting", SqlDbType.VarChar) { Value = txtPlaceofVoting.Text },
+                        new SqlParameter("@OTEligible", SqlDbType.VarChar) { Value = drpOTEligible.SelectedValue },
+                        new SqlParameter("@COffEligible", SqlDbType.VarChar) { Value = drpCOffEligible.SelectedValue },
+                        new SqlParameter("@Isdeath", SqlDbType.VarChar) { Value = Isdeath }
                     };
                     LastInsertedID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_MasterEmployee_InsertUpdate", Empparameters);
 

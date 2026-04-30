@@ -339,11 +339,15 @@
                                                 <div class="col-lg-2 col-md-4 d-flex">
                                                     <label for="drpLeft" class="form-label fw-normal text-black mb-0">Left? </label>
                                                 </div>
-                                                <div class="col-lg-4 col-md-4">
+                                                <div class="col-lg-2 col-md-4">
                                                     <asp:DropDownList ID="drpLeft" runat="server" CssClass="form-select">
                                                         <asp:ListItem Value="N">N</asp:ListItem>
                                                         <asp:ListItem Value="Y">Y</asp:ListItem>
                                                     </asp:DropDownList>
+                                                </div>
+                                                <div class="col-lg-2 col-md-4 d-flex align-items-center gap-2">
+                                                    <label for="chkIsdeath" class="form-label fw-normal text-black mb-0 pb-1">Death</label>
+                                                    <asp:CheckBox ID="chkIsdeath" runat="server"/>
                                                 </div>
                                             </div>
                                             <div class="row mb-3">
