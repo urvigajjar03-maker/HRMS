@@ -23,22 +23,7 @@
             initializeDatePicker("<%= txtMultiPle_FDate.ClientID %>");
             initializeDatePicker("<%= txtMultiPle_TDate.ClientID %>");
             initializeDatePicker("<%= txtMPDate.ClientID %>");
-
-            // Show loader on any button click
-            $("input[type=submit], button").click(function () {
-                $("#pageLoader").show();
-            });
-
         });
-
-        // Loader functions
-        function showLoader() {
-            $("#pageLoader").show();
-        }
-
-        function hideLoader() {
-            $("#pageLoader").hide();
-        }
 
         function openModal() {
             var myModal = new bootstrap.Modal(document.getElementById('myModal'));
@@ -111,13 +96,13 @@
                                     <div class="col-lg-4">
                                         <label class="form-label fw-bold">Master Division</label>
                                         <div class="border rounded p-2 bg-white">
-                                            <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1"
-                                                AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" onclick="showLoader()" />
+                                            <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1 loader-control"
+                                                AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" />
                                         </div>
                                     </div>
                                     <div class="col-lg-4 d-flex d-flex gap-2 align-items-end">
-                                        <asp:Button ID="btnReTransfer" runat="server" Text="Re-Transfer Machine Log" CssClass="btn btn-outline-primary" OnClick="btnReTransfer_Click" />
-                                        <asp:Button ID="btnManualPunch" runat="server" Text="Add Manual Punch" CssClass="btn btn-outline-primary" OnClick="btnManualPunch_Click" />
+                                        <asp:Button ID="btnReTransfer" runat="server" Text="Re-Transfer Machine Log" CssClass="btn btn-outline-primary show-loader" OnClick="btnReTransfer_Click" />
+                                        <asp:Button ID="btnManualPunch" runat="server" Text="Add Manual Punch" CssClass="btn btn-outline-primary show-loader" OnClick="btnManualPunch_Click" />
                                     </div>
                                 </div>
                                 <div class="row mt-3 mb-1">
@@ -134,11 +119,11 @@
                                         <asp:TextBox ID="txtMultiPle_TDate" runat="server" CssClass="form-control"></asp:TextBox>
                                     </div>
                                     <div class="col-lg-2 col-md-4 d-flex gap-2 align-items-end">
-                                        <asp:Button ID="btnFilter" runat="server" Text="Search" CssClass="btn btn-outline-primary w-100" OnClick="btnFilter_Click" />
-                                        <asp:Button ID="btnclearFilter" runat="server" Text="Clear" CssClass="btn btn-outline-secondary w-100" OnClick="btnclearFilter_Click" />
-                                        <asp:Button ID="Button2" runat="server" Text="Attendance EmployeeWise" CssClass="btn btn-outline-primary w-100" OnClick="Button2_Click" Visible="false" />
-                                        <asp:Button ID="Button1" runat="server" Text="Attendance DateWise" CssClass="btn btn-outline-primary w-100" OnClick="Button1_Click" Visible="false" />
-                                        <asp:Button ID="Button3" runat="server" Text="Punch IN/OUT DateWise" CssClass="btn btn-outline-primary w-100" OnClick="Button3_Click" Visible="false" />
+                                        <asp:Button ID="btnFilter" runat="server" Text="Search" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="btnFilter_Click" />
+                                        <asp:Button ID="btnclearFilter" runat="server" Text="Clear" CssClass="btn btn-outline-secondary w-100 show-loader" OnClick="btnclearFilter_Click" />
+                                        <asp:Button ID="Button2" runat="server" Text="Attendance EmployeeWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button2_Click" Visible="false" />
+                                        <asp:Button ID="Button1" runat="server" Text="Attendance DateWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button1_Click" Visible="false" />
+                                        <asp:Button ID="Button3" runat="server" Text="Punch IN/OUT DateWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button3_Click" Visible="false" />
                                     </div>
                                     <%-- <div class="col-lg-1 col-md-4 label mt-2 fw-bold">Month</div>
                                     <div class="col-lg-2 col-md-8">
@@ -181,8 +166,8 @@
                                                         HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
                                                         <ItemTemplate>
                                                             <asp:HiddenField ID="hfLogDate" runat="server" Value='<%# Eval("LogDate") %>' />
-                                                            <asp:DropDownList ID="ddlAction" runat="server" CssClass="form-select form-select-sm" AutoPostBack="true"
-                                                                OnSelectedIndexChanged="ddlAction_SelectedIndexChanged" onchange="showLoader()">
+                                                            <asp:DropDownList ID="ddlAction" runat="server" CssClass="form-select form-select-sm loader-control" AutoPostBack="true"
+                                                                OnSelectedIndexChanged="ddlAction_SelectedIndexChanged">
                                                                 <asp:ListItem Text="Select Type" Value="0"></asp:ListItem>
                                                                 <asp:ListItem Text="Ignored Punch" Value="Ignored"></asp:ListItem>
                                                                 <%--<asp:ListItem Text="OT" Value="OT"></asp:ListItem>--%>

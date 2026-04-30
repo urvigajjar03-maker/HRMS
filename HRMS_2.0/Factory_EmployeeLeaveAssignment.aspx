@@ -22,22 +22,7 @@
             // Datepicker initialization
             initializeDatePicker("<%= txtDate.ClientID %>");
             initializeDatePicker("<%= txtMPDate.ClientID %>");
-
-            // Show loader on any button click
-            $("input[type=submit], button").click(function () {
-                $("#pageLoader").show();
-            });
-
         });
-
-        // Loader functions
-        function showLoader() {
-            $("#pageLoader").show();
-        }
-
-        function hideLoader() {
-            $("#pageLoader").hide();
-        }
 
         function openModal() {
             var myModal = new bootstrap.Modal(document.getElementById('myModal'));
@@ -93,7 +78,7 @@
                     </div>
                     <div class="row mt-3">
                         <div class="col-md-12 text-end">
-                            <asp:Button ID="btnSavePunch" runat="server" Text="Save Punch" CssClass="btn btn-outline-success px-4" OnClick="btnSavePunch_Click" />
+                            <asp:Button ID="btnSavePunch" runat="server" Text="Save Punch" CssClass="btn btn-outline-success px-4 show-loader" OnClick="btnSavePunch_Click" />
                         </div>
                     </div>
                 </div>
@@ -122,7 +107,7 @@
                                 <div class="col-lg-4">
                                     <label class="form-label fw-bold">Master Division</label>
                                     <div class="border rounded p-2 bg-white">
-                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1"
+                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1 loader-control"
                                             AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" onclick="showLoader()" />
                                     </div>
                                 </div>
@@ -135,7 +120,7 @@
                                     <label class="fw-semibold">Select Date</label>
                                 </div>
                                 <div class="col-lg-2 col-md-4">
-                                    <asp:TextBox ID="txtDate" runat="server" CssClass="form-control" AutoPostBack="true" OnTextChanged="txtDate_TextChanged"></asp:TextBox>
+                                    <asp:TextBox ID="txtDate" runat="server" CssClass="form-control loader-control" AutoPostBack="true" OnTextChanged="txtDate_TextChanged"></asp:TextBox>
                                 </div>
                                 <div class="col-lg-2 col-md-4">
                                     <asp:Label ID="lblWeekName" runat="server" CssClass="form-label"></asp:Label>
@@ -192,7 +177,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-lg-12 text-start">
-                                    <asp:Button ID="btnSaveAll" runat="server" Text="Save ALL" CssClass="btn btn-primary px-4" OnClick="btnSaveAll_Click" />
+                                    <asp:Button ID="btnSaveAll" runat="server" Text="Save ALL" CssClass="btn btn-primary px-4 show-loader" OnClick="btnSaveAll_Click" />
                                 </div>
                             </div>
                         </div>

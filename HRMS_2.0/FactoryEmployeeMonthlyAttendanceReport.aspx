@@ -2,6 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script src="NewCss/vendor/jquery/jquery-3.2.1.min.js"></script>
+    <script src="master_css/assets/js/hrmsJs.js"></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script type="text/javascript">
@@ -17,18 +18,6 @@
         });
     </script>
     <script type="text/javascript">
-        $(document).ready(function () {
-            $("input[type=submit], button").click(function () {
-                $("#pageLoader").show();
-            });
-
-        });
-
-        // Loader functions
-        function showLoader() {
-            $("#pageLoader").show();
-        }
-
         function showLoaderPDF() {
             $("#pageLoader").show();
 
@@ -39,10 +28,6 @@
                     clearInterval(checkDownload);
                 }
             }, 500);
-        }
-
-        function hideLoader() {
-            $("#pageLoader").hide();
         }
      </script>
     <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
@@ -70,8 +55,8 @@
                                 <div class="col-lg-4">
                                     <label class="form-label fw-bold">Master Division</label>
                                     <div class="border rounded p-2 bg-white">
-                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1"
-                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" onclick="showLoader()" />
+                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1 loader-control"
+                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged"/>
                                     </div>
                                 </div>
                             </div>

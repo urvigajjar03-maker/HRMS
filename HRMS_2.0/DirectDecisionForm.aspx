@@ -5,24 +5,6 @@
     <script src="master_css/assets/js/hrmsJs.js"></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <script type="text/javascript">
-        $(document).ready(function () {
-            // Show loader on any button click
-            $("input[type=submit], button").click(function () {
-                $("#pageLoader").show();
-            });
-
-        });
-
-        // Loader functions
-        function showLoader() {
-            $("#pageLoader").show();
-        }
-
-        function hideLoader() {
-            $("#pageLoader").hide();
-        }
-    </script>
     <style>
         .Limeclass {
             background-color: #50C878 !important;
@@ -58,7 +40,7 @@
                             <h5 class="card-title">Direct Decision</h5>
                             <div class="row">
                                 <div class="col-lg-1 col-md-4 label mt-2">
-                                    <asp:CheckBox ID="chkSelectAll" runat="server" Checked="false" OnCheckedChanged="chkSelectAll_CheckedChanged" AutoPostBack="true" onclick="showLoader()" />
+                                    <asp:CheckBox ID="chkSelectAll" runat="server" Checked="false" OnCheckedChanged="chkSelectAll_CheckedChanged" AutoPostBack="true" class="show-loader" />
                                     <label class="form-check-label ps-1 fw-bold" for="chkSelectAll">Select All</label>
                                 </div>
                                 <div class="col-lg-1 col-md-4 label mt-2">Employee</div>
@@ -66,17 +48,17 @@
                                     <asp:DropDownList ID="DrpEmpList" runat="server" CssClass="form-control"></asp:DropDownList>
                                 </div>
                                 <div class="col-lg-2 col-md-8">
-                                    <asp:Button ID="btnShow" runat="server" Text="Show" CssClass="btn btn-outline-primary" OnClick="btnShow_Click" />
-                                    <asp:Button ID="Refresh" runat="server" Text="Refresh" CssClass="btn btn-outline-secondary" OnClick="Refresh_Click" />
+                                    <asp:Button ID="btnShow" runat="server" Text="Show" CssClass="btn btn-outline-primary show-loader" OnClick="btnShow_Click" />
+                                    <asp:Button ID="Refresh" runat="server" Text="Refresh" CssClass="btn btn-outline-secondary show-loader" OnClick="Refresh_Click" />
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-lg-2 col-md-4 label mt-2">
                                     <div class="p-3 border rounded bg-light">
-                                        <asp:RadioButton ID="rdoPendingList" runat="server" GroupName="StatusWise" Checked="true" AutoPostBack="true" OnCheckedChanged="rdoPendingList_CheckedChanged" onclick="showLoader()" />
+                                        <asp:RadioButton ID="rdoPendingList" runat="server" GroupName="StatusWise" Checked="true" AutoPostBack="true" OnCheckedChanged="rdoPendingList_CheckedChanged" CssClass="show-loader" />
                                         <label class="form-check-label" for="rdoPendingList">Pending</label>
                                         <br />
-                                        <asp:RadioButton ID="rdoAllList" runat="server" GroupName="StatusWise" AutoPostBack="true" OnCheckedChanged="rdoAllList_CheckedChanged" onclick="showLoader()" />
+                                        <asp:RadioButton ID="rdoAllList" runat="server" GroupName="StatusWise" AutoPostBack="true" OnCheckedChanged="rdoAllList_CheckedChanged" CssClass="show-loader"/>
                                         <label class="form-check-label" for="rdoAllList">All</label>
                                     </div>
                                 </div>
@@ -134,7 +116,7 @@
                                     </div>
                                     <br />
                                     <div class="col-lg-6 col-md-4 label mt-2">
-                                        <asp:Button ID="btnSaveRecords" runat="server" Text="Save All" class="btn btn-success w-25" OnClick="btnSaveRecords_Click" />
+                                        <asp:Button ID="btnSaveRecords" runat="server" Text="Save All" class="btn btn-success w-25 show-loader" OnClick="btnSaveRecords_Click" />
                                     </div>
                                 </div>
                             </div>
