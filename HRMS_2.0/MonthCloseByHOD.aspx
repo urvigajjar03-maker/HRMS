@@ -26,7 +26,7 @@
 
             var companyListId = "<%= chkCompanyList.ClientID %>";
             var departmentListId = "<%= chkDeartmentsList.ClientID %>";
-       
+
             // Apply Bootstrap classes to Company List
             var listItems = document.querySelectorAll("#" + companyListId + " li");
             listItems.forEach(function (li) {
@@ -51,39 +51,6 @@
                 checkbox.classList.add("form-check-input", "me-1");
             });
         });
-    </script>
-    <script type="text/javascript">
-        $(document).ready(function () {
-            // Show loader on any button click
-            $("input[type=submit], button").click(function () {
-                $("#pageLoader").show();
-            });
-
-        });
-
-        // Loader functions
-        function showLoader() {
-            $("#pageLoader").show();
-        }
-
-        function showLoaderPDF() {
-            $("#pageLoader").show();
-
-            var checkDownload = setInterval(function () {
-                if (document.cookie.indexOf("fileDownload=true") !== -1) {
-                    hideLoader();
-
-                    // cookie remove
-                    document.cookie = "fileDownload=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-                    clearInterval(checkDownload);
-                }
-            }, 500);
-        }
-
-        function hideLoader() {
-            $("#pageLoader").hide();
-        }
-
     </script>
 
     <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
@@ -114,29 +81,29 @@
                                 <div class="col-lg-4 d-flex flex-column">
                                     <label class="fw-bold">Master Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
-                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow"
-                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" onclick="showLoader()" />
+                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="loader-control"
+                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" />
                                     </div>
                                 </div>
                                 <div class="col-lg-2 d-flex flex-column">
                                     <label class="fw-bold">Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
-                                        <asp:CheckBoxList ID="ChkDivisionOptions" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow"
-                                            AutoPostBack="true" OnSelectedIndexChanged="ChkDivisionOptions_SelectedIndexChanged" onclick="showLoader()" />
+                                        <asp:CheckBoxList ID="ChkDivisionOptions" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="loader-control"
+                                            AutoPostBack="true" OnSelectedIndexChanged="ChkDivisionOptions_SelectedIndexChanged" />
                                     </div>
                                 </div>
                             </div>
                             <div class="row mt-3">
                                 <div class="col-lg-1 col-md-4 label mt-2 fw-bold">Month</div>
                                 <div class="col-lg-2 col-md-8">
-                                    <asp:DropDownList ID="drpMonth" runat="server" CssClass="form-control" AutoPostBack="true"
-                                        OnSelectedIndexChanged="drpMonth_SelectedIndexChanged" onchange="showLoader()">
+                                    <asp:DropDownList ID="drpMonth" runat="server" CssClass="form-control loader-control" AutoPostBack="true"
+                                        OnSelectedIndexChanged="drpMonth_SelectedIndexChanged">
                                     </asp:DropDownList>
                                 </div>
                                 <div class="col-lg-1 col-md-4 label mt-2 fw-bold">Year</div>
                                 <div class="col-lg-2 col-md-8">
-                                    <asp:DropDownList ID="drpFYear" runat="server" CssClass="form-control" AutoPostBack="true"
-                                        OnSelectedIndexChanged="drpFYear_SelectedIndexChanged" onchange="showLoader()">
+                                    <asp:DropDownList ID="drpFYear" runat="server" CssClass="form-control loader-control" AutoPostBack="true"
+                                        OnSelectedIndexChanged="drpFYear_SelectedIndexChanged">
                                     </asp:DropDownList>
                                 </div>
                             </div>
@@ -144,24 +111,24 @@
                                 <div class="col-md-5">
                                     <ul class="list-group no-radius-list-group">
                                         <li class="list-group-item">
-                                            <asp:CheckBox ID="ChkSelectAllCompany" runat="server" Checked="false" OnCheckedChanged="ChkSelectAllCompany_CheckedChanged" AutoPostBack="true" onclick="showLoader()" />
+                                            <asp:CheckBox ID="ChkSelectAllCompany" runat="server" Checked="false" OnCheckedChanged="ChkSelectAllCompany_CheckedChanged" AutoPostBack="true" CssClass="loader-control" />
                                             <label class="form-check-label ps-1 fw-bold" for="ChkSelectAllCompany">Select All</label>
                                         </li>
                                     </ul>
-                                    <asp:CheckBoxList ID="chkCompanyList" runat="server" CssClass="list-group no-radius-list-group" RepeatLayout="UnorderedList" RepeatDirection="Vertical"
-                                        Style="height: 300px; overflow-y: auto;" AutoPostBack="true" OnSelectedIndexChanged="chkCompanyList_SelectedIndexChanged" onclick="showLoader()">
+                                    <asp:CheckBoxList ID="chkCompanyList" runat="server" CssClass="list-group no-radius-list-group loader-control" RepeatLayout="UnorderedList" RepeatDirection="Vertical"
+                                        Style="height: 300px; overflow-y: auto;" AutoPostBack="true" OnSelectedIndexChanged="chkCompanyList_SelectedIndexChanged">
                                     </asp:CheckBoxList>
                                 </div>
                                 <div class="col-md-5">
                                     <ul class="list-group no-radius-list-group">
                                         <li class="list-group-item">
-                                            <asp:CheckBox ID="ChkSelectAllDepartment" runat="server" Checked="false" OnCheckedChanged="ChkSelectAllDepartment_CheckedChanged" AutoPostBack="true" onclick="showLoader()" />
+                                            <asp:CheckBox ID="ChkSelectAllDepartment" runat="server" Checked="false" OnCheckedChanged="ChkSelectAllDepartment_CheckedChanged" AutoPostBack="true" CssClass="loader-control" />
                                             <label class="form-check-label ps-1 fw-bold" for="ChkSelectAllDepartment">Select All</label>
                                         </li>
                                     </ul>
-                                    <asp:CheckBoxList ID="chkDeartmentsList" runat="server" CssClass="list-group no-radius-list-group" RepeatLayout="UnorderedList"
+                                    <asp:CheckBoxList ID="chkDeartmentsList" runat="server" CssClass="list-group no-radius-list-group loader-control" RepeatLayout="UnorderedList"
                                         RepeatDirection="Vertical" Style="height: 300px; overflow-y: auto; border-bottom: 1px solid #dee2e6;"
-                                        AutoPostBack="true" OnSelectedIndexChanged="chkDeartmentsList_SelectedIndexChanged" onclick="showLoader()">
+                                        AutoPostBack="true" OnSelectedIndexChanged="chkDeartmentsList_SelectedIndexChanged">
                                     </asp:CheckBoxList>
                                 </div>
                             </div>
@@ -170,7 +137,7 @@
                                     <asp:Label ID="lbl" runat="server" CssClass="fw-bold ps-2 align-middle text-center">Employee Name:</asp:Label>
                                     <asp:Label ID="lblEmpName" runat="server" CssClass="fw-bold ps-2 align-middle text-center me-2"></asp:Label>
                                     <asp:HiddenField ID="hdfEmpRowID" runat="server" Visible="false" />
-                                    <asp:Button ID="btnShowReport" runat="server" Text="Show Report" CssClass="btn btn-outline-secondary align-content-end" OnClick="btnShowReport_Click"  OnClientClick="showLoaderPDF();"/>
+                                    <asp:Button ID="btnShowReport" runat="server" Text="Show Report" CssClass="btn btn-outline-secondary align-content-end" OnClick="btnShowReport_Click" OnClientClick="showLoaderPDF();" />
                                 </div>
                             </div>
                             <div class="row border border-2 border-top-0 border-secondary bg-secondary-subtle bg-gradient p-2">
@@ -178,25 +145,25 @@
                                     <label for="inputEmail3" class="col-form-label col-form-label-sm fw-bold align-middle">Present Days:</label>
                                 </div>
                                 <div class="col-md-1">
-                                    <asp:TextBox ID="TxtPresentDays" runat="server" CssClass="form-control" AutoPostBack="true" OnTextChanged="TxtPresentDays_TextChanged" onchange="showLoader()"></asp:TextBox>
+                                    <asp:TextBox ID="TxtPresentDays" runat="server" CssClass="form-control loader-control" AutoPostBack="true" OnTextChanged="TxtPresentDays_TextChanged "></asp:TextBox>
                                 </div>
                                 <div class="col-md-1">
                                     <label for="inputEmail3" runat="server" class="col-form-label col-form-label-sm fw-bold align-middle">Weekoff: </label>
                                 </div>
                                 <div class="col-md-1">
-                                    <asp:TextBox ID="TxtWeekoff" runat="server" CssClass="form-control" AutoPostBack="true" OnTextChanged="TxtWeekoff_TextChanged" onchange="showLoader()"></asp:TextBox>
+                                    <asp:TextBox ID="TxtWeekoff" runat="server" CssClass="form-control loader-control" AutoPostBack="true" OnTextChanged="TxtWeekoff_TextChanged "></asp:TextBox>
                                 </div>
                                 <div class="col-md-1">
                                     <label for="inputEmail3" runat="server" class="col-form-label col-form-label-sm fw-bold align-middle">Holiday: </label>
                                 </div>
                                 <div class="col-md-1">
-                                    <asp:TextBox ID="TxtHoliday" runat="server" CssClass="form-control" AutoPostBack="true" OnTextChanged="TxtHoliday_TextChanged" onchange="showLoader()"></asp:TextBox>
+                                    <asp:TextBox ID="TxtHoliday" runat="server" CssClass="form-control loader-control" AutoPostBack="true" OnTextChanged="TxtHoliday_TextChanged"></asp:TextBox>
                                 </div>
                                 <div class="col-md-1">
                                     <label for="inputEmail3" runat="server" class="col-form-label col-form-label-sm fw-bold align-middle">LOP: </label>
                                 </div>
                                 <div class="col-md-1">
-                                    <asp:TextBox ID="txtLOP" runat="server" CssClass="form-control" AutoPostBack="true" OnTextChanged="txtLOP_TextChanged" onchange="showLoader()"></asp:TextBox>
+                                    <asp:TextBox ID="txtLOP" runat="server" CssClass="form-control loader-control" AutoPostBack="true" OnTextChanged="txtLOP_TextChanged"></asp:TextBox>
                                 </div>
                                 <div class="col-md-1">
                                     <label for="inputEmail3" runat="server" class="col-form-label col-form-label-sm fw-bold align-middle">Total: </label>
@@ -215,8 +182,8 @@
                                     <asp:TextBox ID="TxtActLOP" runat="server" CssClass="form-control" Visible="false"></asp:TextBox>
                                 </div>
                                 <div class="col-md-2">
-                                    <asp:Button ID="btnSaveMonthClose" runat="server" CssClass="btn btn-outline-success" Text="Save" OnClick="btnSaveMonthClose_Click" />
-                                    <asp:Button ID="btnDeleteMonthClose" runat="server" CssClass="btn btn-outline-secondary" Text="Delete" OnClick="btnDeleteMonthClose_Click" />
+                                    <asp:Button ID="btnSaveMonthClose" runat="server" CssClass="btn btn-outline-success show-loader" Text="Save" OnClick="btnSaveMonthClose_Click" />
+                                    <asp:Button ID="btnDeleteMonthClose" runat="server" CssClass="btn btn-outline-secondary show-loader" Text="Delete" OnClick="btnDeleteMonthClose_Click" />
                                 </div>
                             </div>
                             <div class="row mt-3">
@@ -283,12 +250,12 @@
                             </div>
                             <div class="row mt-3">
                                 <div class="col-md-1 pt-2 text-center">
-                                    <asp:CheckBox ID="ChkSelectAllMonthClose" runat="server" OnCheckedChanged="ChkSelectAllMonthClose_CheckedChanged" AutoPostBack="true" onclick="showLoader()" />
+                                    <asp:CheckBox ID="ChkSelectAllMonthClose" runat="server" OnCheckedChanged="ChkSelectAllMonthClose_CheckedChanged" AutoPostBack="true" CssClass="loader-control" />
                                     <label class="form-check-label text-center align-middle" for="ChkSelectAllMonthClose">Select All</label>
                                 </div>
                                 <div class="col-md-6">
-                                    <asp:Button ID="btnSaveInMonthCloseSelected" runat="server" Text="Save Month Close for Selected" CssClass="btn btn-outline-success" OnClick="btnSaveInMonthCloseSelected_Click" />
-                                    <asp:Button ID="btnDeleteInMonthCloseSelected" runat="server" Text="Delete Month Close for Selected" CssClass="btn btn-outline-secondary" OnClick="btnDeleteInMonthCloseSelected_Click" />
+                                    <asp:Button ID="btnSaveInMonthCloseSelected" runat="server" Text="Save Month Close for Selected" CssClass="btn btn-outline-success show-loader" OnClick="btnSaveInMonthCloseSelected_Click" />
+                                    <asp:Button ID="btnDeleteInMonthCloseSelected" runat="server" Text="Delete Month Close for Selected" CssClass="btn btn-outline-secondary show-loader" OnClick="btnDeleteInMonthCloseSelected_Click" />
                                 </div>
                             </div>
                             <div class="row mt-3">
