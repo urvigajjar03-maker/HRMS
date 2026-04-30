@@ -348,6 +348,15 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.DropDownList drpLeft;
 
         /// <summary>
+        /// chkIsdeath control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox chkIsdeath;
+
+        /// <summary>
         /// txtRelievingDate control.
         /// </summary>
         /// <remarks>
