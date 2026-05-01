@@ -588,8 +588,6 @@ namespace HRMS_2._0
                     SetDropdownValue(drpModeofPayment, ModeOfPaymentRowID);
                     drpModeofPayment.Enabled = true;
 
-                    SetZonePanel();
-
                     //drpMasterDivision
                     if (CompanyRowID == 9)
                     {
@@ -615,6 +613,8 @@ namespace HRMS_2._0
                     {
                         drpDivision.SelectedIndex = -1;
                     }
+
+                    SetZonePanel();
 
                     //--------------------------------------------------------------------------- Personal Info -----------------------------------------------------------------------
                     txtEmpFirstName.Text = row["EmpFirstName"].ToString();
@@ -875,6 +875,22 @@ namespace HRMS_2._0
                 errorMessages.Add("Division Name Should Not Be Blank...!");
                 drpDivision.Focus();
             }
+
+            if (drpDivision.SelectedValue == "3")
+            {
+                if (CboZone.SelectedValue == "3")
+                {
+                    errorMessages.Add("Zone Should Not Be Blank...!");
+                    drpDivision.Focus();
+                }
+
+                if (CboRegion.SelectedValue == "3")
+                {
+                    errorMessages.Add("Region Should Not Be Blank...!");
+                    drpDivision.Focus();
+                }
+            }
+
             if (string.IsNullOrWhiteSpace(txtEmpFirstName.Text))
             {
                 errorMessages.Add("Employee First Name Should Not Be Blank...!");
