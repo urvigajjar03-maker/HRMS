@@ -1852,7 +1852,7 @@ namespace HRMS_2._0
                     decimal paidAmount = TryDecimal(((TextBox)gvr.FindControl("TxtGratuityActualPaid"))?.Text);
                     decimal GratuityAmt = TryDecimal(((Label)gvr.FindControl("LblGratuityAmt"))?.Text);
 
-                    int gratuityRowID = TryInt(((HiddenField)gvr.FindControl("PMS_Payment_GratuityRowId"))?.Value);
+                    int gratuityRowID = TryInt(((HiddenField)gvr.FindControl("hdf_PMS_Payment_GratuityRowId"))?.Value);
                     int transferRejoinRowId = TryInt(((HiddenField)gvr.FindControl("HDF_TransferRejoinRowId"))?.Value);
                     int EmployeeRowID = TryInt(((HiddenField)gvr.FindControl("Hdf_EmployeeRowID"))?.Value);
                     int PaystuctureRowId = TryInt(((HiddenField)gvr.FindControl("hdf_PayStructureRowID"))?.Value);
