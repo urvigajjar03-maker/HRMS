@@ -168,6 +168,15 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.TextBox txtAddNew_BasicOfCTC;
 
         /// <summary>
+        /// txtMedical control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtMedical;
+
+        /// <summary>
         /// txtAddNew_AllowanceOfBasic control.
         /// </summary>
         /// <remarks>
@@ -186,13 +195,13 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.TextBox txtAddNew_HRA;
 
         /// <summary>
-        /// txtAddNew_Education control.
+        /// txtTelephone control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtAddNew_Education;
+        protected global::System.Web.UI.WebControls.TextBox txtTelephone;
 
         /// <summary>
         /// btnReCalcAllStructure control.
@@ -204,24 +213,6 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.Button btnReCalcAllStructure;
 
         /// <summary>
-        /// txtMedical control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtMedical;
-
-        /// <summary>
-        /// txtTelephone control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTelephone;
-
-        /// <summary>
         /// txtConveyance control.
         /// </summary>
         /// <remarks>
@@ -231,6 +222,24 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.TextBox txtConveyance;
 
         /// <summary>
+        /// txtAddNew_Education control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtAddNew_Education;
+
+        /// <summary>
+        /// txtaddNew_LTA control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtaddNew_LTA;
+
+        /// <summary>
         /// txtOtherAllowance1 control.
         /// </summary>
         /// <remarks>
@@ -238,6 +247,15 @@ namespace HRMS_2._0
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtOtherAllowance1;
+
+        /// <summary>
+        /// txtaddNew_Bonus control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtaddNew_Bonus;
 
         /// <summary>
         /// txtBooks control.
@@ -319,24 +337,6 @@ namespace HRMS_2._0
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtaddNew_ExGratia;
-
-        /// <summary>
-        /// txtaddNew_Bonus control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtaddNew_Bonus;
-
-        /// <summary>
-        /// txtaddNew_LTA control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtaddNew_LTA;
 
         /// <summary>
         /// txtaddNew_OthersBasic control.

@@ -138,9 +138,7 @@ namespace HRMS_2._0
                             }
                         }
                     }
-
                 }
-
                 ////Checkbox button css
                 //for (int i = 0; i < rdoDivisionOptions.Items.Count; i++)
                 //{
@@ -296,6 +294,16 @@ namespace HRMS_2._0
                 gdAppliedStructure.DataSource = null;
                 gdAppliedStructure.DataBind();
 
+
+                if (rdoDivisionOptions.SelectedValue == "3" || rdoDivisionOptions.SelectedValue == "2")
+                {
+                    drpESICDetails.Enabled = false;
+                }
+                else
+                {
+                    drpESICDetails.Enabled = true;
+                }
+
                 //session Store 
                 HttpContext.Current.Session["Session_DivisionRowIDSelected"] = rdoDivisionOptions.SelectedValue;
                 Session_DivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_DivisionRowIDSelected"]);
@@ -334,25 +342,25 @@ namespace HRMS_2._0
             TxtHRAPerTemp.Text = "";
             TxtHRAAmtTemp.Text = "";
 
-            txtCurrentMedicalTobasic.Text = "";
-            txtCurrentMedicalSubTotal.Text = "";
+            //txtCurrentMedicalTobasic.Text = "";
+            //txtCurrentMedicalSubTotal.Text = "";
             txtCurrentTransportTobasic.Text = "";
             txtCurrentTransportSubTotal.Text = "";
-            txtCurrentBooksPeriodicalsTobasic.Text = "";
-            txtCurrentBooksPeriodicalsSubTotal.Text = "";
-            txtCurrentEducationTobasic.Text = "";
-            txtCurrentEducationSubTotal.Text = "";
-            txtCurrentTelephoneTobasic.Text = "";
-            txtCurrentTelephoneSubTotal.Text = "";
-            txtCurrentSpecialAllowanceTobasic.Text = "";
-            txtCurrentSpecialAllowanceSubTotal.Text = "";
-            txtCurrentOtherSpecialAllowanceTobasic.Text = "";
-            TxtOtherSpecialAllowanceAmt.Text = "";
-            txtCurrentOtherSpecialAllowanceSubTotal.Text = "";
-            txtCurrentMonthlyBonusExGratiaTotal.Text = "";
+            //txtCurrentBooksPeriodicalsTobasic.Text = "";
+            //txtCurrentBooksPeriodicalsSubTotal.Text = "";
+            //txtCurrentEducationTobasic.Text = "";
+            //txtCurrentEducationSubTotal.Text = "";
+            //txtCurrentTelephoneTobasic.Text = "";
+            //txtCurrentTelephoneSubTotal.Text = "";
+            //txtCurrentSpecialAllowanceTobasic.Text = "";
+            //txtCurrentSpecialAllowanceSubTotal.Text = "";
+            //txtCurrentOtherSpecialAllowanceTobasic.Text = "";
+            //TxtOtherSpecialAllowanceAmt.Text = "";
+            //txtCurrentOtherSpecialAllowanceSubTotal.Text = "";
+            //txtCurrentMonthlyBonusExGratiaTotal.Text = "";
 
-            txtCurrentOtherTobasic.Text = "";
-            txtCurrentOtherSubTotal.Text = "";
+            //txtCurrentOtherTobasic.Text = "";
+            //txtCurrentOtherSubTotal.Text = "";
 
             txtCurrentGROSSTAKEHOMETotal.Text = "";
             txtCurrentGROSSTAKEHOMEAmountPA.Text = "";
@@ -373,10 +381,10 @@ namespace HRMS_2._0
 
             txtCurrentEPFToBasic.Text = "";
             txtCurrentEPFSubTotal.Text = "";
-            txtCurrentAnnualBonusExGratiaToBasic.Text = "";
-            txtCurrentAnnualBonusExGratiaSubTotal.Text = "";
-            txtCurrentAnnualExGratiaToBasic.Text = "";
-            txtCurrentAnnualExGratiaSubTotal.Text = "";
+            //txtCurrentAnnualBonusExGratiaToBasic.Text = "";
+            //txtCurrentAnnualBonusExGratiaSubTotal.Text = "";
+            //txtCurrentAnnualExGratiaToBasic.Text = "";
+            //txtCurrentAnnualExGratiaSubTotal.Text = "";
             txtCurrentAnnualLTAToBasic.Text = "";
             txtCurrentAnnualLTASubTotal.Text = "";
 
@@ -387,8 +395,8 @@ namespace HRMS_2._0
 
             txtCurrentESICCoContributionTobasic.Text = "";
             txtCurrentESICCoContributionSubTotal.Text = "";
-            txtCurrentPFAdminContributionTobasic.Text = "";
-            txtCurrentPFAdminContributionSubTotal.Text = "";
+            //txtCurrentPFAdminContributionTobasic.Text = "";
+            //txtCurrentPFAdminContributionSubTotal.Text = "";
             txtCurrentLeaveTobasic.Text = "";
             txtCurrentLeaveSubTotal.Text = "";
             txtCurrentGratuityTobasic.Text = "";
@@ -404,18 +412,18 @@ namespace HRMS_2._0
             txtPreviousbasicTotal.Text = "";
             txtPreviousAllowancesTotal.Text = "";
             txtPreviousHRATotal.Text = "";
-            txtPreviousMedicalSubTotal.Text = "";
+            //txtPreviousMedicalSubTotal.Text = "";
             txtPreviousTransportSubTotal.Text = "";
-            txtPreviousBooksPeriodicalsSubTotal.Text = "";
-            txtPreviousEducationSubTotal.Text = "";
-            txtPreviousTelephoneSubTotal.Text = "";
-            txtPreviousSpecialAllowanceSubTotal.Text = "";
+            //txtPreviousBooksPeriodicalsSubTotal.Text = "";
+            //txtPreviousEducationSubTotal.Text = "";
+            //txtPreviousTelephoneSubTotal.Text = "";
+            //txtPreviousSpecialAllowanceSubTotal.Text = "";
 
-            TxtOtherSpecialAllowanceAmt_Prev.Text = "";
-            txtPreviousOtherSpecialAllowanceSubTotal.Text = "";
+            //TxtOtherSpecialAllowanceAmt_Prev.Text = "";
+            //txtPreviousOtherSpecialAllowanceSubTotal.Text = "";
             txtPreviousMonthlyBonusExGratiaTotal.Text = "";
 
-            txtPreviousOtherSubTotal.Text = "";
+            //txtPreviousOtherSubTotal.Text = "";
             txtPreviousGROSSTAKEHOMETotal.Text = "";
             txtPreviousGROSSTAKEHOMEAmountPA.Text = "";
             txtPreviousLessDeductionsTotal.Text = "";
@@ -432,8 +440,8 @@ namespace HRMS_2._0
             txtPreviousAnnualEarningsAmountPA.Text = "";
 
             txtPreviousEPFSubTotal.Text = "";
-            txtPreviousAnnualBonusExGratiaSubTotal.Text = "";
-            txtPreviousAnnualExGratiaSubTotal.Text = "";
+            //txtPreviousAnnualBonusExGratiaSubTotal.Text = "";
+            //txtPreviousAnnualExGratiaSubTotal.Text = "";
             txtPreviousAnnualLTASubTotal.Text = "";
 
             txtPreviousGROSSEARNINGSTotal.Text = "";
@@ -442,7 +450,7 @@ namespace HRMS_2._0
             txtPreviousOthersAmountPA.Text = "";
 
             txtPreviousESICCoContributionSubTotal.Text = "";
-            txtPreviousPFAdminContributionSubTotal.Text = "";
+            //txtPreviousPFAdminContributionSubTotal.Text = "";
             txtPreviousLeaveSubTotal.Text = "";
             txtPreviousGratuitySubTotal.Text = "";
 
@@ -700,7 +708,7 @@ namespace HRMS_2._0
 
                 Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
                 Session_DivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_DivisionRowIDSelected"]);
-              
+
                 if (drpEmpList.SelectedValue != "4")
                 {
                     SqlParameter[] _DTEmpList = {
@@ -865,13 +873,13 @@ namespace HRMS_2._0
                 if (DT.Rows.Count > 0)
                 {
                     txtCurrentHRAToBasic.Text = Convert.ToDecimal(DT.Rows[0]["HRA"]).ToString("0.00");
-                    txtCurrentMedicalTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Medical"]).ToString("0.00");
-                    txtCurrentTransportTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Conveyance"]).ToString("0.00");
-                    txtCurrentBooksPeriodicalsTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Books"]).ToString("0.00");
-                    txtCurrentEducationTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Education"]).ToString("0.00");
-                    txtCurrentTelephoneTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Telephone"]).ToString("0.00");
-                    txtCurrentSpecialAllowanceTobasic.Text = Convert.ToDecimal(DT.Rows[0]["SpecialAllowance"]).ToString("0.00");
-                    txtCurrentOtherSpecialAllowanceTobasic.Text = "LS";
+                    //txtCurrentMedicalTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Medical"]).ToString("0.00");
+                    //txtCurrentTransportTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Conveyance"]).ToString("0.00");
+                    //txtCurrentBooksPeriodicalsTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Books"]).ToString("0.00");
+                    //txtCurrentEducationTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Education"]).ToString("0.00");
+                    //txtCurrentTelephoneTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Telephone"]).ToString("0.00");
+                    //txtCurrentSpecialAllowanceTobasic.Text = Convert.ToDecimal(DT.Rows[0]["SpecialAllowance"]).ToString("0.00");
+                    //txtCurrentOtherSpecialAllowanceTobasic.Text = "LS";
                     txtCurrentMonthlyBonusExGratiaTobasic.Text = "LS";
 
                     SetParameter();
@@ -892,11 +900,11 @@ namespace HRMS_2._0
                     txtCurrentEPFFPFTobasic.Text = Convert.ToDecimal(DT.Rows[0]["PFEmpPer"]).ToString("0.00");
 
                     txtCurrentEPFToBasic.Text = Convert.ToDecimal(DT.Rows[0]["EPF"]).ToString("0.00");
-                    txtCurrentAnnualBonusExGratiaToBasic.Text = Convert.ToDecimal(DT.Rows[0]["Bonus"]).ToString("0.00");
-                    txtCurrentAnnualExGratiaToBasic.Text = Convert.ToDecimal(DT.Rows[0]["ExGratia"]).ToString("0.00");
+                    //txtCurrentAnnualBonusExGratiaToBasic.Text = Convert.ToDecimal(DT.Rows[0]["Bonus"]).ToString("0.00");
+                    //txtCurrentAnnualExGratiaToBasic.Text = Convert.ToDecimal(DT.Rows[0]["ExGratia"]).ToString("0.00");
                     txtCurrentAnnualLTAToBasic.Text = Convert.ToDecimal(DT.Rows[0]["LTA"]).ToString("0.00");
 
-                    txtCurrentPFAdminContributionTobasic.Text = Convert.ToDecimal(DT.Rows[0]["PFAd"]).ToString("0.00");
+                    // txtCurrentPFAdminContributionTobasic.Text = Convert.ToDecimal(DT.Rows[0]["PFAd"]).ToString("0.00");
                     txtCurrentLeaveTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Leave"]).ToString("0.00");
                     txtCurrentGratuityTobasic.Text = Convert.ToDecimal(DT.Rows[0]["Gratuity"]).ToString("0.00");
                 }
@@ -1113,11 +1121,14 @@ namespace HRMS_2._0
 
                 if (TempDT.Rows.Count > 0)
                 {
-                    txtCurrentTransportTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["TransportationPer"]).ToString("0.00");
-                    txtCurrentSpecialAllowanceTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["SpecialAllowancePer"]).ToString("0.00");
-                    txtCurrentAnnualBonusExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BonusPer"]).ToString("0.00");
-                    txtCurrentAnnualExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["ExGratiaPer"]).ToString("0.00");
+                    txtCurrentbasicToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BasicPer"]).ToString("0.00");
                     txtCurrentHRAToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["HRAPer"]).ToString("0.00");
+                    txtCurrentTransportTobasic.Text = "LS";
+                    txtCurrentAnnualLTAToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["LTAper"]).ToString("0.00");
+                    txtCurrentMonthlyBonusExGratiaTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BonusPer"]).ToString("0.00");
+                    //txtCurrentSpecialAllowanceTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["SpecialAllowancePer"]).ToString("0.00");
+                    //txtCurrentAnnualBonusExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BonusPer"]).ToString("0.00");
+                    //txtCurrentAnnualExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["ExGratiaPer"]).ToString("0.00");
                 }
 
                 string ISPF;
@@ -1136,12 +1147,12 @@ namespace HRMS_2._0
                 txtCurrentbasicTotal.Text = decimal.TryParse(txtCurrentbasicTotal.Text, out decimal CurrentbasicTotal) ? CurrentbasicTotal.ToString("0.##") : "0";
 
                 //---------------------------------------- changes done by samir sir 09th Dec 2025 ----------------------------------------
-                if (CurrentbasicTotal >= 21000)
-                {
-                    // Ex-gratia applicable
-                    txtCurrentAnnualBonusExGratiaToBasic.Text = Convert.ToDecimal(0).ToString("0.00");
-                    txtCurrentAnnualExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BonusPer"]).ToString("0.00");
-                }
+                //if (CurrentbasicTotal >= 21000)
+                //{
+                //    // Ex-gratia applicable
+                //    //txtCurrentAnnualBonusExGratiaToBasic.Text = Convert.ToDecimal(0).ToString("0.00");
+                //    //txtCurrentAnnualExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BonusPer"]).ToString("0.00");
+                //}
 
                 txtPreviousbasicTotal.Text = decimal.TryParse(txtPreviousbasicTotal.Text, out decimal PreviousbasicTotal) ? PreviousbasicTotal.ToString("0.##") : "0";
                 txtCurrentHRAToBasic.Text = decimal.TryParse(txtCurrentHRAToBasic.Text, out decimal CurrentHRAToBasic) ? CurrentHRAToBasic.ToString("0.00") : "0";
@@ -1149,34 +1160,34 @@ namespace HRMS_2._0
                 txtPreviousHRATotal.Text = decimal.TryParse(txtPreviousHRATotal.Text, out decimal PreviousHRATotal) ? PreviousHRATotal.ToString("0.##") : "0";
                 txtCurrentAllowancesTotal.Text = decimal.TryParse(txtCurrentAllowancesTotal.Text, out decimal CurrentAllowancesTotal) ? CurrentAllowancesTotal.ToString("0.##") : "0";
                 txtPreviousAllowancesTotal.Text = decimal.TryParse(txtPreviousAllowancesTotal.Text, out decimal PreviousAllowancesTotal) ? PreviousAllowancesTotal.ToString("0.##") : "0";
-                txtCurrentMedicalTobasic.Text = decimal.TryParse(txtCurrentMedicalTobasic.Text, out decimal CurrentMedicalTobasic) ? CurrentMedicalTobasic.ToString("0.00") : "0";
-                txtCurrentMedicalSubTotal.Text = decimal.TryParse(txtCurrentMedicalSubTotal.Text, out decimal CurrentMedicalSubTotal) ? CurrentMedicalSubTotal.ToString("0.##") : "0";
-                txtPreviousMedicalSubTotal.Text = decimal.TryParse(txtPreviousMedicalSubTotal.Text, out decimal PreviousMedicalSubTotal) ? PreviousMedicalSubTotal.ToString("0.##") : "0";
-                txtCurrentTransportTobasic.Text = decimal.TryParse(txtCurrentTransportTobasic.Text, out decimal CurrentTransportTobasic) ? CurrentTransportTobasic.ToString("0.00") : "0";
+                //txtCurrentMedicalTobasic.Text = decimal.TryParse(txtCurrentMedicalTobasic.Text, out decimal CurrentMedicalTobasic) ? CurrentMedicalTobasic.ToString("0.00") : "0";
+                //txtCurrentMedicalSubTotal.Text = decimal.TryParse(txtCurrentMedicalSubTotal.Text, out decimal CurrentMedicalSubTotal) ? CurrentMedicalSubTotal.ToString("0.##") : "0";
+                //txtPreviousMedicalSubTotal.Text = decimal.TryParse(txtPreviousMedicalSubTotal.Text, out decimal PreviousMedicalSubTotal) ? PreviousMedicalSubTotal.ToString("0.##") : "0";
+                //txtCurrentTransportTobasic.Text = decimal.TryParse(txtCurrentTransportTobasic.Text, out decimal CurrentTransportTobasic) ? CurrentTransportTobasic.ToString("0.00") : "0";
                 txtCurrentTransportSubTotal.Text = decimal.TryParse(txtCurrentTransportSubTotal.Text, out decimal CurrentTransportSubTotal) ? CurrentTransportSubTotal.ToString("0.##") : "0";
                 txtPreviousTransportSubTotal.Text = decimal.TryParse(txtPreviousTransportSubTotal.Text, out decimal PreviousTransportSubTotal) ? PreviousTransportSubTotal.ToString("0.##") : "0";
-                txtCurrentBooksPeriodicalsTobasic.Text = decimal.TryParse(txtCurrentBooksPeriodicalsTobasic.Text, out decimal CurrentBooksPeriodicalsTobasic) ? CurrentBooksPeriodicalsTobasic.ToString("0.00") : "0";
-                txtCurrentBooksPeriodicalsSubTotal.Text = decimal.TryParse(txtCurrentBooksPeriodicalsSubTotal.Text, out decimal CurrentBooksPeriodicalsSubTotal) ? CurrentBooksPeriodicalsSubTotal.ToString("0.##") : "0";
-                txtPreviousBooksPeriodicalsSubTotal.Text = decimal.TryParse(txtPreviousBooksPeriodicalsSubTotal.Text, out decimal PreviousBooksPeriodicalsSubTotal) ? PreviousBooksPeriodicalsSubTotal.ToString("0.##") : "0";
-                txtCurrentEducationTobasic.Text = decimal.TryParse(txtCurrentEducationTobasic.Text, out decimal CurrentEducationTobasic) ? CurrentEducationTobasic.ToString("0.00") : "0";
-                txtCurrentEducationSubTotal.Text = decimal.TryParse(txtCurrentEducationSubTotal.Text, out decimal CurrentEducationSubTotal) ? CurrentEducationSubTotal.ToString("0.##") : "0";
-                txtPreviousEducationSubTotal.Text = decimal.TryParse(txtPreviousEducationSubTotal.Text, out decimal PreviousEducationSubTotal) ? PreviousEducationSubTotal.ToString("0.##") : "0";
-                txtCurrentTelephoneTobasic.Text = decimal.TryParse(txtCurrentTelephoneTobasic.Text, out decimal CurrentTelephoneTobasic) ? CurrentTelephoneTobasic.ToString("0.00") : "0";
-                txtCurrentTelephoneSubTotal.Text = decimal.TryParse(txtCurrentTelephoneSubTotal.Text, out decimal CurrentTelephoneSubTotal) ? CurrentTelephoneSubTotal.ToString("0.##") : "0";
-                txtPreviousTelephoneSubTotal.Text = decimal.TryParse(txtPreviousTelephoneSubTotal.Text, out decimal PreviousTelephoneSubTotal) ? PreviousTelephoneSubTotal.ToString("0.##") : "0";
-                txtCurrentSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentSpecialAllowanceTobasic.Text, out decimal CurrentSpecialAllowanceTobasic) ? CurrentSpecialAllowanceTobasic.ToString("0.00") : "0";
-                txtCurrentSpecialAllowanceSubTotal.Text = decimal.TryParse(txtCurrentSpecialAllowanceSubTotal.Text, out decimal CurrentSpecialAllowanceSubTotal) ? CurrentSpecialAllowanceSubTotal.ToString("0.##") : "0";
-                txtPreviousSpecialAllowanceSubTotal.Text = decimal.TryParse(txtPreviousSpecialAllowanceSubTotal.Text, out decimal PreviousSpecialAllowanceSubTotal) ? PreviousSpecialAllowanceSubTotal.ToString("0.##") : "0";
-                //txtCurrentOtherSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceTobasic.Text, out decimal CurrentOtherSpecialAllowanceTobasic) ? CurrentOtherSpecialAllowanceTobasic.ToString("0.00") : "0";
-                txtCurrentOtherSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceTobasic.Text, out decimal CurrentOtherSpecialAllowanceTobasic) ? CurrentOtherSpecialAllowanceTobasic.ToString("0.00") : "LS";
-                TxtOtherSpecialAllowanceAmt.Text = decimal.TryParse(TxtOtherSpecialAllowanceAmt.Text, out decimal OtherSpecialAllowanceAmt) ? OtherSpecialAllowanceAmt.ToString("0.##") : "0";
-                txtCurrentOtherSpecialAllowanceSubTotal.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceSubTotal.Text, out decimal CurrentOtherSpecialAllowanceSubTotal) ? CurrentOtherSpecialAllowanceSubTotal.ToString("0.##") : "0";
-                TxtOtherSpecialAllowanceAmt_Prev.Text = decimal.TryParse(TxtOtherSpecialAllowanceAmt_Prev.Text, out decimal OtherSpecialAllowanceAmt_Prev) ? OtherSpecialAllowanceAmt_Prev.ToString("0.##") : "0";
-                txtPreviousOtherSpecialAllowanceSubTotal.Text = decimal.TryParse(txtPreviousOtherSpecialAllowanceSubTotal.Text, out decimal PreviousOtherSpecialAllowanceSubTotal) ? PreviousOtherSpecialAllowanceSubTotal.ToString("0.##") : "0";
-                //txtCurrentOtherTobasic.Text = decimal.TryParse(txtCurrentOtherTobasic.Text, out decimal CurrentOtherTobasic) ? CurrentOtherTobasic.ToString("0.00") : "0";
-                txtCurrentOtherTobasic.Text = decimal.TryParse(txtCurrentOtherTobasic.Text, out decimal CurrentOtherTobasic) ? CurrentOtherTobasic.ToString("0.00") : "LS";
-                txtCurrentOtherSubTotal.Text = decimal.TryParse(txtCurrentOtherSubTotal.Text, out decimal CurrentOtherSubTotal) ? CurrentOtherSubTotal.ToString("0.##") : "0";
-                txtPreviousOtherSubTotal.Text = decimal.TryParse(txtPreviousOtherSubTotal.Text, out decimal PreviousOtherSubTotal) ? PreviousOtherSubTotal.ToString("0.##") : "0";
+                //txtCurrentBooksPeriodicalsTobasic.Text = decimal.TryParse(txtCurrentBooksPeriodicalsTobasic.Text, out decimal CurrentBooksPeriodicalsTobasic) ? CurrentBooksPeriodicalsTobasic.ToString("0.00") : "0";
+                //txtCurrentBooksPeriodicalsSubTotal.Text = decimal.TryParse(txtCurrentBooksPeriodicalsSubTotal.Text, out decimal CurrentBooksPeriodicalsSubTotal) ? CurrentBooksPeriodicalsSubTotal.ToString("0.##") : "0";
+                //txtPreviousBooksPeriodicalsSubTotal.Text = decimal.TryParse(txtPreviousBooksPeriodicalsSubTotal.Text, out decimal PreviousBooksPeriodicalsSubTotal) ? PreviousBooksPeriodicalsSubTotal.ToString("0.##") : "0";
+                //txtCurrentEducationTobasic.Text = decimal.TryParse(txtCurrentEducationTobasic.Text, out decimal CurrentEducationTobasic) ? CurrentEducationTobasic.ToString("0.00") : "0";
+                //txtCurrentEducationSubTotal.Text = decimal.TryParse(txtCurrentEducationSubTotal.Text, out decimal CurrentEducationSubTotal) ? CurrentEducationSubTotal.ToString("0.##") : "0";
+                //txtPreviousEducationSubTotal.Text = decimal.TryParse(txtPreviousEducationSubTotal.Text, out decimal PreviousEducationSubTotal) ? PreviousEducationSubTotal.ToString("0.##") : "0";
+                //txtCurrentTelephoneTobasic.Text = decimal.TryParse(txtCurrentTelephoneTobasic.Text, out decimal CurrentTelephoneTobasic) ? CurrentTelephoneTobasic.ToString("0.00") : "0";
+                //txtCurrentTelephoneSubTotal.Text = decimal.TryParse(txtCurrentTelephoneSubTotal.Text, out decimal CurrentTelephoneSubTotal) ? CurrentTelephoneSubTotal.ToString("0.##") : "0";
+                //txtPreviousTelephoneSubTotal.Text = decimal.TryParse(txtPreviousTelephoneSubTotal.Text, out decimal PreviousTelephoneSubTotal) ? PreviousTelephoneSubTotal.ToString("0.##") : "0";
+                //txtCurrentSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentSpecialAllowanceTobasic.Text, out decimal CurrentSpecialAllowanceTobasic) ? CurrentSpecialAllowanceTobasic.ToString("0.00") : "0";
+                //txtCurrentSpecialAllowanceSubTotal.Text = decimal.TryParse(txtCurrentSpecialAllowanceSubTotal.Text, out decimal CurrentSpecialAllowanceSubTotal) ? CurrentSpecialAllowanceSubTotal.ToString("0.##") : "0";
+                //txtPreviousSpecialAllowanceSubTotal.Text = decimal.TryParse(txtPreviousSpecialAllowanceSubTotal.Text, out decimal PreviousSpecialAllowanceSubTotal) ? PreviousSpecialAllowanceSubTotal.ToString("0.##") : "0";
+                ////txtCurrentOtherSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceTobasic.Text, out decimal CurrentOtherSpecialAllowanceTobasic) ? CurrentOtherSpecialAllowanceTobasic.ToString("0.00") : "0";
+                //txtCurrentOtherSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceTobasic.Text, out decimal CurrentOtherSpecialAllowanceTobasic) ? CurrentOtherSpecialAllowanceTobasic.ToString("0.00") : "LS";
+                //TxtOtherSpecialAllowanceAmt.Text = decimal.TryParse(TxtOtherSpecialAllowanceAmt.Text, out decimal OtherSpecialAllowanceAmt) ? OtherSpecialAllowanceAmt.ToString("0.##") : "0";
+                //txtCurrentOtherSpecialAllowanceSubTotal.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceSubTotal.Text, out decimal CurrentOtherSpecialAllowanceSubTotal) ? CurrentOtherSpecialAllowanceSubTotal.ToString("0.##") : "0";
+                //TxtOtherSpecialAllowanceAmt_Prev.Text = decimal.TryParse(TxtOtherSpecialAllowanceAmt_Prev.Text, out decimal OtherSpecialAllowanceAmt_Prev) ? OtherSpecialAllowanceAmt_Prev.ToString("0.##") : "0";
+                //txtPreviousOtherSpecialAllowanceSubTotal.Text = decimal.TryParse(txtPreviousOtherSpecialAllowanceSubTotal.Text, out decimal PreviousOtherSpecialAllowanceSubTotal) ? PreviousOtherSpecialAllowanceSubTotal.ToString("0.##") : "0";
+                ////txtCurrentOtherTobasic.Text = decimal.TryParse(txtCurrentOtherTobasic.Text, out decimal CurrentOtherTobasic) ? CurrentOtherTobasic.ToString("0.00") : "0";
+                //txtCurrentOtherTobasic.Text = decimal.TryParse(txtCurrentOtherTobasic.Text, out decimal CurrentOtherTobasic) ? CurrentOtherTobasic.ToString("0.00") : "LS";
+                //txtCurrentOtherSubTotal.Text = decimal.TryParse(txtCurrentOtherSubTotal.Text, out decimal CurrentOtherSubTotal) ? CurrentOtherSubTotal.ToString("0.##") : "0";
+                //txtPreviousOtherSubTotal.Text = decimal.TryParse(txtPreviousOtherSubTotal.Text, out decimal PreviousOtherSubTotal) ? PreviousOtherSubTotal.ToString("0.##") : "0";
                 txtCurrentMonthlyBonusExGratiaTobasic.Text = decimal.TryParse(txtCurrentMonthlyBonusExGratiaTobasic.Text, out decimal CurrentMonthlyBonusExGratiaTobasic) ? CurrentMonthlyBonusExGratiaTobasic.ToString("0.00") : "LS";
                 txtCurrentMonthlyBonusExGratiaTotal.Text = decimal.TryParse(txtCurrentMonthlyBonusExGratiaTotal.Text, out decimal CurrentMonthlyBonusExGratiaTotal) ? CurrentMonthlyBonusExGratiaTotal.ToString("0.##") : "0";
                 txtPreviousMonthlyBonusExGratiaTotal.Text = decimal.TryParse(txtPreviousMonthlyBonusExGratiaTotal.Text, out decimal PreviousMonthlyBonusExGratiaTotal) ? PreviousMonthlyBonusExGratiaTotal.ToString("0.##") : "0";
@@ -1211,12 +1222,12 @@ namespace HRMS_2._0
                 txtCurrentEPFToBasic.Text = decimal.TryParse(txtCurrentEPFToBasic.Text, out decimal CurrentEPFToBasic) ? CurrentEPFToBasic.ToString("0.00") : "0";
                 txtCurrentEPFSubTotal.Text = decimal.TryParse(txtCurrentEPFSubTotal.Text, out decimal CurrentEPFSubTotal) ? CurrentEPFSubTotal.ToString("0.##") : "0";
                 txtPreviousEPFSubTotal.Text = decimal.TryParse(txtPreviousEPFSubTotal.Text, out decimal PreviousEPFSubTotal) ? PreviousEPFSubTotal.ToString("0.##") : "0";
-                txtCurrentAnnualBonusExGratiaToBasic.Text = decimal.TryParse(txtCurrentAnnualBonusExGratiaToBasic.Text, out decimal CurrentAnnualBonusExGratiaToBasic) ? CurrentAnnualBonusExGratiaToBasic.ToString("0.00") : "0";
-                txtCurrentAnnualBonusExGratiaSubTotal.Text = decimal.TryParse(txtCurrentAnnualBonusExGratiaSubTotal.Text, out decimal CurrentAnnualBonusExGratiaSubTotal) ? CurrentAnnualBonusExGratiaSubTotal.ToString("0.##") : "0";
-                txtPreviousAnnualBonusExGratiaSubTotal.Text = decimal.TryParse(txtPreviousAnnualBonusExGratiaSubTotal.Text, out decimal PreviousAnnualBonusExGratiaSubTotal) ? PreviousAnnualBonusExGratiaSubTotal.ToString("0.##") : "0";
-                txtCurrentAnnualExGratiaToBasic.Text = decimal.TryParse(txtCurrentAnnualExGratiaToBasic.Text, out decimal CurrentAnnualExGratiaToBasic) ? CurrentAnnualExGratiaToBasic.ToString("0.00") : "0";
-                txtCurrentAnnualExGratiaSubTotal.Text = decimal.TryParse(txtCurrentAnnualExGratiaSubTotal.Text, out decimal CurrentAnnualExGratiaSubTotal) ? CurrentAnnualExGratiaSubTotal.ToString("0.##") : "0";
-                txtPreviousAnnualExGratiaSubTotal.Text = decimal.TryParse(txtPreviousAnnualExGratiaSubTotal.Text, out decimal PreviousAnnualExGratiaSubTotal) ? PreviousAnnualExGratiaSubTotal.ToString("0.##") : "0";
+                //txtCurrentAnnualBonusExGratiaToBasic.Text = decimal.TryParse(txtCurrentAnnualBonusExGratiaToBasic.Text, out decimal CurrentAnnualBonusExGratiaToBasic) ? CurrentAnnualBonusExGratiaToBasic.ToString("0.00") : "0";
+                //txtCurrentAnnualBonusExGratiaSubTotal.Text = decimal.TryParse(txtCurrentAnnualBonusExGratiaSubTotal.Text, out decimal CurrentAnnualBonusExGratiaSubTotal) ? CurrentAnnualBonusExGratiaSubTotal.ToString("0.##") : "0";
+                //txtPreviousAnnualBonusExGratiaSubTotal.Text = decimal.TryParse(txtPreviousAnnualBonusExGratiaSubTotal.Text, out decimal PreviousAnnualBonusExGratiaSubTotal) ? PreviousAnnualBonusExGratiaSubTotal.ToString("0.##") : "0";
+                //txtCurrentAnnualExGratiaToBasic.Text = decimal.TryParse(txtCurrentAnnualExGratiaToBasic.Text, out decimal CurrentAnnualExGratiaToBasic) ? CurrentAnnualExGratiaToBasic.ToString("0.00") : "0";
+                //txtCurrentAnnualExGratiaSubTotal.Text = decimal.TryParse(txtCurrentAnnualExGratiaSubTotal.Text, out decimal CurrentAnnualExGratiaSubTotal) ? CurrentAnnualExGratiaSubTotal.ToString("0.##") : "0";
+                //txtPreviousAnnualExGratiaSubTotal.Text = decimal.TryParse(txtPreviousAnnualExGratiaSubTotal.Text, out decimal PreviousAnnualExGratiaSubTotal) ? PreviousAnnualExGratiaSubTotal.ToString("0.##") : "0";
                 txtCurrentAnnualLTAToBasic.Text = decimal.TryParse(txtCurrentAnnualLTAToBasic.Text, out decimal CurrentAnnualLTAToBasic) ? CurrentAnnualLTAToBasic.ToString("0.00") : "0";
                 txtCurrentAnnualLTASubTotal.Text = decimal.TryParse(txtCurrentAnnualLTASubTotal.Text, out decimal CurrentAnnualLTASubTotal) ? CurrentAnnualLTASubTotal.ToString("0.##") : "0";
                 txtPreviousAnnualLTASubTotal.Text = decimal.TryParse(txtPreviousAnnualLTASubTotal.Text, out decimal PreviousAnnualLTASubTotal) ? PreviousAnnualLTASubTotal.ToString("0.##") : "0";
@@ -1231,9 +1242,9 @@ namespace HRMS_2._0
                 txtCurrentESICCoContributionTobasic.Text = decimal.TryParse(txtCurrentESICCoContributionTobasic.Text, out decimal CurrentESICCoContributionTobasic) ? CurrentESICCoContributionTobasic.ToString("0.##") : "0";
                 txtCurrentESICCoContributionSubTotal.Text = decimal.TryParse(txtCurrentESICCoContributionSubTotal.Text, out decimal CurrentESICCoContributionSubTotal) ? CurrentESICCoContributionSubTotal.ToString("0.##") : "0";
                 txtPreviousESICCoContributionSubTotal.Text = decimal.TryParse(txtPreviousESICCoContributionSubTotal.Text, out decimal PreviousESICCoContributionSubTotal) ? PreviousESICCoContributionSubTotal.ToString("0.##") : "0";
-                txtCurrentPFAdminContributionTobasic.Text = decimal.TryParse(txtCurrentPFAdminContributionTobasic.Text, out decimal CurrentPFAdminContributionTobasic) ? CurrentPFAdminContributionTobasic.ToString("0.00") : "0";
-                txtCurrentPFAdminContributionSubTotal.Text = decimal.TryParse(txtCurrentPFAdminContributionSubTotal.Text, out decimal CurrentPFAdminContributionSubTotal) ? CurrentPFAdminContributionSubTotal.ToString("0.##") : "0";
-                txtPreviousPFAdminContributionSubTotal.Text = decimal.TryParse(txtPreviousPFAdminContributionSubTotal.Text, out decimal PreviousPFAdminContributionSubTotal) ? PreviousPFAdminContributionSubTotal.ToString("0.##") : "0";
+                //txtCurrentPFAdminContributionTobasic.Text = decimal.TryParse(txtCurrentPFAdminContributionTobasic.Text, out decimal CurrentPFAdminContributionTobasic) ? CurrentPFAdminContributionTobasic.ToString("0.00") : "0";
+                //txtCurrentPFAdminContributionSubTotal.Text = decimal.TryParse(txtCurrentPFAdminContributionSubTotal.Text, out decimal CurrentPFAdminContributionSubTotal) ? CurrentPFAdminContributionSubTotal.ToString("0.##") : "0";
+                //txtPreviousPFAdminContributionSubTotal.Text = decimal.TryParse(txtPreviousPFAdminContributionSubTotal.Text, out decimal PreviousPFAdminContributionSubTotal) ? PreviousPFAdminContributionSubTotal.ToString("0.##") : "0";
                 txtCurrentLeaveTobasic.Text = decimal.TryParse(txtCurrentLeaveTobasic.Text, out decimal CurrentLeaveTobasic) ? CurrentLeaveTobasic.ToString("0.00") : "0";
                 txtCurrentLeaveSubTotal.Text = decimal.TryParse(txtCurrentLeaveSubTotal.Text, out decimal CurrentLeaveSubTotal) ? CurrentLeaveSubTotal.ToString("0.##") : "0";
                 txtPreviousLeaveSubTotal.Text = decimal.TryParse(txtPreviousLeaveSubTotal.Text, out decimal PreviousLeaveSubTotal) ? PreviousLeaveSubTotal.ToString("0.##") : "0";
@@ -1254,123 +1265,263 @@ namespace HRMS_2._0
                 txtPreviousVARIABLEAmountPA.Text = decimal.TryParse(txtPreviousVARIABLEAmountPA.Text, out decimal PreviousVARIABLEAmountPA) ? PreviousVARIABLEAmountPA.ToString("0.##") : "0";
                 TxtHRAPerTemp.Text = decimal.TryParse(TxtHRAPerTemp.Text, out decimal HRAPerTemp) ? HRAPerTemp.ToString("0.##") : "0";
                 TxtHRAAmtTemp.Text = decimal.TryParse(TxtHRAAmtTemp.Text, out decimal HRAAmtTemp) ? HRAAmtTemp.ToString("0.##") : "0";
-                txtSlabvalue.Text = decimal.TryParse(txtSlabvalue.Text, out decimal Slabvalue) ? Slabvalue.ToString("0.##") : "0";
+                //txtSlabvalue.Text = decimal.TryParse(txtSlabvalue.Text, out decimal Slabvalue) ? Slabvalue.ToString("0.##") : "0";
+                txtSlabvalue.Text = "0";
+                txtSubTotal_BasicLTA.Text = decimal.TryParse(txtSubTotal_BasicLTA.Text, out decimal SubTotal_BasicLTA) ? SubTotal_BasicLTA.ToString("0.##") : "0";
 
                 //---------------------------------- If MinimumWages Effect from GTH --------------------------------------------------- 
+
+                //if (Convert.ToDateTime(txtEffectiveDate.Text) >= Convert.ToDateTime("01-Apr-2026"))
+                //{
+                //    txtCurrentTransportSubTotal.Text = "0";
+                //}
+
+
                 if (chksameGTH.Checked == false)
                 {
-                    TotalAllowancePer = Math.Round(CurrentHRAToBasic + CurrentMedicalTobasic + CurrentTransportTobasic + CurrentBooksPeriodicalsTobasic + CurrentEducationTobasic + CurrentTelephoneTobasic + CurrentSpecialAllowanceTobasic + CurrentOtherSpecialAllowanceTobasic + CurrentOtherTobasic, 2);
-                    TotalAnnualPer = Math.Round(CurrentEPFToBasic + CurrentAnnualBonusExGratiaToBasic + CurrentAnnualExGratiaToBasic + CurrentAnnualLTAToBasic, 2);
+                    //Basic cal
+                    if (DrpCheckOn.SelectedItem.Text == "CTC")
+                    {
+                        double basicvalue = (Convert.ToDouble(TxtCheckOn.Text) * Convert.ToDouble(txtCurrentbasicToBasic.Text)) / 100;
+                        txtCurrentbasicTotal.Text = (Math.Round(basicvalue / 10, 0) * 10).ToString();
+
+                        if (Convert.ToDouble(txtCurrentbasicTotal.Text) < MinWages)
+                        {
+                            txtCurrentbasicTotal.Text = (Math.Ceiling(MinWages / 100.0) * 100).ToString();
+                        }
+                        else
+                        {
+                            txtCurrentbasicTotal.Text = (Math.Round(basicvalue / 10, 0) * 10).ToString();
+                        }
+
+                        if (drpPFDetails.SelectedItem.Text == "NON-PF" && Convert.ToDouble(txtCurrentbasicTotal.Text) <= EPFBasicLimit)
+                        {
+                            txtCurrentbasicTotal.Text = (Math.Ceiling(EPFBasicLimit / 25.0) * 25).ToString();
+                        }
+                        //else
+                        //{
+                        //    txtCurrentbasicTotal.Text = (Math.Round(basicvalue / 10, 0) * 10).ToString();
+                        //}
+
+                        txtCurrentAnnualLTASubTotal.Text = ((Convert.ToDouble(txtCurrentbasicTotal.Text) * Convert.ToDouble(txtCurrentAnnualLTAToBasic.Text)) / 100).ToString();
+                        txtCurrentAnnualLTASubTotal.Text = (Math.Round(Convert.ToDouble(txtCurrentAnnualLTASubTotal.Text), 0)).ToString();
+
+
+                        txtSubTotal_BasicLTA.Text = (Convert.ToDouble(txtCurrentbasicTotal.Text) + Convert.ToDouble(txtCurrentAnnualLTASubTotal.Text)).ToString();
+
+                        //ESIC Condition
+                        if (rdoDivisionOptions.SelectedValue == "1") //onlty for HO
+                        {
+                            if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) <= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "NON-ESIC")
+                            {
+                                litMessage.Visible = true;
+                                litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as ESIC..!");
+                                return;
+                            }
+                            else if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) >= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "ESIC")
+                            {
+                                litMessage.Visible = true;
+                                litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as Non-ESIC..!");
+                                return;
+                            }
+                        }
+
+                        //PF Condition
+                        if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) < EPFBasicLimit && drpPFDetails.SelectedItem.Text == "NON-PF")
+                        {
+                            litMessage.Visible = true;
+                            litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type is PF OR Change to lower Grade ..!");
+                            return;
+                        }
+
+                        double HRAvalue = (Convert.ToDouble(txtCurrentbasicTotal.Text) * Convert.ToDouble(txtCurrentHRAToBasic.Text)) / 100;
+                        txtCurrentHRATotal.Text = (Math.Round(HRAvalue, 0)).ToString();
+
+                        if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) > MinWages)
+                        {
+                            double MonthlyBounsvalue = (MinWages * Convert.ToDouble(txtCurrentMonthlyBonusExGratiaTobasic.Text)) / 100;
+                            txtCurrentMonthlyBonusExGratiaTotal.Text = (Math.Round(MonthlyBounsvalue, 0)).ToString();
+                        }
+                        else
+                        {
+                            double MonthlyBounsvalue = (Convert.ToDouble(txtSubTotal_BasicLTA.Text) * Convert.ToDouble(txtCurrentMonthlyBonusExGratiaTobasic.Text)) / 100;
+                            txtCurrentMonthlyBonusExGratiaTotal.Text = (Math.Round(MonthlyBounsvalue, 0)).ToString();
+                        }
+
+
+                        txtCurrentAllowancesTotal.Text = (Convert.ToDouble(txtCurrentHRATotal.Text) + Convert.ToDouble(txtCurrentTransportSubTotal.Text)).ToString();
+
+                        txtCurrentGROSSTAKEHOMETotal.Text = Math.Round(Convert.ToDouble(txtSubTotal_BasicLTA.Text) + Convert.ToDouble(txtCurrentAllowancesTotal.Text) +
+                            Convert.ToDouble(txtCurrentMonthlyBonusExGratiaTotal.Text), 0).ToString();
+
+                        CurrentGROSSTAKEHOMEAmountPA = Math.Round(Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) * 12, 0);
+                        txtCurrentGROSSTAKEHOMEAmountPA.Text = CurrentGROSSTAKEHOMEAmountPA.ToString("0");
+                    }
+
+                    //if (DrpCheckOn.SelectedItem.Text == "GE")
+                    //{
+                    //    if (Convert.ToDouble(TxtCheckOn.Text) < Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text))
+                    //    {
+
+                    //    }
+                    //}
+                    //if (DrpCheckOn.SelectedItem.Text == "GTH")
+                    //{
+                    //    double checkOn1 = string.IsNullOrWhiteSpace(TxtCheckOn.Text) ? 0 : Convert.ToDouble(TxtCheckOn.Text);
+                    //    double grossTakeHome = string.IsNullOrWhiteSpace(txtCurrentGROSSTAKEHOMETotal.Text) ? 0 : Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text);
+
+                    //    if (checkOn1 < grossTakeHome)
+                    //    {
+
+                    //    }
+                    //}
+                    //if (DrpCheckOn.SelectedItem.Text == "NTH")
+                    //{
+                    //    if (Convert.ToDouble(TxtCheckOn.Text) < Convert.ToDouble(txtCurrentNETTAKEHOMETotal.Text))
+                    //    {
+
+                    //    }
+                    //}
+
+
+
+                    //TotalAllowancePer = Math.Round(CurrentHRAToBasic + CurrentMedicalTobasic + CurrentTransportTobasic + CurrentBooksPeriodicalsTobasic + CurrentEducationTobasic + CurrentTelephoneTobasic + CurrentSpecialAllowanceTobasic + CurrentOtherSpecialAllowanceTobasic + CurrentOtherTobasic, 2);
+                    // TotalAllowancePer = Math.Round(CurrentHRAToBasic + CurrentTransportTobasic, 2);
+                    //TotalAnnualPer = Math.Round(CurrentEPFToBasic + CurrentAnnualBonusExGratiaToBasic + CurrentAnnualExGratiaToBasic + CurrentAnnualLTAToBasic, 2);
+                    //TotalAnnualPer = Math.Round(CurrentEPFToBasic + CurrentAnnualLTAToBasic, 2);
                     //TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
 
                     //Changes 17/04/2025 : as par old HRMS 
+                    //if (txtEffectiveDate.Text != "")
+                    //{
+                    //    if (Convert.ToDateTime(txtEffectiveDate.Text) >= Convert.ToDateTime(UpdatedLeaveFDate))
+                    //    {
+                    //        if (Convert.ToDouble(CurrentLeaveTobasic) == 0)
+                    //        {
+                    //            TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
+                    //        }
+                    //        else
+                    //        {
+                    //            TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + Convert.ToDecimal(LeavePerValue) + CurrentGratuityTobasic, 2);
+                    //        }
+                    //    }
+                    //    else
+                    //    {
+                    //        TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
+                    //    }
+                    //}
+
                     if (txtEffectiveDate.Text != "")
                     {
                         if (Convert.ToDateTime(txtEffectiveDate.Text) >= Convert.ToDateTime(UpdatedLeaveFDate))
                         {
                             if (Convert.ToDouble(CurrentLeaveTobasic) == 0)
                             {
-                                TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
+                                TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
                             }
                             else
                             {
-                                TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + Convert.ToDecimal(LeavePerValue) + CurrentGratuityTobasic, 2);
+                                TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + Convert.ToDecimal(LeavePerValue) + CurrentGratuityTobasic, 2);
                             }
                         }
                         else
                         {
-                            TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
+                            TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
                         }
                     }
 
                     TotalPer = Math.Round((TotalAllowancePer + TotalAnnualPer + TotalOtherPer) / 100, 4);
 
-                    txtSlabvalue.Text = Slabvalue.ToString();
+                    // txtSlabvalue.Text = Slabvalue.ToString();
+                    //decimal Slabvalue = 0;
+                    //decimal result = Slabvalue / (TotalPer + 1);
 
-                    decimal result = Slabvalue / (TotalPer + 1);
-                    txtCurrentbasicTotal.Text = result.ToString("0.##");
-                    txtCurrentbasicTotal.Text = txtCurrentbasicTotal.Text;
-                    txtCurrentbasicTotal.Text = Ceiling(Convert.ToDouble(string.IsNullOrWhiteSpace(txtCurrentbasicTotal.Text) ? "0" : txtCurrentbasicTotal.Text), CeilingValue).ToString("0");
-                    CurrentbasicTotal = Convert.ToInt32(txtCurrentbasicTotal.Text);
 
-                    //Monthly Earnings  
-                    if (chkNoHRA.Checked == false)
-                    {
-                        CurrentHRATotal = (CurrentbasicTotal * CurrentHRAToBasic) / 100;
-                        txtCurrentHRATotal.Text = CurrentHRATotal.ToString("0"); // $"{(CurrentbasicTotal * CurrentHRAToBasic) / 100:0}";
 
-                        TxtHRAPerTemp.Text = "0";
-                        TxtHRAAmtTemp.Text = "";
-                    }
-                    else
-                    {
-                        txtCurrentHRATotal.Text = "";
-                        TxtHRAPerTemp.Text = CurrentHRAToBasic.ToString("0");
-                        TxtHRAAmtTemp.Text = $"{(CurrentbasicTotal * HRAPerTemp) / 100:0}";
-                        txtCurrentHRAToBasic.Text = "0";
-                    }
 
-                    CurrentMedicalSubTotal = Math.Round((CurrentbasicTotal * CurrentMedicalTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentMedicalSubTotal.Text
-                    txtCurrentMedicalSubTotal.Text = CurrentMedicalSubTotal.ToString();
+                    //txtCurrentbasicTotal.Text = result.ToString("0.##");
+                    //txtCurrentbasicTotal.Text = txtCurrentbasicTotal.Text;
+                    //txtCurrentbasicTotal.Text = Ceiling(Convert.ToDouble(string.IsNullOrWhiteSpace(txtCurrentbasicTotal.Text) ? "0" : txtCurrentbasicTotal.Text), CeilingValue).ToString("0");
+                    //CurrentbasicTotal = Convert.ToInt32(txtCurrentbasicTotal.Text);
 
-                    CurrentTransportSubTotal = Math.Round((CurrentbasicTotal * CurrentTransportTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentTransportSubTotal.Text
-                    txtCurrentTransportSubTotal.Text = CurrentTransportSubTotal.ToString();
+                    ////Monthly Earnings  
+                    //if (chkNoHRA.Checked == false)
+                    //{
+                    //CurrentHRATotal = (CurrentbasicTotal * CurrentHRAToBasic) / 100;
+                    //txtCurrentHRATotal.Text = CurrentHRATotal.ToString("0"); // $"{(CurrentbasicTotal * CurrentHRAToBasic) / 100:0}";
 
-                    CurrentBooksPeriodicalsSubTotal = Math.Round((CurrentbasicTotal * CurrentBooksPeriodicalsTobasic / 100), 0, MidpointRounding.AwayFromZero);  //txtCurrentBooksPeriodicalsSubTotal.Text
-                    txtCurrentBooksPeriodicalsSubTotal.Text = CurrentBooksPeriodicalsSubTotal.ToString("0");
+                    //TxtHRAPerTemp.Text = "0";
+                    //TxtHRAAmtTemp.Text = "";
+                    //}
+                    //else
+                    //{
+                    //txtCurrentHRATotal.Text = "";
+                    //TxtHRAPerTemp.Text = CurrentHRAToBasic.ToString("0");
+                    //TxtHRAAmtTemp.Text = $"{(CurrentbasicTotal * HRAPerTemp) / 100:0}";
+                    //txtCurrentHRAToBasic.Text = "0";
+                    //}
 
-                    CurrentEducationSubTotal = Math.Round((CurrentbasicTotal * CurrentEducationTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentEducationSubTotal.Text
-                    txtCurrentEducationSubTotal.Text = CurrentEducationSubTotal.ToString("0");
+                    //CurrentMedicalSubTotal = Math.Round((CurrentbasicTotal * CurrentMedicalTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentMedicalSubTotal.Text
+                    //txtCurrentMedicalSubTotal.Text = CurrentMedicalSubTotal.ToString();
 
-                    CurrentTelephoneSubTotal = Math.Round((CurrentbasicTotal * CurrentTelephoneTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentTelephoneSubTotal.Text
-                    txtCurrentTelephoneSubTotal.Text = CurrentTelephoneSubTotal.ToString("0");
+                    //----------------------------
+                    //CurrentTransportSubTotal = Math.Round((CurrentbasicTotal * CurrentTransportTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentTransportSubTotal.Text
+                    //txtCurrentTransportSubTotal.Text = CurrentTransportSubTotal.ToString();
 
-                    if (chkNoHRA.Checked == false)
-                    {
-                        CurrentSpecialAllowanceSubTotal = Math.Round((CurrentbasicTotal * CurrentSpecialAllowanceTobasic / 100), 0, MidpointRounding.AwayFromZero); // txtCurrentSpecialAllowanceSubTotal.Text
-                        txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
-                    }
-                    else
-                    {
-                        CurrentSpecialAllowanceSubTotal = Math.Round((CurrentbasicTotal * CurrentSpecialAllowanceTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceSubTotal.Text
-                        txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
+                    //CurrentBooksPeriodicalsSubTotal = Math.Round((CurrentbasicTotal * CurrentBooksPeriodicalsTobasic / 100), 0, MidpointRounding.AwayFromZero);  //txtCurrentBooksPeriodicalsSubTotal.Text
+                    //txtCurrentBooksPeriodicalsSubTotal.Text = CurrentBooksPeriodicalsSubTotal.ToString("0");
 
-                        txtCurrentSpecialAllowanceTobasic.Text = TempDT.Rows[0]["SpecialAllowancePer"].ToString();
+                    //CurrentEducationSubTotal = Math.Round((CurrentbasicTotal * CurrentEducationTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentEducationSubTotal.Text
+                    //txtCurrentEducationSubTotal.Text = CurrentEducationSubTotal.ToString("0");
 
-                        CurrentSpecialAllowanceTobasic = Math.Round((CurrentSpecialAllowanceTobasic + HRAPerTemp), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceTobasic.Text
-                        txtCurrentSpecialAllowanceTobasic.Text = CurrentSpecialAllowanceTobasic.ToString("0");
+                    //CurrentTelephoneSubTotal = Math.Round((CurrentbasicTotal * CurrentTelephoneTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentTelephoneSubTotal.Text
+                    //txtCurrentTelephoneSubTotal.Text = CurrentTelephoneSubTotal.ToString("0");
 
-                        CurrentSpecialAllowanceSubTotal = Math.Round((CurrentSpecialAllowanceSubTotal + HRAAmtTemp), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceSubTotal.Text
-                        txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
-                    }
+                    //if (chkNoHRA.Checked == false)
+                    //{
+                    //    CurrentSpecialAllowanceSubTotal = Math.Round((CurrentbasicTotal * CurrentSpecialAllowanceTobasic / 100), 0, MidpointRounding.AwayFromZero); // txtCurrentSpecialAllowanceSubTotal.Text
+                    //    txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
+                    //}
+                    //else
+                    //{
+                    //    CurrentSpecialAllowanceSubTotal = Math.Round((CurrentbasicTotal * CurrentSpecialAllowanceTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceSubTotal.Text
+                    //    txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
 
-                    CurrentAllowancesTotal = Math.Round((CurrentMedicalSubTotal + CurrentTransportSubTotal + CurrentBooksPeriodicalsSubTotal + CurrentEducationSubTotal + CurrentTelephoneSubTotal + CurrentSpecialAllowanceSubTotal + CurrentOtherSpecialAllowanceSubTotal + CurrentOtherSubTotal), 0);
-                    txtCurrentAllowancesTotal.Text = CurrentAllowancesTotal.ToString("0");
+                    //    txtCurrentSpecialAllowanceTobasic.Text = TempDT.Rows[0]["SpecialAllowancePer"].ToString();
 
-                    CurrentGROSSTAKEHOMETotal = Math.Round((CurrentbasicTotal + CurrentAllowancesTotal + CurrentHRATotal + CurrentMonthlyBonusExGratiaTotal), 0);
-                    txtCurrentGROSSTAKEHOMETotal.Text = CurrentGROSSTAKEHOMETotal.ToString("0");
+                    //    CurrentSpecialAllowanceTobasic = Math.Round((CurrentSpecialAllowanceTobasic + HRAPerTemp), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceTobasic.Text
+                    //    txtCurrentSpecialAllowanceTobasic.Text = CurrentSpecialAllowanceTobasic.ToString("0");
 
-                    CurrentGROSSTAKEHOMEAmountPA = Math.Round((CurrentGROSSTAKEHOMETotal * 12), 0);
-                    txtCurrentGROSSTAKEHOMEAmountPA.Text = CurrentGROSSTAKEHOMEAmountPA.ToString("0");
+                    //    CurrentSpecialAllowanceSubTotal = Math.Round((CurrentSpecialAllowanceSubTotal + HRAAmtTemp), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceSubTotal.Text
+                    //    txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
+                    //}
+
+                    //CurrentAllowancesTotal = Math.Round((CurrentMedicalSubTotal + CurrentTransportSubTotal + CurrentBooksPeriodicalsSubTotal + CurrentEducationSubTotal + CurrentTelephoneSubTotal + CurrentSpecialAllowanceSubTotal + CurrentOtherSpecialAllowanceSubTotal + CurrentOtherSubTotal), 0);
+                    //CurrentAllowancesTotal = Math.Round((CurrentTransportSubTotal), 0);
+                    //txtCurrentAllowancesTotal.Text = CurrentAllowancesTotal.ToString("0");
+
+
+
+
                 }
                 else
                 {
                     FillPayStructureDTL_Previous(EmpRowID, 0);
                     txtCurrentbasicTotal.Text = txtPreviousbasicTotal.Text;
                     txtCurrentHRATotal.Text = txtPreviousHRATotal.Text;
-                    txtCurrentMedicalSubTotal.Text = txtPreviousMedicalSubTotal.Text;
+                    //txtCurrentMedicalSubTotal.Text = txtPreviousMedicalSubTotal.Text;
                     txtCurrentTransportSubTotal.Text = txtPreviousTransportSubTotal.Text;
                     txtCurrentTransportSubTotal.Text = txtPreviousTransportSubTotal.Text;
-                    txtCurrentEducationSubTotal.Text = txtPreviousEducationSubTotal.Text;
-                    txtCurrentBooksPeriodicalsSubTotal.Text = txtPreviousBooksPeriodicalsSubTotal.Text;
-                    txtCurrentTelephoneSubTotal.Text = txtPreviousTelephoneSubTotal.Text;
-                    txtCurrentSpecialAllowanceSubTotal.Text = txtPreviousSpecialAllowanceSubTotal.Text;
+                    //txtCurrentEducationSubTotal.Text = txtPreviousEducationSubTotal.Text;
+                    //txtCurrentBooksPeriodicalsSubTotal.Text = txtPreviousBooksPeriodicalsSubTotal.Text;
+                    //txtCurrentTelephoneSubTotal.Text = txtPreviousTelephoneSubTotal.Text;
+                    //txtCurrentSpecialAllowanceSubTotal.Text = txtPreviousSpecialAllowanceSubTotal.Text;
 
-                    TxtOtherSpecialAllowanceAmt.Text = TxtOtherSpecialAllowanceAmt_Prev.Text;
-                    txtCurrentOtherSpecialAllowanceSubTotal.Text = txtPreviousOtherSpecialAllowanceSubTotal.Text;
+                    //TxtOtherSpecialAllowanceAmt.Text = TxtOtherSpecialAllowanceAmt_Prev.Text;
+                    //txtCurrentOtherSpecialAllowanceSubTotal.Text = txtPreviousOtherSpecialAllowanceSubTotal.Text;
                     txtCurrentMonthlyBonusExGratiaTotal.Text = txtPreviousMonthlyBonusExGratiaTotal.Text;
 
-                    txtCurrentOtherSubTotal.Text = txtPreviousOtherSubTotal.Text;
+                    //txtCurrentOtherSubTotal.Text = txtPreviousOtherSubTotal.Text;
 
                     txtCurrentAllowancesTotal.Text = txtPreviousAllowancesTotal.Text;
                     txtCurrentGROSSTAKEHOMETotal.Text = txtPreviousGROSSTAKEHOMETotal.Text;
@@ -1378,16 +1529,7 @@ namespace HRMS_2._0
                 }
 
                 //---------------------------------------- Start : Less : Deductions ---------------------------------------------
-                if (CurrentGROSSTAKEHOMETotal < Convert.ToDecimal(ESICGrossLimit))
-                {
-                    CurrentESICSubTotal = Math.Round((CurrentGROSSTAKEHOMETotal * CurrentESICTobasic) / 100, 0, MidpointRounding.AwayFromZero);
-                    txtCurrentESICSubTotal.Text = CurrentESICSubTotal.ToString("0");
-                }
-                else
-                {
-                    CurrentESICSubTotal = 0;
-                    txtCurrentESICSubTotal.Text = "0";
-                }
+
 
                 if (!string.IsNullOrEmpty(txtEffectiveDate.Text))
                 {
@@ -1396,53 +1538,66 @@ namespace HRMS_2._0
                     {
                         DateTime referenceDate = new DateTime(2019, 3, 31);
 
-                        double basicTotal = Convert.ToDouble(txtCurrentbasicTotal.Text);
-                        double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
+                        double _basicSubTotal = Convert.ToDouble(txtSubTotal_BasicLTA.Text); //Subtotal (basic + LTA )
+                        //double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
                         double epfPer = Convert.ToDouble(txtCurrentEPFFPFTobasic.Text);
                         double minWages = MinWages;
                         double epfLimit = EPFBasicLimit;
 
+                        //esic
+                        if (Convert.ToDecimal(_basicSubTotal) < Convert.ToDecimal(ESICGrossLimit))
+                        {
+                            CurrentESICSubTotal = Math.Round((Convert.ToDecimal(_basicSubTotal) * CurrentESICTobasic) / 100, 0, MidpointRounding.AwayFromZero);
+                            txtCurrentESICSubTotal.Text = CurrentESICSubTotal.ToString("0");
+                        }
+                        else
+                        {
+                            CurrentESICSubTotal = 0;
+                            txtCurrentESICSubTotal.Text = "0";
+                        }
+
+                        //pF
                         if (effectedFrom > referenceDate)
                         {
-                            if ((basicTotal + allowancesTotal) >= epfLimit)
+                            if ((_basicSubTotal) >= epfLimit)
                             {
                                 CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(epfLimit) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
                                 txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((epfLimit * epfPer) / 100).ToString("0");
                             }
                             else
                             {
-                                if ((basicTotal + allowancesTotal) < minWages)
-                                {
-                                    CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(minWages) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                    txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((minWages * epfPer) / 100).ToString("0");
-                                }
-                                else
-                                {
-                                    CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(basicTotal + allowancesTotal) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                    txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0");
-                                    //txtCurrentEPFFPFSubTotal.Text = (((basicTotal + allowancesTotal) * epfPer) / 100).ToString("0");
-                                }
+                                //if ((_basicSubTotal) < minWages)
+                                //{
+                                //    CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(minWages) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
+                                //    txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((minWages * epfPer) / 100).ToString("0");
+                                //}
+                                //else
+                                //{
+                                CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(_basicSubTotal) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
+                                txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0");
+                                //txtCurrentEPFFPFSubTotal.Text = (((basicTotal + allowancesTotal) * epfPer) / 100).ToString("0");
+                                //}
                             }
                         }
                         else
                         {
-                            if (basicTotal >= epfLimit)
+                            if (_basicSubTotal >= epfLimit)
                             {
                                 CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(epfLimit) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
                                 txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((epfLimit * epfPer) / 100).ToString("0");
                             }
                             else
                             {
-                                if (basicTotal < minWages)
-                                {
-                                    CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(minWages) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                    txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((minWages * epfPer) / 100).ToString("0");
-                                }
-                                else
-                                {
-                                    CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(basicTotal) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                    txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((basicTotal * epfPer) / 100).ToString("0");
-                                }
+                                //if (_basicSubTotal < minWages)
+                                //{
+                                //    CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(minWages) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
+                                //    txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((minWages * epfPer) / 100).ToString("0");
+                                //}
+                                //else
+                                //{
+                                CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(_basicSubTotal) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
+                                txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((basicTotal * epfPer) / 100).ToString("0");
+                                //}
                             }
                         }
                     }
@@ -1451,8 +1606,8 @@ namespace HRMS_2._0
                 CurrentProfessionalTaxSubTotal = Convert.ToDecimal(GetPT());
                 txtCurrentProfessionalTaxSubTotal.Text = CurrentProfessionalTaxSubTotal.ToString("0");
 
-                CurrentHRATotal = Math.Round((CurrentbasicTotal * CurrentHRAToBasic) / 100, 0, MidpointRounding.AwayFromZero);
-                txtCurrentHRATotal.Text = CurrentHRATotal.ToString("0");
+                //CurrentHRATotal = Math.Round((CurrentbasicTotal * CurrentHRAToBasic) / 100, 0, MidpointRounding.AwayFromZero);
+                //txtCurrentHRATotal.Text = CurrentHRATotal.ToString("0");
 
                 CurrentLessDeductionsTotal = Math.Round(CurrentESICSubTotal + CurrentEPFFPFSubTotal + CurrentProfessionalTaxSubTotal + CurrentIncomeTaxSubTotal, 0, MidpointRounding.AwayFromZero);
                 txtCurrentLessDeductionsTotal.Text = CurrentLessDeductionsTotal.ToString("0");
@@ -1460,7 +1615,7 @@ namespace HRMS_2._0
                 CurrentLessDeductionsAmountPA = Math.Round((CurrentLessDeductionsTotal * 12), 0, MidpointRounding.AwayFromZero);
                 txtCurrentLessDeductionsAmountPA.Text = CurrentLessDeductionsAmountPA.ToString("0");
 
-                CurrentNETTAKEHOMETotal = Math.Round((CurrentGROSSTAKEHOMETotal - CurrentLessDeductionsTotal), 0, MidpointRounding.AwayFromZero);
+                CurrentNETTAKEHOMETotal = Math.Round((Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) - CurrentLessDeductionsTotal), 0, MidpointRounding.AwayFromZero);
                 txtCurrentNETTAKEHOMETotal.Text = CurrentNETTAKEHOMETotal.ToString("0");
 
                 CurrentNETTAKEHOMEAmountPA = Math.Round((CurrentNETTAKEHOMETotal * 12), 0, MidpointRounding.AwayFromZero);
@@ -1474,82 +1629,92 @@ namespace HRMS_2._0
                     DateTime effectedFromDate = Convert.ToDateTime(txtEffectiveDate.Text);
                     DateTime comparisonDate = new DateTime(2019, 3, 31);
 
-                    double basicTotal = Convert.ToDouble(txtCurrentbasicTotal.Text);
-                    double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
+                    //double basicTotal = Convert.ToDouble(txtCurrentbasicTotal.Text);
+                    double _basicSubTotal = Convert.ToDouble(txtSubTotal_BasicLTA.Text); //Subtotal (basic + LTA )
+                    //double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
                     double epfCompanyPer = Convert.ToDouble(txtCurrentEPFToBasic.Text);
 
                     //double EPFBasicLimit = Convert.ToDouble(EPFBasicLimit);
 
                     if (effectedFromDate > comparisonDate)
                     {
-                        if ((basicTotal + allowancesTotal) >= EPFBasicLimit)
+                        if ((_basicSubTotal) >= EPFBasicLimit)
                         {
                             CurrentEPFSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
                             txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((EPFBasicLimit * epfCompanyPer) / 100).ToString("0.##");
                         }
                         else
                         {
-                            if ((basicTotal + allowancesTotal) < MinWages)
-                            {
-                                CurrentEPFSubTotal = (decimal)Math.Round(((MinWages * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((MinWages * epfCompanyPer) / 100).ToString("0");
-                            }
-                            else
-                            {
-                                CurrentEPFSubTotal = (decimal)Math.Round((((double)(basicTotal + allowancesTotal) * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //(((basicTotal + allowancesTotal) * epfCompanyPer) / 100).ToString("0");
-                            }
+                            //if ((_basicSubTotal) < MinWages)
+                            //{
+                            //    CurrentEPFSubTotal = (decimal)Math.Round(((MinWages * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
+                            //    txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((MinWages * epfCompanyPer) / 100).ToString("0");
+                            //}
+                            //else
+                            //{
+                            CurrentEPFSubTotal = (decimal)Math.Round((((double)(_basicSubTotal) * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
+                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //(((basicTotal + allowancesTotal) * epfCompanyPer) / 100).ToString("0");
+                            //}
                         }
                     }
                     else
                     {
-                        if (basicTotal >= EPFBasicLimit)
+                        if (_basicSubTotal >= EPFBasicLimit)
                         {
                             CurrentEPFSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
                             txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((EPFBasicLimit * epfCompanyPer) / 100).ToString("0");
                         }
                         else
                         {
-                            if (basicTotal < MinWages)
-                            {
-                                CurrentEPFSubTotal = (decimal)Math.Round(((MinWages * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((MinWages * epfCompanyPer) / 100).ToString("0");
-                            }
-                            else
-                            {
-                                CurrentEPFSubTotal = (decimal)Math.Round(((((double)basicTotal * epfCompanyPer) * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((basicTotal * epfCompanyPer) / 100).ToString("0");
-                            }
+                            //if (_basicSubTotal < MinWages)
+                            //{
+                            //    CurrentEPFSubTotal = (decimal)Math.Round(((MinWages * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
+                            //    txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((MinWages * epfCompanyPer) / 100).ToString("0");
+                            //}
+                            //else
+                            //{
+                            CurrentEPFSubTotal = (decimal)Math.Round(((((double)_basicSubTotal * epfCompanyPer) * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
+                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((basicTotal * epfCompanyPer) / 100).ToString("0");
+                            //}
                         }
                     }
+
+                    //ESic
+                    CurrentESICCoContributionSubTotal = Math.Round(((Convert.ToDecimal(_basicSubTotal) * CurrentESICCoContributionTobasic) / 100), 0, MidpointRounding.AwayFromZero);
+                    txtCurrentESICCoContributionSubTotal.Text = CurrentESICCoContributionSubTotal.ToString("0");
+
                 }
 
-                if (Convert.ToDouble(txtCurrentbasicTotal.Text) >= BonusLimit)
-                {
-                    CurrentAnnualBonusExGratiaSubTotal = Math.Round((Convert.ToDecimal(BonusLimit) * CurrentAnnualBonusExGratiaToBasic / 100), 0, MidpointRounding.AwayFromZero);
-                    txtCurrentAnnualBonusExGratiaSubTotal.Text = CurrentAnnualBonusExGratiaSubTotal.ToString("0");
-                }
-                else
-                {
-                    CurrentAnnualBonusExGratiaSubTotal = Math.Round((CurrentbasicTotal * CurrentAnnualBonusExGratiaToBasic) / 100, 0, MidpointRounding.AwayFromZero);
-                    txtCurrentAnnualBonusExGratiaSubTotal.Text = CurrentAnnualBonusExGratiaSubTotal.ToString("0");
-                }
+                //if (Convert.ToDouble(txtCurrentbasicTotal.Text) >= BonusLimit)
+                //{
+                //    CurrentAnnualBonusExGratiaSubTotal = Math.Round((Convert.ToDecimal(BonusLimit) * CurrentAnnualBonusExGratiaToBasic / 100), 0, MidpointRounding.AwayFromZero);
+                //    txtCurrentAnnualBonusExGratiaSubTotal.Text = CurrentAnnualBonusExGratiaSubTotal.ToString("0");
+                //}
+                //else
+                //{
+                //    CurrentAnnualBonusExGratiaSubTotal = Math.Round((CurrentbasicTotal * CurrentAnnualBonusExGratiaToBasic) / 100, 0, MidpointRounding.AwayFromZero);
+                //    txtCurrentAnnualBonusExGratiaSubTotal.Text = CurrentAnnualBonusExGratiaSubTotal.ToString("0");
+                //}
 
-                if (Convert.ToDouble(txtCurrentbasicTotal.Text) >= ExGratiaLimit)
-                {
-                    CurrentAnnualExGratiaSubTotal = Math.Round((Convert.ToDecimal(ExGratiaLimit) * (CurrentAnnualExGratiaToBasic) / 100), 0, MidpointRounding.AwayFromZero);
-                    txtCurrentAnnualExGratiaSubTotal.Text = CurrentAnnualExGratiaSubTotal.ToString("0");
-                }
-                else
-                {
-                    CurrentAnnualExGratiaSubTotal = Math.Round(((CurrentbasicTotal * CurrentAnnualExGratiaToBasic) / 100), 0, MidpointRounding.AwayFromZero);
-                    txtCurrentAnnualExGratiaSubTotal.Text = CurrentAnnualExGratiaSubTotal.ToString("0");
-                }
+                //if (Convert.ToDouble(txtCurrentbasicTotal.Text) >= ExGratiaLimit)
+                //{
+                //    CurrentAnnualExGratiaSubTotal = Math.Round((Convert.ToDecimal(ExGratiaLimit) * (CurrentAnnualExGratiaToBasic) / 100), 0, MidpointRounding.AwayFromZero);
+                //    txtCurrentAnnualExGratiaSubTotal.Text = CurrentAnnualExGratiaSubTotal.ToString("0");
+                //}
+                //else
+                //{
+                //    CurrentAnnualExGratiaSubTotal = Math.Round(((CurrentbasicTotal * CurrentAnnualExGratiaToBasic) / 100), 0, MidpointRounding.AwayFromZero);
+                //    txtCurrentAnnualExGratiaSubTotal.Text = CurrentAnnualExGratiaSubTotal.ToString("0");
+                //}
 
-                CurrentAnnualLTASubTotal = Math.Round(((CurrentbasicTotal * CurrentAnnualLTAToBasic) / 100), 0, MidpointRounding.AwayFromZero);
-                txtCurrentAnnualLTASubTotal.Text = CurrentAnnualLTASubTotal.ToString("0");
+                //SubTotal_BasicLTA = Math.Round(CurrentbasicTotal + CurrentAnnualLTAToBasic);
+                //txtSubTotal_BasicLTA.Text = SubTotal_BasicLTA.ToString("0");
 
-                CurrentAnnualEarningsTotal = Math.Round((CurrentEPFSubTotal + CurrentAnnualBonusExGratiaSubTotal + CurrentAnnualExGratiaSubTotal + CurrentAnnualLTASubTotal), 0, MidpointRounding.AwayFromZero);
+
+
+                //CurrentAnnualEarningsTotal = Math.Round((CurrentEPFSubTotal + CurrentAnnualBonusExGratiaSubTotal + CurrentAnnualExGratiaSubTotal + CurrentAnnualLTASubTotal), 0, MidpointRounding.AwayFromZero);
+                //CurrentAnnualEarningsTotal = Math.Round((CurrentEPFSubTotal + CurrentAnnualLTASubTotal), 0, MidpointRounding.AwayFromZero);
+                CurrentAnnualEarningsTotal = Math.Round((CurrentEPFSubTotal), 0, MidpointRounding.AwayFromZero);
                 txtCurrentAnnualEarningsTotal.Text = CurrentAnnualEarningsTotal.ToString("0");
 
                 CurrentAnnualEarningsAmountPA = Math.Round((CurrentAnnualEarningsTotal * 12), 0, MidpointRounding.AwayFromZero);
@@ -1565,8 +1730,8 @@ namespace HRMS_2._0
 
                 //---------------------------------- Start Otehrs ----------------------------------------------------------------------------------------------------------------------
 
-                CurrentESICCoContributionSubTotal = Math.Round(((CurrentGROSSTAKEHOMETotal * CurrentESICCoContributionTobasic) / 100), 0, MidpointRounding.AwayFromZero);
-                txtCurrentESICCoContributionSubTotal.Text = CurrentESICCoContributionSubTotal.ToString("0");
+                //CurrentESICCoContributionSubTotal = Math.Round(((CurrentGROSSTAKEHOMETotal * CurrentESICCoContributionTobasic) / 100), 0, MidpointRounding.AwayFromZero);
+                //txtCurrentESICCoContributionSubTotal.Text = CurrentESICCoContributionSubTotal.ToString("0");
 
                 if (!string.IsNullOrEmpty(txtEffectiveDate.Text))
                 {
@@ -1575,59 +1740,64 @@ namespace HRMS_2._0
 
                     double basicTotal = Convert.ToDouble(txtCurrentbasicTotal.Text);
                     double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
-                    double pfAdministrationPer = Convert.ToDouble(txtCurrentPFAdminContributionTobasic.Text);
+                    //double pfAdministrationPer = Convert.ToDouble(txtCurrentPFAdminContributionTobasic.Text);
 
-                    if (effectedFromDate > comparisonDate)
-                    {
-                        if ((basicTotal + allowancesTotal) >= EPFBasicLimit)
-                        {
-                            CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((EPFBasicLimit * pfAdministrationPer) / 100).ToString("0");
-                        }
-                        else
-                        {
-                            if ((basicTotal + allowancesTotal) < MinWages)
-                            {
-                                CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((MinWages * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((MinWages * pfAdministrationPer) / 100).ToString("0");
-                            }
-                            else
-                            {
-                                CurrentPFAdminContributionSubTotal = (decimal)Math.Round((((double)(basicTotal + allowancesTotal) * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //(((basicTotal + allowancesTotal) * pfAdministrationPer) / 100).ToString("0");
-                            }
-                        }
-                    }
-                    else
-                    {
-                        if (basicTotal >= EPFBasicLimit)
-                        {
-                            CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((EPFBasicLimit * pfAdministrationPer) / 100).ToString("0");
-                        }
-                        else
-                        {
-                            if (basicTotal < MinWages)
-                            {
-                                CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((MinWages * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((MinWages * pfAdministrationPer) / 100).ToString("0");
-                            }
-                            else
-                            {
-                                CurrentPFAdminContributionSubTotal = (decimal)Math.Round((((double)(basicTotal) * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0");//((basicTotal * pfAdministrationPer) / 100).ToString("0");
-                            }
-                        }
-                    }
+                    //if (effectedFromDate > comparisonDate)
+                    //{
+                    //    if ((basicTotal + allowancesTotal) >= EPFBasicLimit)
+                    //    {
+                    //        CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+                    //        txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((EPFBasicLimit * pfAdministrationPer) / 100).ToString("0");
+                    //    }
+                    //    else
+                    //    {
+                    //        if ((basicTotal + allowancesTotal) < MinWages)
+                    //        {
+                    //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((MinWages * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+                    //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((MinWages * pfAdministrationPer) / 100).ToString("0");
+                    //        }
+                    //        else
+                    //        {
+                    //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round((((double)(basicTotal + allowancesTotal) * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+                    //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //(((basicTotal + allowancesTotal) * pfAdministrationPer) / 100).ToString("0");
+                    //        }
+                    //    }
+                    //}
+                    //else
+                    //{
+                    //    if (basicTotal >= EPFBasicLimit)
+                    //    {
+                    //        CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+                    //        txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((EPFBasicLimit * pfAdministrationPer) / 100).ToString("0");
+                    //    }
+                    //    else
+                    //    {
+                    //        if (basicTotal < MinWages)
+                    //        {
+                    //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((MinWages * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+                    //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((MinWages * pfAdministrationPer) / 100).ToString("0");
+                    //        }
+                    //        else
+                    //        {
+                    //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round((((double)(basicTotal) * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+                    //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0");//((basicTotal * pfAdministrationPer) / 100).ToString("0");
+                    //        }
+                    //    }
+                    //}
                 }
 
-                CurrentLeaveSubTotal = Math.Round((CurrentbasicTotal * CurrentLeaveTobasic / 100), 0, MidpointRounding.AwayFromZero);
+                //CurrentLeaveSubTotal = Math.Round((CurrentbasicTotal * CurrentLeaveTobasic / 100), 0, MidpointRounding.AwayFromZero);
+                decimal subTotalbasicLTA = 0;
+                decimal.TryParse(txtSubTotal_BasicLTA.Text, out subTotalbasicLTA);
+
+                CurrentLeaveSubTotal = Math.Round((subTotalbasicLTA * CurrentLeaveTobasic / 100),0,MidpointRounding.AwayFromZero);
                 txtCurrentLeaveSubTotal.Text = CurrentLeaveSubTotal.ToString("0"); //(CurrentbasicTotal * CurrentLeaveTobasic / 100)
 
-                CurrentGratuitySubTotal = Math.Round((CurrentbasicTotal * CurrentGratuityTobasic / 100), 0, MidpointRounding.AwayFromZero);
+                CurrentGratuitySubTotal = Math.Round((subTotalbasicLTA * CurrentGratuityTobasic / 100), 0, MidpointRounding.AwayFromZero);
                 txtCurrentGratuitySubTotal.Text = CurrentGratuitySubTotal.ToString("0"); //(CurrentbasicTotal * CurrentGratuityTobasic / 100).ToString("0");
 
-                CurrentOthersTotal = Math.Round((CurrentESICCoContributionSubTotal + CurrentPFAdminContributionSubTotal + CurrentLeaveSubTotal + CurrentGratuitySubTotal), 0, MidpointRounding.AwayFromZero);
+                //CurrentOthersTotal = Math.Round((CurrentESICCoContributionSubTotal + CurrentPFAdminContributionSubTotal + CurrentLeaveSubTotal + CurrentGratuitySubTotal), 0, MidpointRounding.AwayFromZero);
+                CurrentOthersTotal = Math.Round((CurrentESICCoContributionSubTotal + CurrentLeaveSubTotal + CurrentGratuitySubTotal), 0, MidpointRounding.AwayFromZero);
                 txtCurrentOthersTotal.Text = CurrentOthersTotal.ToString("0"); //Convert.ToDouble(CurrentESICCoContributionSubTotal + CurrentPFAdminContributionSubTotal + CurrentLeaveSubTotal + CurrentGratuitySubTotal)
 
                 CurrentOthersAmountPA = Math.Round((CurrentOthersTotal * 12), 0, MidpointRounding.AwayFromZero);
@@ -1645,32 +1815,32 @@ namespace HRMS_2._0
                 txtCurrentVARIABLEAmountPA.Text = CurrentVARIABLEAmountPA.ToString("0"); //(CurrentVARIABLESALARYTotal * 12).ToString("0");
 
                 //---------------------------- OtherSpecialAllowance: -------------------------------------------------------------
-                if (Convert.ToDouble(txtCurrentbasicTotal.Text) > EPFBasicLimit)
-                {
-                    OtherSpecialAllowanceAmt = ((CurrentbasicTotal - Convert.ToDecimal(EPFBasicLimit)) * CurrentEPFToBasic / 100) +
-                                            ((CurrentbasicTotal - Convert.ToDecimal(EPFBasicLimit)) * CurrentPFAdminContributionTobasic / 100);
-                }
-                else
-                {
-                    OtherSpecialAllowanceAmt = 0;
-                }
+                //if (Convert.ToDouble(txtCurrentbasicTotal.Text) > EPFBasicLimit)
+                //{
+                //    OtherSpecialAllowanceAmt = ((CurrentbasicTotal - Convert.ToDecimal(EPFBasicLimit)) * CurrentEPFToBasic / 100) +
+                //                            ((CurrentbasicTotal - Convert.ToDecimal(EPFBasicLimit)) * CurrentPFAdminContributionTobasic / 100);
+                //}
+                //else
+                //{
+                //    OtherSpecialAllowanceAmt = 0;
+                //}
 
-                // Bonus & Ex-Gratia Calculation
-                if (Convert.ToDouble(txtCurrentbasicTotal.Text) > BonusLimit)
-                {
-                    OtherSpecialAllowanceAmt += (CurrentbasicTotal - Convert.ToDecimal(BonusLimit)) * (CurrentAnnualBonusExGratiaToBasic + CurrentAnnualExGratiaToBasic) / 100;
-                }
-                else
-                {
-                    OtherSpecialAllowanceAmt += 0;
-                }
+                //// Bonus & Ex-Gratia Calculation
+                //if (Convert.ToDouble(txtCurrentbasicTotal.Text) > BonusLimit)
+                //{
+                //    OtherSpecialAllowanceAmt += (CurrentbasicTotal - Convert.ToDecimal(BonusLimit)) * (CurrentAnnualBonusExGratiaToBasic + CurrentAnnualExGratiaToBasic) / 100;
+                //}
+                //else
+                //{
+                //    OtherSpecialAllowanceAmt += 0;
+                //}
 
-                TxtOtherSpecialAllowanceAmt.Text = Math.Round(Math.Ceiling(Convert.ToDouble(OtherSpecialAllowanceAmt) / CeilingValue) * CeilingValue, 0).ToString();
-                OtherSpecialAllowanceAmt = Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text);
+                //TxtOtherSpecialAllowanceAmt.Text = Math.Round(Math.Ceiling(Convert.ToDouble(OtherSpecialAllowanceAmt) / CeilingValue) * CeilingValue, 0).ToString();
+                //OtherSpecialAllowanceAmt = Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text);
 
-                TxtOtherSpecialAllowanceAmt.Text = TxtOtherSpecialAllowanceAmt.Text;
-                txtCurrentOtherSpecialAllowanceSubTotal.Text = TxtOtherSpecialAllowanceAmt.Text;
-                txtCurrentMonthlyBonusExGratiaTotal.Text = "";
+                //TxtOtherSpecialAllowanceAmt.Text = TxtOtherSpecialAllowanceAmt.Text;
+                //txtCurrentOtherSpecialAllowanceSubTotal.Text = TxtOtherSpecialAllowanceAmt.Text;
+                //txtCurrentMonthlyBonusExGratiaTotal.Text = "";
 
                 if (!string.IsNullOrEmpty(txtEffectiveDate.Text))
                 {
@@ -1697,26 +1867,92 @@ namespace HRMS_2._0
                         VBonusAmt = Math.Round(Convert.ToDouble(VBonusBasic) * 20 / 100, 0, MidpointRounding.AwayFromZero);
                         VBonusAmtFIX = Math.Round(Convert.ToDouble(VBonusBasic) * 20 / 100, 0, MidpointRounding.AwayFromZero);
 
-                        VBonusAmt -= (Convert.ToDouble(CurrentAnnualBonusExGratiaSubTotal) + Convert.ToDouble(CurrentAnnualExGratiaSubTotal));
+                        //VBonusAmt -= (Convert.ToDouble(CurrentAnnualBonusExGratiaSubTotal) + Convert.ToDouble(CurrentAnnualExGratiaSubTotal));
 
-                        if (VBonusAmtFIX > VBonusAmt)
-                        {
-                            CurrentOtherSpecialAllowanceSubTotal = Math.Round(OtherSpecialAllowanceAmt - (decimal)VBonusAmt, 0, MidpointRounding.AwayFromZero);
-                            txtCurrentOtherSpecialAllowanceSubTotal.Text = CurrentOtherSpecialAllowanceSubTotal.ToString("0"); //(Convert.ToDouble(OtherSpecialAllowanceAmt) - VBonusAmt).ToString("0");
-                            txtCurrentMonthlyBonusExGratiaTotal.Text = VBonusAmt.ToString("0");
-                        }
-                        else
-                        {
-                            CurrentOtherSpecialAllowanceSubTotal = OtherSpecialAllowanceAmt;
-                            txtCurrentOtherSpecialAllowanceSubTotal.Text = TxtOtherSpecialAllowanceAmt.Text;
-                            txtCurrentMonthlyBonusExGratiaTotal.Text = "0";
-                        }
+                        //if (VBonusAmtFIX > VBonusAmt)
+                        //{
+                        //    //CurrentOtherSpecialAllowanceSubTotal = Math.Round(OtherSpecialAllowanceAmt - (decimal)VBonusAmt, 0, MidpointRounding.AwayFromZero);
+                        //    //txtCurrentOtherSpecialAllowanceSubTotal.Text = CurrentOtherSpecialAllowanceSubTotal.ToString("0"); //(Convert.ToDouble(OtherSpecialAllowanceAmt) - VBonusAmt).ToString("0");
+                        //    txtCurrentMonthlyBonusExGratiaTotal.Text = VBonusAmt.ToString("0");
+                        //}
+                        //else
+                        //{
+                        //    //CurrentOtherSpecialAllowanceSubTotal = OtherSpecialAllowanceAmt;
+                        //    //txtCurrentOtherSpecialAllowanceSubTotal.Text = TxtOtherSpecialAllowanceAmt.Text;
+                        //    txtCurrentMonthlyBonusExGratiaTotal.Text = "0";
+                        //}
                     }
                 }
 
                 CurrentNOTIONALAmountPA = Math.Round(Convert.ToDecimal(CurrentCTCAmountPA) + Convert.ToDecimal(CurrentCarCostEligibility5yearAmountPA), 0, MidpointRounding.AwayFromZero);
                 txtCurrentNOTIONALAmountPA.Text = CurrentNOTIONALAmountPA.ToString("0"); //Convert.ToDouble(Convert.ToDouble(CurrentCTCAmountPA) + Convert.ToDouble(CurrentCarCostEligibility5yearAmountPA)).ToString("0");
                 //---------------------------- OtherSpecialAllowance: -------------------------------------------------------------
+
+                //	Transport./Conv. Allowance
+                if (TxtCheckOn.Text != "")
+                {
+                    txtCurrentTransportSubTotal.Text = "0";
+                    double checkOn = 0, basicLTA = 0, hra = 0, bonus = 0;
+                    double esic = 0, epf = 0, leaveAmt = 0, gratuity = 0;
+
+                    double.TryParse(TxtCheckOn.Text, out checkOn);
+                    double.TryParse(txtSubTotal_BasicLTA.Text, out basicLTA);
+                    double.TryParse(txtCurrentHRATotal.Text, out hra);
+                    double.TryParse(txtCurrentMonthlyBonusExGratiaTotal.Text, out bonus);
+                    double.TryParse(txtCurrentESICCoContributionSubTotal.Text, out esic);
+                    double.TryParse(txtCurrentEPFSubTotal.Text, out epf);
+                    double.TryParse(txtCurrentLeaveSubTotal.Text, out leaveAmt);
+                    double.TryParse(txtCurrentGratuitySubTotal.Text, out gratuity);
+
+                    txtCurrentTransportSubTotal.Text = Math.Round(checkOn - basicLTA - hra - bonus - esic - epf - leaveAmt - gratuity, 0).ToString();
+                }
+
+                if (TxtCheckOn.Text != "" && Convert.ToInt32(txtCurrentCarCostEligibility5yearAmountPA.Text) > 0)
+                {
+                    txtCurrentTransportSubTotal.Text = "0";
+                    txtCurrentTransportTobasic.Text = "0";
+                    txtCurrentHRAToBasic.Text = "LS";
+
+                    double checkOn = 0, basicLTA = 0, hra = 0, bonus = 0;
+                    double esic = 0, epf = 0, leaveAmt = 0, gratuity = 0;
+
+                    double.TryParse(TxtCheckOn.Text, out checkOn);
+                    double.TryParse(txtSubTotal_BasicLTA.Text, out basicLTA);
+                    //double.TryParse(txtCurrentHRATotal.Text, out hra);
+                    double.TryParse(txtCurrentMonthlyBonusExGratiaTotal.Text, out bonus);
+                    double.TryParse(txtCurrentESICCoContributionSubTotal.Text, out esic);
+                    double.TryParse(txtCurrentEPFSubTotal.Text, out epf);
+                    double.TryParse(txtCurrentLeaveSubTotal.Text, out leaveAmt);
+                    double.TryParse(txtCurrentGratuitySubTotal.Text, out gratuity);
+
+                    txtCurrentHRATotal.Text = Math.Round(checkOn - basicLTA - bonus - esic - epf - leaveAmt - gratuity, 0).ToString();
+                    txtCurrentAllowancesTotal.Text = (Convert.ToDouble(txtCurrentHRATotal.Text) + Convert.ToDouble(txtCurrentTransportSubTotal.Text)).ToString();
+
+                    txtCurrentGROSSTAKEHOMETotal.Text = Math.Round(Convert.ToDouble(txtSubTotal_BasicLTA.Text) + Convert.ToDouble(txtCurrentAllowancesTotal.Text) +
+                           Convert.ToDouble(txtCurrentMonthlyBonusExGratiaTotal.Text), 0).ToString();
+
+                    CurrentGROSSTAKEHOMEAmountPA = Math.Round(Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) * 12, 0);
+                    txtCurrentGROSSTAKEHOMEAmountPA.Text = CurrentGROSSTAKEHOMEAmountPA.ToString("0");
+
+                    CurrentNETTAKEHOMETotal = Math.Round((Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) - CurrentLessDeductionsTotal), 0, MidpointRounding.AwayFromZero);
+                    txtCurrentNETTAKEHOMETotal.Text = CurrentNETTAKEHOMETotal.ToString("0");
+
+                    CurrentNETTAKEHOMEAmountPA = Math.Round((CurrentNETTAKEHOMETotal * 12), 0, MidpointRounding.AwayFromZero);
+                    txtCurrentNETTAKEHOMEAmountPA.Text = CurrentNETTAKEHOMEAmountPA.ToString("0");
+
+                    CurrentGROSSEARNINGSTotal = Math.Round((Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) + CurrentAnnualEarningsTotal), 0, MidpointRounding.AwayFromZero);
+                    txtCurrentGROSSEARNINGSTotal.Text = CurrentGROSSEARNINGSTotal.ToString("0");
+
+                    CurrentGROSSEARNINGSAmountPA = Math.Round((CurrentGROSSEARNINGSTotal * 12), 0, MidpointRounding.AwayFromZero);
+                    txtCurrentGROSSEARNINGSAmountPA.Text = CurrentGROSSEARNINGSAmountPA.ToString("0");
+
+                    CurrentCTCTotal = Math.Round((CurrentGROSSEARNINGSTotal + CurrentOthersTotal), 0, MidpointRounding.AwayFromZero);
+                    txtCurrentCTCTotal.Text = CurrentCTCTotal.ToString("0"); //Convert.ToDouble(CurrentGROSSEARNINGSTotal + CurrentOthersTotal).ToString("0");
+
+                    CurrentCTCAmountPA = Math.Round((CurrentCTCTotal * 12), 0, MidpointRounding.AwayFromZero);
+                    txtCurrentCTCAmountPA.Text = CurrentCTCAmountPA.ToString("0"); // (CurrentCTCTotal * 12).ToString("0");
+
+                }
 
                 LblCTCDiff.Text = (Convert.ToDouble(CurrentCTCTotal) - Convert.ToDouble(PreviousCTCTotal)).ToString("0");
             }
@@ -1726,6 +1962,693 @@ namespace HRMS_2._0
                 litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
             }
         }
+
+        //private void CalcValue2()
+        //{
+        //    try
+        //    {
+        //        litMessage.Visible = false;
+        //        DataTable TempDT = new DataTable();
+        //        if (drpEmpList.SelectedValue == "2")
+        //        {
+        //            SqlParameter[] _DTEmpList = {
+        //               new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = hdfEmployeeRowID.Value },
+        //               new SqlParameter("@EmployeeListFrom", SqlDbType.VarChar) { Value =  "R" },
+        //               new SqlParameter("@GradeRowId", SqlDbType.VarChar) { Value = drpGrade.SelectedValue },
+        //               new SqlParameter("@CarCost", SqlDbType.VarChar) { Value = txtCurrentCarCostEligibility5yearAmountPA.Text }
+        //            };
+        //            TempDT = dataService.CallStoredProcedureDataTable("PMS_BonusPer_Companywise", _DTEmpList);
+        //        }
+        //        else if (drpEmpList.SelectedValue == "1")
+        //        {
+        //            SqlParameter[] _DTEmpList = {
+        //               new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = hdfEmployeeRowID.Value },
+        //               new SqlParameter("@EmployeeListFrom", SqlDbType.VarChar) { Value =  "E" },
+        //               new SqlParameter("@GradeRowId", SqlDbType.VarChar) { Value = drpGrade.SelectedValue },
+        //               new SqlParameter("@CarCost", SqlDbType.VarChar) { Value = txtCurrentCarCostEligibility5yearAmountPA.Text }
+        //            };
+        //            TempDT = dataService.CallStoredProcedureDataTable("PMS_BonusPer_Companywise", _DTEmpList);
+        //        }
+        //        else if (drpEmpList.SelectedValue == "3")
+        //        {
+        //            SqlParameter[] _DTEmpList = {
+        //               new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = hdfEmployeeRowID.Value },
+        //               new SqlParameter("@EmployeeListFrom", SqlDbType.VarChar) { Value =  "I" },
+        //               new SqlParameter("@GradeRowId", SqlDbType.VarChar) { Value = drpGrade.SelectedValue },
+        //               new SqlParameter("@CarCost", SqlDbType.VarChar) { Value = txtCurrentCarCostEligibility5yearAmountPA.Text }
+        //            };
+        //            TempDT = dataService.CallStoredProcedureDataTable("PMS_BonusPer_Companywise", _DTEmpList);
+        //        }
+        //        else if (drpEmpList.SelectedValue == "4")
+        //        {
+        //            SqlParameter[] _DTEmpList = {
+        //               new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = hdfEmployeeRowID.Value },
+        //               new SqlParameter("@EmployeeListFrom", SqlDbType.VarChar) { Value =  "L" },
+        //               new SqlParameter("@GradeRowId", SqlDbType.VarChar) { Value = drpGrade.SelectedValue },
+        //               new SqlParameter("@CarCost", SqlDbType.VarChar) { Value = txtCurrentCarCostEligibility5yearAmountPA.Text }
+        //            };
+        //            TempDT = dataService.CallStoredProcedureDataTable("PMS_BonusPer_Companywise", _DTEmpList);
+        //        }
+
+        //        if (TempDT.Rows.Count > 0)
+        //        {
+        //            txtCurrentTransportTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["TransportationPer"]).ToString("0.00");
+        //            //txtCurrentSpecialAllowanceTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["SpecialAllowancePer"]).ToString("0.00");
+        //            //txtCurrentAnnualBonusExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BonusPer"]).ToString("0.00");
+        //            //txtCurrentAnnualExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["ExGratiaPer"]).ToString("0.00");
+        //            txtCurrentHRAToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["HRAPer"]).ToString("0.00");
+        //        }
+
+        //        string ISPF;
+        //        string ISESIC;
+
+        //        ISPF = drpPFDetails.SelectedItem.Text;
+        //        ISESIC = drpESICDetails.SelectedItem.Text;
+
+        //        SetParameter();
+
+        //        decimal TotalAllowancePer = 0;
+        //        decimal TotalAnnualPer = 0;
+        //        decimal TotalOtherPer = 0;
+        //        decimal TotalPer = 0;
+
+        //        txtCurrentbasicTotal.Text = decimal.TryParse(txtCurrentbasicTotal.Text, out decimal CurrentbasicTotal) ? CurrentbasicTotal.ToString("0.##") : "0";
+
+        //        //---------------------------------------- changes done by samir sir 09th Dec 2025 ----------------------------------------
+        //        //if (CurrentbasicTotal >= 21000)
+        //        //{
+        //        //    // Ex-gratia applicable
+        //        //    txtCurrentAnnualBonusExGratiaToBasic.Text = Convert.ToDecimal(0).ToString("0.00");
+        //        //    txtCurrentAnnualExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BonusPer"]).ToString("0.00");
+        //        //}
+
+        //        txtPreviousbasicTotal.Text = decimal.TryParse(txtPreviousbasicTotal.Text, out decimal PreviousbasicTotal) ? PreviousbasicTotal.ToString("0.##") : "0";
+        //        txtCurrentHRAToBasic.Text = decimal.TryParse(txtCurrentHRAToBasic.Text, out decimal CurrentHRAToBasic) ? CurrentHRAToBasic.ToString("0.00") : "0";
+        //        txtCurrentHRATotal.Text = decimal.TryParse(txtCurrentHRATotal.Text, out decimal CurrentHRATotal) ? CurrentHRATotal.ToString("0.##") : "0";
+        //        txtPreviousHRATotal.Text = decimal.TryParse(txtPreviousHRATotal.Text, out decimal PreviousHRATotal) ? PreviousHRATotal.ToString("0.##") : "0";
+        //        txtCurrentAllowancesTotal.Text = decimal.TryParse(txtCurrentAllowancesTotal.Text, out decimal CurrentAllowancesTotal) ? CurrentAllowancesTotal.ToString("0.##") : "0";
+        //        txtPreviousAllowancesTotal.Text = decimal.TryParse(txtPreviousAllowancesTotal.Text, out decimal PreviousAllowancesTotal) ? PreviousAllowancesTotal.ToString("0.##") : "0";
+        //        //txtCurrentMedicalTobasic.Text = decimal.TryParse(txtCurrentMedicalTobasic.Text, out decimal CurrentMedicalTobasic) ? CurrentMedicalTobasic.ToString("0.00") : "0";
+        //        //txtCurrentMedicalSubTotal.Text = decimal.TryParse(txtCurrentMedicalSubTotal.Text, out decimal CurrentMedicalSubTotal) ? CurrentMedicalSubTotal.ToString("0.##") : "0";
+        //        //txtPreviousMedicalSubTotal.Text = decimal.TryParse(txtPreviousMedicalSubTotal.Text, out decimal PreviousMedicalSubTotal) ? PreviousMedicalSubTotal.ToString("0.##") : "0";
+        //        txtCurrentTransportTobasic.Text = decimal.TryParse(txtCurrentTransportTobasic.Text, out decimal CurrentTransportTobasic) ? CurrentTransportTobasic.ToString("0.00") : "0";
+        //        txtCurrentTransportSubTotal.Text = decimal.TryParse(txtCurrentTransportSubTotal.Text, out decimal CurrentTransportSubTotal) ? CurrentTransportSubTotal.ToString("0.##") : "0";
+        //        txtPreviousTransportSubTotal.Text = decimal.TryParse(txtPreviousTransportSubTotal.Text, out decimal PreviousTransportSubTotal) ? PreviousTransportSubTotal.ToString("0.##") : "0";
+        //        //txtCurrentBooksPeriodicalsTobasic.Text = decimal.TryParse(txtCurrentBooksPeriodicalsTobasic.Text, out decimal CurrentBooksPeriodicalsTobasic) ? CurrentBooksPeriodicalsTobasic.ToString("0.00") : "0";
+        //        //txtCurrentBooksPeriodicalsSubTotal.Text = decimal.TryParse(txtCurrentBooksPeriodicalsSubTotal.Text, out decimal CurrentBooksPeriodicalsSubTotal) ? CurrentBooksPeriodicalsSubTotal.ToString("0.##") : "0";
+        //        //txtPreviousBooksPeriodicalsSubTotal.Text = decimal.TryParse(txtPreviousBooksPeriodicalsSubTotal.Text, out decimal PreviousBooksPeriodicalsSubTotal) ? PreviousBooksPeriodicalsSubTotal.ToString("0.##") : "0";
+        //        //txtCurrentEducationTobasic.Text = decimal.TryParse(txtCurrentEducationTobasic.Text, out decimal CurrentEducationTobasic) ? CurrentEducationTobasic.ToString("0.00") : "0";
+        //        //txtCurrentEducationSubTotal.Text = decimal.TryParse(txtCurrentEducationSubTotal.Text, out decimal CurrentEducationSubTotal) ? CurrentEducationSubTotal.ToString("0.##") : "0";
+        //        //txtPreviousEducationSubTotal.Text = decimal.TryParse(txtPreviousEducationSubTotal.Text, out decimal PreviousEducationSubTotal) ? PreviousEducationSubTotal.ToString("0.##") : "0";
+        //        //txtCurrentTelephoneTobasic.Text = decimal.TryParse(txtCurrentTelephoneTobasic.Text, out decimal CurrentTelephoneTobasic) ? CurrentTelephoneTobasic.ToString("0.00") : "0";
+        //        //txtCurrentTelephoneSubTotal.Text = decimal.TryParse(txtCurrentTelephoneSubTotal.Text, out decimal CurrentTelephoneSubTotal) ? CurrentTelephoneSubTotal.ToString("0.##") : "0";
+        //        //txtPreviousTelephoneSubTotal.Text = decimal.TryParse(txtPreviousTelephoneSubTotal.Text, out decimal PreviousTelephoneSubTotal) ? PreviousTelephoneSubTotal.ToString("0.##") : "0";
+        //        //txtCurrentSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentSpecialAllowanceTobasic.Text, out decimal CurrentSpecialAllowanceTobasic) ? CurrentSpecialAllowanceTobasic.ToString("0.00") : "0";
+        //        //txtCurrentSpecialAllowanceSubTotal.Text = decimal.TryParse(txtCurrentSpecialAllowanceSubTotal.Text, out decimal CurrentSpecialAllowanceSubTotal) ? CurrentSpecialAllowanceSubTotal.ToString("0.##") : "0";
+        //        //txtPreviousSpecialAllowanceSubTotal.Text = decimal.TryParse(txtPreviousSpecialAllowanceSubTotal.Text, out decimal PreviousSpecialAllowanceSubTotal) ? PreviousSpecialAllowanceSubTotal.ToString("0.##") : "0";
+        //        ////txtCurrentOtherSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceTobasic.Text, out decimal CurrentOtherSpecialAllowanceTobasic) ? CurrentOtherSpecialAllowanceTobasic.ToString("0.00") : "0";
+        //        //txtCurrentOtherSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceTobasic.Text, out decimal CurrentOtherSpecialAllowanceTobasic) ? CurrentOtherSpecialAllowanceTobasic.ToString("0.00") : "LS";
+        //        //TxtOtherSpecialAllowanceAmt.Text = decimal.TryParse(TxtOtherSpecialAllowanceAmt.Text, out decimal OtherSpecialAllowanceAmt) ? OtherSpecialAllowanceAmt.ToString("0.##") : "0";
+        //        //txtCurrentOtherSpecialAllowanceSubTotal.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceSubTotal.Text, out decimal CurrentOtherSpecialAllowanceSubTotal) ? CurrentOtherSpecialAllowanceSubTotal.ToString("0.##") : "0";
+        //        //TxtOtherSpecialAllowanceAmt_Prev.Text = decimal.TryParse(TxtOtherSpecialAllowanceAmt_Prev.Text, out decimal OtherSpecialAllowanceAmt_Prev) ? OtherSpecialAllowanceAmt_Prev.ToString("0.##") : "0";
+        //        //txtPreviousOtherSpecialAllowanceSubTotal.Text = decimal.TryParse(txtPreviousOtherSpecialAllowanceSubTotal.Text, out decimal PreviousOtherSpecialAllowanceSubTotal) ? PreviousOtherSpecialAllowanceSubTotal.ToString("0.##") : "0";
+        //        ////txtCurrentOtherTobasic.Text = decimal.TryParse(txtCurrentOtherTobasic.Text, out decimal CurrentOtherTobasic) ? CurrentOtherTobasic.ToString("0.00") : "0";
+        //        //txtCurrentOtherTobasic.Text = decimal.TryParse(txtCurrentOtherTobasic.Text, out decimal CurrentOtherTobasic) ? CurrentOtherTobasic.ToString("0.00") : "LS";
+        //        //txtCurrentOtherSubTotal.Text = decimal.TryParse(txtCurrentOtherSubTotal.Text, out decimal CurrentOtherSubTotal) ? CurrentOtherSubTotal.ToString("0.##") : "0";
+        //        //txtPreviousOtherSubTotal.Text = decimal.TryParse(txtPreviousOtherSubTotal.Text, out decimal PreviousOtherSubTotal) ? PreviousOtherSubTotal.ToString("0.##") : "0";
+        //        txtCurrentMonthlyBonusExGratiaTobasic.Text = decimal.TryParse(txtCurrentMonthlyBonusExGratiaTobasic.Text, out decimal CurrentMonthlyBonusExGratiaTobasic) ? CurrentMonthlyBonusExGratiaTobasic.ToString("0.00") : "LS";
+        //        txtCurrentMonthlyBonusExGratiaTotal.Text = decimal.TryParse(txtCurrentMonthlyBonusExGratiaTotal.Text, out decimal CurrentMonthlyBonusExGratiaTotal) ? CurrentMonthlyBonusExGratiaTotal.ToString("0.##") : "0";
+        //        txtPreviousMonthlyBonusExGratiaTotal.Text = decimal.TryParse(txtPreviousMonthlyBonusExGratiaTotal.Text, out decimal PreviousMonthlyBonusExGratiaTotal) ? PreviousMonthlyBonusExGratiaTotal.ToString("0.##") : "0";
+        //        txtCurrentGROSSTAKEHOMETotal.Text = decimal.TryParse(txtCurrentGROSSTAKEHOMETotal.Text, out decimal CurrentGROSSTAKEHOMETotal) ? CurrentGROSSTAKEHOMETotal.ToString("0.##") : "0";
+        //        txtCurrentGROSSTAKEHOMEAmountPA.Text = decimal.TryParse(txtCurrentGROSSTAKEHOMEAmountPA.Text, out decimal CurrentGROSSTAKEHOMEAmountPA) ? CurrentGROSSTAKEHOMEAmountPA.ToString("0.##") : "0";
+        //        txtPreviousGROSSTAKEHOMETotal.Text = decimal.TryParse(txtPreviousGROSSTAKEHOMETotal.Text, out decimal PreviousGROSSTAKEHOMETotal) ? PreviousGROSSTAKEHOMETotal.ToString("0.##") : "0";
+        //        txtPreviousGROSSTAKEHOMEAmountPA.Text = decimal.TryParse(txtPreviousGROSSTAKEHOMEAmountPA.Text, out decimal PreviousGROSSTAKEHOMEAmountPA) ? PreviousGROSSTAKEHOMEAmountPA.ToString("0.##") : "0";
+        //        txtCurrentLessDeductionsTotal.Text = decimal.TryParse(txtCurrentLessDeductionsTotal.Text, out decimal CurrentLessDeductionsTotal) ? CurrentLessDeductionsTotal.ToString("0.##") : "0";
+        //        txtCurrentLessDeductionsAmountPA.Text = decimal.TryParse(txtCurrentLessDeductionsAmountPA.Text, out decimal CurrentLessDeductionsAmountPA) ? CurrentLessDeductionsAmountPA.ToString("0.##") : "0";
+        //        txtPreviousLessDeductionsTotal.Text = decimal.TryParse(txtPreviousLessDeductionsTotal.Text, out decimal PreviousLessDeductionsTotal) ? PreviousLessDeductionsTotal.ToString("0.##") : "0";
+        //        txtPreviousLessDeductionsAmountPA.Text = decimal.TryParse(txtPreviousLessDeductionsAmountPA.Text, out decimal PreviousLessDeductionsAmountPA) ? PreviousLessDeductionsAmountPA.ToString("0.##") : "0";
+        //        txtCurrentESICTobasic.Text = decimal.TryParse(txtCurrentESICTobasic.Text, out decimal CurrentESICTobasic) ? CurrentESICTobasic.ToString("0.00") : "0";
+        //        txtCurrentESICSubTotal.Text = decimal.TryParse(txtCurrentESICSubTotal.Text, out decimal CurrentESICSubTotal) ? CurrentESICSubTotal.ToString("0.##") : "0";
+        //        txtPreviousESICSubTotal.Text = decimal.TryParse(txtPreviousESICSubTotal.Text, out decimal PreviousESICSubTotal) ? PreviousESICSubTotal.ToString("0.##") : "0";
+        //        txtCurrentEPFFPFTobasic.Text = decimal.TryParse(txtCurrentEPFFPFTobasic.Text, out decimal CurrentEPFFPFTobasic) ? CurrentEPFFPFTobasic.ToString("0.00") : "0";
+        //        txtCurrentEPFFPFSubTotal.Text = decimal.TryParse(txtCurrentEPFFPFSubTotal.Text, out decimal CurrentEPFFPFSubTotal) ? CurrentEPFFPFSubTotal.ToString("0.##") : "0";
+        //        txtPreviousEPFFPFSubTotal.Text = decimal.TryParse(txtPreviousEPFFPFSubTotal.Text, out decimal PreviousEPFFPFSubTotal) ? PreviousEPFFPFSubTotal.ToString("0.##") : "0";
+        //        txtCurrentProfessionalTaxTobasic.Text = decimal.TryParse(txtCurrentProfessionalTaxTobasic.Text, out decimal CurrentProfessionalTaxTobasic) ? CurrentProfessionalTaxTobasic.ToString("0.00") : "As per Act";
+        //        txtCurrentProfessionalTaxSubTotal.Text = decimal.TryParse(txtCurrentProfessionalTaxSubTotal.Text, out decimal CurrentProfessionalTaxSubTotal) ? CurrentProfessionalTaxSubTotal.ToString("0.##") : "0";
+        //        txtPreviousProfessionalTaxSubTotal.Text = decimal.TryParse(txtPreviousProfessionalTaxSubTotal.Text, out decimal PreviousProfessionalTaxSubTotal) ? PreviousProfessionalTaxSubTotal.ToString("0.##") : "0";
+        //        txtCurrentIncomeTaxTobasic.Text = decimal.TryParse(txtCurrentIncomeTaxTobasic.Text, out decimal CurrentIncomeTaxTobasic) ? CurrentIncomeTaxTobasic.ToString("0.00") : "As per Act";
+        //        txtCurrentIncomeTaxSubTotal.Text = decimal.TryParse(txtCurrentIncomeTaxSubTotal.Text, out decimal CurrentIncomeTaxSubTotal) ? CurrentIncomeTaxSubTotal.ToString("0.##") : "0";
+        //        txtPreviousIncomeTaxSubTotal.Text = decimal.TryParse(txtPreviousIncomeTaxSubTotal.Text, out decimal PreviousIncomeTaxSubTotal) ? PreviousIncomeTaxSubTotal.ToString("0.##") : "0";
+        //        txtCurrentNETTAKEHOMETotal.Text = decimal.TryParse(txtCurrentNETTAKEHOMETotal.Text, out decimal CurrentNETTAKEHOMETotal) ? CurrentNETTAKEHOMETotal.ToString("0.##") : "0";
+        //        txtCurrentNETTAKEHOMEAmountPA.Text = decimal.TryParse(txtCurrentNETTAKEHOMEAmountPA.Text, out decimal CurrentNETTAKEHOMEAmountPA) ? CurrentNETTAKEHOMEAmountPA.ToString("0.##") : "0";
+        //        txtPreviousNETTAKEHOMETotal.Text = decimal.TryParse(txtPreviousNETTAKEHOMETotal.Text, out decimal PreviousNETTAKEHOMETotal) ? PreviousNETTAKEHOMETotal.ToString("0.##") : "0";
+        //        txtPreviousNETTAKEHOMEAmountPA.Text = decimal.TryParse(txtPreviousNETTAKEHOMEAmountPA.Text, out decimal PreviousNETTAKEHOMEAmountPA) ? PreviousNETTAKEHOMEAmountPA.ToString("0.##") : "0";
+        //        txtCurrentAnnualEarningsTotal.Text = decimal.TryParse(txtCurrentAnnualEarningsTotal.Text, out decimal CurrentAnnualEarningsTotal) ? CurrentAnnualEarningsTotal.ToString("0.##") : "0";
+        //        txtCurrentAnnualEarningsAmountPA.Text = decimal.TryParse(txtCurrentAnnualEarningsAmountPA.Text, out decimal CurrentAnnualEarningsAmountPA) ? CurrentAnnualEarningsAmountPA.ToString("0.##") : "0";
+        //        txtPreviousAnnualEarningsTotal.Text = decimal.TryParse(txtPreviousAnnualEarningsTotal.Text, out decimal PreviousAnnualEarningsTotal) ? PreviousAnnualEarningsTotal.ToString("0.##") : "0";
+        //        txtPreviousAnnualEarningsAmountPA.Text = decimal.TryParse(txtPreviousAnnualEarningsAmountPA.Text, out decimal PreviousAnnualEarningsAmountPA) ? PreviousAnnualEarningsAmountPA.ToString("0.##") : "0";
+        //        txtCurrentEPFToBasic.Text = decimal.TryParse(txtCurrentEPFToBasic.Text, out decimal CurrentEPFToBasic) ? CurrentEPFToBasic.ToString("0.00") : "0";
+        //        txtCurrentEPFSubTotal.Text = decimal.TryParse(txtCurrentEPFSubTotal.Text, out decimal CurrentEPFSubTotal) ? CurrentEPFSubTotal.ToString("0.##") : "0";
+        //        txtPreviousEPFSubTotal.Text = decimal.TryParse(txtPreviousEPFSubTotal.Text, out decimal PreviousEPFSubTotal) ? PreviousEPFSubTotal.ToString("0.##") : "0";
+        //        //txtCurrentAnnualBonusExGratiaToBasic.Text = decimal.TryParse(txtCurrentAnnualBonusExGratiaToBasic.Text, out decimal CurrentAnnualBonusExGratiaToBasic) ? CurrentAnnualBonusExGratiaToBasic.ToString("0.00") : "0";
+        //        //txtCurrentAnnualBonusExGratiaSubTotal.Text = decimal.TryParse(txtCurrentAnnualBonusExGratiaSubTotal.Text, out decimal CurrentAnnualBonusExGratiaSubTotal) ? CurrentAnnualBonusExGratiaSubTotal.ToString("0.##") : "0";
+        //        //txtPreviousAnnualBonusExGratiaSubTotal.Text = decimal.TryParse(txtPreviousAnnualBonusExGratiaSubTotal.Text, out decimal PreviousAnnualBonusExGratiaSubTotal) ? PreviousAnnualBonusExGratiaSubTotal.ToString("0.##") : "0";
+        //        //txtCurrentAnnualExGratiaToBasic.Text = decimal.TryParse(txtCurrentAnnualExGratiaToBasic.Text, out decimal CurrentAnnualExGratiaToBasic) ? CurrentAnnualExGratiaToBasic.ToString("0.00") : "0";
+        //        //txtCurrentAnnualExGratiaSubTotal.Text = decimal.TryParse(txtCurrentAnnualExGratiaSubTotal.Text, out decimal CurrentAnnualExGratiaSubTotal) ? CurrentAnnualExGratiaSubTotal.ToString("0.##") : "0";
+        //        //txtPreviousAnnualExGratiaSubTotal.Text = decimal.TryParse(txtPreviousAnnualExGratiaSubTotal.Text, out decimal PreviousAnnualExGratiaSubTotal) ? PreviousAnnualExGratiaSubTotal.ToString("0.##") : "0";
+        //        txtCurrentAnnualLTAToBasic.Text = decimal.TryParse(txtCurrentAnnualLTAToBasic.Text, out decimal CurrentAnnualLTAToBasic) ? CurrentAnnualLTAToBasic.ToString("0.00") : "0";
+        //        txtCurrentAnnualLTASubTotal.Text = decimal.TryParse(txtCurrentAnnualLTASubTotal.Text, out decimal CurrentAnnualLTASubTotal) ? CurrentAnnualLTASubTotal.ToString("0.##") : "0";
+        //        txtPreviousAnnualLTASubTotal.Text = decimal.TryParse(txtPreviousAnnualLTASubTotal.Text, out decimal PreviousAnnualLTASubTotal) ? PreviousAnnualLTASubTotal.ToString("0.##") : "0";
+        //        txtCurrentGROSSEARNINGSTotal.Text = decimal.TryParse(txtCurrentGROSSEARNINGSTotal.Text, out decimal CurrentGROSSEARNINGSTotal) ? CurrentGROSSEARNINGSTotal.ToString("0.##") : "0";
+        //        txtCurrentGROSSEARNINGSAmountPA.Text = decimal.TryParse(txtCurrentGROSSEARNINGSAmountPA.Text, out decimal CurrentGROSSEARNINGSAmountPA) ? CurrentGROSSEARNINGSAmountPA.ToString("0.##") : "0";
+        //        txtPreviousGROSSEARNINGSTotal.Text = decimal.TryParse(txtPreviousGROSSEARNINGSTotal.Text, out decimal PreviousGROSSEARNINGSTotal) ? PreviousGROSSEARNINGSTotal.ToString("0.##") : "0";
+        //        txtPreviousGROSSEARNINGSAmountPA.Text = decimal.TryParse(txtPreviousGROSSEARNINGSAmountPA.Text, out decimal PreviousGROSSEARNINGSAmountPA) ? PreviousGROSSEARNINGSAmountPA.ToString("0.##") : "0";
+        //        txtCurrentOthersTotal.Text = decimal.TryParse(txtCurrentOthersTotal.Text, out decimal CurrentOthersTotal) ? CurrentOthersTotal.ToString("0.##") : "0";
+        //        txtCurrentOthersAmountPA.Text = decimal.TryParse(txtCurrentOthersAmountPA.Text, out decimal CurrentOthersAmountPA) ? CurrentOthersAmountPA.ToString("0.##") : "0";
+        //        txtPreviousOthersTotal.Text = decimal.TryParse(txtPreviousOthersTotal.Text, out decimal PreviousOthersTotal) ? PreviousOthersTotal.ToString("0.##") : "0";
+        //        txtPreviousOthersAmountPA.Text = decimal.TryParse(txtPreviousOthersAmountPA.Text, out decimal PreviousOthersAmountPA) ? PreviousOthersAmountPA.ToString("0.##") : "0";
+        //        txtCurrentESICCoContributionTobasic.Text = decimal.TryParse(txtCurrentESICCoContributionTobasic.Text, out decimal CurrentESICCoContributionTobasic) ? CurrentESICCoContributionTobasic.ToString("0.##") : "0";
+        //        txtCurrentESICCoContributionSubTotal.Text = decimal.TryParse(txtCurrentESICCoContributionSubTotal.Text, out decimal CurrentESICCoContributionSubTotal) ? CurrentESICCoContributionSubTotal.ToString("0.##") : "0";
+        //        txtPreviousESICCoContributionSubTotal.Text = decimal.TryParse(txtPreviousESICCoContributionSubTotal.Text, out decimal PreviousESICCoContributionSubTotal) ? PreviousESICCoContributionSubTotal.ToString("0.##") : "0";
+        //        //txtCurrentPFAdminContributionTobasic.Text = decimal.TryParse(txtCurrentPFAdminContributionTobasic.Text, out decimal CurrentPFAdminContributionTobasic) ? CurrentPFAdminContributionTobasic.ToString("0.00") : "0";
+        //        //txtCurrentPFAdminContributionSubTotal.Text = decimal.TryParse(txtCurrentPFAdminContributionSubTotal.Text, out decimal CurrentPFAdminContributionSubTotal) ? CurrentPFAdminContributionSubTotal.ToString("0.##") : "0";
+        //        //txtPreviousPFAdminContributionSubTotal.Text = decimal.TryParse(txtPreviousPFAdminContributionSubTotal.Text, out decimal PreviousPFAdminContributionSubTotal) ? PreviousPFAdminContributionSubTotal.ToString("0.##") : "0";
+        //        txtCurrentLeaveTobasic.Text = decimal.TryParse(txtCurrentLeaveTobasic.Text, out decimal CurrentLeaveTobasic) ? CurrentLeaveTobasic.ToString("0.00") : "0";
+        //        txtCurrentLeaveSubTotal.Text = decimal.TryParse(txtCurrentLeaveSubTotal.Text, out decimal CurrentLeaveSubTotal) ? CurrentLeaveSubTotal.ToString("0.##") : "0";
+        //        txtPreviousLeaveSubTotal.Text = decimal.TryParse(txtPreviousLeaveSubTotal.Text, out decimal PreviousLeaveSubTotal) ? PreviousLeaveSubTotal.ToString("0.##") : "0";
+        //        txtCurrentGratuityTobasic.Text = decimal.TryParse(txtCurrentGratuityTobasic.Text, out decimal CurrentGratuityTobasic) ? CurrentGratuityTobasic.ToString("0.00") : "0";
+        //        txtCurrentGratuitySubTotal.Text = decimal.TryParse(txtCurrentGratuitySubTotal.Text, out decimal CurrentGratuitySubTotal) ? CurrentGratuitySubTotal.ToString("0.##") : "0";
+        //        txtPreviousGratuitySubTotal.Text = decimal.TryParse(txtPreviousGratuitySubTotal.Text, out decimal PreviousGratuitySubTotal) ? PreviousGratuitySubTotal.ToString("0.##") : "0";
+        //        txtCurrentCTCTotal.Text = decimal.TryParse(txtCurrentCTCTotal.Text, out decimal CurrentCTCTotal) ? CurrentCTCTotal.ToString("0.##") : "0";
+        //        txtCurrentCTCAmountPA.Text = decimal.TryParse(txtCurrentCTCAmountPA.Text, out decimal CurrentCTCAmountPA) ? CurrentCTCAmountPA.ToString("0.##") : "0";
+        //        txtPreviousCTCTotal.Text = decimal.TryParse(txtPreviousCTCTotal.Text, out decimal PreviousCTCTotal) ? PreviousCTCTotal.ToString("0.##") : "0";
+        //        txtPreviousCTCAmountPA.Text = decimal.TryParse(txtPreviousCTCAmountPA.Text, out decimal PreviousCTCAmountPA) ? PreviousCTCAmountPA.ToString("0.##") : "0";
+        //        txtCurrentCarCostEligibility5yearAmountPA.Text = decimal.TryParse(txtCurrentCarCostEligibility5yearAmountPA.Text, out decimal CurrentCarCostEligibility5yearAmountPA) ? CurrentCarCostEligibility5yearAmountPA.ToString("0.##") : "0";
+        //        txtPreviousCarCostEligibility5yearAmountPA.Text = decimal.TryParse(txtPreviousCarCostEligibility5yearAmountPA.Text, out decimal PreviousCarCostEligibility5yearAmountPA) ? PreviousCarCostEligibility5yearAmountPA.ToString("0.##") : "0";
+        //        txtCurrentNOTIONALAmountPA.Text = decimal.TryParse(txtCurrentNOTIONALAmountPA.Text, out decimal CurrentNOTIONALAmountPA) ? CurrentNOTIONALAmountPA.ToString("0.##") : "0";
+        //        txtPreviousNOTIONALAmountPA.Text = decimal.TryParse(txtPreviousNOTIONALAmountPA.Text, out decimal PreviousNOTIONALAmountPA) ? PreviousNOTIONALAmountPA.ToString("0.##") : "0";
+        //        txtCurrentVARIABLESALARYTotal.Text = decimal.TryParse(txtCurrentVARIABLESALARYTotal.Text, out decimal CurrentVARIABLESALARYTotal) ? CurrentVARIABLESALARYTotal.ToString("0.##") : "0";
+        //        txtCurrentVARIABLEAmountPA.Text = decimal.TryParse(txtCurrentVARIABLEAmountPA.Text, out decimal CurrentVARIABLEAmountPA) ? CurrentVARIABLEAmountPA.ToString("0.##") : "0";
+        //        txtPreviousVARIABLESALARYTotal.Text = decimal.TryParse(txtPreviousVARIABLESALARYTotal.Text, out decimal PreviousVARIABLESALARYTotal) ? PreviousVARIABLESALARYTotal.ToString("0.##") : "0";
+        //        txtPreviousVARIABLEAmountPA.Text = decimal.TryParse(txtPreviousVARIABLEAmountPA.Text, out decimal PreviousVARIABLEAmountPA) ? PreviousVARIABLEAmountPA.ToString("0.##") : "0";
+        //        TxtHRAPerTemp.Text = decimal.TryParse(TxtHRAPerTemp.Text, out decimal HRAPerTemp) ? HRAPerTemp.ToString("0.##") : "0";
+        //        TxtHRAAmtTemp.Text = decimal.TryParse(TxtHRAAmtTemp.Text, out decimal HRAAmtTemp) ? HRAAmtTemp.ToString("0.##") : "0";
+        //        txtSlabvalue.Text = decimal.TryParse(txtSlabvalue.Text, out decimal Slabvalue) ? Slabvalue.ToString("0.##") : "0";
+
+        //        //---------------------------------- If MinimumWages Effect from GTH --------------------------------------------------- 
+        //        if (chksameGTH.Checked == false)
+        //        {
+        //            //TotalAllowancePer = Math.Round(CurrentHRAToBasic + CurrentMedicalTobasic + CurrentTransportTobasic + CurrentBooksPeriodicalsTobasic + CurrentEducationTobasic + CurrentTelephoneTobasic + CurrentSpecialAllowanceTobasic + CurrentOtherSpecialAllowanceTobasic + CurrentOtherTobasic, 2);
+        //            TotalAllowancePer = Math.Round(CurrentHRAToBasic + CurrentTransportTobasic, 2);
+        //            //TotalAnnualPer = Math.Round(CurrentEPFToBasic + CurrentAnnualBonusExGratiaToBasic + CurrentAnnualExGratiaToBasic + CurrentAnnualLTAToBasic, 2);
+        //            TotalAnnualPer = Math.Round(CurrentEPFToBasic + CurrentAnnualLTAToBasic, 2);
+        //            //TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
+
+        //            //Changes 17/04/2025 : as par old HRMS 
+        //            //if (txtEffectiveDate.Text != "")
+        //            //{
+        //            //    if (Convert.ToDateTime(txtEffectiveDate.Text) >= Convert.ToDateTime(UpdatedLeaveFDate))
+        //            //    {
+        //            //        if (Convert.ToDouble(CurrentLeaveTobasic) == 0)
+        //            //        {
+        //            //            TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
+        //            //        }
+        //            //        else
+        //            //        {
+        //            //            TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + Convert.ToDecimal(LeavePerValue) + CurrentGratuityTobasic, 2);
+        //            //        }
+        //            //    }
+        //            //    else
+        //            //    {
+        //            //        TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
+        //            //    }
+        //            //}
+
+        //            if (txtEffectiveDate.Text != "")
+        //            {
+        //                if (Convert.ToDateTime(txtEffectiveDate.Text) >= Convert.ToDateTime(UpdatedLeaveFDate))
+        //                {
+        //                    if (Convert.ToDouble(CurrentLeaveTobasic) == 0)
+        //                    {
+        //                        TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
+        //                    }
+        //                    else
+        //                    {
+        //                        TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + Convert.ToDecimal(LeavePerValue) + CurrentGratuityTobasic, 2);
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
+        //                }
+        //            }
+
+        //            TotalPer = Math.Round((TotalAllowancePer + TotalAnnualPer + TotalOtherPer) / 100, 4);
+
+        //            txtSlabvalue.Text = Slabvalue.ToString();
+
+        //            decimal result = Slabvalue / (TotalPer + 1);
+        //            txtCurrentbasicTotal.Text = result.ToString("0.##");
+        //            txtCurrentbasicTotal.Text = txtCurrentbasicTotal.Text;
+        //            txtCurrentbasicTotal.Text = Ceiling(Convert.ToDouble(string.IsNullOrWhiteSpace(txtCurrentbasicTotal.Text) ? "0" : txtCurrentbasicTotal.Text), CeilingValue).ToString("0");
+        //            CurrentbasicTotal = Convert.ToInt32(txtCurrentbasicTotal.Text);
+
+        //            //Monthly Earnings  
+        //            if (chkNoHRA.Checked == false)
+        //            {
+        //                CurrentHRATotal = (CurrentbasicTotal * CurrentHRAToBasic) / 100;
+        //                txtCurrentHRATotal.Text = CurrentHRATotal.ToString("0"); // $"{(CurrentbasicTotal * CurrentHRAToBasic) / 100:0}";
+
+        //                TxtHRAPerTemp.Text = "0";
+        //                TxtHRAAmtTemp.Text = "";
+        //            }
+        //            else
+        //            {
+        //                txtCurrentHRATotal.Text = "";
+        //                TxtHRAPerTemp.Text = CurrentHRAToBasic.ToString("0");
+        //                TxtHRAAmtTemp.Text = $"{(CurrentbasicTotal * HRAPerTemp) / 100:0}";
+        //                txtCurrentHRAToBasic.Text = "0";
+        //            }
+
+        //            //CurrentMedicalSubTotal = Math.Round((CurrentbasicTotal * CurrentMedicalTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentMedicalSubTotal.Text
+        //            //txtCurrentMedicalSubTotal.Text = CurrentMedicalSubTotal.ToString();
+
+        //            CurrentTransportSubTotal = Math.Round((CurrentbasicTotal * CurrentTransportTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentTransportSubTotal.Text
+        //            txtCurrentTransportSubTotal.Text = CurrentTransportSubTotal.ToString();
+
+        //            //CurrentBooksPeriodicalsSubTotal = Math.Round((CurrentbasicTotal * CurrentBooksPeriodicalsTobasic / 100), 0, MidpointRounding.AwayFromZero);  //txtCurrentBooksPeriodicalsSubTotal.Text
+        //            //txtCurrentBooksPeriodicalsSubTotal.Text = CurrentBooksPeriodicalsSubTotal.ToString("0");
+
+        //            //CurrentEducationSubTotal = Math.Round((CurrentbasicTotal * CurrentEducationTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentEducationSubTotal.Text
+        //            //txtCurrentEducationSubTotal.Text = CurrentEducationSubTotal.ToString("0");
+
+        //            //CurrentTelephoneSubTotal = Math.Round((CurrentbasicTotal * CurrentTelephoneTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentTelephoneSubTotal.Text
+        //            //txtCurrentTelephoneSubTotal.Text = CurrentTelephoneSubTotal.ToString("0");
+
+        //            //if (chkNoHRA.Checked == false)
+        //            //{
+        //            //    CurrentSpecialAllowanceSubTotal = Math.Round((CurrentbasicTotal * CurrentSpecialAllowanceTobasic / 100), 0, MidpointRounding.AwayFromZero); // txtCurrentSpecialAllowanceSubTotal.Text
+        //            //    txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
+        //            //}
+        //            //else
+        //            //{
+        //            //    CurrentSpecialAllowanceSubTotal = Math.Round((CurrentbasicTotal * CurrentSpecialAllowanceTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceSubTotal.Text
+        //            //    txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
+
+        //            //    txtCurrentSpecialAllowanceTobasic.Text = TempDT.Rows[0]["SpecialAllowancePer"].ToString();
+
+        //            //    CurrentSpecialAllowanceTobasic = Math.Round((CurrentSpecialAllowanceTobasic + HRAPerTemp), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceTobasic.Text
+        //            //    txtCurrentSpecialAllowanceTobasic.Text = CurrentSpecialAllowanceTobasic.ToString("0");
+
+        //            //    CurrentSpecialAllowanceSubTotal = Math.Round((CurrentSpecialAllowanceSubTotal + HRAAmtTemp), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceSubTotal.Text
+        //            //    txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
+        //            //}
+
+        //            //CurrentAllowancesTotal = Math.Round((CurrentMedicalSubTotal + CurrentTransportSubTotal + CurrentBooksPeriodicalsSubTotal + CurrentEducationSubTotal + CurrentTelephoneSubTotal + CurrentSpecialAllowanceSubTotal + CurrentOtherSpecialAllowanceSubTotal + CurrentOtherSubTotal), 0);
+        //            CurrentAllowancesTotal = Math.Round((CurrentTransportSubTotal), 0);
+        //            txtCurrentAllowancesTotal.Text = CurrentAllowancesTotal.ToString("0");
+
+        //            CurrentGROSSTAKEHOMETotal = Math.Round((CurrentbasicTotal + CurrentAllowancesTotal + CurrentHRATotal + CurrentMonthlyBonusExGratiaTotal), 0);
+        //            txtCurrentGROSSTAKEHOMETotal.Text = CurrentGROSSTAKEHOMETotal.ToString("0");
+
+        //            CurrentGROSSTAKEHOMEAmountPA = Math.Round((CurrentGROSSTAKEHOMETotal * 12), 0);
+        //            txtCurrentGROSSTAKEHOMEAmountPA.Text = CurrentGROSSTAKEHOMEAmountPA.ToString("0");
+        //        }
+        //        else
+        //        {
+        //            FillPayStructureDTL_Previous(EmpRowID, 0);
+        //            txtCurrentbasicTotal.Text = txtPreviousbasicTotal.Text;
+        //            txtCurrentHRATotal.Text = txtPreviousHRATotal.Text;
+        //            //txtCurrentMedicalSubTotal.Text = txtPreviousMedicalSubTotal.Text;
+        //            txtCurrentTransportSubTotal.Text = txtPreviousTransportSubTotal.Text;
+        //            txtCurrentTransportSubTotal.Text = txtPreviousTransportSubTotal.Text;
+        //            //txtCurrentEducationSubTotal.Text = txtPreviousEducationSubTotal.Text;
+        //            //txtCurrentBooksPeriodicalsSubTotal.Text = txtPreviousBooksPeriodicalsSubTotal.Text;
+        //            //txtCurrentTelephoneSubTotal.Text = txtPreviousTelephoneSubTotal.Text;
+        //            //txtCurrentSpecialAllowanceSubTotal.Text = txtPreviousSpecialAllowanceSubTotal.Text;
+
+        //            //TxtOtherSpecialAllowanceAmt.Text = TxtOtherSpecialAllowanceAmt_Prev.Text;
+        //            //txtCurrentOtherSpecialAllowanceSubTotal.Text = txtPreviousOtherSpecialAllowanceSubTotal.Text;
+        //            txtCurrentMonthlyBonusExGratiaTotal.Text = txtPreviousMonthlyBonusExGratiaTotal.Text;
+
+        //            //txtCurrentOtherSubTotal.Text = txtPreviousOtherSubTotal.Text;
+
+        //            txtCurrentAllowancesTotal.Text = txtPreviousAllowancesTotal.Text;
+        //            txtCurrentGROSSTAKEHOMETotal.Text = txtPreviousGROSSTAKEHOMETotal.Text;
+        //            txtCurrentGROSSTAKEHOMEAmountPA.Text = txtPreviousGROSSTAKEHOMEAmountPA.Text;
+        //        }
+
+        //        //---------------------------------------- Start : Less : Deductions ---------------------------------------------
+        //        if (CurrentGROSSTAKEHOMETotal < Convert.ToDecimal(ESICGrossLimit))
+        //        {
+        //            CurrentESICSubTotal = Math.Round((CurrentGROSSTAKEHOMETotal * CurrentESICTobasic) / 100, 0, MidpointRounding.AwayFromZero);
+        //            txtCurrentESICSubTotal.Text = CurrentESICSubTotal.ToString("0");
+        //        }
+        //        else
+        //        {
+        //            CurrentESICSubTotal = 0;
+        //            txtCurrentESICSubTotal.Text = "0";
+        //        }
+
+        //        if (!string.IsNullOrEmpty(txtEffectiveDate.Text))
+        //        {
+        //            DateTime effectedFrom;
+        //            if (DateTime.TryParse(txtEffectiveDate.Text, out effectedFrom))
+        //            {
+        //                DateTime referenceDate = new DateTime(2019, 3, 31);
+
+        //                double basicTotal = Convert.ToDouble(txtCurrentbasicTotal.Text);
+        //                double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
+        //                double epfPer = Convert.ToDouble(txtCurrentEPFFPFTobasic.Text);
+        //                double minWages = MinWages;
+        //                double epfLimit = EPFBasicLimit;
+
+        //                if (effectedFrom > referenceDate)
+        //                {
+        //                    if ((basicTotal + allowancesTotal) >= epfLimit)
+        //                    {
+        //                        CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(epfLimit) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                        txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((epfLimit * epfPer) / 100).ToString("0");
+        //                    }
+        //                    else
+        //                    {
+        //                        if ((basicTotal + allowancesTotal) < minWages)
+        //                        {
+        //                            CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(minWages) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                            txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((minWages * epfPer) / 100).ToString("0");
+        //                        }
+        //                        else
+        //                        {
+        //                            CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(basicTotal + allowancesTotal) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                            txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0");
+        //                            //txtCurrentEPFFPFSubTotal.Text = (((basicTotal + allowancesTotal) * epfPer) / 100).ToString("0");
+        //                        }
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    if (basicTotal >= epfLimit)
+        //                    {
+        //                        CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(epfLimit) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                        txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((epfLimit * epfPer) / 100).ToString("0");
+        //                    }
+        //                    else
+        //                    {
+        //                        if (basicTotal < minWages)
+        //                        {
+        //                            CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(minWages) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                            txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((minWages * epfPer) / 100).ToString("0");
+        //                        }
+        //                        else
+        //                        {
+        //                            CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(basicTotal) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                            txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((basicTotal * epfPer) / 100).ToString("0");
+        //                        }
+        //                    }
+        //                }
+        //            }
+        //        }
+
+        //        CurrentProfessionalTaxSubTotal = Convert.ToDecimal(GetPT());
+        //        txtCurrentProfessionalTaxSubTotal.Text = CurrentProfessionalTaxSubTotal.ToString("0");
+
+        //        CurrentHRATotal = Math.Round((CurrentbasicTotal * CurrentHRAToBasic) / 100, 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentHRATotal.Text = CurrentHRATotal.ToString("0");
+
+        //        CurrentLessDeductionsTotal = Math.Round(CurrentESICSubTotal + CurrentEPFFPFSubTotal + CurrentProfessionalTaxSubTotal + CurrentIncomeTaxSubTotal, 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentLessDeductionsTotal.Text = CurrentLessDeductionsTotal.ToString("0");
+
+        //        CurrentLessDeductionsAmountPA = Math.Round((CurrentLessDeductionsTotal * 12), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentLessDeductionsAmountPA.Text = CurrentLessDeductionsAmountPA.ToString("0");
+
+        //        CurrentNETTAKEHOMETotal = Math.Round((CurrentGROSSTAKEHOMETotal - CurrentLessDeductionsTotal), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentNETTAKEHOMETotal.Text = CurrentNETTAKEHOMETotal.ToString("0");
+
+        //        CurrentNETTAKEHOMEAmountPA = Math.Round((CurrentNETTAKEHOMETotal * 12), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentNETTAKEHOMEAmountPA.Text = CurrentNETTAKEHOMEAmountPA.ToString("0");
+
+        //        //--------------------------------- End : Less : Deductions -------------------------------------
+
+        //        //----------------------------------- Start Annual --------------------------------------------
+        //        if (!string.IsNullOrEmpty(txtEffectiveDate.Text))
+        //        {
+        //            DateTime effectedFromDate = Convert.ToDateTime(txtEffectiveDate.Text);
+        //            DateTime comparisonDate = new DateTime(2019, 3, 31);
+
+        //            double basicTotal = Convert.ToDouble(txtCurrentbasicTotal.Text);
+        //            double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
+        //            double epfCompanyPer = Convert.ToDouble(txtCurrentEPFToBasic.Text);
+
+        //            //double EPFBasicLimit = Convert.ToDouble(EPFBasicLimit);
+
+        //            if (effectedFromDate > comparisonDate)
+        //            {
+        //                if ((basicTotal + allowancesTotal) >= EPFBasicLimit)
+        //                {
+        //                    CurrentEPFSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                    txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((EPFBasicLimit * epfCompanyPer) / 100).ToString("0.##");
+        //                }
+        //                else
+        //                {
+        //                    if ((basicTotal + allowancesTotal) < MinWages)
+        //                    {
+        //                        CurrentEPFSubTotal = (decimal)Math.Round(((MinWages * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                        txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((MinWages * epfCompanyPer) / 100).ToString("0");
+        //                    }
+        //                    else
+        //                    {
+        //                        CurrentEPFSubTotal = (decimal)Math.Round((((double)(basicTotal + allowancesTotal) * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                        txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //(((basicTotal + allowancesTotal) * epfCompanyPer) / 100).ToString("0");
+        //                    }
+        //                }
+        //            }
+        //            else
+        //            {
+        //                if (basicTotal >= EPFBasicLimit)
+        //                {
+        //                    CurrentEPFSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                    txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((EPFBasicLimit * epfCompanyPer) / 100).ToString("0");
+        //                }
+        //                else
+        //                {
+        //                    if (basicTotal < MinWages)
+        //                    {
+        //                        CurrentEPFSubTotal = (decimal)Math.Round(((MinWages * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                        txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((MinWages * epfCompanyPer) / 100).ToString("0");
+        //                    }
+        //                    else
+        //                    {
+        //                        CurrentEPFSubTotal = (decimal)Math.Round(((((double)basicTotal * epfCompanyPer) * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //                        txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((basicTotal * epfCompanyPer) / 100).ToString("0");
+        //                    }
+        //                }
+        //            }
+        //        }
+
+        //        //if (Convert.ToDouble(txtCurrentbasicTotal.Text) >= BonusLimit)
+        //        //{
+        //        //    CurrentAnnualBonusExGratiaSubTotal = Math.Round((Convert.ToDecimal(BonusLimit) * CurrentAnnualBonusExGratiaToBasic / 100), 0, MidpointRounding.AwayFromZero);
+        //        //    txtCurrentAnnualBonusExGratiaSubTotal.Text = CurrentAnnualBonusExGratiaSubTotal.ToString("0");
+        //        //}
+        //        //else
+        //        //{
+        //        //    CurrentAnnualBonusExGratiaSubTotal = Math.Round((CurrentbasicTotal * CurrentAnnualBonusExGratiaToBasic) / 100, 0, MidpointRounding.AwayFromZero);
+        //        //    txtCurrentAnnualBonusExGratiaSubTotal.Text = CurrentAnnualBonusExGratiaSubTotal.ToString("0");
+        //        //}
+
+        //        //if (Convert.ToDouble(txtCurrentbasicTotal.Text) >= ExGratiaLimit)
+        //        //{
+        //        //    CurrentAnnualExGratiaSubTotal = Math.Round((Convert.ToDecimal(ExGratiaLimit) * (CurrentAnnualExGratiaToBasic) / 100), 0, MidpointRounding.AwayFromZero);
+        //        //    txtCurrentAnnualExGratiaSubTotal.Text = CurrentAnnualExGratiaSubTotal.ToString("0");
+        //        //}
+        //        //else
+        //        //{
+        //        //    CurrentAnnualExGratiaSubTotal = Math.Round(((CurrentbasicTotal * CurrentAnnualExGratiaToBasic) / 100), 0, MidpointRounding.AwayFromZero);
+        //        //    txtCurrentAnnualExGratiaSubTotal.Text = CurrentAnnualExGratiaSubTotal.ToString("0");
+        //        //}
+
+        //        CurrentAnnualLTASubTotal = Math.Round(((CurrentbasicTotal * CurrentAnnualLTAToBasic) / 100), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentAnnualLTASubTotal.Text = CurrentAnnualLTASubTotal.ToString("0");
+
+        //        //CurrentAnnualEarningsTotal = Math.Round((CurrentEPFSubTotal + CurrentAnnualBonusExGratiaSubTotal + CurrentAnnualExGratiaSubTotal + CurrentAnnualLTASubTotal), 0, MidpointRounding.AwayFromZero);
+        //        CurrentAnnualEarningsTotal = Math.Round((CurrentEPFSubTotal + CurrentAnnualLTASubTotal), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentAnnualEarningsTotal.Text = CurrentAnnualEarningsTotal.ToString("0");
+
+        //        CurrentAnnualEarningsAmountPA = Math.Round((CurrentAnnualEarningsTotal * 12), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentAnnualEarningsAmountPA.Text = CurrentAnnualEarningsAmountPA.ToString("0");
+
+        //        CurrentGROSSEARNINGSTotal = Math.Round((CurrentGROSSTAKEHOMETotal + CurrentAnnualEarningsTotal), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentGROSSEARNINGSTotal.Text = CurrentGROSSEARNINGSTotal.ToString("0");
+
+        //        CurrentGROSSEARNINGSAmountPA = Math.Round((CurrentGROSSEARNINGSTotal * 12), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentGROSSEARNINGSAmountPA.Text = CurrentGROSSEARNINGSAmountPA.ToString("0");
+
+        //        //---------------------------------- End Annual ------------------------------------------------------------------------------------------------------------------------
+
+        //        //---------------------------------- Start Otehrs ----------------------------------------------------------------------------------------------------------------------
+
+        //        CurrentESICCoContributionSubTotal = Math.Round(((CurrentGROSSTAKEHOMETotal * CurrentESICCoContributionTobasic) / 100), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentESICCoContributionSubTotal.Text = CurrentESICCoContributionSubTotal.ToString("0");
+
+        //        if (!string.IsNullOrEmpty(txtEffectiveDate.Text))
+        //        {
+        //            DateTime effectedFromDate = Convert.ToDateTime(txtEffectiveDate.Text);
+        //            DateTime comparisonDate = new DateTime(2019, 3, 31);
+
+        //            double basicTotal = Convert.ToDouble(txtCurrentbasicTotal.Text);
+        //            double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
+        //            //double pfAdministrationPer = Convert.ToDouble(txtCurrentPFAdminContributionTobasic.Text);
+
+        //            //if (effectedFromDate > comparisonDate)
+        //            //{
+        //            //    if ((basicTotal + allowancesTotal) >= EPFBasicLimit)
+        //            //    {
+        //            //        CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //            //        txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((EPFBasicLimit * pfAdministrationPer) / 100).ToString("0");
+        //            //    }
+        //            //    else
+        //            //    {
+        //            //        if ((basicTotal + allowancesTotal) < MinWages)
+        //            //        {
+        //            //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((MinWages * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //            //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((MinWages * pfAdministrationPer) / 100).ToString("0");
+        //            //        }
+        //            //        else
+        //            //        {
+        //            //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round((((double)(basicTotal + allowancesTotal) * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //            //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //(((basicTotal + allowancesTotal) * pfAdministrationPer) / 100).ToString("0");
+        //            //        }
+        //            //    }
+        //            //}
+        //            //else
+        //            //{
+        //            //    if (basicTotal >= EPFBasicLimit)
+        //            //    {
+        //            //        CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //            //        txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((EPFBasicLimit * pfAdministrationPer) / 100).ToString("0");
+        //            //    }
+        //            //    else
+        //            //    {
+        //            //        if (basicTotal < MinWages)
+        //            //        {
+        //            //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((MinWages * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //            //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((MinWages * pfAdministrationPer) / 100).ToString("0");
+        //            //        }
+        //            //        else
+        //            //        {
+        //            //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round((((double)(basicTotal) * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
+        //            //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0");//((basicTotal * pfAdministrationPer) / 100).ToString("0");
+        //            //        }
+        //            //    }
+        //            //}
+        //        }
+
+        //        CurrentLeaveSubTotal = Math.Round((CurrentbasicTotal * CurrentLeaveTobasic / 100), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentLeaveSubTotal.Text = CurrentLeaveSubTotal.ToString("0"); //(CurrentbasicTotal * CurrentLeaveTobasic / 100)
+
+        //        CurrentGratuitySubTotal = Math.Round((CurrentbasicTotal * CurrentGratuityTobasic / 100), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentGratuitySubTotal.Text = CurrentGratuitySubTotal.ToString("0"); //(CurrentbasicTotal * CurrentGratuityTobasic / 100).ToString("0");
+
+        //        //CurrentOthersTotal = Math.Round((CurrentESICCoContributionSubTotal + CurrentPFAdminContributionSubTotal + CurrentLeaveSubTotal + CurrentGratuitySubTotal), 0, MidpointRounding.AwayFromZero);
+        //        CurrentOthersTotal = Math.Round((CurrentESICCoContributionSubTotal + CurrentLeaveSubTotal + CurrentGratuitySubTotal), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentOthersTotal.Text = CurrentOthersTotal.ToString("0"); //Convert.ToDouble(CurrentESICCoContributionSubTotal + CurrentPFAdminContributionSubTotal + CurrentLeaveSubTotal + CurrentGratuitySubTotal)
+
+        //        CurrentOthersAmountPA = Math.Round((CurrentOthersTotal * 12), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentOthersAmountPA.Text = CurrentOthersAmountPA.ToString("0"); //Convert.ToDouble(CurrentOthersTotal * 12).ToString("0");
+
+        //        CurrentCTCTotal = Math.Round((CurrentGROSSEARNINGSTotal + CurrentOthersTotal), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentCTCTotal.Text = CurrentCTCTotal.ToString("0"); //Convert.ToDouble(CurrentGROSSEARNINGSTotal + CurrentOthersTotal).ToString("0");
+
+        //        CurrentCTCAmountPA = Math.Round((CurrentCTCTotal * 12), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentCTCAmountPA.Text = CurrentCTCAmountPA.ToString("0"); // (CurrentCTCTotal * 12).ToString("0");
+
+        //        //--------------------------------------------- End Otehrs --------------------------------------------------------
+
+        //        CurrentVARIABLEAmountPA = Math.Round((CurrentVARIABLESALARYTotal * 12), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentVARIABLEAmountPA.Text = CurrentVARIABLEAmountPA.ToString("0"); //(CurrentVARIABLESALARYTotal * 12).ToString("0");
+
+        //        //---------------------------- OtherSpecialAllowance: -------------------------------------------------------------
+        //        //if (Convert.ToDouble(txtCurrentbasicTotal.Text) > EPFBasicLimit)
+        //        //{
+        //        //    OtherSpecialAllowanceAmt = ((CurrentbasicTotal - Convert.ToDecimal(EPFBasicLimit)) * CurrentEPFToBasic / 100) +
+        //        //                            ((CurrentbasicTotal - Convert.ToDecimal(EPFBasicLimit)) * CurrentPFAdminContributionTobasic / 100);
+        //        //}
+        //        //else
+        //        //{
+        //        //    OtherSpecialAllowanceAmt = 0;
+        //        //}
+
+        //        //// Bonus & Ex-Gratia Calculation
+        //        //if (Convert.ToDouble(txtCurrentbasicTotal.Text) > BonusLimit)
+        //        //{
+        //        //    OtherSpecialAllowanceAmt += (CurrentbasicTotal - Convert.ToDecimal(BonusLimit)) * (CurrentAnnualBonusExGratiaToBasic + CurrentAnnualExGratiaToBasic) / 100;
+        //        //}
+        //        //else
+        //        //{
+        //        //    OtherSpecialAllowanceAmt += 0;
+        //        //}
+
+        //        //TxtOtherSpecialAllowanceAmt.Text = Math.Round(Math.Ceiling(Convert.ToDouble(OtherSpecialAllowanceAmt) / CeilingValue) * CeilingValue, 0).ToString();
+        //        //OtherSpecialAllowanceAmt = Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text);
+
+        //        //TxtOtherSpecialAllowanceAmt.Text = TxtOtherSpecialAllowanceAmt.Text;
+        //        //txtCurrentOtherSpecialAllowanceSubTotal.Text = TxtOtherSpecialAllowanceAmt.Text;
+        //        txtCurrentMonthlyBonusExGratiaTotal.Text = "";
+
+        //        if (!string.IsNullOrEmpty(txtEffectiveDate.Text))
+        //        {
+        //            if (Convert.ToDateTime(txtEffectiveDate.Text) > new DateTime(2015, 3, 31))
+        //            {
+        //                double VBonusBasic;
+
+        //                if (Convert.ToDouble(txtCurrentbasicTotal.Text) <= BonusLimit)
+        //                {
+        //                    VBonusBasic = BonusLimit;
+        //                }
+        //                else
+        //                {
+        //                    VBonusBasic = Convert.ToDouble(txtCurrentbasicTotal.Text);
+        //                }
+
+        //                if (VBonusBasic > MinWages)
+        //                {
+        //                    VBonusBasic = MinWages;
+        //                }
+
+        //                double VBonusAmt = 0;
+        //                double VBonusAmtFIX = 0;
+        //                VBonusAmt = Math.Round(Convert.ToDouble(VBonusBasic) * 20 / 100, 0, MidpointRounding.AwayFromZero);
+        //                VBonusAmtFIX = Math.Round(Convert.ToDouble(VBonusBasic) * 20 / 100, 0, MidpointRounding.AwayFromZero);
+
+        //                //VBonusAmt -= (Convert.ToDouble(CurrentAnnualBonusExGratiaSubTotal) + Convert.ToDouble(CurrentAnnualExGratiaSubTotal));
+
+        //                if (VBonusAmtFIX > VBonusAmt)
+        //                {
+        //                    //CurrentOtherSpecialAllowanceSubTotal = Math.Round(OtherSpecialAllowanceAmt - (decimal)VBonusAmt, 0, MidpointRounding.AwayFromZero);
+        //                    //txtCurrentOtherSpecialAllowanceSubTotal.Text = CurrentOtherSpecialAllowanceSubTotal.ToString("0"); //(Convert.ToDouble(OtherSpecialAllowanceAmt) - VBonusAmt).ToString("0");
+        //                    txtCurrentMonthlyBonusExGratiaTotal.Text = VBonusAmt.ToString("0");
+        //                }
+        //                else
+        //                {
+        //                    //CurrentOtherSpecialAllowanceSubTotal = OtherSpecialAllowanceAmt;
+        //                    //txtCurrentOtherSpecialAllowanceSubTotal.Text = TxtOtherSpecialAllowanceAmt.Text;
+        //                    txtCurrentMonthlyBonusExGratiaTotal.Text = "0";
+        //                }
+        //            }
+        //        }
+
+        //        CurrentNOTIONALAmountPA = Math.Round(Convert.ToDecimal(CurrentCTCAmountPA) + Convert.ToDecimal(CurrentCarCostEligibility5yearAmountPA), 0, MidpointRounding.AwayFromZero);
+        //        txtCurrentNOTIONALAmountPA.Text = CurrentNOTIONALAmountPA.ToString("0"); //Convert.ToDouble(Convert.ToDouble(CurrentCTCAmountPA) + Convert.ToDouble(CurrentCarCostEligibility5yearAmountPA)).ToString("0");
+        //        //---------------------------- OtherSpecialAllowance: -------------------------------------------------------------
+
+        //        LblCTCDiff.Text = (Convert.ToDouble(CurrentCTCTotal) - Convert.ToDouble(PreviousCTCTotal)).ToString("0");
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        litMessage.Visible = true;
+        //        litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+        //    }
+        //}
         private void FillPayStructureDTLCalcValue()
         {
             try
@@ -1822,7 +2745,7 @@ namespace HRMS_2._0
                     chksameGTH.Checked = false;
                 }
 
-                txtCurrentOtherSubTotal.Text = "0";
+                //txtCurrentOtherSubTotal.Text = "0";
                 //============================================ Slab Value ============================================
                 drpSlab.SelectedIndex = 0;
 
@@ -1969,92 +2892,92 @@ namespace HRMS_2._0
                 CalcValue();
 
                 //================================== For Other Amount ==================================
-                for (int VSlabValue = 1; VSlabValue <= Convert.ToInt32(TxtCheckOn.Text); VSlabValue++)
-                {
-                    if (DrpCheckOn.SelectedItem.Text == "CTC")
-                    {
-                        if (Convert.ToDouble(TxtCheckOn.Text) <= Convert.ToDouble(txtCurrentCTCTotal.Text))
-                        {
-                            break;
-                        }
-                        else
-                        {
-                            if ((Convert.ToDouble(TxtCheckOn.Text) + 25) > Convert.ToDouble(txtCurrentCTCTotal.Text))
-                                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 25).ToString();
-                            else
-                                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 1).ToString();
+                //for (int VSlabValue = 1; VSlabValue <= Convert.ToInt32(TxtCheckOn.Text); VSlabValue++)
+                //{
+                //    if (DrpCheckOn.SelectedItem.Text == "CTC")
+                //    {
+                //        if (Convert.ToDouble(TxtCheckOn.Text) <= Convert.ToDouble(txtCurrentCTCTotal.Text))
+                //        {
+                //            break;
+                //        }
+                //        else
+                //        {
+                //            if ((Convert.ToDouble(TxtCheckOn.Text) + 25) > Convert.ToDouble(txtCurrentCTCTotal.Text))
+                //                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 25).ToString();
+                //            else
+                //                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 1).ToString();
 
-                            CalcValue();
-                        }
-                    }
+                //            CalcValue();
+                //        }
+                //    }
 
-                    if (DrpCheckOn.SelectedItem.Text == "GE")
-                    {
-                        if (Convert.ToDouble(TxtCheckOn.Text) <= Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text))
-                        {
-                            break;
-                        }
-                        else
-                        {
-                            if ((Convert.ToDouble(TxtCheckOn.Text) + 25) > Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text))
-                                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 25).ToString();
-                            else
-                                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 1).ToString();
+                //    if (DrpCheckOn.SelectedItem.Text == "GE")
+                //    {
+                //        if (Convert.ToDouble(TxtCheckOn.Text) <= Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text))
+                //        {
+                //            break;
+                //        }
+                //        else
+                //        {
+                //            if ((Convert.ToDouble(TxtCheckOn.Text) + 25) > Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text))
+                //                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 25).ToString();
+                //            else
+                //                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 1).ToString();
 
-                            CalcValue();
-                        }
-                    }
+                //            CalcValue();
+                //        }
+                //    }
 
-                    if (DrpCheckOn.SelectedItem.Text == "GTH")
-                    {
-                        if (Convert.ToDouble(TxtCheckOn.Text) <= Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text))
-                        {
-                            break;
-                        }
-                        else
-                        {
-                            if ((Convert.ToDouble(TxtCheckOn.Text) + 25) > Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text))
-                                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 25).ToString();
-                            else
-                                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 1).ToString();
+                //    if (DrpCheckOn.SelectedItem.Text == "GTH")
+                //    {
+                //        if (Convert.ToDouble(TxtCheckOn.Text) <= Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text))
+                //        {
+                //            break;
+                //        }
+                //        else
+                //        {
+                //            if ((Convert.ToDouble(TxtCheckOn.Text) + 25) > Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text))
+                //                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 25).ToString();
+                //            else
+                //                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 1).ToString();
 
-                            CalcValue();
-                        }
-                    }
+                //            CalcValue();
+                //        }
+                //    }
 
-                    if (DrpCheckOn.SelectedItem.Text == "NTH")
-                    {
-                        if (Convert.ToDouble(TxtCheckOn.Text) <= Convert.ToDouble(txtCurrentNETTAKEHOMETotal.Text))
-                        {
-                            break;
-                        }
-                        else
-                        {
-                            if ((Convert.ToDouble(TxtCheckOn.Text) + 25) > Convert.ToDouble(txtCurrentNETTAKEHOMETotal.Text))
-                                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 25).ToString();
-                            else
-                                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 1).ToString();
+                //    if (DrpCheckOn.SelectedItem.Text == "NTH")
+                //    {
+                //        if (Convert.ToDouble(TxtCheckOn.Text) <= Convert.ToDouble(txtCurrentNETTAKEHOMETotal.Text))
+                //        {
+                //            break;
+                //        }
+                //        else
+                //        {
+                //            if ((Convert.ToDouble(TxtCheckOn.Text) + 25) > Convert.ToDouble(txtCurrentNETTAKEHOMETotal.Text))
+                //                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 25).ToString();
+                //            else
+                //                txtCurrentOtherSubTotal.Text = (Convert.ToDouble(txtCurrentOtherSubTotal.Text) + 1).ToString();
 
-                            CalcValue();
-                        }
-                    }
-                }
+                //            CalcValue();
+                //        }
+                //    }
+                //}
                 CalcValue();
 
                 //================================== For Other Amount==================================
-                if (drpSlab.SelectedIndex + 1 == drpSlab.Items.Count)
-                {
-                    if (drpSlabValue.SelectedIndex + 1 == drpSlabValue.Items.Count)
-                    {
-                        string[] Arr = drpSlabValue.SelectedItem.Text.Split(new string[] { " x " }, StringSplitOptions.None);
-                        if (Convert.ToDouble(txtCurrentOtherSubTotal.Text) > Convert.ToDouble(Arr[1]))
-                        {
-                            litMessage.Visible = true;
-                            litMessage.Text = dataService.DisplayMessageTextdanger("!!!Alert!!!, Other Amount is more than Slab Last Value...");
-                            return;
-                        }
-                    }
-                }
+                //if (drpSlab.SelectedIndex + 1 == drpSlab.Items.Count)
+                //{
+                //    if (drpSlabValue.SelectedIndex + 1 == drpSlabValue.Items.Count)
+                //    {
+                //        string[] Arr = drpSlabValue.SelectedItem.Text.Split(new string[] { " x " }, StringSplitOptions.None);
+                //        if (Convert.ToDouble(txtCurrentOtherSubTotal.Text) > Convert.ToDouble(Arr[1]))
+                //        {
+                //            litMessage.Visible = true;
+                //            litMessage.Text = dataService.DisplayMessageTextdanger("!!!Alert!!!, Other Amount is more than Slab Last Value...");
+                //            return;
+                //        }
+                //    }
+                //}
             }
             catch (Exception ex)
             {
@@ -2535,6 +3458,288 @@ namespace HRMS_2._0
                 litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
             }
         }
+        private void RetriveOldStructureNew()
+        {
+            try
+            {
+                litMessage.Visible = false;
+                DataTable DT;
+                DataTable TempDT;
+                string strQry;
+                string VFromRequisition_Existing = "";
+
+                litMessage.Visible = false;
+                if (Convert.ToInt32(hdfEmployeeRowID.Value) == 0)
+                {
+                    litMessage.Visible = true;
+                    litMessage.Text = dataService.DisplayMessageTextdanger("Employee not Selected...");
+                    return;
+                }
+
+                if (drpEmpList.SelectedValue == "1")
+                {
+                    VFromRequisition_Existing = "E";
+                }
+                else if (drpEmpList.SelectedValue == "2")
+                {
+                    VFromRequisition_Existing = "R";
+                }
+                else if (drpEmpList.SelectedValue == "3")
+                {
+                    VFromRequisition_Existing = "E";
+                }
+                else if (drpEmpList.SelectedValue == "4")
+                {
+                    VFromRequisition_Existing = "L";
+                }
+                else
+                {
+                    VFromRequisition_Existing = "";
+                }
+
+                //switch (Convert.ToInt32(drpEmpList.SelectedValue))
+                //{
+                //    case 1:
+                //    case 3:
+                //        VFromRequisition_Existing = "E";
+                //        break;
+                //    case 2:
+                //        VFromRequisition_Existing = "R";
+                //        break;
+                //    case 4:
+                //        VFromRequisition_Existing = "L";
+                //        break;
+                //    default:
+                //        VFromRequisition_Existing = "";
+                //        break;
+                //}
+
+                strQry = $"Select * From dbo.PMS_EmployeeStructureDTL_OnDateWithRequisition_Existing({Convert.ToInt32(hdfEmployeeRowID.Value)}, GetDate(), '{VFromRequisition_Existing}')";
+                TempDT = dataService.GetDataTable(strQry);
+                if (TempDT.Rows.Count <= 0)
+                {
+                    litMessage.Visible = true;
+                    litMessage.Text = dataService.DisplayMessageTextdanger("Employee not Selected...");
+                    return;
+                }
+
+                SqlParameter[] _DTEmpList = {
+                    new SqlParameter("@RowID", SqlDbType.VarChar) { Value = TempDT.Rows[0]["PayStructureRowId"].ToString() }
+                };
+                DT = dataService.CallStoredProcedureDataTable("PMS_FillEmployeeSalStructure", _DTEmpList);
+                if (DT.Rows.Count > 0)
+                {
+                    try
+                    {
+                        if (DT.Rows[0]["FromRequisition_Existing"].ToString() == "R")
+                        {
+                            drpEmpList.SelectedValue = "2";
+                            hdfEmployeeRowID.Value = DT.Rows[0]["EmployeeRowID"].ToString();
+                        }
+                        else if (DT.Rows[0]["FromRequisition_Existing"].ToString() == "E")
+                        {
+                            //drpEmpList.SelectedValue = "1";
+                            hdfEmployeeRowID.Value = DT.Rows[0]["EmployeeRowID"].ToString();
+                        }
+                        else if (DT.Rows[0]["FromRequisition_Existing"].ToString() == "I")
+                        {
+                            drpEmpList.SelectedValue = "3";
+                            hdfEmployeeRowID.Value = DT.Rows[0]["EmployeeRowID"].ToString();
+                        }
+                        else if (DT.Rows[0]["FromRequisition_Existing"].ToString() == "L")
+                        {
+                            drpEmpList.SelectedValue = "4";
+                            hdfEmployeeRowID.Value = DT.Rows[0]["EmployeeRowID"].ToString();
+                        }
+                        else
+                        {
+                            CboEmployeeList.SelectedValue = "-1";
+                            hdfEmployeeRowID.Value = "0";
+                        }
+
+                        //EffectedFrom
+                        if (Convert.IsDBNull(DT.Rows[0]["EffectedFrom"]))
+                        {
+                            lblDate.Text = "";
+                        }
+                        else
+                        {
+                            lblDate.Text = DateTime.Now.ToString("dd/MM/yy");
+                            SetMinimumWages();
+                        }
+
+                        //Arrears_EffectedFrom
+                        if (Convert.IsDBNull(DT.Rows[0]["Arrears_EffectedFrom"]))
+                        {
+                            txtEffectiveDate.Text = "";
+                        }
+                        else
+                        {
+                            txtEffectiveDate.Text = Convert.ToDateTime(DT.Rows[0]["Arrears_EffectedFrom"]).ToString("dd/MM/yy");
+                        }
+
+                        //MinimumWagesEffectFromGTH
+                        if (Convert.ToInt32(DT.Rows[0]["MinimumWagesEffectFromGTH"]) == 1)
+                        {
+                            chksameGTH.Checked = true;
+                        }
+                        else
+                        {
+                            chksameGTH.Checked = false;
+                        }
+
+                        SetDesignationCombo();
+                        //DesigRowId
+                        if (Convert.ToInt32(DT.Rows[0]["DesigRowId"]) <= 0)
+                        {
+                            drpDesignation.SelectedIndex = -1;
+                        }
+                        else
+                        {
+                            drpDesignation.SelectedValue = DT.Rows[0]["DesigRowId"].ToString();
+                        }
+
+                        drpPFDetails.SelectedItem.Text = DT.Rows[0]["GradeType"].ToString();
+                        drpESICDetails.SelectedItem.Text = DT.Rows[0]["ESICType"].ToString();
+
+                        SetGrade();
+
+                        //GradeRowID
+                        if (Convert.ToInt32(DT.Rows[0]["GradeRowID"]) <= 0)
+                        {
+                            drpGrade.SelectedIndex = -1;
+                        }
+                        else
+                        {
+                            drpGrade.SelectedValue = DT.Rows[0]["GradeRowID"].ToString();
+                        }
+
+                        if (drpGrade.SelectedIndex <= 0)
+                        {
+                            drpGrade.SelectedIndex = -1;
+                        }
+                        else
+                        {
+                            SetGradeDtl(Convert.ToInt32(drpGrade.SelectedValue));
+                        }
+
+                        SetSlab();
+
+                        //SlabRowId
+                        if (Convert.ToDouble(DT.Rows[0]["SlabRowId"]) != 0)
+                        {
+                            drpSlab.SelectedValue = DT.Rows[0]["SlabRowId"].ToString();
+                        }
+                        else
+                        {
+                            drpSlab.SelectedIndex = -1;
+                        }
+
+                        SetSlabValue();
+                        drpSlabValue.SelectedValue = DT.Rows[0]["SlabValue"].ToString();
+                        SetSlabAmount();
+
+                        //ESIC
+                        if (drpESICDetails.SelectedItem.Text != "ESIC")
+                        {
+                            txtCurrentESICTobasic.Text = "0";
+                            txtCurrentESICCoContributionTobasic.Text = "0";
+                        }
+                        else
+                        {
+                            txtCurrentESICTobasic.Text = Convert.ToDouble(ESICPer).ToString();
+                            txtCurrentESICCoContributionTobasic.Text = Convert.ToDouble(ESICCompanyPer).ToString();
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        string Errstr = "";
+                        DataTable DTTemp;
+
+                        DTTemp = dataService.GetDataTable("Select * From PMS_GradeSalStructure Where RowID=" + Convert.ToInt32(DT.Rows[0]["GradeRowID"]));
+                        if (DTTemp.Rows.Count > 0)
+                        {
+                            Errstr = "Data Error..., Grade:" + DTTemp.Rows[0]["GradeName"].ToString();
+                        }
+
+                        DTTemp = dataService.GetDataTable("Select * From Master_DesignationMaster Where RowID=" + Convert.ToInt32(DT.Rows[0]["DesigRowId"]));
+                        if (DTTemp.Rows.Count > 0)
+                        {
+                            Errstr += " Designation:" + DTTemp.Rows[0]["Designation"].ToString();
+                        }
+
+                        litMessage.Visible = true;
+                        litMessage.Text = dataService.DisplayMessageTextdanger(Errstr);
+                        return;
+                    }
+                }
+                LblCTCDiff.Text = (Convert.ToDouble(string.IsNullOrWhiteSpace(txtCurrentCTCTotal.Text) ? "0" : txtCurrentCTCTotal.Text) - Convert.ToDouble(txtPreviousCTCTotal.Text)).ToString("0");
+
+
+                litMessage.Visible = false;
+                txtCurrentbasicToBasic.Text = "0";
+                txtCurrentbasicTotal.Text = "0";
+                txtCurrentAnnualLTAToBasic.Text = "0";
+                txtCurrentAnnualLTASubTotal.Text = "0";
+                txtSubTotal_BasicLTA.Text = "0";
+                //txtPreviousSubTotal_BasicLTA.Text = "0";
+                txtCurrentAllowancesTotal.Text = "0";
+                txtCurrentHRAToBasic.Text = "0";
+                txtCurrentHRATotal.Text = "0";
+                txtCurrentTransportTobasic.Text = "0";
+                txtCurrentTransportSubTotal.Text = "0";
+                txtCurrentMonthlyBonusExGratiaTobasic.Text = "0";
+                txtCurrentMonthlyBonusExGratiaTotal.Text = "0";
+                //txtPreviousMonthlyBonusExGratiaTotal.Text = "0";
+                txtCurrentGROSSTAKEHOMETotal.Text = "0";
+                txtCurrentGROSSTAKEHOMEAmountPA.Text = "0";
+
+                txtCurrentLessDeductionsTotal.Text = "0";
+                txtCurrentLessDeductionsAmountPA.Text = "0";
+                txtCurrentESICTobasic.Text = "0";
+                txtCurrentESICSubTotal.Text = "0";
+                txtCurrentEPFFPFTobasic.Text = "0";
+
+                txtCurrentEPFFPFSubTotal.Text = "0";
+                txtCurrentProfessionalTaxTobasic.Text = "0";
+                txtCurrentProfessionalTaxSubTotal.Text = "0";
+
+                txtCurrentIncomeTaxTobasic.Text = "0";
+                txtCurrentIncomeTaxSubTotal.Text = "0";
+                txtCurrentNETTAKEHOMETotal.Text = "0";
+                txtCurrentNETTAKEHOMEAmountPA.Text = "0";
+                txtCurrentAnnualEarningsTotal.Text = "0";
+                txtCurrentAnnualEarningsAmountPA.Text = "0";
+                txtCurrentEPFToBasic.Text = "0";
+
+                txtCurrentEPFSubTotal.Text = "0";
+                txtCurrentGROSSEARNINGSTotal.Text = "0";
+                txtCurrentGROSSEARNINGSAmountPA.Text = "0";
+                txtCurrentOthersTotal.Text = "0";
+                txtCurrentOthersAmountPA.Text = "0";
+                txtCurrentESICCoContributionTobasic.Text = "0";
+                txtCurrentESICCoContributionSubTotal.Text = "0";
+
+                txtCurrentLeaveTobasic.Text = "0";
+                txtCurrentGratuityTobasic.Text = "0";
+                txtCurrentLeaveSubTotal.Text = "0";
+                txtCurrentGratuitySubTotal.Text = "0";
+                LblCTCDiff.Text = "0";
+                // txtCurrentCarCostEligibility5yearAmountPA.Text = "0";
+
+                txtCurrentNOTIONALAmountPA.Text = "0";
+                txtCurrentVARIABLESALARYTotal.Text = "0";
+                txtCurrentVARIABLEAmountPA.Text = "0";
+
+                txtCurrentCTCTotal.Text = "0";
+                txtCurrentCTCAmountPA.Text = "0";
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+            }
+        }
         private string ValidateLeaveApplication()
         {
             var errorMessages = new List<string>();
@@ -2663,8 +3868,6 @@ namespace HRMS_2._0
                         FromRequisition_Existing = "";
                     }
 
-                  
-
                     //Pay Structure
                     SqlParameter[] _DTPMS_EmployeeSalStructure = {
                             new SqlParameter("@RowID", SqlDbType.Int) { Value = payScaleStruRowId.Value },
@@ -2681,19 +3884,35 @@ namespace HRMS_2._0
                             new SqlParameter("@GradeRowID", SqlDbType.Int) { Value = drpGrade.SelectedValue },
                             new SqlParameter("@SlabRowId", SqlDbType.Int) { Value = drpSlab.SelectedValue },
                             new SqlParameter("@SlabValue", SqlDbType.Int) { Value = drpSlabValue.SelectedValue },
+                            new SqlParameter("@Per_BasicAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentbasicToBasic.Text, out var Per_CurrentbasicTotal) ? Per_CurrentbasicTotal : 0 },
                             new SqlParameter("@BasicAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentbasicTotal.Text, out var CurrentbasicTotal) ? CurrentbasicTotal : 0 },
                             new SqlParameter("@AllowancesPM_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentAllowancesTotal.Text, out var CurrentAllowancesTotal) ? CurrentAllowancesTotal : 0 },
                             new SqlParameter("@HRAAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentHRATotal.Text, out var CurrentHRATotal) ? CurrentHRATotal : 0 },
-                            new SqlParameter("@MedicalAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentMedicalSubTotal.Text, out var CurrentMedicalSubTotal) ? CurrentMedicalSubTotal : 0 },
-                            new SqlParameter("@TransportAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentTransportSubTotal.Text, out var CurrentTransportSubTotal) ? CurrentTransportSubTotal : 0 },
-                            new SqlParameter("@BooksAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentBooksPeriodicalsSubTotal.Text, out var CurrentBooksPeriodicalsSubTotal) ? CurrentBooksPeriodicalsSubTotal : 0 },
-                            new SqlParameter("@EducationAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEducationSubTotal.Text, out var CurrentEducationSubTotal) ? CurrentEducationSubTotal : 0 },
-                            new SqlParameter("@TelephoneAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentTelephoneSubTotal.Text, out var CurrentTelephoneSubTotal) ? CurrentTelephoneSubTotal : 0 },
-                            new SqlParameter("@SpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentSpecialAllowanceSubTotal.Text, out var CurrentSpecialAllowanceSubTotal) ? CurrentSpecialAllowanceSubTotal : 0 },
-                            new SqlParameter("@OtherSpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(TxtOtherSpecialAllowanceAmt.Text, out var OtherSpecialAllowanceAmt) ? OtherSpecialAllowanceAmt : 0 },
-                            new SqlParameter("@OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentOtherSpecialAllowanceSubTotal.Text, out var CurrentOtherSpecialAllowanceSubTotal) ? CurrentOtherSpecialAllowanceSubTotal : 0 },
+                            
+                            //new SqlParameter("@MedicalAmt", SqlDbType.Float) { Value =  0 },
+                            //new SqlParameter("@TransportAmt", SqlDbType.Float) { Value = 0 },
+                            //new SqlParameter("@BooksAmt", SqlDbType.Float) { Value =  0 },
+                            //new SqlParameter("@EducationAmt", SqlDbType.Float) { Value =  0 },
+                            //new SqlParameter("@TelephoneAmt", SqlDbType.Float) { Value =  0 },
+                            //new SqlParameter("@SpecialAllowanceAmt", SqlDbType.Float) { Value = 0 },
+                            //new SqlParameter("@OtherSpecialAllowanceAmt", SqlDbType.Float) { Value = 0 },
+                            //new SqlParameter("@OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = 0 },
+
+
+                            new SqlParameter("@MedicalAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@TransportAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@BooksAmt", SqlDbType.Float) { Value =0 },
+                            new SqlParameter("@EducationAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@TelephoneAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@SpecialAllowanceAmt", SqlDbType.Float) { Value =  0 },
+                            new SqlParameter("@OtherSpecialAllowanceAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = 0 },
+
+                            //new SqlParameter("@Per_MonthlyBonus", SqlDbType.Float) { Value = double.TryParse(txtCurrentMonthlyBonusExGratiaTobasic.Text, out var Per_MonthlyBonusExGratiaTobasic) ? Per_MonthlyBonusExGratiaTobasic : 0 },
+
                             new SqlParameter("@MonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentMonthlyBonusExGratiaTotal.Text, out var CurrentMonthlyBonusExGratiaTotal) ? CurrentMonthlyBonusExGratiaTotal : 0 },
-                            new SqlParameter("@OthersAllowancAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentOtherSubTotal.Text, out var CurrentOtherSubTotal) ? CurrentOtherSubTotal : 0 },
+                            //new SqlParameter("@OthersAllowancAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentOtherSubTotal.Text, out var CurrentOtherSubTotal) ? CurrentOtherSubTotal : 0 },
+                            new SqlParameter("@OthersAllowancAmt", SqlDbType.Float) { Value = 0 },
                             new SqlParameter("@GrossTakeHomeAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentGROSSTAKEHOMETotal.Text, out var CurrentGROSSTAKEHOMETotal) ? CurrentGROSSTAKEHOMETotal : 0 },
                             new SqlParameter("@LessAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentLessDeductionsTotal.Text, out var CurrentLessDeductionsTotal) ? CurrentLessDeductionsTotal : 0 },
                             new SqlParameter("@ESICAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentESICSubTotal.Text, out var CurrentESICSubTotal) ? CurrentESICSubTotal : 0 },
@@ -2703,13 +3922,17 @@ namespace HRMS_2._0
                             new SqlParameter("@NetTakeHomeAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentNETTAKEHOMETotal.Text, out var CurrentNETTAKEHOMETotal) ? CurrentNETTAKEHOMETotal : 0 },
                             new SqlParameter("@AnnualAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualEarningsTotal.Text, out var CurrentAnnualEarningsTotal) ? CurrentAnnualEarningsTotal : 0 },
                             new SqlParameter("@EPFCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEPFSubTotal.Text, out var CurrentEPFSubTotal) ? CurrentEPFSubTotal : 0 },
-                            new SqlParameter("@BonusAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualBonusExGratiaSubTotal.Text, out var CurrentAnnualBonusExGratiaSubTotal) ? CurrentAnnualBonusExGratiaSubTotal : 0 },
-                            new SqlParameter("@ExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualExGratiaSubTotal.Text, out var CurrentAnnualExGratiaSubTotal) ? CurrentAnnualExGratiaSubTotal : 0 },
+                            //new SqlParameter("@BonusAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualBonusExGratiaSubTotal.Text, out var CurrentAnnualBonusExGratiaSubTotal) ? CurrentAnnualBonusExGratiaSubTotal : 0 },
+                            //new SqlParameter("@ExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualExGratiaSubTotal.Text, out var CurrentAnnualExGratiaSubTotal) ? CurrentAnnualExGratiaSubTotal : 0 },
+                           
+                            new SqlParameter("@BonusAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@ExGratiaAmt", SqlDbType.Float) { Value = 0 },
                             new SqlParameter("@LTAAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualLTASubTotal.Text, out var CurrentAnnualLTASubTotal) ? CurrentAnnualLTASubTotal : 0 },
                             new SqlParameter("@GrossEarnings_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentGROSSEARNINGSTotal.Text, out var CurrentGROSSEARNINGSTotal) ? CurrentGROSSEARNINGSTotal : 0 },
                             new SqlParameter("@OthersAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentOthersTotal.Text, out var CurrentOthersTotal) ? CurrentOthersTotal : 0 },
                             new SqlParameter("@ESICCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentESICCoContributionSubTotal.Text, out var CurrentESICCoContributionSubTotal) ? CurrentESICCoContributionSubTotal : 0 },
-                            new SqlParameter("@PFAdministrationAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentPFAdminContributionSubTotal.Text, out var CurrentPFAdminContributionSubTotal) ? CurrentPFAdminContributionSubTotal : 0 },
+                            //new SqlParameter("@PFAdministrationAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentPFAdminContributionSubTotal.Text, out var CurrentPFAdminContributionSubTotal) ? CurrentPFAdminContributionSubTotal : 0 },
+                            new SqlParameter("@PFAdministrationAmt", SqlDbType.Float) { Value = 0 },
                             new SqlParameter("@LeaveAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentLeaveSubTotal.Text, out var CurrentLeaveSubTotal) ? CurrentLeaveSubTotal : 0 },
                             new SqlParameter("@GratuityAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentGratuitySubTotal.Text, out var CurrentGratuitySubTotal) ? CurrentGratuitySubTotal : 0 },
                             new SqlParameter("@CTC_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentCTCTotal.Text, out var CurrentCTCTotal) ? CurrentCTCTotal : 0 },
@@ -2720,16 +3943,27 @@ namespace HRMS_2._0
                             new SqlParameter("@Prev_BasicAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousbasicTotal.Text, out var PreviousbasicTotal) ? PreviousbasicTotal : 0 },
                             new SqlParameter("@Prev_AllowancesPM_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousAllowancesTotal.Text, out var PreviousAllowancesTotal) ? PreviousAllowancesTotal : 0 },
                             new SqlParameter("@Prev_HRAAmt", SqlDbType.Float) { Value =double.TryParse(txtPreviousHRATotal.Text, out var PreviousHRATotal) ? PreviousHRATotal : 0 },
-                            new SqlParameter("@Prev_MedicalAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousMedicalSubTotal.Text, out var PreviousMedicalSubTotal) ? PreviousMedicalSubTotal : 0},
+                            //new SqlParameter("@Prev_MedicalAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousMedicalSubTotal.Text, out var PreviousMedicalSubTotal) ? PreviousMedicalSubTotal : 0},
+                            new SqlParameter("@Prev_MedicalAmt", SqlDbType.Float) { Value =  0},
                             new SqlParameter("@Prev_TransportAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousTransportSubTotal.Text, out var PreviousTransportSubTotal) ? PreviousTransportSubTotal : 0 },
-                            new SqlParameter("@Prev_BooksAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousBooksPeriodicalsSubTotal.Text, out var PreviousBooksPeriodicalsSubTotal) ? PreviousBooksPeriodicalsSubTotal : 0 },
-                            new SqlParameter("@Prev_EducationAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousEducationSubTotal.Text, out var PreviousEducationSubTotal) ? PreviousEducationSubTotal : 0  },
-                            new SqlParameter("@Prev_TelephoneAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousTelephoneSubTotal.Text, out var PreviousTelephoneSubTotal) ? PreviousTelephoneSubTotal : 0 },
-                            new SqlParameter("@Prev_SpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousSpecialAllowanceSubTotal.Text, out var PreviousSpecialAllowanceSubTotal) ? PreviousSpecialAllowanceSubTotal : 0 },
-                            new SqlParameter("@Prev_OtherSpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(TxtOtherSpecialAllowanceAmt_Prev.Text, out var OtherSpecialAllowanceAmt_Prev) ? OtherSpecialAllowanceAmt_Prev : 0 },
-                            new SqlParameter("@Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousOtherSpecialAllowanceSubTotal.Text, out var PreviousOtherSpecialAllowanceSubTotal) ? PreviousOtherSpecialAllowanceSubTotal : 0 },
+                            //new SqlParameter("@Prev_BooksAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousBooksPeriodicalsSubTotal.Text, out var PreviousBooksPeriodicalsSubTotal) ? PreviousBooksPeriodicalsSubTotal : 0 },
+                            //new SqlParameter("@Prev_EducationAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousEducationSubTotal.Text, out var PreviousEducationSubTotal) ? PreviousEducationSubTotal : 0  },
+                            //new SqlParameter("@Prev_TelephoneAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousTelephoneSubTotal.Text, out var PreviousTelephoneSubTotal) ? PreviousTelephoneSubTotal : 0 },
+                            //new SqlParameter("@Prev_SpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousSpecialAllowanceSubTotal.Text, out var PreviousSpecialAllowanceSubTotal) ? PreviousSpecialAllowanceSubTotal : 0 },
+                            //new SqlParameter("@Prev_OtherSpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(TxtOtherSpecialAllowanceAmt_Prev.Text, out var OtherSpecialAllowanceAmt_Prev) ? OtherSpecialAllowanceAmt_Prev : 0 },
+                            //new SqlParameter("@Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousOtherSpecialAllowanceSubTotal.Text, out var PreviousOtherSpecialAllowanceSubTotal) ? PreviousOtherSpecialAllowanceSubTotal : 0 },
+                           
+                            new SqlParameter("@Prev_BooksAmt", SqlDbType.Float) { Value =  0 },
+                            new SqlParameter("@Prev_EducationAmt", SqlDbType.Float) { Value = 0  },
+                            new SqlParameter("@Prev_TelephoneAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@Prev_SpecialAllowanceAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@Prev_OtherSpecialAllowanceAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = 0 },
+
+
                             new SqlParameter("@Prev_MonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousMonthlyBonusExGratiaTotal.Text, out var PreviousMonthlyBonusExGratiaTotal) ? PreviousMonthlyBonusExGratiaTotal : 0 },
-                            new SqlParameter("@Prev_OthersAllowancAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousOtherSubTotal.Text, out var PreviousOtherSubTotal) ? PreviousOtherSubTotal : 0 },
+                            //new SqlParameter("@Prev_OthersAllowancAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousOtherSubTotal.Text, out var PreviousOtherSubTotal) ? PreviousOtherSubTotal : 0 },
+                            new SqlParameter("@Prev_OthersAllowancAmt", SqlDbType.Float) { Value = 0 },
                             new SqlParameter("@Prev_GrossTakeHomeAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousGROSSTAKEHOMETotal.Text, out var PreviousGROSSTAKEHOMETotal) ? PreviousGROSSTAKEHOMETotal : 0 },
                             new SqlParameter("@Prev_LessAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousLessDeductionsTotal.Text, out var PreviousLessDeductionsTotal) ? PreviousLessDeductionsTotal : 0 },
                             new SqlParameter("@Prev_ESICAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousESICSubTotal.Text, out var PreviousESICSubTotal) ? PreviousESICSubTotal : 0 },
@@ -2739,13 +3973,16 @@ namespace HRMS_2._0
                             new SqlParameter("@Prev_NetTakeHomeAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousNETTAKEHOMETotal.Text, out var PreviousNETTAKEHOMETotal) ? PreviousNETTAKEHOMETotal : 0 },
                             new SqlParameter("@Prev_AnnualAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousAnnualEarningsTotal.Text, out var PreviousAnnualEarningsTotal) ? PreviousAnnualEarningsTotal : 0  },
                             new SqlParameter("@Prev_EPFCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousEPFSubTotal.Text, out var PreviousEPFSubTotal) ? PreviousEPFSubTotal : 0 },
-                            new SqlParameter("@Prev_BonusAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousAnnualBonusExGratiaSubTotal.Text, out var PreviousAnnualBonusExGratiaSubTotal) ? PreviousAnnualBonusExGratiaSubTotal : 0 },
-                            new SqlParameter("@Prev_ExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousAnnualExGratiaSubTotal.Text, out var PreviousAnnualExGratiaSubTotal) ? PreviousAnnualExGratiaSubTotal : 0 },
+                            //new SqlParameter("@Prev_BonusAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousAnnualBonusExGratiaSubTotal.Text, out var PreviousAnnualBonusExGratiaSubTotal) ? PreviousAnnualBonusExGratiaSubTotal : 0 },
+                            //new SqlParameter("@Prev_ExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousAnnualExGratiaSubTotal.Text, out var PreviousAnnualExGratiaSubTotal) ? PreviousAnnualExGratiaSubTotal : 0 },
+                            new SqlParameter("@Prev_BonusAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@Prev_ExGratiaAmt", SqlDbType.Float) { Value = 0 },
                             new SqlParameter("@Prev_LTAAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousAnnualLTASubTotal.Text, out var PreviousAnnualLTASubTotal) ? PreviousAnnualLTASubTotal : 0 },
                             new SqlParameter("@Prev_GrossEarnings_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousGROSSEARNINGSTotal.Text, out var PreviousGROSSEARNINGSTotal) ? PreviousGROSSEARNINGSTotal : 0 },
                             new SqlParameter("@Prev_OthersAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousOthersTotal.Text, out var PreviousOthersTotal) ? PreviousOthersTotal : 0 },
                             new SqlParameter("@Prev_ESICCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousESICCoContributionSubTotal.Text, out var PreviousESICCoContributionSubTotal) ? PreviousESICCoContributionSubTotal : 0 },
-                            new SqlParameter("@Prev_PFAdministrationAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousPFAdminContributionSubTotal.Text, out var PreviousPFAdminContributionSubTotal) ? PreviousPFAdminContributionSubTotal : 0 },
+                            //new SqlParameter("@Prev_PFAdministrationAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousPFAdminContributionSubTotal.Text, out var PreviousPFAdminContributionSubTotal) ? PreviousPFAdminContributionSubTotal : 0 },
+                            new SqlParameter("@Prev_PFAdministrationAmt", SqlDbType.Float) { Value = 0 },
                             new SqlParameter("@Prev_LeaveAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousLeaveSubTotal.Text, out var PreviousLeaveSubTotal) ? PreviousLeaveSubTotal : 0 },
                             new SqlParameter("@Prev_GratuityAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousGratuitySubTotal.Text, out var PreviousGratuitySubTotal) ? PreviousGratuitySubTotal : 0 },
                             new SqlParameter("@Prev_CTC_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousCTCTotal.Text, out var PreviousCTCTotal) ? PreviousCTCTotal : 0 },
@@ -2754,43 +3991,234 @@ namespace HRMS_2._0
                             new SqlParameter("@Prev_VariableSalaryPMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousVARIABLESALARYTotal.Text, out var tPreviousVARIABLESALARYTotal) ? tPreviousVARIABLESALARYTotal : 0 },
                             new SqlParameter("@Prev_VariableSalaryPATotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousVARIABLEAmountPA.Text, out var PreviousVARIABLEAmountPA) ? PreviousVARIABLEAmountPA : 0 },
                             new SqlParameter("@Per_HRAAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentHRAToBasic.Text, out var CurrentHRAToBasic) ? CurrentHRAToBasic : 0 },
-                            new SqlParameter("@Per_MedicalAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentMedicalTobasic.Text, out var CurrentMedicalTobasic) ? CurrentMedicalTobasic : 0 },
+                            //new SqlParameter("@Per_MedicalAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentMedicalTobasic.Text, out var CurrentMedicalTobasic) ? CurrentMedicalTobasic : 0 },
+                            new SqlParameter("@Per_MedicalAmt", SqlDbType.Float) { Value = 0 },
                             new SqlParameter("@Per_TransportAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentTransportTobasic.Text, out var CurrentTransportTobasic) ? CurrentTransportTobasic : 0 },
-                            new SqlParameter("@Per_BooksAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentBooksPeriodicalsTobasic.Text, out var CurrentBooksPeriodicalsTobasic) ? CurrentBooksPeriodicalsTobasic : 0 },
-                            new SqlParameter("@Per_EducationAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEducationTobasic.Text, out var CurrentEducationTobasic) ? CurrentEducationTobasic : 0 },
-                            new SqlParameter("@Per_TelephoneAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentTelephoneTobasic.Text, out var CurrentTelephoneTobasi) ? CurrentTelephoneTobasi : 0 },
-                            new SqlParameter("@Per_SpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentSpecialAllowanceTobasic.Text, out var CurrentSpecialAllowanceTobasic) ? CurrentSpecialAllowanceTobasic : 0 },
+                            //new SqlParameter("@Per_BooksAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentBooksPeriodicalsTobasic.Text, out var CurrentBooksPeriodicalsTobasic) ? CurrentBooksPeriodicalsTobasic : 0 },
+                            //new SqlParameter("@Per_EducationAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEducationTobasic.Text, out var CurrentEducationTobasic) ? CurrentEducationTobasic : 0 },
+                            //new SqlParameter("@Per_TelephoneAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentTelephoneTobasic.Text, out var CurrentTelephoneTobasi) ? CurrentTelephoneTobasi : 0 },
+                            //new SqlParameter("@Per_SpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentSpecialAllowanceTobasic.Text, out var CurrentSpecialAllowanceTobasic) ? CurrentSpecialAllowanceTobasic : 0 },
+        
 
-                            //new SqlParameter("@Per_OtherSpecialAllowanceAmt", SqlDbType.Float) { Value = ((Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text)).ToString("0.00") },
-                            //new SqlParameter("@Per_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = ((Convert.ToDecimal(txtCurrentOtherSpecialAllowanceSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text)).ToString("0.00") },
-                            //new SqlParameter("@Per_MonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = ((Convert.ToDecimal(txtCurrentMonthlyBonusExGratiaTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text)).ToString("0.00") },
-                            //new SqlParameter("@Per_OthersAllowancAmt", SqlDbType.Float) { Value = ((Convert.ToDecimal(txtCurrentOtherSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text)).ToString("0.00") },
-                            //new SqlParameter("@Per_OthersTotal", SqlDbType.Float) { Value = Convert.ToDecimal(txtPreviousSpecialAllowanceSubTotal.Text) + Convert.ToDecimal(((Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text))) + Convert.ToDecimal(((Convert.ToDecimal(txtCurrentOtherSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text))).ToString("0.00") },                     
-                            
-                            new SqlParameter("@Per_OtherSpecialAllowanceAmt", SqlDbType.Float) {
-                                Value =  Math.Round((Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2) },
-                            new SqlParameter("@Per_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) {
-                                Value = Math.Round((Convert.ToDecimal(txtCurrentOtherSpecialAllowanceSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2)},
-                            new SqlParameter("@Per_MonthlyBonusExGratiaAmt", SqlDbType.Float) {
-                                Value = Math.Round((Convert.ToDecimal(txtCurrentMonthlyBonusExGratiaTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2) },
-                            new SqlParameter("@Per_OthersAllowancAmt", SqlDbType.Float) {
-                                Value = Math.Round((Convert.ToDecimal(txtCurrentOtherSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2) },
-                            new SqlParameter("@Per_OthersTotal", SqlDbType.Float) {
-                                Value = Math.Round(Convert.ToDecimal(txtPreviousSpecialAllowanceSubTotal.Text)
-                                    + ((Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text))
-                                    + ((Convert.ToDecimal(txtCurrentOtherSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text)), 2) },
+                            new SqlParameter("@Per_BooksAmt", SqlDbType.Float) { Value =  0 },
+                            new SqlParameter("@Per_EducationAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@Per_TelephoneAmt", SqlDbType.Float) { Value =  0 },
+                            new SqlParameter("@Per_SpecialAllowanceAmt", SqlDbType.Float) { Value =  0 },
+
+                            //new SqlParameter("@Per_OtherSpecialAllowanceAmt", SqlDbType.Float) {
+                            //    Value =  Math.Round((Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2) },
+                            //new SqlParameter("@Per_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) {
+                            //    Value = Math.Round((Convert.ToDecimal(txtCurrentOtherSpecialAllowanceSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2)},
+
+                            new SqlParameter("@Per_OtherSpecialAllowanceAmt", SqlDbType.Float) { Value =  0},
+                            new SqlParameter("@Per_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = 0 },
+
+                            //new SqlParameter("@Per_MonthlyBonusExGratiaAmt", SqlDbType.Float) {
+                            //    Value = Math.Round((Convert.ToDecimal(txtCurrentMonthlyBonusExGratiaTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2) },
+                             new SqlParameter("@Per_MonthlyBonusExGratiaAmt", SqlDbType.Float) {
+                                   Value = double.TryParse(txtCurrentMonthlyBonusExGratiaTobasic.Text, out var Per_MonthlyBonusExGratiaTobasic) ? Per_MonthlyBonusExGratiaTobasic : 0 },
+                            //new SqlParameter("@Per_OthersAllowancAmt", SqlDbType.Float) {
+                            //    Value = Math.Round((Convert.ToDecimal(txtCurrentOtherSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2) },
+
+                             new SqlParameter("@Per_OthersAllowancAmt", SqlDbType.Float) { Value = 0 },
+
+                            //new SqlParameter("@Per_OthersTotal", SqlDbType.Float) {
+                            //    Value = Math.Round(Convert.ToDecimal(txtPreviousSpecialAllowanceSubTotal.Text)
+                            //        + ((Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text))
+                            //        + ((Convert.ToDecimal(txtCurrentOtherSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text)), 2) },
+
+                              new SqlParameter("@Per_OthersTotal", SqlDbType.Float) {
+                                Value = Math.Round(Convert.ToDecimal(txtCurrentbasicTotal.Text) + Convert.ToDecimal(txtCurrentbasicTotal.Text), 2) },
+
                             new SqlParameter("@Per_ESICAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentESICTobasic.Text, out var CurrentESICTobasic) ? CurrentESICTobasic : 0 },
                             new SqlParameter("@Per_EPFAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEPFFPFTobasic.Text, out var CurrentEPFFPFTobasic) ? CurrentEPFFPFTobasic : 0 },
                             new SqlParameter("@Per_EPFCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEPFToBasic.Text, out var CurrentEPFToBasic) ? CurrentEPFToBasic : 0 },
-                            new SqlParameter("@Per_BonusAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualBonusExGratiaToBasic.Text, out var CurrentAnnualBonusExGratiaToBasic) ? CurrentAnnualBonusExGratiaToBasic : 0 },
-                            new SqlParameter("@Per_ExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualExGratiaToBasic.Text, out var CurrentAnnualExGratiaToBasic) ? CurrentAnnualExGratiaToBasic : 0 },
+                            //new SqlParameter("@Per_BonusAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualBonusExGratiaToBasic.Text, out var CurrentAnnualBonusExGratiaToBasic) ? CurrentAnnualBonusExGratiaToBasic : 0 },
+                            //new SqlParameter("@Per_ExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualExGratiaToBasic.Text, out var CurrentAnnualExGratiaToBasic) ? CurrentAnnualExGratiaToBasic : 0 },
+                            
+                            new SqlParameter("@Per_BonusAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@Per_ExGratiaAmt", SqlDbType.Float) { Value = 0 },
                             new SqlParameter("@Per_LTAAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualLTAToBasic.Text, out var CurrentAnnualLTAToBasic) ? CurrentAnnualLTAToBasic : 0 },
                             new SqlParameter("@Per_ESICCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentESICCoContributionTobasic.Text, out var CurrentESICCoContributionTobasic) ? CurrentESICCoContributionTobasic : 0 },
-                            new SqlParameter("@Per_PFAdministrationAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentPFAdminContributionTobasic.Text, out var CurrentPFAdminContributionTobasic) ? CurrentPFAdminContributionTobasic : 0 },
+                            //new SqlParameter("@Per_PFAdministrationAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentPFAdminContributionTobasic.Text, out var CurrentPFAdminContributionTobasic) ? CurrentPFAdminContributionTobasic : 0 },
+                            new SqlParameter("@Per_PFAdministrationAmt", SqlDbType.Float) { Value = 0 },
                             new SqlParameter("@Per_LeaveAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentLeaveTobasic.Text, out var CurrentLeaveTobasic) ? CurrentLeaveTobasic : 0 },
                             new SqlParameter("@Per_GratuityAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentGratuityTobasic.Text, out var CurrentGratuityTobasic) ? CurrentGratuityTobasic : 0 }
                     };
                     DTTemp = dataService.CallStoredProcedureDataTable("HRMS2_PMS_EmployeeSalStructureAdd_Update", _DTPMS_EmployeeSalStructure);
+
+                    ////Pay Structure
+                    //SqlParameter[] _DTPMS_EmployeeSalStructure = {
+                    //        new SqlParameter("@RowID", SqlDbType.Int) { Value = payScaleStruRowId.Value },
+                    //        new SqlParameter("@FromRequisition_Existing", SqlDbType.VarChar) { Value = FromRequisition_Existing },
+                    //        new SqlParameter("@RequisitionRowID", SqlDbType.Int) { Value = RequisitionRowID },
+                    //        new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = CompanyRowID },
+                    //        new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = EmployeeRowID },
+                    //        new SqlParameter("@EffectedFrom", SqlDbType.DateTime) { Value = string.IsNullOrEmpty(lblDate.Text) ? (object)DBNull.Value : Convert.ToDateTime(lblDate.Text).ToString("dd/MMM/yyyy") },
+                    //        new SqlParameter("@Arrears_EffectedFrom", SqlDbType.DateTime) { Value = string.IsNullOrEmpty(txtEffectiveDate.Text) ? (object)DBNull.Value : Convert.ToDateTime(txtEffectiveDate.Text).ToString("dd/MMM/yyyy") },
+                    //        new SqlParameter("@MinimumWagesEffectFromGTH", SqlDbType.Int) { Value = chksameGTH.Checked == true ? 1 : 0 },
+                    //        new SqlParameter("@DesignationRowID", SqlDbType.Int) { Value = drpDesignation.SelectedValue },
+                    //        new SqlParameter("@GradeType", SqlDbType.VarChar) { Value = drpPFDetails.SelectedItem.Text },
+                    //        new SqlParameter("@ESICType", SqlDbType.VarChar) { Value = drpESICDetails.SelectedItem.Text },
+                    //        new SqlParameter("@GradeRowID", SqlDbType.Int) { Value = drpGrade.SelectedValue },
+                    //        new SqlParameter("@SlabRowId", SqlDbType.Int) { Value = drpSlab.SelectedValue },
+                    //        new SqlParameter("@SlabValue", SqlDbType.Int) { Value = drpSlabValue.SelectedValue },
+                    //        new SqlParameter("@BasicAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentbasicTotal.Text, out var CurrentbasicTotal) ? CurrentbasicTotal : 0 },
+                    //        new SqlParameter("@AllowancesPM_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentAllowancesTotal.Text, out var CurrentAllowancesTotal) ? CurrentAllowancesTotal : 0 },
+                    //        new SqlParameter("@HRAAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentHRATotal.Text, out var CurrentHRATotal) ? CurrentHRATotal : 0 },
+                    //        //new SqlParameter("@MedicalAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentMedicalSubTotal.Text, out var CurrentMedicalSubTotal) ? CurrentMedicalSubTotal : 0 },
+                    //        //new SqlParameter("@TransportAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentTransportSubTotal.Text, out var CurrentTransportSubTotal) ? CurrentTransportSubTotal : 0 },
+                    //        //new SqlParameter("@BooksAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentBooksPeriodicalsSubTotal.Text, out var CurrentBooksPeriodicalsSubTotal) ? CurrentBooksPeriodicalsSubTotal : 0 },
+                    //        //new SqlParameter("@EducationAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEducationSubTotal.Text, out var CurrentEducationSubTotal) ? CurrentEducationSubTotal : 0 },
+                    //        //new SqlParameter("@TelephoneAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentTelephoneSubTotal.Text, out var CurrentTelephoneSubTotal) ? CurrentTelephoneSubTotal : 0 },
+                    //        //new SqlParameter("@SpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentSpecialAllowanceSubTotal.Text, out var CurrentSpecialAllowanceSubTotal) ? CurrentSpecialAllowanceSubTotal : 0 },
+                    //        //new SqlParameter("@OtherSpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(TxtOtherSpecialAllowanceAmt.Text, out var OtherSpecialAllowanceAmt) ? OtherSpecialAllowanceAmt : 0 },
+                    //        //new SqlParameter("@OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentOtherSpecialAllowanceSubTotal.Text, out var CurrentOtherSpecialAllowanceSubTotal) ? CurrentOtherSpecialAllowanceSubTotal : 0 },
+
+
+                    //        new SqlParameter("@MedicalAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@TransportAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@BooksAmt", SqlDbType.Float) { Value =0 },
+                    //        new SqlParameter("@EducationAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@TelephoneAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@SpecialAllowanceAmt", SqlDbType.Float) { Value =  0 },
+                    //        new SqlParameter("@OtherSpecialAllowanceAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = 0 },
+
+                    //        new SqlParameter("@MonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentMonthlyBonusExGratiaTotal.Text, out var CurrentMonthlyBonusExGratiaTotal) ? CurrentMonthlyBonusExGratiaTotal : 0 },
+                    //        //new SqlParameter("@OthersAllowancAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentOtherSubTotal.Text, out var CurrentOtherSubTotal) ? CurrentOtherSubTotal : 0 },
+                    //        new SqlParameter("@OthersAllowancAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@GrossTakeHomeAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentGROSSTAKEHOMETotal.Text, out var CurrentGROSSTAKEHOMETotal) ? CurrentGROSSTAKEHOMETotal : 0 },
+                    //        new SqlParameter("@LessAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentLessDeductionsTotal.Text, out var CurrentLessDeductionsTotal) ? CurrentLessDeductionsTotal : 0 },
+                    //        new SqlParameter("@ESICAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentESICSubTotal.Text, out var CurrentESICSubTotal) ? CurrentESICSubTotal : 0 },
+                    //        new SqlParameter("@EPFAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEPFFPFSubTotal.Text, out var CurrentEPFFPFSubTotal) ? CurrentEPFFPFSubTotal : 0 },
+                    //        new SqlParameter("@PTAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentProfessionalTaxSubTotal.Text, out var CurrentProfessionalTaxSubTotal) ? CurrentProfessionalTaxSubTotal : 0 },
+                    //        new SqlParameter("@TDSAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentIncomeTaxSubTotal.Text, out var CurrentIncomeTaxSubTotal) ? CurrentIncomeTaxSubTotal : 0 },
+                    //        new SqlParameter("@NetTakeHomeAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentNETTAKEHOMETotal.Text, out var CurrentNETTAKEHOMETotal) ? CurrentNETTAKEHOMETotal : 0 },
+                    //        new SqlParameter("@AnnualAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualEarningsTotal.Text, out var CurrentAnnualEarningsTotal) ? CurrentAnnualEarningsTotal : 0 },
+                    //        new SqlParameter("@EPFCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEPFSubTotal.Text, out var CurrentEPFSubTotal) ? CurrentEPFSubTotal : 0 },
+                    //        //new SqlParameter("@BonusAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualBonusExGratiaSubTotal.Text, out var CurrentAnnualBonusExGratiaSubTotal) ? CurrentAnnualBonusExGratiaSubTotal : 0 },
+                    //        //new SqlParameter("@ExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualExGratiaSubTotal.Text, out var CurrentAnnualExGratiaSubTotal) ? CurrentAnnualExGratiaSubTotal : 0 },
+
+                    //        new SqlParameter("@BonusAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@ExGratiaAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@LTAAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualLTASubTotal.Text, out var CurrentAnnualLTASubTotal) ? CurrentAnnualLTASubTotal : 0 },
+                    //        new SqlParameter("@GrossEarnings_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentGROSSEARNINGSTotal.Text, out var CurrentGROSSEARNINGSTotal) ? CurrentGROSSEARNINGSTotal : 0 },
+                    //        new SqlParameter("@OthersAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentOthersTotal.Text, out var CurrentOthersTotal) ? CurrentOthersTotal : 0 },
+                    //        new SqlParameter("@ESICCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentESICCoContributionSubTotal.Text, out var CurrentESICCoContributionSubTotal) ? CurrentESICCoContributionSubTotal : 0 },
+                    //        //new SqlParameter("@PFAdministrationAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentPFAdminContributionSubTotal.Text, out var CurrentPFAdminContributionSubTotal) ? CurrentPFAdminContributionSubTotal : 0 },
+                    //        new SqlParameter("@PFAdministrationAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@LeaveAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentLeaveSubTotal.Text, out var CurrentLeaveSubTotal) ? CurrentLeaveSubTotal : 0 },
+                    //        new SqlParameter("@GratuityAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentGratuitySubTotal.Text, out var CurrentGratuitySubTotal) ? CurrentGratuitySubTotal : 0 },
+                    //        new SqlParameter("@CTC_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentCTCTotal.Text, out var CurrentCTCTotal) ? CurrentCTCTotal : 0 },
+                    //        new SqlParameter("@CarCostAmt_PATotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentCarCostEligibility5yearAmountPA.Text, out var CurrentCarCostEligibility5yearAmountPA) ? CurrentCarCostEligibility5yearAmountPA : 0 },
+                    //        new SqlParameter("@NCTC_PATotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentNOTIONALAmountPA.Text, out var CurrentNOTIONALAmountPA) ? CurrentNOTIONALAmountPA : 0 },
+                    //        new SqlParameter("@VariableSalaryPMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentVARIABLESALARYTotal.Text, out var CurrentVARIABLESALARYTotal) ? CurrentVARIABLESALARYTotal : 0 },
+                    //        new SqlParameter("@VariableSalaryPATotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentVARIABLEAmountPA.Text, out var CurrentVARIABLEAmountPA) ? CurrentVARIABLEAmountPA : 0 },
+                    //        new SqlParameter("@Prev_BasicAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousbasicTotal.Text, out var PreviousbasicTotal) ? PreviousbasicTotal : 0 },
+                    //        new SqlParameter("@Prev_AllowancesPM_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousAllowancesTotal.Text, out var PreviousAllowancesTotal) ? PreviousAllowancesTotal : 0 },
+                    //        new SqlParameter("@Prev_HRAAmt", SqlDbType.Float) { Value =double.TryParse(txtPreviousHRATotal.Text, out var PreviousHRATotal) ? PreviousHRATotal : 0 },
+                    //        //new SqlParameter("@Prev_MedicalAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousMedicalSubTotal.Text, out var PreviousMedicalSubTotal) ? PreviousMedicalSubTotal : 0},
+                    //        new SqlParameter("@Prev_MedicalAmt", SqlDbType.Float) { Value =  0},
+                    //        new SqlParameter("@Prev_TransportAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousTransportSubTotal.Text, out var PreviousTransportSubTotal) ? PreviousTransportSubTotal : 0 },
+                    //        //new SqlParameter("@Prev_BooksAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousBooksPeriodicalsSubTotal.Text, out var PreviousBooksPeriodicalsSubTotal) ? PreviousBooksPeriodicalsSubTotal : 0 },
+                    //        //new SqlParameter("@Prev_EducationAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousEducationSubTotal.Text, out var PreviousEducationSubTotal) ? PreviousEducationSubTotal : 0  },
+                    //        //new SqlParameter("@Prev_TelephoneAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousTelephoneSubTotal.Text, out var PreviousTelephoneSubTotal) ? PreviousTelephoneSubTotal : 0 },
+                    //        //new SqlParameter("@Prev_SpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousSpecialAllowanceSubTotal.Text, out var PreviousSpecialAllowanceSubTotal) ? PreviousSpecialAllowanceSubTotal : 0 },
+                    //        //new SqlParameter("@Prev_OtherSpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(TxtOtherSpecialAllowanceAmt_Prev.Text, out var OtherSpecialAllowanceAmt_Prev) ? OtherSpecialAllowanceAmt_Prev : 0 },
+                    //        //new SqlParameter("@Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousOtherSpecialAllowanceSubTotal.Text, out var PreviousOtherSpecialAllowanceSubTotal) ? PreviousOtherSpecialAllowanceSubTotal : 0 },
+
+                    //        new SqlParameter("@Prev_BooksAmt", SqlDbType.Float) { Value =  0 },
+                    //        new SqlParameter("@Prev_EducationAmt", SqlDbType.Float) { Value = 0  },
+                    //        new SqlParameter("@Prev_TelephoneAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Prev_SpecialAllowanceAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Prev_OtherSpecialAllowanceAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = 0 },
+
+
+                    //        new SqlParameter("@Prev_MonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousMonthlyBonusExGratiaTotal.Text, out var PreviousMonthlyBonusExGratiaTotal) ? PreviousMonthlyBonusExGratiaTotal : 0 },
+                    //        //new SqlParameter("@Prev_OthersAllowancAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousOtherSubTotal.Text, out var PreviousOtherSubTotal) ? PreviousOtherSubTotal : 0 },
+                    //        new SqlParameter("@Prev_OthersAllowancAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Prev_GrossTakeHomeAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousGROSSTAKEHOMETotal.Text, out var PreviousGROSSTAKEHOMETotal) ? PreviousGROSSTAKEHOMETotal : 0 },
+                    //        new SqlParameter("@Prev_LessAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousLessDeductionsTotal.Text, out var PreviousLessDeductionsTotal) ? PreviousLessDeductionsTotal : 0 },
+                    //        new SqlParameter("@Prev_ESICAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousESICSubTotal.Text, out var PreviousESICSubTotal) ? PreviousESICSubTotal : 0 },
+                    //        new SqlParameter("@Prev_EPFAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousEPFFPFSubTotal.Text, out var PreviousEPFFPFSubTotal) ? PreviousEPFFPFSubTotal : 0 },
+                    //        new SqlParameter("@Prev_PTAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousProfessionalTaxSubTotal.Text, out var PreviousProfessionalTaxSubTotal) ? PreviousProfessionalTaxSubTotal : 0 },
+                    //        new SqlParameter("@Prev_TDSAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousIncomeTaxSubTotal.Text, out var PreviousIncomeTaxSubTotal) ? PreviousIncomeTaxSubTotal : 0 },
+                    //        new SqlParameter("@Prev_NetTakeHomeAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousNETTAKEHOMETotal.Text, out var PreviousNETTAKEHOMETotal) ? PreviousNETTAKEHOMETotal : 0 },
+                    //        new SqlParameter("@Prev_AnnualAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousAnnualEarningsTotal.Text, out var PreviousAnnualEarningsTotal) ? PreviousAnnualEarningsTotal : 0  },
+                    //        new SqlParameter("@Prev_EPFCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousEPFSubTotal.Text, out var PreviousEPFSubTotal) ? PreviousEPFSubTotal : 0 },
+                    //        //new SqlParameter("@Prev_BonusAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousAnnualBonusExGratiaSubTotal.Text, out var PreviousAnnualBonusExGratiaSubTotal) ? PreviousAnnualBonusExGratiaSubTotal : 0 },
+                    //        //new SqlParameter("@Prev_ExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousAnnualExGratiaSubTotal.Text, out var PreviousAnnualExGratiaSubTotal) ? PreviousAnnualExGratiaSubTotal : 0 },
+                    //        new SqlParameter("@Prev_BonusAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Prev_ExGratiaAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Prev_LTAAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousAnnualLTASubTotal.Text, out var PreviousAnnualLTASubTotal) ? PreviousAnnualLTASubTotal : 0 },
+                    //        new SqlParameter("@Prev_GrossEarnings_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousGROSSEARNINGSTotal.Text, out var PreviousGROSSEARNINGSTotal) ? PreviousGROSSEARNINGSTotal : 0 },
+                    //        new SqlParameter("@Prev_OthersAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousOthersTotal.Text, out var PreviousOthersTotal) ? PreviousOthersTotal : 0 },
+                    //        new SqlParameter("@Prev_ESICCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousESICCoContributionSubTotal.Text, out var PreviousESICCoContributionSubTotal) ? PreviousESICCoContributionSubTotal : 0 },
+                    //        //new SqlParameter("@Prev_PFAdministrationAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousPFAdminContributionSubTotal.Text, out var PreviousPFAdminContributionSubTotal) ? PreviousPFAdminContributionSubTotal : 0 },
+                    //        new SqlParameter("@Prev_PFAdministrationAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Prev_LeaveAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousLeaveSubTotal.Text, out var PreviousLeaveSubTotal) ? PreviousLeaveSubTotal : 0 },
+                    //        new SqlParameter("@Prev_GratuityAmt", SqlDbType.Float) { Value = double.TryParse(txtPreviousGratuitySubTotal.Text, out var PreviousGratuitySubTotal) ? PreviousGratuitySubTotal : 0 },
+                    //        new SqlParameter("@Prev_CTC_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousCTCTotal.Text, out var PreviousCTCTotal) ? PreviousCTCTotal : 0 },
+                    //        new SqlParameter("@Prev_CarCostAmt_PATotal", SqlDbType.Float) { Value =double.TryParse(txtPreviousCarCostEligibility5yearAmountPA.Text, out var PreviousCarCostEligibility5yearAmountPA) ? PreviousCarCostEligibility5yearAmountPA : 0 },
+                    //        new SqlParameter("@Prev_NCTC_PATotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousNOTIONALAmountPA.Text, out var PreviousNOTIONALAmountPA) ? PreviousNOTIONALAmountPA : 0 },
+                    //        new SqlParameter("@Prev_VariableSalaryPMTotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousVARIABLESALARYTotal.Text, out var tPreviousVARIABLESALARYTotal) ? tPreviousVARIABLESALARYTotal : 0 },
+                    //        new SqlParameter("@Prev_VariableSalaryPATotal", SqlDbType.Float) { Value = double.TryParse(txtPreviousVARIABLEAmountPA.Text, out var PreviousVARIABLEAmountPA) ? PreviousVARIABLEAmountPA : 0 },
+                    //        new SqlParameter("@Per_HRAAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentHRAToBasic.Text, out var CurrentHRAToBasic) ? CurrentHRAToBasic : 0 },
+                    //        //new SqlParameter("@Per_MedicalAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentMedicalTobasic.Text, out var CurrentMedicalTobasic) ? CurrentMedicalTobasic : 0 },
+                    //        new SqlParameter("@Per_MedicalAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Per_TransportAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentTransportTobasic.Text, out var CurrentTransportTobasic) ? CurrentTransportTobasic : 0 },
+                    //        //new SqlParameter("@Per_BooksAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentBooksPeriodicalsTobasic.Text, out var CurrentBooksPeriodicalsTobasic) ? CurrentBooksPeriodicalsTobasic : 0 },
+                    //        //new SqlParameter("@Per_EducationAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEducationTobasic.Text, out var CurrentEducationTobasic) ? CurrentEducationTobasic : 0 },
+                    //        //new SqlParameter("@Per_TelephoneAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentTelephoneTobasic.Text, out var CurrentTelephoneTobasi) ? CurrentTelephoneTobasi : 0 },
+                    //        //new SqlParameter("@Per_SpecialAllowanceAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentSpecialAllowanceTobasic.Text, out var CurrentSpecialAllowanceTobasic) ? CurrentSpecialAllowanceTobasic : 0 },
+
+
+                    //        new SqlParameter("@Per_BooksAmt", SqlDbType.Float) { Value =  0 },
+                    //        new SqlParameter("@Per_EducationAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Per_TelephoneAmt", SqlDbType.Float) { Value =  0 },
+                    //        new SqlParameter("@Per_SpecialAllowanceAmt", SqlDbType.Float) { Value =  0 },
+
+                    //        //new SqlParameter("@Per_OtherSpecialAllowanceAmt", SqlDbType.Float) {
+                    //        //    Value =  Math.Round((Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2) },
+                    //        //new SqlParameter("@Per_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) {
+                    //        //    Value = Math.Round((Convert.ToDecimal(txtCurrentOtherSpecialAllowanceSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2)},
+
+                    //        new SqlParameter("@Per_OtherSpecialAllowanceAmt", SqlDbType.Float) { Value =  0},
+                    //        new SqlParameter("@Per_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt", SqlDbType.Float) { Value = 0 },
+
+                    //        new SqlParameter("@Per_MonthlyBonusExGratiaAmt", SqlDbType.Float) {
+                    //            Value = Math.Round((Convert.ToDecimal(txtCurrentMonthlyBonusExGratiaTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2) },
+                    //        //new SqlParameter("@Per_OthersAllowancAmt", SqlDbType.Float) {
+                    //        //    Value = Math.Round((Convert.ToDecimal(txtCurrentOtherSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text), 2) },
+
+                    //         new SqlParameter("@Per_OthersAllowancAmt", SqlDbType.Float) { Value = 0 },
+
+                    //        //new SqlParameter("@Per_OthersTotal", SqlDbType.Float) {
+                    //        //    Value = Math.Round(Convert.ToDecimal(txtPreviousSpecialAllowanceSubTotal.Text)
+                    //        //        + ((Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text))
+                    //        //        + ((Convert.ToDecimal(txtCurrentOtherSubTotal.Text) * 100) / Convert.ToDecimal(txtCurrentbasicTotal.Text)), 2) },
+
+                    //          new SqlParameter("@Per_OthersTotal", SqlDbType.Float) {
+                    //            Value = Math.Round(Convert.ToDecimal(txtCurrentbasicTotal.Text) + Convert.ToDecimal(txtCurrentbasicTotal.Text), 2) },
+
+                    //        new SqlParameter("@Per_ESICAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentESICTobasic.Text, out var CurrentESICTobasic) ? CurrentESICTobasic : 0 },
+                    //        new SqlParameter("@Per_EPFAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEPFFPFTobasic.Text, out var CurrentEPFFPFTobasic) ? CurrentEPFFPFTobasic : 0 },
+                    //        new SqlParameter("@Per_EPFCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentEPFToBasic.Text, out var CurrentEPFToBasic) ? CurrentEPFToBasic : 0 },
+                    //        //new SqlParameter("@Per_BonusAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualBonusExGratiaToBasic.Text, out var CurrentAnnualBonusExGratiaToBasic) ? CurrentAnnualBonusExGratiaToBasic : 0 },
+                    //        //new SqlParameter("@Per_ExGratiaAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualExGratiaToBasic.Text, out var CurrentAnnualExGratiaToBasic) ? CurrentAnnualExGratiaToBasic : 0 },
+
+                    //        new SqlParameter("@Per_BonusAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Per_ExGratiaAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Per_LTAAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentAnnualLTAToBasic.Text, out var CurrentAnnualLTAToBasic) ? CurrentAnnualLTAToBasic : 0 },
+                    //        new SqlParameter("@Per_ESICCompanyAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentESICCoContributionTobasic.Text, out var CurrentESICCoContributionTobasic) ? CurrentESICCoContributionTobasic : 0 },
+                    //        //new SqlParameter("@Per_PFAdministrationAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentPFAdminContributionTobasic.Text, out var CurrentPFAdminContributionTobasic) ? CurrentPFAdminContributionTobasic : 0 },
+                    //        new SqlParameter("@Per_PFAdministrationAmt", SqlDbType.Float) { Value = 0 },
+                    //        new SqlParameter("@Per_LeaveAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentLeaveTobasic.Text, out var CurrentLeaveTobasic) ? CurrentLeaveTobasic : 0 },
+                    //        new SqlParameter("@Per_GratuityAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentGratuityTobasic.Text, out var CurrentGratuityTobasic) ? CurrentGratuityTobasic : 0 }
+                    //};
+                    //DTTemp = dataService.CallStoredProcedureDataTable("HRMS2_PMS_EmployeeSalStructureAdd_Update", _DTPMS_EmployeeSalStructure);
 
                     string name = "", designation = "", eid = "", company = "";
                     DateTime doj;
@@ -2942,10 +4370,10 @@ namespace HRMS_2._0
         {
             try
             {
-                txtPreviousAllowancesTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousMedicalSubTotal.Text) + Convert.ToDecimal(txtPreviousTransportSubTotal.Text) +
-                                    Convert.ToDecimal(txtPreviousBooksPeriodicalsSubTotal.Text) + Convert.ToDecimal(txtPreviousEducationSubTotal.Text) +
-                                    Convert.ToDecimal(txtPreviousTelephoneSubTotal.Text) + Convert.ToDecimal(txtPreviousSpecialAllowanceSubTotal.Text) +
-                                    Convert.ToDecimal(txtPreviousOtherSpecialAllowanceSubTotal.Text) + Convert.ToDecimal(txtPreviousOtherSubTotal.Text), 0).ToString("0");
+                //txtPreviousAllowancesTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousMedicalSubTotal.Text) + Convert.ToDecimal(txtPreviousTransportSubTotal.Text) +
+                //                    Convert.ToDecimal(txtPreviousBooksPeriodicalsSubTotal.Text) + Convert.ToDecimal(txtPreviousEducationSubTotal.Text) +
+                //                    Convert.ToDecimal(txtPreviousTelephoneSubTotal.Text) + Convert.ToDecimal(txtPreviousSpecialAllowanceSubTotal.Text) +
+                //                    Convert.ToDecimal(txtPreviousOtherSpecialAllowanceSubTotal.Text) + Convert.ToDecimal(txtPreviousOtherSubTotal.Text), 0).ToString("0");
 
                 txtPreviousGROSSTAKEHOMETotal.Text = Math.Round(Convert.ToDecimal(txtPreviousbasicTotal.Text) + Convert.ToDecimal(txtPreviousHRATotal.Text) +
                                                         Convert.ToDecimal(txtPreviousAllowancesTotal.Text) + Convert.ToDecimal(txtPreviousMonthlyBonusExGratiaTotal.Text), 0).ToString("0");
@@ -2961,8 +4389,10 @@ namespace HRMS_2._0
 
                 txtPreviousNETTAKEHOMEAmountPA.Text = (Convert.ToDecimal(txtPreviousNETTAKEHOMETotal.Text) * 12).ToString("0");
 
-                txtPreviousAnnualEarningsTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousEPFSubTotal.Text) + Convert.ToDecimal(txtPreviousAnnualBonusExGratiaSubTotal.Text) +
-                                                        Convert.ToDecimal(txtPreviousAnnualExGratiaSubTotal.Text) + Convert.ToDecimal(txtPreviousAnnualLTASubTotal.Text), 0).ToString("0");
+                //txtPreviousAnnualEarningsTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousEPFSubTotal.Text) + Convert.ToDecimal(txtPreviousAnnualBonusExGratiaSubTotal.Text) +
+                //                                        Convert.ToDecimal(txtPreviousAnnualExGratiaSubTotal.Text) + Convert.ToDecimal(txtPreviousAnnualLTASubTotal.Text), 0).ToString("0");
+
+                txtPreviousAnnualEarningsTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousEPFSubTotal.Text) + Convert.ToDecimal(txtPreviousAnnualLTASubTotal.Text), 0).ToString("0");
 
                 txtPreviousAnnualEarningsAmountPA.Text = (Convert.ToDecimal(txtPreviousAnnualEarningsTotal.Text) * 12).ToString("0");
 
@@ -2970,8 +4400,11 @@ namespace HRMS_2._0
 
                 txtPreviousGROSSEARNINGSAmountPA.Text = (Convert.ToDecimal(txtPreviousGROSSEARNINGSTotal.Text) * 12).ToString("0");
 
-                txtPreviousOthersTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousESICCoContributionSubTotal.Text) + Convert.ToDecimal(txtPreviousPFAdminContributionSubTotal.Text) +
-                                            Convert.ToDecimal(txtPreviousLeaveSubTotal.Text) + Convert.ToDecimal(txtPreviousGratuitySubTotal.Text), 0).ToString("0");
+                //txtPreviousOthersTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousESICCoContributionSubTotal.Text) + Convert.ToDecimal(txtPreviousPFAdminContributionSubTotal.Text) +
+                //                            Convert.ToDecimal(txtPreviousLeaveSubTotal.Text) + Convert.ToDecimal(txtPreviousGratuitySubTotal.Text), 0).ToString("0");
+
+                txtPreviousOthersTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousESICCoContributionSubTotal.Text) +
+                                           Convert.ToDecimal(txtPreviousLeaveSubTotal.Text) + Convert.ToDecimal(txtPreviousGratuitySubTotal.Text), 0).ToString("0");
 
                 txtPreviousOthersAmountPA.Text = (Convert.ToDecimal(txtPreviousOthersTotal.Text) * 12).ToString("0");
 
@@ -3118,9 +4551,10 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                RetriveOldStructure();
-                CalcValue();
-                CalcValue();
+                RetriveOldStructureNew();
+                //RetriveOldStructure();
+                //CalcValue();
+                //CalcValue();
             }
             catch (Exception ex)
             {
@@ -3135,7 +4569,8 @@ namespace HRMS_2._0
                 CalcValue();
                 CalcValue();
 
-                if (Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) < Convert.ToDecimal(MinWages))
+                // if (Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) < Convert.ToDecimal(MinWages))
+                if (Convert.ToDecimal(txtSubTotal_BasicLTA.Text) < Convert.ToDecimal(MinWages))
                 {
                     litMessage.Visible = true;
                     litMessage.Text = dataService.DisplayMessageTextdanger("Can not Save!, MinWages is more than Gross...");
@@ -3150,7 +4585,8 @@ namespace HRMS_2._0
                 if (drpESICDetails.SelectedItem.Text == "ESIC")
                 {
                     SetParameter();
-                    if (Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) > Convert.ToDecimal(ESICGrossLimit))
+                    //if (Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) > Convert.ToDecimal(ESICGrossLimit))
+                    if (Convert.ToDecimal(txtSubTotal_BasicLTA.Text) < Convert.ToDecimal(MinWages))
                     {
                         litMessage.Visible = true;
                         litMessage.Text = dataService.DisplayMessageTextdanger("Gross Take Home is more than ESIC Limit, ESIC Limit: " + Convert.ToDecimal(ESICGrossLimit));
@@ -3190,18 +4626,20 @@ namespace HRMS_2._0
                 txtPreviousbasicTotal.Text = Math.Round(Convert.ToDouble(txtCurrentbasicTotal.Text)).ToString("0");
                 txtPreviousAllowancesTotal.Text = Math.Round(Convert.ToDouble(txtCurrentAllowancesTotal.Text)).ToString("0");
                 txtPreviousHRATotal.Text = Math.Round(Convert.ToDouble(txtCurrentHRATotal.Text)).ToString("0");
-                txtPreviousMedicalSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentMedicalSubTotal.Text)).ToString("0");
-                txtPreviousTransportSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentTransportSubTotal.Text)).ToString("0");
-                txtPreviousBooksPeriodicalsSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentBooksPeriodicalsSubTotal.Text)).ToString("0");
-                txtPreviousEducationSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentEducationSubTotal.Text)).ToString("0");
-                txtPreviousTelephoneSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentTelephoneSubTotal.Text)).ToString("0");
-                txtPreviousSpecialAllowanceSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentSpecialAllowanceSubTotal.Text)).ToString("0");
+                txtPreviousSubTotal_BasicLTA.Text = Math.Round(Convert.ToDouble(txtSubTotal_BasicLTA.Text)).ToString("0");
 
-                TxtOtherSpecialAllowanceAmt_Prev.Text = Math.Round(Convert.ToDouble(TxtOtherSpecialAllowanceAmt.Text)).ToString("0");
-                txtPreviousOtherSpecialAllowanceSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentOtherSpecialAllowanceSubTotal.Text)).ToString("0");
+                //txtPreviousMedicalSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentMedicalSubTotal.Text)).ToString("0");
+                txtPreviousTransportSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentTransportSubTotal.Text)).ToString("0");
+                //txtPreviousBooksPeriodicalsSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentBooksPeriodicalsSubTotal.Text)).ToString("0");
+                //txtPreviousEducationSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentEducationSubTotal.Text)).ToString("0");
+                //txtPreviousTelephoneSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentTelephoneSubTotal.Text)).ToString("0");
+                //txtPreviousSpecialAllowanceSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentSpecialAllowanceSubTotal.Text)).ToString("0");
+
+                //TxtOtherSpecialAllowanceAmt_Prev.Text = Math.Round(Convert.ToDouble(TxtOtherSpecialAllowanceAmt.Text)).ToString("0");
+                //txtPreviousOtherSpecialAllowanceSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentOtherSpecialAllowanceSubTotal.Text)).ToString("0");
                 txtPreviousMonthlyBonusExGratiaTotal.Text = Math.Round(Convert.ToDouble(txtCurrentMonthlyBonusExGratiaTotal.Text)).ToString("0");
 
-                txtPreviousOtherSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentOtherSubTotal.Text)).ToString("0");
+                //txtPreviousOtherSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentOtherSubTotal.Text)).ToString("0");
                 txtPreviousGROSSTAKEHOMETotal.Text = Math.Round(Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text)).ToString("0");
 
                 txtPreviousLessDeductionsTotal.Text = Math.Round(Convert.ToDouble(txtCurrentLessDeductionsTotal.Text)).ToString("0");
@@ -3213,15 +4651,15 @@ namespace HRMS_2._0
 
                 txtPreviousAnnualEarningsTotal.Text = Math.Round(Convert.ToDouble(txtCurrentAnnualEarningsTotal.Text)).ToString("0");
                 txtPreviousEPFSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentEPFSubTotal.Text)).ToString("0");
-                txtPreviousAnnualBonusExGratiaSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentAnnualBonusExGratiaSubTotal.Text)).ToString("0");
-                txtPreviousAnnualExGratiaSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentAnnualExGratiaSubTotal.Text)).ToString("0");
+                //txtPreviousAnnualBonusExGratiaSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentAnnualBonusExGratiaSubTotal.Text)).ToString("0");
+                //txtPreviousAnnualExGratiaSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentAnnualExGratiaSubTotal.Text)).ToString("0");
                 txtPreviousAnnualLTASubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentAnnualLTASubTotal.Text)).ToString("0");
                 txtPreviousGROSSEARNINGSTotal.Text = Math.Round(Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text)).ToString("0");
 
                 txtPreviousOthersTotal.Text = Math.Round(Convert.ToDouble(txtCurrentOthersTotal.Text)).ToString("0");
                 txtPreviousESICCoContributionSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentESICCoContributionSubTotal.Text)).ToString("0");
-                txtPreviousPFAdminContributionSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentPFAdminContributionSubTotal.Text)).ToString("0");
-                txtPreviousLeaveSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentLeaveSubTotal.Text)).ToString("0");
+                //txtPreviousPFAdminContributionSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentPFAdminContributionSubTotal.Text)).ToString("0");
+                txtPreviousLeaveSubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentLeaveSubTotal.Text) + Convert.ToDouble(txtCurrentPFAdminContributionSubTotal.Text)).ToString("0");
                 txtPreviousGratuitySubTotal.Text = Math.Round(Convert.ToDouble(txtCurrentGratuitySubTotal.Text)).ToString("0");
                 txtPreviousCTCTotal.Text = Math.Round(Convert.ToDouble(txtCurrentCTCTotal.Text)).ToString("0");
 
@@ -3335,45 +4773,72 @@ namespace HRMS_2._0
                     htmlContent = htmlContent.Replace("[DOB]", Convert.ToDateTime(DTList.Rows[0]["DOB"]).ToString("dd'/'MM'/'yyyy"));
 
                     //Current
+                    htmlContent = htmlContent.Replace("[Current_BonusPer]", DTList.Rows[0]["Per_BasicAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_BasicSalaryTotal]", DTList.Rows[0]["BasicAmt_PMTotal"].ToString());
+                    
+                    if (Convert.ToInt32(DTList.Rows[0]["CarCostAmt_PATotal"]) > 0)
+                    {
+                        htmlContent = htmlContent.Replace("[Current_HRAPer]", "LS");
+                        htmlContent = htmlContent.Replace("[Current_TransportPer]", "0");
+                    }
+                    else
+                    {
+                        htmlContent = htmlContent.Replace("[Current_HRAPer]", Math.Round(Convert.ToDecimal(DTList.Rows[0]["Per_HRAAmt"]), 2).ToString("0.00"));
+                        htmlContent = htmlContent.Replace("[Current_TransportPer]", "LS"); 
+                    }
+
                     htmlContent = htmlContent.Replace("[Current_HRAAmt]", DTList.Rows[0]["HRAAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_AllowancesPM_PMTotal]", DTList.Rows[0]["AllowancesPM_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_MedicalPer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["MedicalPer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_MedicalAmt]", DTList.Rows[0]["MedicalAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_TransportPer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["TransportPer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_TransportAmt]", DTList.Rows[0]["TransportAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_BooksPer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["BooksPer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_BooksAmt]", DTList.Rows[0]["BooksAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_EducationPer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["EducationPer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_EducationAmt]", DTList.Rows[0]["EducationAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_TelephonePer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["TelephonePer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_TelephoneAmt]", DTList.Rows[0]["TelephoneAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_SpecialAllowancePer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["SpecialAllowancePer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_SpecialAllowanceAmt]", DTList.Rows[0]["SpecialAllowanceAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt]", DTList.Rows[0]["OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_OthersAllowancAmt]", DTList.Rows[0]["OthersAllowancAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_MonthlyBonusExGratiaAmt]", DTList.Rows[0]["MonthlyBonusExGratiaAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Current_BasicLTASubtotal]", (Convert.ToDecimal(DTList.Rows[0]["BasicAmt_PMTotal"]) + Convert.ToDecimal(DTList.Rows[0]["LTAAmt"])).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_AllowancesPM_PMTotal]", DTList.Rows[0]["AllowancesPM_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_MedicalPer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["MedicalPer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_MedicalAmt]", DTList.Rows[0]["MedicalAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_TransportPer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["TransportPer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_TransportAmt]", DTList.Rows[0]["TransportAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Current_TransportAmt]", DTList.Rows[0]["TotalConveyanceAllowance"].ToString());
+
+                    htmlContent = htmlContent.Replace("[Current_Allowances]", (Convert.ToDecimal(DTList.Rows[0]["TotalConveyanceAllowance"]) + Convert.ToDecimal(DTList.Rows[0]["HRAAmt"])
+                        + Convert.ToDecimal(DTList.Rows[0]["BonusAmt"]) + Convert.ToDecimal(DTList.Rows[0]["ExGratiaAmt"])).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_BooksPer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["BooksPer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_BooksAmt]", DTList.Rows[0]["BooksAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_EducationPer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["EducationPer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_EducationAmt]", DTList.Rows[0]["EducationAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_TelephonePer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["TelephonePer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_TelephoneAmt]", DTList.Rows[0]["TelephoneAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_SpecialAllowancePer]", Math.Round(Convert.ToDouble(DTList.Rows[0]["SpecialAllowancePer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_SpecialAllowanceAmt]", DTList.Rows[0]["SpecialAllowanceAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt]", DTList.Rows[0]["OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_OthersAllowancAmt]", DTList.Rows[0]["OthersAllowancAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_MonthlyBonusExGratiaAmt]", DTList.Rows[0]["MonthlyBonusExGratiaAmt"].ToString());
+                    
+                    htmlContent = htmlContent.Replace("[Current_MonthlyBonusExGratia_Per]", Math.Round(Convert.ToDecimal(DTList.Rows[0]["Per_MonthlyBonusExGratiaAmt"]), 2).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[Current_MonthlyBonusExGratiaAmt]", (Convert.ToDecimal(DTList.Rows[0]["MonthlyBonusExGratiaAmt"]) + Convert.ToDecimal(DTList.Rows[0]["BonusAmt"]) + Convert.ToDecimal(DTList.Rows[0]["ExGratiaAmt"])).ToString());
+
                     htmlContent = htmlContent.Replace("[Current_GrossTakeHomeAmt_PMTotal]", DTList.Rows[0]["GrossTakeHomeAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_GrossTakeHomeAmt_PATotal]", DTList.Rows[0]["GrossTakeHomeAmt_PATotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_LessAmt_PMTotal]", DTList.Rows[0]["LessAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_LessAmt_PATotal]", DTList.Rows[0]["LessAmt_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_ESICPer]", DTList.Rows[0]["ESICPer"].ToString());
+                    htmlContent = htmlContent.Replace("[Current_ESICPer]", Math.Round(Convert.ToDecimal(DTList.Rows[0]["ESICPer"]), 2).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[Current_ESICAmt]", DTList.Rows[0]["ESICAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_EPFPer]", DTList.Rows[0]["EPFPer"].ToString());
+                    htmlContent = htmlContent.Replace("[Current_EPFPer]", Math.Round(Convert.ToDecimal(DTList.Rows[0]["EPFPer"]), 2).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[Current_EPFAmt]", DTList.Rows[0]["EPFAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_PTAmt]", DTList.Rows[0]["PTAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_TDSAmt]", DTList.Rows[0]["TDSAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_NetTakeHomeAmt_PMTotal]", DTList.Rows[0]["NetTakeHomeAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_NetTakeHomeAmt_PATotal]", DTList.Rows[0]["NetTakeHomeAmt_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_AnnualAmt_PMTotal]", DTList.Rows[0]["AnnualAmt_PMTotal"].ToString());
+                    // htmlContent = htmlContent.Replace("[Current_AnnualAmt_PMTotal]", DTList.Rows[0]["AnnualAmt_PMTotal"].ToString());
+
+
+                    htmlContent = htmlContent.Replace("[Current_AnnualAmt_PMTotal]",
+                        (Convert.ToDecimal(DTList.Rows[0]["AnnualAmt_PMTotal"]) - Convert.ToDecimal(DTList.Rows[0]["BonusAmt"]) - Convert.ToDecimal(DTList.Rows[0]["ExGratiaAmt"])).ToString());
+
                     htmlContent = htmlContent.Replace("[Current_AnnualAmt_PATotal]", DTList.Rows[0]["AnnualAmt_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_EPFCompanyPer]", DTList.Rows[0]["EPFCompanyPer"].ToString());
+                    htmlContent = htmlContent.Replace("[Current_EPFCompanyPer]", Math.Round(Convert.ToDecimal(DTList.Rows[0]["EPFCompanyPer"]), 2).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[Current_EPFCompanyAmt]", DTList.Rows[0]["EPFCompanyAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_BonusPer]", DTList.Rows[0]["BonusPer"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_BonusAmt]", DTList.Rows[0]["BonusAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_ExGratiaPer]", DTList.Rows[0]["ExGratiaPer"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_ExGratiaAmt]", DTList.Rows[0]["ExGratiaAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_LTAPer]", DTList.Rows[0]["LTAPer"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_BonusPer]", DTList.Rows[0]["BonusPer"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_BonusAmt]", DTList.Rows[0]["BonusAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_ExGratiaPer]", DTList.Rows[0]["ExGratiaPer"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_ExGratiaAmt]", DTList.Rows[0]["ExGratiaAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Current_LTAPer]", Math.Round(Convert.ToDecimal(DTList.Rows[0]["LTAPer"]), 2).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[Current_LTAAmt]", DTList.Rows[0]["LTAAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_GrossEarnings_PMTotal]", DTList.Rows[0]["GrossEarnings_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_GrossEarnings_PATotal]", DTList.Rows[0]["GrossEarnings_PATotal"].ToString());
@@ -3382,7 +4847,7 @@ namespace HRMS_2._0
                     htmlContent = htmlContent.Replace("[Current_ESICCompanyPer]", DTList.Rows[0]["ESICCompanyPer"].ToString());
                     htmlContent = htmlContent.Replace("[Current_ESICCompanyAmt]", DTList.Rows[0]["ESICCompanyAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_PFAdministrationPer]", DTList.Rows[0]["PFAdministrationPer"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_PFAdministrationAmt]", DTList.Rows[0]["PFAdministrationAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_PFAdministrationAmt]", DTList.Rows[0]["PFAdministrationAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_LeavePer]", DTList.Rows[0]["LeavePer"].ToString());
                     htmlContent = htmlContent.Replace("[Current_LeaveAmt]", DTList.Rows[0]["LeaveAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_GratuityPer]", DTList.Rows[0]["GratuityPer"].ToString());
@@ -3397,16 +4862,25 @@ namespace HRMS_2._0
                     //Pervious
                     htmlContent = htmlContent.Replace("[Pervious_BasicSalaryTotal]", DTList.Rows[0]["Prev_BasicAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_HRAAmt]", DTList.Rows[0]["Prev_HRAAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_AllowancesPM_PMTotal]", DTList.Rows[0]["Prev_AllowancesPM_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_MedicalAmt]", DTList.Rows[0]["Prev_MedicalAmt"].ToString());
+
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_BasicLTASubtotal]", (Convert.ToDecimal(DTList.Rows[0]["Prev_BasicAmt_PMTotal"]) + Convert.ToDecimal(DTList.Rows[0]["Prev_LTAAmt"])).ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_AllowancesPM_PMTotal]", DTList.Rows[0]["Prev_AllowancesPM_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_MedicalAmt]", DTList.Rows[0]["Prev_MedicalAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_TransportAmt]", DTList.Rows[0]["Prev_TransportAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_BooksAmt]", DTList.Rows[0]["Prev_BooksAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_EducationAmt]", DTList.Rows[0]["Prev_EducationAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_TelephoneAmt]", DTList.Rows[0]["Prev_TelephoneAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_SpecialAllowanceAmt]", DTList.Rows[0]["Prev_SpecialAllowanceAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt]", DTList.Rows[0]["Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAllowancAmt]", DTList.Rows[0]["Prev_OthersAllowancAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_MonthlyBonusExGratiaAmt]", DTList.Rows[0]["Prev_MonthlyBonusExGratiaAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_BooksAmt]", DTList.Rows[0]["Prev_BooksAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_EducationAmt]", DTList.Rows[0]["Prev_EducationAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_TelephoneAmt]", DTList.Rows[0]["Prev_TelephoneAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_SpecialAllowanceAmt]", DTList.Rows[0]["Prev_SpecialAllowanceAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt]", DTList.Rows[0]["Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAllowancAmt]", DTList.Rows[0]["Prev_OthersAllowancAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_Allowances]", (Convert.ToDecimal(DTList.Rows[0]["Prev_TransportAmt"]) + Convert.ToDecimal(DTList.Rows[0]["Prev_HRAAmt"])
+                         + Convert.ToDecimal(DTList.Rows[0]["Prev_BonusAmt"]) + Convert.ToDecimal(DTList.Rows[0]["Prev_ExGratiaAmt"])).ToString());
+
+                    // htmlContent = htmlContent.Replace("[Pervious_MonthlyBonusExGratiaAmt]", DTList.Rows[0]["Prev_MonthlyBonusExGratiaAmt"].ToString());
+
+                    htmlContent = htmlContent.Replace("[Pervious_MonthlyBonusExGratiaAmt]", (Convert.ToDecimal(DTList.Rows[0]["Prev_MonthlyBonusExGratiaAmt"]) + Convert.ToDecimal(DTList.Rows[0]["Prev_BonusAmt"]) + Convert.ToDecimal(DTList.Rows[0]["Prev_ExGratiaAmt"])).ToString());
+
+
                     htmlContent = htmlContent.Replace("[Pervious_Prev_GrossTakeHomeAmt_PMTotal]", DTList.Rows[0]["Prev_GrossTakeHomeAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_GrossTakeHomeAmt_PATotal]", DTList.Rows[0]["Prev_GrossTakeHomeAmt_PATotal"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_LessAmt_PMTotal]", DTList.Rows[0]["Prev_LessAmt_PMTotal"].ToString());
@@ -3417,18 +4891,22 @@ namespace HRMS_2._0
                     htmlContent = htmlContent.Replace("[Pervious_Prev_TDSAmt]", DTList.Rows[0]["Prev_TDSAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_NetTakeHomeAmt_PMTotal]", DTList.Rows[0]["Prev_NetTakeHomeAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_NetTakeHomeAmt_PATotal]", DTList.Rows[0]["Prev_NetTakeHomeAmt_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PMTotal]", DTList.Rows[0]["Prev_AnnualAmt_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PMTotal]", DTList.Rows[0]["Prev_AnnualAmt_PMTotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PMTotal]",
+                      (Convert.ToDecimal(DTList.Rows[0]["Prev_AnnualAmt_PMTotal"]) - Convert.ToDecimal(DTList.Rows[0]["Prev_BonusAmt"]) - Convert.ToDecimal(DTList.Rows[0]["Prev_ExGratiaAmt"])).ToString());
+
+
                     htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PATotal]", DTList.Rows[0]["Prev_AnnualAmt_PATotal"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_EPFCompanyAmt]", DTList.Rows[0]["Prev_EPFCompanyAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_BonusAmt]", DTList.Rows[0]["Prev_BonusAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_ExGratiaAmt]", DTList.Rows[0]["Prev_ExGratiaAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_BonusAmt]", DTList.Rows[0]["Prev_BonusAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_ExGratiaAmt]", DTList.Rows[0]["Prev_ExGratiaAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_LTAAmt]", DTList.Rows[0]["Prev_LTAAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_GrossEarnings_PMTotal]", DTList.Rows[0]["Prev_GrossEarnings_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_GrossEarnings_PATotal]", DTList.Rows[0]["Prev_GrossEarnings_PATotal"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAmt_PMTotal]", DTList.Rows[0]["Prev_OthersAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAmt_PATotal]", DTList.Rows[0]["Prev_OthersAmt_PATotal"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_ESICCompanyAmt]", DTList.Rows[0]["Prev_ESICCompanyAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_PFAdministrationAmt]", DTList.Rows[0]["Prev_PFAdministrationAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_PFAdministrationAmt]", DTList.Rows[0]["Prev_PFAdministrationAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_LeaveAmt]", DTList.Rows[0]["Prev_LeaveAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_GratuityAmt]", DTList.Rows[0]["Prev_GratuityAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Pervious_Prev_CTC_PMTotal]", DTList.Rows[0]["Prev_CTC_PMTotal"].ToString());
@@ -3526,40 +5004,65 @@ namespace HRMS_2._0
                         if (drpGrade.SelectedIndex > 0) SetGradeDtl(Convert.ToInt32(drpGrade.SelectedValue));
 
                         SetSlab();
-                        drpSlab.SelectedValue = Convert.ToInt32(DT.Rows[0]["SlabRowId"]) != 0 ? DT.Rows[0]["SlabRowId"].ToString() : "-1";
+                        //drpSlab.SelectedValue = Convert.ToInt32(DT.Rows[0]["SlabRowId"]) != 0 ? DT.Rows[0]["SlabRowId"].ToString() : "-1";
 
                         SetSlabValue();
-                        drpSlabValue.SelectedValue = DT.Rows[0]["SlabValue"].ToString();
+                        //drpSlabValue.SelectedValue = DT.Rows[0]["SlabValue"].ToString();
                         SetSlabAmount();
                         SetESIC();
 
                         void SetText(TextBox txt, object val) =>
                             txt.Text = Math.Round(Convert.ToDouble(val), 0).ToString("0");
 
+                        txtSubTotal_BasicLTA.Text = "0";
+
                         SetText(txtCurrentbasicTotal, DT.Rows[0]["BasicAmt_PMTotal"]);
-                        SetText(txtCurrentAllowancesTotal, DT.Rows[0]["AllowancesPM_PMTotal"]);
+                        //SetText(txtCurrentAllowancesTotal, DT.Rows[0]["AllowancesPM_PMTotal"]);
                         SetText(txtCurrentHRATotal, DT.Rows[0]["HRAAmt"]);
-                        SetText(txtCurrentMedicalSubTotal, DT.Rows[0]["MedicalAmt"]);
-                        SetText(txtCurrentTransportSubTotal, DT.Rows[0]["TransportAmt"]);
-                        SetText(txtCurrentBooksPeriodicalsSubTotal, DT.Rows[0]["BooksAmt"]);
-                        SetText(txtCurrentEducationSubTotal, DT.Rows[0]["EducationAmt"]);
-                        SetText(txtCurrentTelephoneSubTotal, DT.Rows[0]["TelephoneAmt"]);
-                        SetText(txtCurrentSpecialAllowanceSubTotal, DT.Rows[0]["SpecialAllowanceAmt"]);
-                        SetText(TxtOtherSpecialAllowanceAmt, DT.Rows[0]["OtherSpecialAllowanceAmt"]);
-                        SetText(txtCurrentOtherSpecialAllowanceSubTotal, DT.Rows[0]["OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"]);
-                        SetText(txtCurrentMonthlyBonusExGratiaTotal, DT.Rows[0]["MonthlyBonusExGratiaAmt"]);
-                        SetText(txtCurrentOtherSubTotal, DT.Rows[0]["OthersAllowancAmt"]);
-                        SetText(txtCurrentGROSSTAKEHOMETotal, DT.Rows[0]["GrossTakeHomeAmt_PMTotal"]);
+
+                     
+
+                        //SetText(txtCurrentMedicalSubTotal, DT.Rows[0]["MedicalAmt"]);
+                        //SetText(txtCurrentTransportSubTotal, DT.Rows[0]["TransportAmt"]);
+
+                        txtSubTotal_BasicLTA.Text = (Convert.ToDecimal(DT.Rows[0]["BasicAmt_PMTotal"]) + Convert.ToDecimal(DT.Rows[0]["LTAAmt"])).ToString();
+
+                        SetText(txtCurrentTransportSubTotal, DT.Rows[0]["TotalConveyanceAllowance"]); //02/05/2026
+
+                        txtCurrentAllowancesTotal.Text = (Convert.ToDecimal(DT.Rows[0]["HRAAmt"]) + Convert.ToDecimal(DT.Rows[0]["TotalConveyanceAllowance"])).ToString();
+
+                        //SetText(txtCurrentBooksPeriodicalsSubTotal, DT.Rows[0]["BooksAmt"]);
+                        //SetText(txtCurrentEducationSubTotal, DT.Rows[0]["EducationAmt"]);
+                        //SetText(txtCurrentTelephoneSubTotal, DT.Rows[0]["TelephoneAmt"]);
+                        //SetText(txtCurrentSpecialAllowanceSubTotal, DT.Rows[0]["SpecialAllowanceAmt"]);
+                        //SetText(TxtOtherSpecialAllowanceAmt, DT.Rows[0]["OtherSpecialAllowanceAmt"]);
+                        //SetText(txtCurrentOtherSpecialAllowanceSubTotal, DT.Rows[0]["OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"]);
+                        SetText(txtCurrentMonthlyBonusExGratiaTotal, Convert.ToDecimal(DT.Rows[0]["MonthlyBonusExGratiaAmt"]) + Convert.ToDecimal(DT.Rows[0]["BonusAmt"])
+                            + Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"]));
+
+                        //SetText(txtCurrentOtherSubTotal, DT.Rows[0]["OthersAllowancAmt"]);
+
+                        SetText(txtCurrentGROSSTAKEHOMETotal, Convert.ToDecimal(DT.Rows[0]["GrossTakeHomeAmt_PMTotal"]) + Convert.ToDecimal(DT.Rows[0]["BonusAmt"])
+                            + Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"]));
+
                         SetText(txtCurrentLessDeductionsTotal, DT.Rows[0]["LessAmt_PMTotal"]);
                         SetText(txtCurrentESICSubTotal, DT.Rows[0]["ESICAmt"]);
                         SetText(txtCurrentEPFFPFSubTotal, DT.Rows[0]["EPFAmt"]);
                         SetText(txtCurrentProfessionalTaxSubTotal, DT.Rows[0]["PTAmt"]);
                         SetText(txtCurrentIncomeTaxSubTotal, DT.Rows[0]["TDSAmt"]);
-                        SetText(txtCurrentNETTAKEHOMETotal, DT.Rows[0]["NetTakeHomeAmt_PMTotal"]);
-                        SetText(txtCurrentAnnualEarningsTotal, DT.Rows[0]["AnnualAmt_PMTotal"]);
+                        //SetText(txtCurrentNETTAKEHOMETotal, DT.Rows[0]["NetTakeHomeAmt_PMTotal"] );
+
+                        SetText(txtCurrentNETTAKEHOMETotal, Convert.ToDecimal(DT.Rows[0]["NetTakeHomeAmt_PMTotal"]) + Convert.ToDecimal(DT.Rows[0]["BonusAmt"])
+                            + Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"]));
+
+                        //SetText(txtCurrentAnnualEarningsTotal, DT.Rows[0]["AnnualAmt_PMTotal"]);
+
+                        SetText(txtCurrentAnnualEarningsTotal, Convert.ToDecimal(DT.Rows[0]["AnnualAmt_PMTotal"]) - Convert.ToDecimal(DT.Rows[0]["BonusAmt"])
+                            - Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"]));
+
                         SetText(txtCurrentEPFSubTotal, DT.Rows[0]["EPFCompanyAmt"]);
-                        SetText(txtCurrentAnnualBonusExGratiaSubTotal, DT.Rows[0]["BonusAmt"]);
-                        SetText(txtCurrentAnnualExGratiaSubTotal, DT.Rows[0]["ExGratiaAmt"]);
+                        //SetText(txtCurrentAnnualBonusExGratiaSubTotal, DT.Rows[0]["BonusAmt"]);
+                        //SetText(txtCurrentAnnualExGratiaSubTotal, DT.Rows[0]["ExGratiaAmt"]);
                         SetText(txtCurrentAnnualLTASubTotal, DT.Rows[0]["LTAAmt"]);
                         SetText(txtCurrentGROSSEARNINGSTotal, DT.Rows[0]["GrossEarnings_PMTotal"]);
                         SetText(txtCurrentOthersTotal, DT.Rows[0]["OthersAmt_PMTotal"]);
@@ -3575,34 +5078,41 @@ namespace HRMS_2._0
 
                         // Previous values
                         SetText(txtPreviousbasicTotal, DT.Rows[0]["Prev_BasicAmt_PMTotal"]);
-                        SetText(txtPreviousAllowancesTotal, DT.Rows[0]["Prev_AllowancesPM_PMTotal"]);
+                        //SetText(txtPreviousAllowancesTotal, DT.Rows[0]["Prev_AllowancesPM_PMTotal"]);
                         SetText(txtPreviousHRATotal, DT.Rows[0]["Prev_HRAAmt"]);
-                        SetText(txtPreviousMedicalSubTotal, DT.Rows[0]["Prev_MedicalAmt"]);
-                        SetText(txtPreviousTransportSubTotal, DT.Rows[0]["Prev_TransportAmt"]);
-                        SetText(txtPreviousBooksPeriodicalsSubTotal, DT.Rows[0]["Prev_BooksAmt"]);
-                        SetText(txtPreviousEducationSubTotal, DT.Rows[0]["Prev_EducationAmt"]);
-                        SetText(txtPreviousTelephoneSubTotal, DT.Rows[0]["Prev_TelephoneAmt"]);
-                        SetText(txtPreviousSpecialAllowanceSubTotal, DT.Rows[0]["Prev_SpecialAllowanceAmt"]);
-                        SetText(TxtOtherSpecialAllowanceAmt_Prev, DT.Rows[0]["Prev_OtherSpecialAllowanceAmt"]);
-                        SetText(txtPreviousOtherSpecialAllowanceSubTotal, DT.Rows[0]["Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"]);
+
+                        txtPreviousAllowancesTotal.Text = (Convert.ToDecimal(DT.Rows[0]["Prev_HRAAmt"]) + Convert.ToDecimal(DT.Rows[0]["Prev_TotalConveyanceAllowance"])).ToString();
+
+                        //SetText(txtPreviousMedicalSubTotal, DT.Rows[0]["Prev_MedicalAmt"]);
+                        SetText(txtPreviousTransportSubTotal, DT.Rows[0]["Prev_TotalConveyanceAllowance"]);
+                        //SetText(txtPreviousBooksPeriodicalsSubTotal, DT.Rows[0]["Prev_BooksAmt"]);
+                        //SetText(txtPreviousEducationSubTotal, DT.Rows[0]["Prev_EducationAmt"]);
+                        //SetText(txtPreviousTelephoneSubTotal, DT.Rows[0]["Prev_TelephoneAmt"]);
+                        //SetText(txtPreviousSpecialAllowanceSubTotal, DT.Rows[0]["Prev_SpecialAllowanceAmt"]);
+                        //SetText(TxtOtherSpecialAllowanceAmt_Prev, DT.Rows[0]["Prev_OtherSpecialAllowanceAmt"]);
+                        //SetText(txtPreviousOtherSpecialAllowanceSubTotal, DT.Rows[0]["Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"]);
                         SetText(txtPreviousMonthlyBonusExGratiaTotal, DT.Rows[0]["Prev_MonthlyBonusExGratiaAmt"]);
-                        SetText(txtPreviousOtherSubTotal, DT.Rows[0]["Prev_OthersAllowancAmt"]);
+                        //SetText(txtPreviousOtherSubTotal, DT.Rows[0]["Prev_OthersAllowancAmt"]);
                         SetText(txtPreviousGROSSTAKEHOMETotal, DT.Rows[0]["Prev_GrossTakeHomeAmt_PMTotal"]);
                         SetText(txtPreviousLessDeductionsTotal, DT.Rows[0]["Prev_LessAmt_PMTotal"]);
                         SetText(txtPreviousESICSubTotal, DT.Rows[0]["Prev_ESICAmt"]);
                         SetText(txtPreviousEPFFPFSubTotal, DT.Rows[0]["Prev_EPFAmt"]);
                         SetText(txtPreviousProfessionalTaxSubTotal, DT.Rows[0]["Prev_PTAmt"]);
                         SetText(txtPreviousIncomeTaxSubTotal, DT.Rows[0]["Prev_TDSAmt"]);
-                        SetText(txtPreviousNETTAKEHOMETotal, DT.Rows[0]["Prev_NetTakeHomeAmt_PMTotal"]);
+                        //  SetText(txtPreviousNETTAKEHOMETotal, DT.Rows[0]["Prev_NetTakeHomeAmt_PMTotal"]);
+
+                        SetText(txtPreviousNETTAKEHOMETotal, Convert.ToDecimal(DT.Rows[0]["Prev_NetTakeHomeAmt_PMTotal"]) + Convert.ToDecimal(DT.Rows[0]["BonusAmt"])
+                            + Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"]));
+
                         SetText(txtPreviousAnnualEarningsTotal, DT.Rows[0]["Prev_AnnualAmt_PMTotal"]);
                         SetText(txtPreviousEPFSubTotal, DT.Rows[0]["Prev_EPFCompanyAmt"]);
-                        SetText(txtPreviousAnnualBonusExGratiaSubTotal, DT.Rows[0]["Prev_BonusAmt"]);
-                        SetText(txtPreviousAnnualExGratiaSubTotal, DT.Rows[0]["Prev_ExGratiaAmt"]);
+                        //SetText(txtPreviousAnnualBonusExGratiaSubTotal, DT.Rows[0]["Prev_BonusAmt"]);
+                        //SetText(txtPreviousAnnualExGratiaSubTotal, DT.Rows[0]["Prev_ExGratiaAmt"]);
                         SetText(txtPreviousAnnualLTASubTotal, DT.Rows[0]["Prev_LTAAmt"]);
                         SetText(txtPreviousGROSSEARNINGSTotal, DT.Rows[0]["Prev_GrossEarnings_PMTotal"]);
                         SetText(txtPreviousOthersTotal, DT.Rows[0]["Prev_OthersAmt_PMTotal"]);
                         SetText(txtPreviousESICCoContributionSubTotal, DT.Rows[0]["Prev_ESICCompanyAmt"]);
-                        SetText(txtPreviousPFAdminContributionSubTotal, DT.Rows[0]["Prev_PFAdministrationAmt"]);
+                        //SetText(txtPreviousPFAdminContributionSubTotal, DT.Rows[0]["Prev_PFAdministrationAmt"]);
                         SetText(txtPreviousLeaveSubTotal, DT.Rows[0]["Prev_LeaveAmt"]);
                         SetText(txtPreviousGratuitySubTotal, DT.Rows[0]["Prev_GratuityAmt"]);
                         SetText(txtPreviousCTCTotal, DT.Rows[0]["Prev_CTC_PMTotal"]);
@@ -3612,16 +5122,26 @@ namespace HRMS_2._0
                         SetText(txtPreviousVARIABLEAmountPA, DT.Rows[0]["Prev_VariableSalaryPATotal"]);
 
                         // Percentages
-                        void SetPercent(TextBox txt, object val) =>
-                            txt.Text = Math.Round(Convert.ToDouble(val), 2).ToString("0.00");
+                        void SetPercent(TextBox txt, object val) => txt.Text = Math.Round(Convert.ToDouble(val), 2).ToString("0.00");
 
                         SetPercent(txtCurrentHRAToBasic, DT.Rows[0]["Per_HRAAmt"]);
-                        SetPercent(txtCurrentMedicalTobasic, DT.Rows[0]["Per_MedicalAmt"]);
-                        SetPercent(txtCurrentTransportTobasic, DT.Rows[0]["Per_TransportAmt"]);
-                        SetPercent(txtCurrentBooksPeriodicalsTobasic, DT.Rows[0]["Per_BooksAmt"]);
-                        SetPercent(txtCurrentEducationTobasic, DT.Rows[0]["Per_EducationAmt"]);
-                        SetPercent(txtCurrentTelephoneTobasic, DT.Rows[0]["Per_TelephoneAmt"]);
-                        SetPercent(txtCurrentSpecialAllowanceTobasic, DT.Rows[0]["Per_SpecialAllowanceAmt"]);
+                        //SetPercent(txtCurrentMedicalTobasic, DT.Rows[0]["Per_MedicalAmt"]);
+                        //SetPercent(txtCurrentTransportTobasic, DT.Rows[0]["Per_TransportAmt"]);
+                        //SetText(txtCurrentTransportTobasic, "LS");
+
+                        txtCurrentTransportTobasic.Text = "LS";
+
+                        int Iscar = Convert.ToInt32(DT.Rows[0]["CarCostAmt_PATotal"]);
+                        if (Iscar > 0)
+                        {
+                            txtCurrentHRAToBasic.Text = "LS";
+                            txtCurrentTransportTobasic.Text = "0";
+                        }
+
+                        //SetPercent(txtCurrentBooksPeriodicalsTobasic, DT.Rows[0]["Per_BooksAmt"]);
+                        //SetPercent(txtCurrentEducationTobasic, DT.Rows[0]["Per_EducationAmt"]);
+                        //SetPercent(txtCurrentTelephoneTobasic, DT.Rows[0]["Per_TelephoneAmt"]);
+                        //SetPercent(txtCurrentSpecialAllowanceTobasic, DT.Rows[0]["Per_SpecialAllowanceAmt"]);
                         SetPercent(txtCurrentESICTobasic, DT.Rows[0]["Per_ESICAmt"]);
                         SetPercent(txtCurrentEPFFPFTobasic, DT.Rows[0]["Per_EPFAmt"]);
                     }
@@ -3712,40 +5232,69 @@ namespace HRMS_2._0
                 if (DT.Rows.Count > 0)
                 {
                     txtPreviousbasicTotal.Text = DT.Rows[0]["BasicAmt_PMTotal"].ToString();
-                    txtPreviousAllowancesTotal.Text = (Math.Round(Convert.ToDouble(DT.Rows[0]["MedicalAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["TransportAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["BooksAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["EducationAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["TelephoneAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["SpecialAllowanceAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["OthersAllowancAmt"]))).ToString("0");
+                    txtPreviousAnnualLTASubTotal.Text = DT.Rows[0]["LTAAmt"].ToString();
+
+                    //txtPreviousAllowancesTotal.Text = (Math.Round(Convert.ToDouble(DT.Rows[0]["MedicalAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["TransportAmt"])) + 
+                    //    Math.Round(Convert.ToDouble(DT.Rows[0]["BooksAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["EducationAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["TelephoneAmt"])) + 
+                    //    Math.Round(Convert.ToDouble(DT.Rows[0]["SpecialAllowanceAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"])) + 
+                    //    Math.Round(Convert.ToDouble(DT.Rows[0]["OthersAllowancAmt"]))).ToString("0");
+
+                    txtPreviousSubTotal_BasicLTA.Text = (Convert.ToDecimal(DT.Rows[0]["BasicAmt_PMTotal"]) + Convert.ToDecimal(DT.Rows[0]["LTAAmt"])).ToString();
+
                     txtPreviousHRATotal.Text = DT.Rows[0]["HRAAmt"].ToString();
-                    txtPreviousMedicalSubTotal.Text = DT.Rows[0]["MedicalAmt"].ToString();
-                    txtPreviousTransportSubTotal.Text = DT.Rows[0]["TransportAmt"].ToString();
-                    txtPreviousBooksPeriodicalsSubTotal.Text = DT.Rows[0]["BooksAmt"].ToString();
-                    txtPreviousEducationSubTotal.Text = DT.Rows[0]["EducationAmt"].ToString();
-                    txtPreviousTelephoneSubTotal.Text = DT.Rows[0]["TelephoneAmt"].ToString();
-                    txtPreviousSpecialAllowanceSubTotal.Text = DT.Rows[0]["SpecialAllowanceAmt"].ToString();
-                    TxtOtherSpecialAllowanceAmt_Prev.Text = DT.Rows[0]["OtherSpecialAllowanceAmt"].ToString();
-                    txtPreviousOtherSpecialAllowanceSubTotal.Text = DT.Rows[0]["OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString();
-                    txtPreviousMonthlyBonusExGratiaTotal.Text = DT.Rows[0]["MonthlyBonusExGratiaAmt"].ToString();
-                    txtPreviousOtherSubTotal.Text = DT.Rows[0]["OthersAllowancAmt"].ToString();
-                    txtPreviousGROSSTAKEHOMETotal.Text = (Math.Round(Convert.ToDouble(DT.Rows[0]["BasicAmt_PMTotal"])) + Math.Round(Convert.ToDouble(txtPreviousAllowancesTotal.Text)) + Math.Round(Convert.ToDouble(DT.Rows[0]["HRAAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["MonthlyBonusExGratiaAmt"]))).ToString("0");
+                    //txtPreviousMedicalSubTotal.Text = DT.Rows[0]["MedicalAmt"].ToString();
+                    //txtPreviousTransportSubTotal.Text = DT.Rows[0]["TransportAmt"].ToString();
+                    txtPreviousTransportSubTotal.Text = DT.Rows[0]["TotalConveyanceAllowance"].ToString();
+
+                    txtPreviousAllowancesTotal.Text = (Convert.ToDecimal(DT.Rows[0]["HRAAmt"]) + Convert.ToDecimal(DT.Rows[0]["TotalConveyanceAllowance"])).ToString();
+
+                    //txtPreviousBooksPeriodicalsSubTotal.Text = DT.Rows[0]["BooksAmt"].ToString();
+                    //txtPreviousEducationSubTotal.Text = DT.Rows[0]["EducationAmt"].ToString();
+                    //txtPreviousTelephoneSubTotal.Text = DT.Rows[0]["TelephoneAmt"].ToString();
+                    //txtPreviousSpecialAllowanceSubTotal.Text = DT.Rows[0]["SpecialAllowanceAmt"].ToString();
+                    //TxtOtherSpecialAllowanceAmt_Prev.Text = DT.Rows[0]["OtherSpecialAllowanceAmt"].ToString();
+                    //txtPreviousOtherSpecialAllowanceSubTotal.Text = DT.Rows[0]["OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString();
+
+                    txtPreviousMonthlyBonusExGratiaTotal.Text = (Convert.ToDecimal(DT.Rows[0]["MonthlyBonusExGratiaAmt"]) + Convert.ToDecimal(DT.Rows[0]["BonusAmt"]) + Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"])).ToString();
+
+                    txtPreviousGROSSTAKEHOMETotal.Text = (Convert.ToDecimal(DT.Rows[0]["GrossTakeHomeAmt_PMTotal"]) + Convert.ToDecimal(DT.Rows[0]["LTAAmt"]) + Convert.ToDecimal(DT.Rows[0]["BonusAmt"]) + Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"])).ToString();
+
+                    //txtPreviousOtherSubTotal.Text = DT.Rows[0]["OthersAllowancAmt"].ToString();
+                    //txtPreviousGROSSTAKEHOMETotal.Text = (Math.Round(Convert.ToDouble(DT.Rows[0]["BasicAmt_PMTotal"])) + Math.Round(Convert.ToDouble(txtPreviousAllowancesTotal.Text)) + Math.Round(Convert.ToDouble(DT.Rows[0]["HRAAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["MonthlyBonusExGratiaAmt"]))).ToString("0");
                     //DT.Rows[0]["BasicAmt_PMTotal"] + txtPreviousAllowancesTotal.Text + DT.Rows[0]["HRAAmt"] + DT.Rows[0]["MonthlyBonusExGratiaAmt"];
                     txtPreviousLessDeductionsTotal.Text = DT.Rows[0]["LessAmt_PMTotal"].ToString();
                     txtPreviousESICSubTotal.Text = DT.Rows[0]["ESICAmt"].ToString();
                     txtPreviousEPFFPFSubTotal.Text = DT.Rows[0]["EPFAmt"].ToString();
                     txtPreviousProfessionalTaxSubTotal.Text = DT.Rows[0]["PTAmt"].ToString();
                     txtPreviousIncomeTaxSubTotal.Text = DT.Rows[0]["TDSAmt"].ToString();
-                    txtPreviousNETTAKEHOMETotal.Text = DT.Rows[0]["NetTakeHomeAmt_PMTotal"].ToString();
-                    txtPreviousAnnualEarningsTotal.Text = DT.Rows[0]["AnnualAmt_PMTotal"].ToString();
+
+                    txtPreviousNETTAKEHOMETotal.Text = (Convert.ToDecimal(txtPreviousGROSSTAKEHOMETotal.Text) - Convert.ToDecimal(DT.Rows[0]["ESICAmt"]) - Convert.ToDecimal(DT.Rows[0]["EPFAmt"])
+                        - Convert.ToDecimal(DT.Rows[0]["PTAmt"]) - Convert.ToDecimal(DT.Rows[0]["TDSAmt"])).ToString();
+
+
+                    //txtPreviousNETTAKEHOMETotal.Text = DT.Rows[0]["NetTakeHomeAmt_PMTotal"].ToString();
+                    //txtPreviousAnnualEarningsTotal.Text = DT.Rows[0]["AnnualAmt_PMTotal"].ToString();
+
+                    txtPreviousAnnualEarningsTotal.Text = (Convert.ToDecimal(DT.Rows[0]["AnnualAmt_PMTotal"]) - Convert.ToDecimal(DT.Rows[0]["LTAAmt"]) - Convert.ToDecimal(DT.Rows[0]["BonusAmt"]) - Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"])).ToString();
+
                     txtPreviousEPFSubTotal.Text = DT.Rows[0]["EPFCompanyAmt"].ToString();
-                    txtPreviousAnnualBonusExGratiaSubTotal.Text = DT.Rows[0]["BonusAmt"].ToString();
-                    txtPreviousAnnualExGratiaSubTotal.Text = DT.Rows[0]["ExGratiaAmt"].ToString();
-                    txtPreviousAnnualLTASubTotal.Text = DT.Rows[0]["LTAAmt"].ToString();
-                    txtPreviousGROSSEARNINGSTotal.Text = DT.Rows[0]["GrossEarnings_PMTotal"].ToString();
+                    //txtPreviousAnnualBonusExGratiaSubTotal.Text = DT.Rows[0]["BonusAmt"].ToString();
+                    //txtPreviousAnnualExGratiaSubTotal.Text = DT.Rows[0]["ExGratiaAmt"].ToString();
+
+                    //txtPreviousGROSSEARNINGSTotal.Text = (Convert.ToDecimal(txtPreviousNETTAKEHOMETotal.Text) + Convert.ToDecimal(txtPreviousAnnualEarningsTotal.Text)).ToString();//
+                    txtPreviousGROSSEARNINGSTotal.Text = (Convert.ToDecimal(txtPreviousGROSSTAKEHOMETotal.Text) + Convert.ToDecimal(txtPreviousAnnualEarningsTotal.Text)).ToString();//
+                                                                                                                                                                                   //DT.Rows[0]["GrossEarnings_PMTotal"].ToString();
                     txtPreviousOthersTotal.Text = DT.Rows[0]["OthersAmt_PMTotal"].ToString();
                     txtPreviousESICCoContributionSubTotal.Text = DT.Rows[0]["ESICCompanyAmt"].ToString();
-                    txtPreviousPFAdminContributionSubTotal.Text = DT.Rows[0]["PFAdministrationAmt"].ToString();
+                    //txtPreviousPFAdminContributionSubTotal.Text = DT.Rows[0]["PFAdministrationAmt"].ToString();
                     txtPreviousLeaveSubTotal.Text = DT.Rows[0]["LeaveAmt"].ToString();
                     txtPreviousGratuitySubTotal.Text = DT.Rows[0]["GratuityAmt"].ToString();
-                    txtPreviousCTCTotal.Text = DT.Rows[0]["CTC_PMTotal"].ToString();
+
+                    txtPreviousCTCTotal.Text = (Convert.ToDecimal(txtPreviousGROSSEARNINGSTotal.Text) + Convert.ToDecimal(txtPreviousOthersTotal.Text)).ToString(); // DT.Rows[0]["CTC_PMTotal"].ToString();
+
                     txtPreviousCarCostEligibility5yearAmountPA.Text = DT.Rows[0]["CarCostAmt_PATotal"].ToString();
-                    txtPreviousNOTIONALAmountPA.Text = DT.Rows[0]["NCTC_PATotal"].ToString();
+                    //txtPreviousNOTIONALAmountPA.Text = DT.Rows[0]["NCTC_PATotal"].ToString();
+                    txtPreviousNOTIONALAmountPA.Text = ((Convert.ToDecimal(txtPreviousCTCTotal.Text) * 12) + Convert.ToDecimal(txtPreviousCarCostEligibility5yearAmountPA.Text)).ToString();
                     txtPreviousVARIABLESALARYTotal.Text = DT.Rows[0]["VariableSalaryPMTotal"].ToString();
                     txtPreviousVARIABLEAmountPA.Text = DT.Rows[0]["VariableSalaryPATotal"].ToString();
                 }
@@ -3853,7 +5402,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                txtPreviousMedicalSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousMedicalSubTotal.Text), 0).ToString("0");
+                //txtPreviousMedicalSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousMedicalSubTotal.Text), 0).ToString("0");
                 GetPreviousCalc();
             }
             catch (Exception ex)
@@ -3881,7 +5430,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                txtPreviousBooksPeriodicalsSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousBooksPeriodicalsSubTotal.Text), 0).ToString("0");
+                //txtPreviousBooksPeriodicalsSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousBooksPeriodicalsSubTotal.Text), 0).ToString("0");
                 GetPreviousCalc();
             }
             catch (Exception ex)
@@ -3895,7 +5444,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                txtPreviousEducationSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousEducationSubTotal.Text), 0).ToString("0");
+                // txtPreviousEducationSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousEducationSubTotal.Text), 0).ToString("0");
                 GetPreviousCalc();
             }
             catch (Exception ex)
@@ -3909,7 +5458,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                txtPreviousTelephoneSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousTelephoneSubTotal.Text), 0).ToString("0");
+                //txtPreviousTelephoneSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousTelephoneSubTotal.Text), 0).ToString("0");
                 GetPreviousCalc();
             }
             catch (Exception ex)
@@ -3923,7 +5472,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                txtPreviousSpecialAllowanceSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousSpecialAllowanceSubTotal.Text), 0).ToString("0");
+                //txtPreviousSpecialAllowanceSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousSpecialAllowanceSubTotal.Text), 0).ToString("0");
                 GetPreviousCalc();
             }
             catch (Exception ex)
@@ -3937,7 +5486,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                TxtOtherSpecialAllowanceAmt_Prev.Text = Math.Round(Convert.ToDecimal(TxtOtherSpecialAllowanceAmt_Prev.Text), 0).ToString("0");
+                //TxtOtherSpecialAllowanceAmt_Prev.Text = Math.Round(Convert.ToDecimal(TxtOtherSpecialAllowanceAmt_Prev.Text), 0).ToString("0");
                 GetPreviousCalc();
             }
             catch (Exception ex)
@@ -3951,7 +5500,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                txtPreviousOtherSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousOtherSubTotal.Text), 0).ToString("0");
+                //txtPreviousOtherSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousOtherSubTotal.Text), 0).ToString("0");
                 GetPreviousCalc();
             }
             catch (Exception ex)
@@ -4035,7 +5584,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                txtPreviousAnnualBonusExGratiaSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousAnnualBonusExGratiaSubTotal.Text), 0).ToString("0");
+                //txtPreviousAnnualBonusExGratiaSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousAnnualBonusExGratiaSubTotal.Text), 0).ToString("0");
                 GetPreviousCalc();
             }
             catch (Exception ex)
@@ -4049,7 +5598,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                txtPreviousAnnualExGratiaSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousAnnualExGratiaSubTotal.Text), 0).ToString("0");
+                //txtPreviousAnnualExGratiaSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousAnnualExGratiaSubTotal.Text), 0).ToString("0");
                 GetPreviousCalc();
             }
             catch (Exception ex)
@@ -4091,7 +5640,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                txtPreviousPFAdminContributionSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousPFAdminContributionSubTotal.Text), 0).ToString("0");
+                //txtPreviousPFAdminContributionSubTotal.Text = Math.Round(Convert.ToDecimal(txtPreviousPFAdminContributionSubTotal.Text), 0).ToString("0");
                 GetPreviousCalc();
             }
             catch (Exception ex)
@@ -4484,6 +6033,8 @@ namespace HRMS_2._0
                                         divProposedStructure02.Visible = false;
                                         SetStructureAssignedToEmpList();
                                     }
+
+
                                 }
                                 else
                                 {
@@ -4637,7 +6188,7 @@ namespace HRMS_2._0
                 DateTime TxtEffectedFrom_1;
                 DateTime TxtArrears_EffectedFrom_1;
                 DataTable DT01 = new DataTable();
-                SqlParameter[] _DTEmpList = 
+                SqlParameter[] _DTEmpList =
                 {
                        new SqlParameter("@SelectedPayStructureRowId", SqlDbType.Int) { Value = Convert.ToInt32(TxtEmployeePayStructureRowID.Value) },
                        new SqlParameter("@CreatedOn", SqlDbType.Date) { Value = DateTime.TryParse(TxtEffectedFrom1.Text, out TxtEffectedFrom_1)? (object)TxtEffectedFrom_1: DBNull.Value },
@@ -4860,7 +6411,7 @@ namespace HRMS_2._0
                 Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
                 Session_DivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_DivisionRowIDSelected"]);
 
-                SqlParameter[] _DTSalList = {                
+                SqlParameter[] _DTSalList = {
                      new SqlParameter("@DivisionRowId", SqlDbType.VarChar) { Value = Session_DivisionRowIDSelected },
                      new SqlParameter("@CompanyRowId", SqlDbType.VarChar) { Value = CompStrMultipleStruLetter },
                      new SqlParameter("@IsLeft", SqlDbType.VarChar) { Value = "N" }
@@ -5253,24 +6804,48 @@ namespace HRMS_2._0
                     htmlContent = htmlContent.Replace("[DOB]", Convert.ToDateTime(DTList.Rows[i]["DOB"]).ToString("dd'/'MM'/'yyyy"));
 
                     //Current
+                    htmlContent = htmlContent.Replace("[Current_BonusPer]", DTList.Rows[0]["Per_BasicAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_BasicSalaryTotal]", DTList.Rows[i]["BasicAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_HRAAmt]", DTList.Rows[i]["HRAAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_AllowancesPM_PMTotal]", DTList.Rows[i]["AllowancesPM_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_MedicalPer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["MedicalPer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_MedicalAmt]", DTList.Rows[i]["MedicalAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_TransportPer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["TransportPer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_TransportAmt]", DTList.Rows[i]["TransportAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_BooksPer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["BooksPer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_BooksAmt]", DTList.Rows[i]["BooksAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_EducationPer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["EducationPer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_EducationAmt]", DTList.Rows[i]["EducationAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_TelephonePer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["TelephonePer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_TelephoneAmt]", DTList.Rows[i]["TelephoneAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_SpecialAllowancePer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["SpecialAllowancePer"]), 2).ToString());
-                    htmlContent = htmlContent.Replace("[Current_SpecialAllowanceAmt]", DTList.Rows[i]["SpecialAllowanceAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt]", DTList.Rows[i]["OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_OthersAllowancAmt]", DTList.Rows[i]["OthersAllowancAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_MonthlyBonusExGratiaAmt]", DTList.Rows[i]["MonthlyBonusExGratiaAmt"].ToString());
+
+                    if (Convert.ToInt32(DTList.Rows[0]["CarCostAmt_PATotal"]) > 0)
+                    {
+                        htmlContent = htmlContent.Replace("[Current_HRAPer]", "LS");
+                        htmlContent = htmlContent.Replace("[Current_TransportPer]", "0");
+                    }
+                    else
+                    {
+                        htmlContent = htmlContent.Replace("[Current_HRAPer]", Math.Round(Convert.ToDecimal(DTList.Rows[0]["Per_HRAAmt"]), 2).ToString("0.00"));
+                        htmlContent = htmlContent.Replace("[Current_TransportPer]", "LS");
+                    }
+
+                    //htmlContent = htmlContent.Replace("[Current_AllowancesPM_PMTotal]", DTList.Rows[i]["AllowancesPM_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_MedicalPer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["MedicalPer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_MedicalAmt]", DTList.Rows[i]["MedicalAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_TransportPer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["TransportPer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_TransportAmt]", DTList.Rows[i]["TransportAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Current_TransportAmt]", DTList.Rows[i]["TotalConveyanceAllowance"].ToString());
+                    htmlContent = htmlContent.Replace("[Current_BasicLTASubtotal]", (Convert.ToDecimal(DTList.Rows[0]["BasicAmt_PMTotal"]) + Convert.ToDecimal(DTList.Rows[0]["LTAAmt"])).ToString());
+
+                    htmlContent = htmlContent.Replace("[Current_Allowances]", (Convert.ToDecimal(DTList.Rows[0]["TotalConveyanceAllowance"]) + Convert.ToDecimal(DTList.Rows[0]["HRAAmt"])
+                        + Convert.ToDecimal(DTList.Rows[0]["BonusAmt"]) + Convert.ToDecimal(DTList.Rows[0]["ExGratiaAmt"])).ToString());
+
+                    //htmlContent = htmlContent.Replace("[Current_BooksPer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["BooksPer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_BooksAmt]", DTList.Rows[i]["BooksAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_EducationPer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["EducationPer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_EducationAmt]", DTList.Rows[i]["EducationAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_TelephonePer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["TelephonePer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_TelephoneAmt]", DTList.Rows[i]["TelephoneAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_SpecialAllowancePer]", Math.Round(Convert.ToDouble(DTList.Rows[i]["SpecialAllowancePer"]), 2).ToString());
+                    //htmlContent = htmlContent.Replace("[Current_SpecialAllowanceAmt]", DTList.Rows[i]["SpecialAllowanceAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt]", DTList.Rows[i]["OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_OthersAllowancAmt]", DTList.Rows[i]["OthersAllowancAmt"].ToString());
+
+                    htmlContent = htmlContent.Replace("[Current_MonthlyBonusExGratia_Per]", Math.Round(Convert.ToDecimal(DTList.Rows[0]["Per_MonthlyBonusExGratiaAmt"]), 2).ToString("0.00"));
+                    //htmlContent = htmlContent.Replace("[Current_MonthlyBonusExGratiaAmt]", DTList.Rows[i]["MonthlyBonusExGratiaAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Current_MonthlyBonusExGratiaAmt]", (Convert.ToDecimal(DTList.Rows[0]["MonthlyBonusExGratiaAmt"]) + Convert.ToDecimal(DTList.Rows[0]["BonusAmt"]) +
+                        Convert.ToDecimal(DTList.Rows[0]["ExGratiaAmt"])).ToString());
+
                     htmlContent = htmlContent.Replace("[Current_GrossTakeHomeAmt_PMTotal]", DTList.Rows[i]["GrossTakeHomeAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_GrossTakeHomeAmt_PATotal]", DTList.Rows[i]["GrossTakeHomeAmt_PATotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_LessAmt_PMTotal]", DTList.Rows[i]["LessAmt_PMTotal"].ToString());
@@ -5283,15 +6858,19 @@ namespace HRMS_2._0
                     htmlContent = htmlContent.Replace("[Current_TDSAmt]", DTList.Rows[i]["TDSAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_NetTakeHomeAmt_PMTotal]", DTList.Rows[i]["NetTakeHomeAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_NetTakeHomeAmt_PATotal]", DTList.Rows[i]["NetTakeHomeAmt_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_AnnualAmt_PMTotal]", DTList.Rows[i]["AnnualAmt_PMTotal"].ToString());
+
+                    htmlContent = htmlContent.Replace("[Current_AnnualAmt_PMTotal]",
+                       (Convert.ToDecimal(DTList.Rows[0]["AnnualAmt_PMTotal"]) - Convert.ToDecimal(DTList.Rows[0]["BonusAmt"]) - Convert.ToDecimal(DTList.Rows[0]["ExGratiaAmt"])).ToString());
+                  
+                    //htmlContent = htmlContent.Replace("[Current_AnnualAmt_PMTotal]", DTList.Rows[i]["AnnualAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_AnnualAmt_PATotal]", DTList.Rows[i]["AnnualAmt_PATotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_EPFCompanyPer]", DTList.Rows[i]["EPFCompanyPer"].ToString());
                     htmlContent = htmlContent.Replace("[Current_EPFCompanyAmt]", DTList.Rows[i]["EPFCompanyAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_BonusPer]", DTList.Rows[i]["BonusPer"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_BonusAmt]", DTList.Rows[i]["BonusAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_ExGratiaPer]", DTList.Rows[i]["ExGratiaPer"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_ExGratiaAmt]", DTList.Rows[i]["ExGratiaAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_LTAPer]", DTList.Rows[i]["LTAPer"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_BonusPer]", DTList.Rows[i]["BonusPer"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_BonusAmt]", DTList.Rows[i]["BonusAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_ExGratiaPer]", DTList.Rows[i]["ExGratiaPer"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_ExGratiaAmt]", DTList.Rows[i]["ExGratiaAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Current_LTAPer]", Math.Round(Convert.ToDecimal(DTList.Rows[i]["LTAPer"]), 2).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[Current_LTAAmt]", DTList.Rows[i]["LTAAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_GrossEarnings_PMTotal]", DTList.Rows[i]["GrossEarnings_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_GrossEarnings_PATotal]", DTList.Rows[i]["GrossEarnings_PATotal"].ToString());
@@ -5300,7 +6879,7 @@ namespace HRMS_2._0
                     htmlContent = htmlContent.Replace("[Current_ESICCompanyPer]", DTList.Rows[i]["ESICCompanyPer"].ToString());
                     htmlContent = htmlContent.Replace("[Current_ESICCompanyAmt]", DTList.Rows[i]["ESICCompanyAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_PFAdministrationPer]", DTList.Rows[i]["PFAdministrationPer"].ToString());
-                    htmlContent = htmlContent.Replace("[Current_PFAdministrationAmt]", DTList.Rows[i]["PFAdministrationAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Current_PFAdministrationAmt]", DTList.Rows[i]["PFAdministrationAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_LeavePer]", DTList.Rows[i]["LeavePer"].ToString());
                     htmlContent = htmlContent.Replace("[Current_LeaveAmt]", DTList.Rows[i]["LeaveAmt"].ToString());
                     htmlContent = htmlContent.Replace("[Current_GratuityPer]", DTList.Rows[i]["GratuityPer"].ToString());
@@ -5313,50 +6892,108 @@ namespace HRMS_2._0
                     htmlContent = htmlContent.Replace("[Current_VariableSalaryPATotal]", DTList.Rows[i]["VariableSalaryPATotal"].ToString());
 
                     //Pervious
-                    htmlContent = htmlContent.Replace("[Pervious_BasicSalaryTotal]", DTList.Rows[i]["Prev_BasicAmt_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_HRAAmt]", DTList.Rows[i]["Prev_HRAAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_AllowancesPM_PMTotal]", DTList.Rows[i]["Prev_AllowancesPM_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_MedicalAmt]", DTList.Rows[i]["Prev_MedicalAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_TransportAmt]", DTList.Rows[i]["Prev_TransportAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_BooksAmt]", DTList.Rows[i]["Prev_BooksAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_EducationAmt]", DTList.Rows[i]["Prev_EducationAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_TelephoneAmt]", DTList.Rows[i]["Prev_TelephoneAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_SpecialAllowanceAmt]", DTList.Rows[i]["Prev_SpecialAllowanceAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt]", DTList.Rows[i]["Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAllowancAmt]", DTList.Rows[i]["Prev_OthersAllowancAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_MonthlyBonusExGratiaAmt]", DTList.Rows[i]["Prev_MonthlyBonusExGratiaAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_GrossTakeHomeAmt_PMTotal]", DTList.Rows[i]["Prev_GrossTakeHomeAmt_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_GrossTakeHomeAmt_PATotal]", DTList.Rows[i]["Prev_GrossTakeHomeAmt_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_LessAmt_PMTotal]", DTList.Rows[i]["Prev_LessAmt_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_LessAmt_PATotal]", DTList.Rows[i]["Prev_LessAmt_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_ESICAmt]", DTList.Rows[i]["Prev_ESICAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_EPFAmt]", DTList.Rows[i]["Prev_EPFAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_PTAmt]", DTList.Rows[i]["Prev_PTAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_TDSAmt]", DTList.Rows[i]["Prev_TDSAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_NetTakeHomeAmt_PMTotal]", DTList.Rows[i]["Prev_NetTakeHomeAmt_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_NetTakeHomeAmt_PATotal]", DTList.Rows[i]["Prev_NetTakeHomeAmt_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PMTotal]", DTList.Rows[i]["Prev_AnnualAmt_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PATotal]", DTList.Rows[i]["Prev_AnnualAmt_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_EPFCompanyAmt]", DTList.Rows[i]["Prev_EPFCompanyAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_BonusAmt]", DTList.Rows[i]["Prev_BonusAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_ExGratiaAmt]", DTList.Rows[i]["Prev_ExGratiaAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_LTAAmt]", DTList.Rows[i]["Prev_LTAAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_GrossEarnings_PMTotal]", DTList.Rows[i]["Prev_GrossEarnings_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_GrossEarnings_PATotal]", DTList.Rows[i]["Prev_GrossEarnings_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAmt_PMTotal]", DTList.Rows[i]["Prev_OthersAmt_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAmt_PATotal]", DTList.Rows[i]["Prev_OthersAmt_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_ESICCompanyAmt]", DTList.Rows[i]["Prev_ESICCompanyAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_PFAdministrationAmt]", DTList.Rows[i]["Prev_PFAdministrationAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_LeaveAmt]", DTList.Rows[i]["Prev_LeaveAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_GratuityAmt]", DTList.Rows[i]["Prev_GratuityAmt"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_CTC_PMTotal]", DTList.Rows[i]["Prev_CTC_PMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_CTC_PATotal]", DTList.Rows[i]["Prev_CTC_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_CarCostAmt_PATotal]", DTList.Rows[i]["Prev_CarCostAmt_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_NCTC_PATotal]", DTList.Rows[i]["Prev_NCTC_PATotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_VariableSalaryPMTotal]", DTList.Rows[i]["Prev_VariableSalaryPMTotal"].ToString());
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_VariableSalaryPATotal]", DTList.Rows[i]["Prev_VariableSalaryPATotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_BasicSalaryTotal]", DTList.Rows[0]["Prev_BasicAmt_PMTotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_HRAAmt]", DTList.Rows[0]["Prev_HRAAmt"].ToString());
 
-                    htmlContent = htmlContent.Replace("[JeepFacilityAmount]", DTList.Rows[i]["JeepFacilityAmount"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_BasicLTASubtotal]", (Convert.ToDecimal(DTList.Rows[0]["Prev_BasicAmt_PMTotal"]) + Convert.ToDecimal(DTList.Rows[0]["Prev_LTAAmt"])).ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_AllowancesPM_PMTotal]", DTList.Rows[0]["Prev_AllowancesPM_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_MedicalAmt]", DTList.Rows[0]["Prev_MedicalAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_TransportAmt]", DTList.Rows[0]["Prev_TransportAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_BooksAmt]", DTList.Rows[0]["Prev_BooksAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_EducationAmt]", DTList.Rows[0]["Prev_EducationAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_TelephoneAmt]", DTList.Rows[0]["Prev_TelephoneAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_SpecialAllowanceAmt]", DTList.Rows[0]["Prev_SpecialAllowanceAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt]", DTList.Rows[0]["Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAllowancAmt]", DTList.Rows[0]["Prev_OthersAllowancAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_Allowances]", (Convert.ToDecimal(DTList.Rows[0]["Prev_TransportAmt"]) + Convert.ToDecimal(DTList.Rows[0]["Prev_HRAAmt"])
+                         + Convert.ToDecimal(DTList.Rows[0]["Prev_BonusAmt"]) + Convert.ToDecimal(DTList.Rows[0]["Prev_ExGratiaAmt"])).ToString());
+
+                    // htmlContent = htmlContent.Replace("[Pervious_MonthlyBonusExGratiaAmt]", DTList.Rows[0]["Prev_MonthlyBonusExGratiaAmt"].ToString());
+
+                    htmlContent = htmlContent.Replace("[Pervious_MonthlyBonusExGratiaAmt]", (Convert.ToDecimal(DTList.Rows[0]["Prev_MonthlyBonusExGratiaAmt"]) + Convert.ToDecimal(DTList.Rows[0]["Prev_BonusAmt"]) + Convert.ToDecimal(DTList.Rows[0]["Prev_ExGratiaAmt"])).ToString());
+
+
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_GrossTakeHomeAmt_PMTotal]", DTList.Rows[0]["Prev_GrossTakeHomeAmt_PMTotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_GrossTakeHomeAmt_PATotal]", DTList.Rows[0]["Prev_GrossTakeHomeAmt_PATotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_LessAmt_PMTotal]", DTList.Rows[0]["Prev_LessAmt_PMTotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_LessAmt_PATotal]", DTList.Rows[0]["Prev_LessAmt_PATotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_ESICAmt]", DTList.Rows[0]["Prev_ESICAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_EPFAmt]", DTList.Rows[0]["Prev_EPFAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_PTAmt]", DTList.Rows[0]["Prev_PTAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_TDSAmt]", DTList.Rows[0]["Prev_TDSAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_NetTakeHomeAmt_PMTotal]", DTList.Rows[0]["Prev_NetTakeHomeAmt_PMTotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_NetTakeHomeAmt_PATotal]", DTList.Rows[0]["Prev_NetTakeHomeAmt_PATotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PMTotal]", DTList.Rows[0]["Prev_AnnualAmt_PMTotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PMTotal]",
+                      (Convert.ToDecimal(DTList.Rows[0]["Prev_AnnualAmt_PMTotal"]) - Convert.ToDecimal(DTList.Rows[0]["Prev_BonusAmt"]) - Convert.ToDecimal(DTList.Rows[0]["Prev_ExGratiaAmt"])).ToString());
+
+
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PATotal]", DTList.Rows[0]["Prev_AnnualAmt_PATotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_EPFCompanyAmt]", DTList.Rows[0]["Prev_EPFCompanyAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_BonusAmt]", DTList.Rows[0]["Prev_BonusAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_ExGratiaAmt]", DTList.Rows[0]["Prev_ExGratiaAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_LTAAmt]", DTList.Rows[0]["Prev_LTAAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_GrossEarnings_PMTotal]", DTList.Rows[0]["Prev_GrossEarnings_PMTotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_GrossEarnings_PATotal]", DTList.Rows[0]["Prev_GrossEarnings_PATotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAmt_PMTotal]", DTList.Rows[0]["Prev_OthersAmt_PMTotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAmt_PATotal]", DTList.Rows[0]["Prev_OthersAmt_PATotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_ESICCompanyAmt]", DTList.Rows[0]["Prev_ESICCompanyAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_PFAdministrationAmt]", DTList.Rows[0]["Prev_PFAdministrationAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_LeaveAmt]", DTList.Rows[0]["Prev_LeaveAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_GratuityAmt]", DTList.Rows[0]["Prev_GratuityAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_CTC_PMTotal]", DTList.Rows[0]["Prev_CTC_PMTotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_CTC_PATotal]", DTList.Rows[0]["Prev_CTC_PATotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_CarCostAmt_PATotal]", DTList.Rows[0]["Prev_CarCostAmt_PATotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_NCTC_PATotal]", DTList.Rows[0]["Prev_NCTC_PATotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_VariableSalaryPMTotal]", DTList.Rows[0]["Prev_VariableSalaryPMTotal"].ToString());
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_VariableSalaryPATotal]", DTList.Rows[0]["Prev_VariableSalaryPATotal"].ToString());
+
+                    htmlContent = htmlContent.Replace("[JeepFacilityAmount]", DTList.Rows[0]["JeepFacilityAmount"].ToString());
+
+                    //htmlContent = htmlContent.Replace("[Pervious_BasicSalaryTotal]", DTList.Rows[i]["Prev_BasicAmt_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_HRAAmt]", DTList.Rows[i]["Prev_HRAAmt"].ToString());
+                    //// htmlContent = htmlContent.Replace("[Pervious_AllowancesPM_PMTotal]", DTList.Rows[i]["Prev_AllowancesPM_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_MedicalAmt]", DTList.Rows[i]["Prev_MedicalAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_TransportAmt]", DTList.Rows[i]["Prev_TransportAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_BooksAmt]", DTList.Rows[i]["Prev_BooksAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_EducationAmt]", DTList.Rows[i]["Prev_EducationAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_TelephoneAmt]", DTList.Rows[i]["Prev_TelephoneAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_SpecialAllowanceAmt]", DTList.Rows[i]["Prev_SpecialAllowanceAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt]", DTList.Rows[i]["Prev_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAllowancAmt]", DTList.Rows[i]["Prev_OthersAllowancAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_MonthlyBonusExGratiaAmt]", DTList.Rows[i]["Prev_MonthlyBonusExGratiaAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_GrossTakeHomeAmt_PMTotal]", DTList.Rows[i]["Prev_GrossTakeHomeAmt_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_GrossTakeHomeAmt_PATotal]", DTList.Rows[i]["Prev_GrossTakeHomeAmt_PATotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_LessAmt_PMTotal]", DTList.Rows[i]["Prev_LessAmt_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_LessAmt_PATotal]", DTList.Rows[i]["Prev_LessAmt_PATotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_ESICAmt]", DTList.Rows[i]["Prev_ESICAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_EPFAmt]", DTList.Rows[i]["Prev_EPFAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_PTAmt]", DTList.Rows[i]["Prev_PTAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_TDSAmt]", DTList.Rows[i]["Prev_TDSAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_NetTakeHomeAmt_PMTotal]", DTList.Rows[i]["Prev_NetTakeHomeAmt_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_NetTakeHomeAmt_PATotal]", DTList.Rows[i]["Prev_NetTakeHomeAmt_PATotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PMTotal]", DTList.Rows[i]["Prev_AnnualAmt_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PATotal]", DTList.Rows[i]["Prev_AnnualAmt_PATotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_EPFCompanyAmt]", DTList.Rows[i]["Prev_EPFCompanyAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_BonusAmt]", DTList.Rows[i]["Prev_BonusAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_ExGratiaAmt]", DTList.Rows[i]["Prev_ExGratiaAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_LTAAmt]", DTList.Rows[i]["Prev_LTAAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_GrossEarnings_PMTotal]", DTList.Rows[i]["Prev_GrossEarnings_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_GrossEarnings_PATotal]", DTList.Rows[i]["Prev_GrossEarnings_PATotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAmt_PMTotal]", DTList.Rows[i]["Prev_OthersAmt_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_OthersAmt_PATotal]", DTList.Rows[i]["Prev_OthersAmt_PATotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_ESICCompanyAmt]", DTList.Rows[i]["Prev_ESICCompanyAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_PFAdministrationAmt]", DTList.Rows[i]["Prev_PFAdministrationAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_LeaveAmt]", DTList.Rows[i]["Prev_LeaveAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_GratuityAmt]", DTList.Rows[i]["Prev_GratuityAmt"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_CTC_PMTotal]", DTList.Rows[i]["Prev_CTC_PMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_CTC_PATotal]", DTList.Rows[i]["Prev_CTC_PATotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_CarCostAmt_PATotal]", DTList.Rows[i]["Prev_CarCostAmt_PATotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_NCTC_PATotal]", DTList.Rows[i]["Prev_NCTC_PATotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_VariableSalaryPMTotal]", DTList.Rows[i]["Prev_VariableSalaryPMTotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_VariableSalaryPATotal]", DTList.Rows[i]["Prev_VariableSalaryPATotal"].ToString());
+
+                    //htmlContent = htmlContent.Replace("[JeepFacilityAmount]", DTList.Rows[i]["JeepFacilityAmount"].ToString());
 
                     //GEtting Terms Binding
                     SqlParameter[] _DTTerms =  {
@@ -5574,6 +7211,23 @@ namespace HRMS_2._0
         #endregion
 
         #endregion
+
+        protected void btnStructureCancel_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                DivRemoveClass();
+                DivEmployeeList();
+
+                ClearAllTextBox();
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+            }
+        }
     }
 }
 

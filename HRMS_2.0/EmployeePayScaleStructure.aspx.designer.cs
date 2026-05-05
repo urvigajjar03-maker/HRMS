@@ -285,15 +285,6 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.CheckBox chksameGTH;
 
         /// <summary>
-        /// chkNoHRA control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox chkNoHRA;
-
-        /// <summary>
         /// TxtHRAPerTemp control.
         /// </summary>
         /// <remarks>
@@ -330,6 +321,15 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.Button btnsameasCurrent;
 
         /// <summary>
+        /// txtCurrentbasicToBasic control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtCurrentbasicToBasic;
+
+        /// <summary>
         /// txtCurrentbasicTotal control.
         /// </summary>
         /// <remarks>
@@ -346,6 +346,69 @@ namespace HRMS_2._0
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPreviousbasicTotal;
+
+        /// <summary>
+        /// txtCurrentAnnualLTAToBasic control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtCurrentAnnualLTAToBasic;
+
+        /// <summary>
+        /// txtCurrentAnnualLTASubTotal control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtCurrentAnnualLTASubTotal;
+
+        /// <summary>
+        /// txtPreviousAnnualLTASubTotal control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtPreviousAnnualLTASubTotal;
+
+        /// <summary>
+        /// txtSubTotal_BasicLTA control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtSubTotal_BasicLTA;
+
+        /// <summary>
+        /// txtPreviousSubTotal_BasicLTA control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtPreviousSubTotal_BasicLTA;
+
+        /// <summary>
+        /// txtCurrentAllowancesTotal control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtCurrentAllowancesTotal;
+
+        /// <summary>
+        /// txtPreviousAllowancesTotal control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtPreviousAllowancesTotal;
 
         /// <summary>
         /// txtCurrentHRAToBasic control.
@@ -375,51 +438,6 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.TextBox txtPreviousHRATotal;
 
         /// <summary>
-        /// txtCurrentAllowancesTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentAllowancesTotal;
-
-        /// <summary>
-        /// txtPreviousAllowancesTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPreviousAllowancesTotal;
-
-        /// <summary>
-        /// txtCurrentMedicalTobasic control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentMedicalTobasic;
-
-        /// <summary>
-        /// txtCurrentMedicalSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentMedicalSubTotal;
-
-        /// <summary>
-        /// txtPreviousMedicalSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPreviousMedicalSubTotal;
-
-        /// <summary>
         /// txtCurrentTransportTobasic control.
         /// </summary>
         /// <remarks>
@@ -445,186 +463,6 @@ namespace HRMS_2._0
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPreviousTransportSubTotal;
-
-        /// <summary>
-        /// txtCurrentBooksPeriodicalsTobasic control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentBooksPeriodicalsTobasic;
-
-        /// <summary>
-        /// txtCurrentBooksPeriodicalsSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentBooksPeriodicalsSubTotal;
-
-        /// <summary>
-        /// txtPreviousBooksPeriodicalsSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPreviousBooksPeriodicalsSubTotal;
-
-        /// <summary>
-        /// txtCurrentEducationTobasic control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentEducationTobasic;
-
-        /// <summary>
-        /// txtCurrentEducationSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentEducationSubTotal;
-
-        /// <summary>
-        /// txtPreviousEducationSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPreviousEducationSubTotal;
-
-        /// <summary>
-        /// txtCurrentTelephoneTobasic control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentTelephoneTobasic;
-
-        /// <summary>
-        /// txtCurrentTelephoneSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentTelephoneSubTotal;
-
-        /// <summary>
-        /// txtPreviousTelephoneSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPreviousTelephoneSubTotal;
-
-        /// <summary>
-        /// txtCurrentSpecialAllowanceTobasic control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentSpecialAllowanceTobasic;
-
-        /// <summary>
-        /// txtCurrentSpecialAllowanceSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentSpecialAllowanceSubTotal;
-
-        /// <summary>
-        /// txtPreviousSpecialAllowanceSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPreviousSpecialAllowanceSubTotal;
-
-        /// <summary>
-        /// txtCurrentOtherSpecialAllowanceTobasic control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentOtherSpecialAllowanceTobasic;
-
-        /// <summary>
-        /// TxtOtherSpecialAllowanceAmt control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TxtOtherSpecialAllowanceAmt;
-
-        /// <summary>
-        /// txtCurrentOtherSpecialAllowanceSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentOtherSpecialAllowanceSubTotal;
-
-        /// <summary>
-        /// TxtOtherSpecialAllowanceAmt_Prev control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TxtOtherSpecialAllowanceAmt_Prev;
-
-        /// <summary>
-        /// txtPreviousOtherSpecialAllowanceSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPreviousOtherSpecialAllowanceSubTotal;
-
-        /// <summary>
-        /// txtCurrentOtherTobasic control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentOtherTobasic;
-
-        /// <summary>
-        /// txtCurrentOtherSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentOtherSubTotal;
-
-        /// <summary>
-        /// txtPreviousOtherSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPreviousOtherSubTotal;
 
         /// <summary>
         /// txtCurrentMonthlyBonusExGratiaTobasic control.
@@ -931,87 +769,6 @@ namespace HRMS_2._0
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPreviousEPFSubTotal;
-
-        /// <summary>
-        /// txtCurrentAnnualBonusExGratiaToBasic control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentAnnualBonusExGratiaToBasic;
-
-        /// <summary>
-        /// txtCurrentAnnualBonusExGratiaSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentAnnualBonusExGratiaSubTotal;
-
-        /// <summary>
-        /// txtPreviousAnnualBonusExGratiaSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPreviousAnnualBonusExGratiaSubTotal;
-
-        /// <summary>
-        /// txtCurrentAnnualExGratiaToBasic control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentAnnualExGratiaToBasic;
-
-        /// <summary>
-        /// txtCurrentAnnualExGratiaSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentAnnualExGratiaSubTotal;
-
-        /// <summary>
-        /// txtPreviousAnnualExGratiaSubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPreviousAnnualExGratiaSubTotal;
-
-        /// <summary>
-        /// txtCurrentAnnualLTAToBasic control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentAnnualLTAToBasic;
-
-        /// <summary>
-        /// txtCurrentAnnualLTASubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtCurrentAnnualLTASubTotal;
-
-        /// <summary>
-        /// txtPreviousAnnualLTASubTotal control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPreviousAnnualLTASubTotal;
 
         /// <summary>
         /// txtCurrentGROSSEARNINGSTotal control.

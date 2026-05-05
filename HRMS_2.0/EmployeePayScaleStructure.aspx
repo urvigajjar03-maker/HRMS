@@ -208,7 +208,7 @@
                                             <asp:Button ID="btnStructureSave" runat="server" CssClass="btn btn-outline-success w-100" Text="Save" OnClick="btnStructureSave_Click" />
                                         </div>
                                         <div class="col-lg-1 col-md-4">
-                                            <asp:Button ID="btnStructureCancel" runat="server" CssClass="btn btn-outline-secondary w-100" Text="Back" OnClientClick="history.back(); return false;" />
+                                            <asp:Button ID="btnStructureCancel" runat="server" CssClass="btn btn-outline-secondary w-100" Text="Back" OnClick="btnStructureCancel_Click" />
                                         </div>
                                         <div class="col-lg-1 col-md-4">
                                             <asp:Button ID="btnDeleteStructure" runat="server" CssClass="btn btn-outline-danger w-100" Text="Delete" OnClick="btnDeleteStructure_Click"
@@ -286,32 +286,32 @@
                                             <div class="col-lg-4 col-md-4">
                                                 <asp:Button ID="btnConveringLatter" runat="server" CssClass="btn btn-outline-primary float-end ms-1" Text="Convering Latter" OnClick="btnConveringLatter_Click" />
                                                 <asp:Button ID="btnCalculate" runat="server" CssClass="btn btn-outline-primary float-end ms-1" Text="Calculate" OnClick="btnCalculate_Click" />
-                                                <asp:Button ID="btnSearchTarget" runat="server" CssClass="btn btn-outline-primary float-end ms-1" Text="Search Target" />
+                                                <asp:Button ID="btnSearchTarget" runat="server" CssClass="btn btn-outline-primary float-end ms-1" Text="Search Target" OnClick="btnSearchTarget_Click" Visible="false" />
                                             </div>
                                         </div>
                                         <div class="row mt-2">
-                                            <div class="col-lg-1 col-md-4 align-middle">
+                                            <div class="col-lg-1 col-md-4 align-middle" style="display: none">
                                                 <label class="fw-semibold align-middle">Slab</label>
                                             </div>
-                                            <div class="col-lg-2 col-md-4">
+                                            <div class="col-lg-2 col-md-4 " style="display: none">
                                                 <asp:DropDownList ID="drpSlab" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="drpSlab_SelectedIndexChanged"></asp:DropDownList>
                                             </div>
-                                            <div class="col-lg-1 col-md-4 align-middle">
+                                            <div class="col-lg-1 col-md-4 align-middle" style="display: none">
                                                 <label class="fw-semibold align-middle">Slab Value</label>
                                             </div>
-                                            <div class="col-lg-3 col-md-4">
+                                            <div class="col-lg-3 col-md-4" style="display: none">
                                                 <asp:DropDownList ID="drpSlabValue" runat="server" CssClass="form-select w-50 d-inline" AutoPostBack="true" OnSelectedIndexChanged="drpSlabValue_SelectedIndexChanged"></asp:DropDownList>
                                                 <asp:TextBox ID="txtSlabvalue" runat="server" CssClass="form-control d-inline" Style="width: 48%"> </asp:TextBox>
                                             </div>
-                                            <div class="col-lg-3 col-md-4 pt-3 text-end">
+                                            <div class="col-lg-10 col-md-4 pt-3 text-end">
                                                 <div class="form-check-inline">
                                                     <asp:CheckBox ID="chksameGTH" runat="server" CssClass="align-self-center" />
                                                     <label cssclass="form-check-label" for="chksameGTH">Same GTH?</label>
                                                 </div>
-                                                <div class="form-check-inline">
+                                                <%--<div class="form-check-inline">
                                                     <asp:CheckBox ID="chkNoHRA" runat="server" />
                                                     <label cssclass="form-check-label" for="chkNoHRA">No HRA?</label>
-                                                </div>
+                                                </div>--%>
                                                 <asp:TextBox ID="TxtHRAPerTemp" runat="server" Visible="false"></asp:TextBox>
                                                 <asp:TextBox ID="TxtHRAAmtTemp" runat="server" Visible="false"></asp:TextBox>
                                             </div>
@@ -371,38 +371,57 @@
                                                         <tr>
                                                             <td class="td1 text-center p-0 align-middle">1</td>
                                                             <td class="td2 text-start align-middle p-0 ps-2">Basic (including DA)</td>
-                                                            <td class="td3 p-0 bg-info-subtle bg-gradient"></td>
-                                                            <td class="td4 p-0 bg-warning-subtle bg-gradient"></td>
-                                                            <td class="td5 p-0 bg-warning-subtle bg-gradient">
-                                                                <asp:TextBox ID="txtCurrentbasicTotal" runat="server" CssClass="form-control text-end fw-semibold bg-secondary bg-gradient" Text="0" ReadOnly="true"></asp:TextBox>
+                                                            <td class="td3 p-0 bg-info-subtle bg-gradient">
+                                                                <asp:TextBox ID="txtCurrentbasicToBasic" runat="server" CssClass="form-control text-end fw-semibold" ReadOnly="true"></asp:TextBox>
                                                             </td>
+                                                            <td class="td5 p-0 bg-warning-subtle bg-gradient">
+                                                                <asp:TextBox ID="txtCurrentbasicTotal" runat="server" CssClass="form-control text-end fw-semibold" ReadOnly="true"></asp:TextBox>
+                                                                <%--<asp:TextBox ID="txtCurrentbasicTotal" runat="server" CssClass="form-control text-end fw-semibold bg-secondary bg-gradient" Text="0" ReadOnly="true"></asp:TextBox>--%>
+                                                            </td>
+                                                            <td class="td4 p-0 bg-warning-subtle bg-gradient"></td>
                                                             <td class="td6 p-0 bg-warning-subtle bg-gradient"></td>
-                                                            <td class="td7 p-0 bg-secondary-subtle bg-gradient"></td>
                                                             <td class="td8 p-0 bg-secondary-subtle bg-gradient">
                                                                 <asp:TextBox ID="txtPreviousbasicTotal" runat="server" CssClass="form-control text-end bg-warning bg-gradient" OnTextChanged="txtPreviousbasicTotal_TextChanged" AutoPostBack="true"></asp:TextBox>
                                                             </td>
+                                                            <td class="td7 p-0 bg-secondary-subtle bg-gradient"></td>
                                                             <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
                                                         </tr>
                                                         <tr>
                                                             <td class="td1 text-center p-0 align-middle">2</td>
-                                                            <td class="td2 text-start align-middle p-0 ps-2">HRA</td>
+                                                            <td class="td2 text-start align-middle p-0 ps-2">LTA</td>
                                                             <td class="td3 p-0 bg-info-subtle bg-gradient">
-                                                                <asp:TextBox ID="txtCurrentHRAToBasic" runat="server" CssClass="form-control text-end fw-semibold" ReadOnly="true"></asp:TextBox>
+                                                                <asp:TextBox ID="txtCurrentAnnualLTAToBasic" runat="server" CssClass="form-control text-end fw-semibold" ReadOnly="true"></asp:TextBox>
                                                             </td>
+                                                            <td class="td4 p-0 bg-warning-subtle bg-gradient">
+                                                                <asp:TextBox ID="txtCurrentAnnualLTASubTotal" runat="server" CssClass="form-control text-end" Text="0" ReadOnly="true"></asp:TextBox>
+                                                            </td>
+                                                            <td class="td5 p-0 bg-warning-subtle bg-gradient"></td>
+                                                            <td class="td6 p-0 bg-warning-subtle bg-gradient"></td>
+                                                            <td class="td7 p-0 bg-secondary-subtle bg-gradient">
+                                                                <asp:TextBox ID="txtPreviousAnnualLTASubTotal" runat="server" CssClass="form-control text-end bg-warning bg-gradient" ReadOnly="true"
+                                                                    OnTextChanged="txtPreviousAnnualLTASubTotal_TextChanged" AutoPostBack="true"></asp:TextBox></td>
+                                                            <td class="td8 p-0 bg-secondary-subtle bg-gradient"></td>
+                                                            <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="td1 text-center p-0 pe-2 align-middle"></td>
+                                                            <td class="td2 text-start align-middle p-0 ps-2">Wages</td>
+                                                            <td class="td3 p-0 bg-info-subtle bg-gradient"></td>
                                                             <td class="td4 p-0 bg-warning-subtle bg-gradient"></td>
                                                             <td class="td5 p-0 bg-warning-subtle bg-gradient">
-                                                                <asp:TextBox ID="txtCurrentHRATotal" runat="server" CssClass="form-control text-end fw-semibold bg-secondary bg-gradient" Text="0" ReadOnly="true"></asp:TextBox>
+                                                                <asp:TextBox ID="txtSubTotal_BasicLTA" runat="server" CssClass="form-control text-end fw-semibold bg-secondary bg-gradient" Text="0" ReadOnly="true"></asp:TextBox>
                                                             </td>
                                                             <td class="td6 p-0 bg-warning-subtle bg-gradient"></td>
-                                                            <td class="td7 p-0 bg-secondary-subtle bg-gradient"></td>
-                                                            <td class="td8 p-0 bg-secondary-subtle bg-gradient">
-                                                                <asp:TextBox ID="txtPreviousHRATotal" runat="server" CssClass="form-control text-end bg-warning bg-gradient" OnTextChanged="txtPreviousHRATotal_TextChanged" AutoPostBack="true"></asp:TextBox>
-                                                            </td>
+                                                            <td class="td8 p-0 bg-secondary-subtle bg-gradient"></td>
+                                                            <td class="td7 p-0 bg-secondary-subtle bg-gradient">
+                                                                <asp:TextBox ID="txtPreviousSubTotal_BasicLTA" runat="server" CssClass="form-control text-end bg-secondary bg-gradient" ReadOnly="true"
+                                                                    OnTextChanged="txtPreviousAnnualLTASubTotal_TextChanged" AutoPostBack="true"></asp:TextBox></td>
+
                                                             <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
                                                         </tr>
                                                         <tr>
                                                             <td class="td1 text-center p-0 align-middle">3</td>
-                                                            <td class="td2 text-start align-middle p-0 ps-2">Allowances P.M.</td>
+                                                            <td class="td2 text-start align-middle p-0 ps-2">Allowances</td>
                                                             <td class="td3 p-0 bg-info-subtle bg-gradient"></td>
                                                             <td class="td4 p-0 bg-warning-subtle bg-gradient"></td>
                                                             <td class="td5 p-0 bg-warning-subtle bg-gradient">
@@ -416,6 +435,24 @@
                                                             <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
                                                         </tr>
                                                         <tr>
+                                                            <td class="td1 text-end p-0 pe-2 align-middle">A</td>
+                                                            <td class="td2 text-start align-middle p-0 ps-2">HRA</td>
+                                                            <td class="td3 p-0 bg-info-subtle bg-gradient">
+                                                                <asp:TextBox ID="txtCurrentHRAToBasic" runat="server" CssClass="form-control text-end fw-semibold" ReadOnly="true"></asp:TextBox>
+                                                            </td>
+                                                            <td class="td4 p-0 bg-warning-subtle bg-gradient">
+                                                                <asp:TextBox ID="txtCurrentHRATotal" runat="server" CssClass="form-control text-end fw-semibold" Text="0" ReadOnly="true"></asp:TextBox>
+                                                            </td>
+                                                            <td class="td5 p-0 bg-warning-subtle bg-gradient"></td>
+                                                            <td class="td6 p-0 bg-warning-subtle bg-gradient"></td>
+
+                                                            <td class="td8 p-0 bg-secondary-subtle bg-gradient">
+                                                                <asp:TextBox ID="txtPreviousHRATotal" runat="server" CssClass="form-control text-end bg-warning bg-gradient" OnTextChanged="txtPreviousHRATotal_TextChanged" AutoPostBack="true"></asp:TextBox>
+                                                            </td>
+                                                            <td class="td7 p-0 bg-secondary-subtle bg-gradient"></td>
+                                                            <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
+                                                        </tr>
+                                                        <%-- <tr>
                                                             <td class="td1 text-end p-0 pe-2 align-middle">A</td>
                                                             <td class="td2 text-start align-middle p-0 ps-2">Medical</td>
                                                             <td class="td3 p-0 bg-info-subtle bg-gradient">
@@ -431,7 +468,7 @@
                                                                     OnTextChanged="txtPreviousMedicalSubTotal_TextChanged" AutoPostBack="true"></asp:TextBox></td>
                                                             <td class="td8 p-0 bg-secondary-subtle bg-gradient"></td>
                                                             <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
-                                                        </tr>
+                                                        </tr>--%>
                                                         <tr>
                                                             <td class="td1 text-end p-0 pe-2 align-middle">B</td>
                                                             <td class="td2 text-start align-middle p-0 ps-2">Transport./Conv. Allowance</td>
@@ -449,7 +486,7 @@
                                                             <td class="td8 p-0 bg-secondary-subtle bg-gradient"></td>
                                                             <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
                                                         </tr>
-                                                        <tr>
+                                                        <%-- <tr>
                                                             <td class="td1 text-end p-2 align-middle">C</td>
                                                             <td class="td2 text-start align-middle p-2">Special Allowance</td>
                                                             <td class="td3 p-2 bg-info-subtle bg-gradient"></td>
@@ -556,10 +593,10 @@
                                                                 <asp:TextBox ID="txtPreviousOtherSubTotal" runat="server" CssClass="form-control text-end bg-warning bg-gradient" OnTextChanged="txtPreviousOtherSubTotal_TextChanged" AutoPostBack="true"></asp:TextBox></td>
                                                             <td class="td8 p-0 bg-secondary-subtle bg-gradient"></td>
                                                             <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
-                                                        </tr>
+                                                        </tr>--%>
                                                         <tr>
                                                             <td class="td1 text-center p-0 pe-2 align-middle">4</td>
-                                                            <td class="td2 text-start align-middle p-0 ps-2">Monthly Bonus/Ex-Gratia</td>
+                                                            <td class="td2 text-start align-middle p-0 ps-2">Monthly Bonus</td>
                                                             <td class="td3 p-0 bg-info-subtle bg-gradient">
                                                                 <asp:TextBox ID="txtCurrentMonthlyBonusExGratiaTobasic" runat="server" CssClass="form-control text-end fw-semibold" Text="LS" ReadOnly="true"></asp:TextBox>
                                                             </td>
@@ -720,7 +757,7 @@
                                                             <td class="td8 p-0 bg-secondary-subtle bg-gradient"></td>
                                                             <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
                                                         </tr>
-                                                        <tr>
+                                                        <%--<tr>
                                                             <td class="td1 text-center p-0 pe-2 align-middle">B</td>
                                                             <td class="td2 text-start align-middle p-0 ps-2">Bonus/ Ex-Gratia</td>
                                                             <td class="td3 p-0 bg-info-subtle bg-gradient">
@@ -753,24 +790,8 @@
                                                                     OnTextChanged="txtPreviousAnnualExGratiaSubTotal_TextChanged" AutoPostBack="true"></asp:TextBox></td>
                                                             <td class="td8 p-0 bg-secondary-subtle bg-gradient"></td>
                                                             <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="td1 text-center p-0 pe-2 align-middle">D</td>
-                                                            <td class="td2 text-start align-middle p-0 ps-2">LTA</td>
-                                                            <td class="td3 p-0 bg-info-subtle bg-gradient">
-                                                                <asp:TextBox ID="txtCurrentAnnualLTAToBasic" runat="server" CssClass="form-control text-end fw-semibold" ReadOnly="true"></asp:TextBox>
-                                                            </td>
-                                                            <td class="td4 p-0 bg-warning-subtle bg-gradient">
-                                                                <asp:TextBox ID="txtCurrentAnnualLTASubTotal" runat="server" CssClass="form-control text-end" Text="0" ReadOnly="true"></asp:TextBox>
-                                                            </td>
-                                                            <td class="td5 p-0 bg-warning-subtle bg-gradient"></td>
-                                                            <td class="td6 p-0 bg-warning-subtle bg-gradient"></td>
-                                                            <td class="td7 p-0 bg-secondary-subtle bg-gradient">
-                                                                <asp:TextBox ID="txtPreviousAnnualLTASubTotal" runat="server" CssClass="form-control text-end bg-warning bg-gradient" ReadOnly="true"
-                                                                    OnTextChanged="txtPreviousAnnualLTASubTotal_TextChanged" AutoPostBack="true"></asp:TextBox></td>
-                                                            <td class="td8 p-0 bg-secondary-subtle bg-gradient"></td>
-                                                            <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
-                                                        </tr>
+                                                        </tr>--%>
+
                                                         <tr>
                                                             <td class="td1 text-end p-0 pe-2 align-middle"></td>
                                                             <td class="td2 text-start align-middle p-0 ps-2">GROSS EARNINGS(I+III)</td>
@@ -817,7 +838,7 @@
                                                             <td class="td8 p-0 bg-secondary-subtle bg-gradient"></td>
                                                             <td class="td9 p-0 bg-secondary-subtle bg-gradient"></td>
                                                         </tr>
-                                                        <tr>
+                                                        <tr style="display: none">
                                                             <td class="td1 text-center p-0 pe-2 align-middle">B</td>
                                                             <td class="td2 text-start align-middle p-0 ps-2">PF Admin.-Co's Contribution</td>
                                                             <td class="td3 p-0 bg-info-subtle bg-gradient">
@@ -900,12 +921,12 @@
                                                             <td class="td4 p-0 bg-warning-subtle bg-gradient"></td>
                                                             <td class="td5 p-0 bg-warning-subtle bg-gradient"></td>
                                                             <td class="td6 p-0 bg-warning-subtle bg-gradient">
-                                                                <asp:TextBox ID="txtCurrentCarCostEligibility5yearAmountPA" runat="server" CssClass="form-control text-end fw-semibold bg-warning bg-gradient" ReadOnly="true"
+                                                                <asp:TextBox ID="txtCurrentCarCostEligibility5yearAmountPA" runat="server" CssClass="form-control text-end fw-semibold bg-warning bg-gradient" 
                                                                     OnTextChanged="txtCurrentCarCostEligibility5yearAmountPA_TextChanged" AutoPostBack="true"></asp:TextBox></td>
                                                             <td class="td7 p-0 bg-secondary-subtle bg-gradient"></td>
                                                             <td class="td8 p-0 bg-secondary-subtle bg-gradient"></td>
                                                             <td class="td9 p-0 bg-secondary-subtle bg-gradient">
-                                                                <asp:TextBox ID="txtPreviousCarCostEligibility5yearAmountPA" runat="server" CssClass="form-control text-end bg-warning bg-gradient" Text="0"
+                                                                <asp:TextBox ID="txtPreviousCarCostEligibility5yearAmountPA" runat="server" CssClass="form-control text-end bg-warning bg-gradient" Text="0" ReadOnly="true"
                                                                     OnTextChanged="txtPreviousCarCostEligibility5yearAmountPA_TextChanged" AutoPostBack="true"></asp:TextBox></td>
                                                         </tr>
                                                         <tr>

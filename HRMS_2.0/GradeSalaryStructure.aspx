@@ -126,6 +126,14 @@
                                                     <div class="col-lg-2 col-md-4">
                                                         <asp:TextBox ID="txtAddNew_BasicOfCTC" runat="server" CssClass="form-control"></asp:TextBox>
                                                     </div>
+                                                    <div class="col-lg-2 col-md-4"></div>
+                                                    <div class="col-lg-2 col-md-4"></div>
+                                                    <div class="col-lg-2 col-md-4">
+                                                        <label for="txtMedical" class="form-label mb-0">Medical</label>
+                                                    </div>
+                                                    <div class="col-lg-2 col-md-4">
+                                                        <asp:TextBox ID="txtMedical" runat="server" CssClass="form-control" Enabled="false"></asp:TextBox>
+                                                    </div>
                                                 </div>
                                                 <div class="row g-2 align-items-center mt-1">
                                                     <div class="col-lg-2 col-md-4">
@@ -141,10 +149,10 @@
                                                         <asp:TextBox ID="txtAddNew_HRA" runat="server" CssClass="form-control"></asp:TextBox>
                                                     </div>
                                                     <div class="col-lg-2 col-md-4">
-                                                        <label for="txtAddNew_Education" class="form-label mb-0">Education</label>
+                                                        <label for="txtTelephone" class="form-label mb-0">Telephone</label>
                                                     </div>
                                                     <div class="col-lg-2 col-md-4">
-                                                        <asp:TextBox ID="txtAddNew_Education" runat="server" CssClass="form-control"></asp:TextBox>
+                                                        <asp:TextBox ID="txtTelephone" runat="server" CssClass="form-control" Enabled="false"></asp:TextBox>
                                                     </div>
                                                 </div>
                                                 <div class="row g-2 align-items-center mt-1">
@@ -152,40 +160,48 @@
                                                         <asp:Button ID="btnReCalcAllStructure" runat="server" Text="Re-Calc All Structure" CssClass="btn btn-outline-primary w-50" OnClick="btnReCalcAllStructure_Click" />
                                                     </div>
                                                     <div class="col-lg-2 col-md-4">
-                                                        <label for="txtMedical" class="form-label mb-0">Medical</label>
-                                                    </div>
-                                                    <div class="col-lg-2 col-md-4">
-                                                        <asp:TextBox ID="txtMedical" runat="server" CssClass="form-control"></asp:TextBox>
-                                                    </div>
-                                                    <div class="col-lg-2 col-md-4">
-                                                        <label for="txtTelephone" class="form-label mb-0">Telephone</label>
-                                                    </div>
-                                                    <div class="col-lg-2 col-md-4">
-                                                        <asp:TextBox ID="txtTelephone" runat="server" CssClass="form-control"></asp:TextBox>
-                                                    </div>
-                                                </div>
-                                                <div class="row g-2 align-items-center mt-1">
-                                                    <div class="col-lg-4 col-md-4"></div>
-                                                    <div class="col-lg-2 col-md-4">
                                                         <label for="txtConveyance" class="form-label mb-0">Transportation / Conveyance</label>
                                                     </div>
                                                     <div class="col-lg-2 col-md-4">
                                                         <asp:TextBox ID="txtConveyance" runat="server" CssClass="form-control"></asp:TextBox>
                                                     </div>
                                                     <div class="col-lg-2 col-md-4">
+                                                        <label for="txtAddNew_Education" class="form-label mb-0">Education</label>
+                                                    </div>
+                                                    <div class="col-lg-2 col-md-4">
+                                                        <asp:TextBox ID="txtAddNew_Education" runat="server" CssClass="form-control" Enabled="false"></asp:TextBox>
+                                                    </div>
+
+                                                </div>
+                                                <div class="row g-2 align-items-center mt-1">
+                                                    <div class="col-lg-4 col-md-4"></div>
+                                                    <div class="col-lg-2 col-md-4">
+                                                        <label for="txtaddNew_LTA" class="form-label mb-0">LTA </label>
+                                                    </div>
+                                                    <div class="col-lg-2 col-md-4">
+                                                        <asp:TextBox ID="txtaddNew_LTA" runat="server" CssClass="form-control"></asp:TextBox>
+                                                    </div>
+
+                                                    <div class="col-lg-2 col-md-4">
                                                         <label for="txtOtherAllowance1" class="form-label mb-0">Other Allowance 1</label>
                                                     </div>
                                                     <div class="col-lg-2 col-md-4">
-                                                        <asp:TextBox ID="txtOtherAllowance1" runat="server" CssClass="form-control"></asp:TextBox>
+                                                        <asp:TextBox ID="txtOtherAllowance1" runat="server" CssClass="form-control" Enabled="false"></asp:TextBox>
                                                     </div>
                                                 </div>
                                                 <div class="row g-2 align-items-center mt-1">
                                                     <div class="col-lg-4 col-md-4"></div>
                                                     <div class="col-lg-2 col-md-4">
+                                                        <label for="txtaddNew_Bonus" class="form-label mb-0">Bonus </label>
+                                                    </div>
+                                                    <div class="col-lg-2 col-md-4">
+                                                        <asp:TextBox ID="txtaddNew_Bonus" runat="server" CssClass="form-control"></asp:TextBox>
+                                                    </div>
+                                                    <div class="col-lg-2 col-md-4">
                                                         <label for="txtBooks" class="form-label mb-0">Books</label>
                                                     </div>
                                                     <div class="col-lg-2 col-md-4">
-                                                        <asp:TextBox ID="txtBooks" runat="server" CssClass="form-control"></asp:TextBox>
+                                                        <asp:TextBox ID="txtBooks" runat="server" CssClass="form-control" Enabled="false"></asp:TextBox>
                                                     </div>
                                                 </div>
                                                 <div class="row mt-4 bg-primary bg-opacity-10 py-2 rounded text-center fw-bold text-primary">
@@ -246,23 +262,13 @@
                                                         <label for="txtaddNew_ExGratia" class="form-label mb-0">ExGratia</label>
                                                     </div>
                                                     <div class="col-lg-2 col-md-4">
-                                                        <asp:TextBox ID="txtaddNew_ExGratia" runat="server" CssClass="form-control"></asp:TextBox>
+                                                        <asp:TextBox ID="txtaddNew_ExGratia" runat="server" CssClass="form-control" Enabled="false"></asp:TextBox>
                                                     </div>
                                                 </div>
                                                 <div class="row g-2 align-items-center mt-1">
                                                     <div class="col-lg-4 col-md-4"></div>
-                                                    <div class="col-lg-2 col-md-4">
-                                                        <label for="txtaddNew_Bonus" class="form-label mb-0">Bonus </label>
-                                                    </div>
-                                                    <div class="col-lg-2 col-md-4">
-                                                        <asp:TextBox ID="txtaddNew_Bonus" runat="server" CssClass="form-control"></asp:TextBox>
-                                                    </div>
-                                                    <div class="col-lg-2 col-md-4">
-                                                        <label for="txtaddNew_LTA" class="form-label mb-0">LTA </label>
-                                                    </div>
-                                                    <div class="col-lg-2 col-md-4">
-                                                        <asp:TextBox ID="txtaddNew_LTA" runat="server" CssClass="form-control"></asp:TextBox>
-                                                    </div>
+
+
                                                 </div>
                                                 <div class="row mt-4 bg-primary bg-opacity-10 py-2 rounded text-center fw-bold text-primary">
                                                     <div class="col">Others</div>
@@ -293,7 +299,7 @@
                                                         <label for="txtaddNew_PFAdministrationContribution" class="form-label mb-0">PF Administration - Co's Contribution</label>
                                                     </div>
                                                     <div class="col-lg-2 col-md-4">
-                                                        <asp:TextBox ID="txtaddNew_PFAdministrationContribution" runat="server" CssClass="form-control"></asp:TextBox>
+                                                        <asp:TextBox ID="txtaddNew_PFAdministrationContribution" runat="server" CssClass="form-control" Enabled="false"></asp:TextBox>
                                                     </div>
                                                     <div class="col-lg-2 col-md-4">
                                                         <label for="txtaddNew_Gratuity" class="form-label mb-0">Gratuity</label>
@@ -391,7 +397,7 @@
                                                                     <label for="TxtSlabAmount" class="form-label mb-0">Slab Amount</label>
                                                                 </div>
                                                                 <div class="col-md-8 col-lg-9">
-                                                                    <asp:TextBox ID="TxtSlabAmount" runat="server" CssClass="form-control"></asp:TextBox>
+                                                                    <asp:TextBox ID="TxtSlabAmount" runat="server" CssClass="form-control" Enabled="false"></asp:TextBox>
                                                                 </div>
                                                             </div>
                                                             <div class="row g-2 align-items-center mb-2">
@@ -399,7 +405,7 @@
                                                                     <label for="TxtSlabGapAmount" class="form-label mb-0">Slab Gap Amount</label>
                                                                 </div>
                                                                 <div class="col-md-8 col-lg-9">
-                                                                    <asp:TextBox ID="TxtSlabGapAmount" runat="server" CssClass="form-control"></asp:TextBox>
+                                                                    <asp:TextBox ID="TxtSlabGapAmount" runat="server" CssClass="form-control" Enabled="false"></asp:TextBox>
                                                                 </div>
                                                             </div>
                                                             <div class="row g-2 align-items-center mb-2">
@@ -407,7 +413,7 @@
                                                                     <label for="TxtNoofSlab" class="form-label mb-0">No. Of Slab</label>
                                                                 </div>
                                                                 <div class="col-md-8 col-lg-9">
-                                                                    <asp:TextBox ID="TxtNoofSlab" runat="server" CssClass="form-control"></asp:TextBox>
+                                                                    <asp:TextBox ID="TxtNoofSlab" runat="server" CssClass="form-control" Enabled="false"></asp:TextBox>
                                                                 </div>
                                                             </div>
                                                             <div class="row g-2 align-items-center mb-2">
@@ -415,13 +421,13 @@
                                                                     <label for="TxtSlabCTCAmount" class="form-label mb-0">Slab(CTC) Amount</label>
                                                                 </div>
                                                                 <div class="col-md-8 col-lg-9">
-                                                                    <asp:TextBox ID="TxtSlabCTCAmount" runat="server" CssClass="form-control"></asp:TextBox>
+                                                                    <asp:TextBox ID="TxtSlabCTCAmount" runat="server" CssClass="form-control" Enabled="false"></asp:TextBox>
                                                                 </div>
                                                             </div>
                                                             <div class="row my-3">
                                                                 <div class="text-end">
-                                                                    <asp:Button ID="btnAddNew_saveBox2" runat="server" CssClass="btn btn-outline-success" Text="Add" OnClick="btnAddNew_saveBox2_Click"></asp:Button>
-                                                                    <asp:Button ID="btnAddNew_deleteBox2" runat="server" CssClass="btn btn-outline-danger" Text="Delete" OnClick="btnAddNew_deleteBox2_Click"></asp:Button>
+                                                                    <asp:Button ID="btnAddNew_saveBox2" runat="server" CssClass="btn btn-outline-success" Text="Add" OnClick="btnAddNew_saveBox2_Click" Enabled="false"></asp:Button>
+                                                                    <asp:Button ID="btnAddNew_deleteBox2" runat="server" CssClass="btn btn-outline-danger" Text="Delete" OnClick="btnAddNew_deleteBox2_Click" Enabled="false"></asp:Button>
                                                                 </div>
                                                             </div>
                                                             <div class="row g-2 align-items-center mb-2">
@@ -439,7 +445,7 @@
                                                                         <asp:BoundField DataField="SlabNextValue" HeaderText="Slab Next Value" ItemStyle-Width="50px" ApplyFormatInEditMode="false" />
                                                                         <asp:TemplateField HeaderText="Action" ItemStyle-Width="30px" ItemStyle-CssClass="align-middle text-center pe-1" HeaderStyle-CssClass="align-middle text-center pe-1">
                                                                             <ItemTemplate>
-                                                                                <asp:LinkButton ID="lnkEditSlab" runat="server" Text="Edit" CommandName="EditData" CommandArgument='<%# Eval("Rowid") %>' CssClass="link-primary" />
+                                                                                <asp:LinkButton ID="lnkEditSlab" runat="server" Text="Edit" CommandName="EditData" Enabled="false" CommandArgument='<%# Eval("Rowid") %>' CssClass="link-primary" />
                                                                             </ItemTemplate>
                                                                         </asp:TemplateField>
                                                                     </Columns>
