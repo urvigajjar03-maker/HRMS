@@ -41,8 +41,8 @@ namespace HRMS_2._0
         public double BonusLimit = 3500;
         public double ExGratiaLimit = 3500;
         public double CeilingValue = 25;
-        public double ESICPer = 1.75;
-        public double ESICCompanyPer = 4.75;
+        public double ESICPer = 0.75;
+        public double ESICCompanyPer = 3.75;
         public double ESICGrossLimit = 15000;
         public double EPFBasicLimit = 6500;
         public double MinWages = 0;
@@ -294,8 +294,7 @@ namespace HRMS_2._0
                 gdAppliedStructure.DataSource = null;
                 gdAppliedStructure.DataBind();
 
-
-                if (rdoDivisionOptions.SelectedValue == "3" || rdoDivisionOptions.SelectedValue == "2")
+                if (rdoDivisionOptions.SelectedValue == "2")
                 {
                     drpESICDetails.Enabled = false;
                 }
@@ -303,6 +302,14 @@ namespace HRMS_2._0
                 {
                     drpESICDetails.Enabled = true;
                 }
+                //if (rdoDivisionOptions.SelectedValue == "3" || rdoDivisionOptions.SelectedValue == "2")
+                //{
+                //    drpESICDetails.Enabled = false;
+                //}
+                //else
+                //{
+                //    drpESICDetails.Enabled = true;
+                //}
 
                 //session Store 
                 HttpContext.Current.Session["Session_DivisionRowIDSelected"] = rdoDivisionOptions.SelectedValue;
@@ -319,9 +326,10 @@ namespace HRMS_2._0
         #region Common Function
         private void ClearAllTextBox()
         {
+            TxtPayScaleStruRowId.Value = "0";
             //CboAppraisalBy.SelectedIndex = -1;
             drpPFDetails.SelectedIndex = -1;
-            drpESICDetails.SelectedIndex = 0;
+            drpESICDetails.SelectedIndex = -1;
             drpGrade.SelectedIndex = -1;
             //TxtPayScaleStruRowId.Text = "-1";
             DrpCheckOn.SelectedIndex = -1;
@@ -1126,6 +1134,21 @@ namespace HRMS_2._0
                     txtCurrentTransportTobasic.Text = "LS";
                     txtCurrentAnnualLTAToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["LTAper"]).ToString("0.00");
                     txtCurrentMonthlyBonusExGratiaTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BonusPer"]).ToString("0.00");
+
+                    if (drpESICDetails.SelectedItem.Text == "ESIC")
+                    {
+                        //txtCurrentESICTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["ESICper"]).ToString("0.00");
+                        txtCurrentESICTobasic.Text = ESICPer.ToString();
+                        txtCurrentESICCoContributionTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["ESICper"]).ToString("0.00");
+                    }
+
+                    if (drpESICDetails.SelectedItem.Text == "PF")
+                    {
+                        //txtCurrentESICTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["ESICper"]).ToString("0.00");
+                        txtCurrentEPFFPFTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["EPFper"]).ToString("0.00");
+                        txtCurrentEPFToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["EPFper"]).ToString("0.00");
+                    }
+
                     //txtCurrentSpecialAllowanceTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["SpecialAllowancePer"]).ToString("0.00");
                     //txtCurrentAnnualBonusExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BonusPer"]).ToString("0.00");
                     //txtCurrentAnnualExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["ExGratiaPer"]).ToString("0.00");
@@ -1296,7 +1319,8 @@ namespace HRMS_2._0
 
                         if (drpPFDetails.SelectedItem.Text == "NON-PF" && Convert.ToDouble(txtCurrentbasicTotal.Text) <= EPFBasicLimit)
                         {
-                            txtCurrentbasicTotal.Text = (Math.Ceiling(EPFBasicLimit / 25.0) * 25).ToString();
+                            //txtCurrentbasicTotal.Text  = (Math.Ceiling(EPFBasicLimit / 25.0) * 25).ToString();
+                            txtCurrentbasicTotal.Text = (Convert.ToDecimal(EPFBasicLimit) + 25).ToString();
                         }
                         //else
                         //{
@@ -1790,7 +1814,7 @@ namespace HRMS_2._0
                 decimal subTotalbasicLTA = 0;
                 decimal.TryParse(txtSubTotal_BasicLTA.Text, out subTotalbasicLTA);
 
-                CurrentLeaveSubTotal = Math.Round((subTotalbasicLTA * CurrentLeaveTobasic / 100),0,MidpointRounding.AwayFromZero);
+                CurrentLeaveSubTotal = Math.Round((subTotalbasicLTA * CurrentLeaveTobasic / 100), 0, MidpointRounding.AwayFromZero);
                 txtCurrentLeaveSubTotal.Text = CurrentLeaveSubTotal.ToString("0"); //(CurrentbasicTotal * CurrentLeaveTobasic / 100)
 
                 CurrentGratuitySubTotal = Math.Round((subTotalbasicLTA * CurrentGratuityTobasic / 100), 0, MidpointRounding.AwayFromZero);
@@ -1953,6 +1977,14 @@ namespace HRMS_2._0
                     txtCurrentCTCAmountPA.Text = CurrentCTCAmountPA.ToString("0"); // (CurrentCTCTotal * 12).ToString("0");
 
                 }
+
+                lblGrossDiff.Text = (Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text) - Convert.ToDouble(txtPreviousGROSSTAKEHOMETotal.Text)).ToString("0");
+                lblNETtakeDiff.Text = (Convert.ToDouble(txtCurrentNETTAKEHOMETotal.Text) - Convert.ToDouble(txtPreviousNETTAKEHOMETotal.Text)).ToString("0");
+                lblgrosseaDiff.Text = (Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text) - Convert.ToDouble(txtPreviousGROSSEARNINGSTotal.Text)).ToString("0");
+
+                //lblGrossDiff.Text = (Convert.ToDouble(txtPreviousGROSSTAKEHOMETotal.Text) - Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text)).ToString("0");
+                //lblNETtakeDiff.Text = (Convert.ToDouble(txtPreviousNETTAKEHOMETotal.Text) - Convert.ToDouble(txtCurrentNETTAKEHOMETotal.Text)).ToString("0");
+                //lblgrosseaDiff.Text = (Convert.ToDouble(txtPreviousGROSSEARNINGSTotal.Text) - Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text)).ToString("0");
 
                 LblCTCDiff.Text = (Convert.ToDouble(CurrentCTCTotal) - Convert.ToDouble(PreviousCTCTotal)).ToString("0");
             }
@@ -3589,6 +3621,7 @@ namespace HRMS_2._0
                         }
 
                         SetDesignationCombo();
+
                         //DesigRowId
                         if (Convert.ToInt32(DT.Rows[0]["DesigRowId"]) <= 0)
                         {
@@ -3600,6 +3633,12 @@ namespace HRMS_2._0
                         }
 
                         drpPFDetails.SelectedItem.Text = DT.Rows[0]["GradeType"].ToString();
+
+
+                        drpESICDetails.Items.Clear();
+                        drpESICDetails.Items.Add(new ListItem("--Select--", "0"));
+                        drpESICDetails.Items.Add(new ListItem("ESIC", "1"));
+                        drpESICDetails.Items.Add(new ListItem("NON-ESIC", "2"));
                         drpESICDetails.SelectedItem.Text = DT.Rows[0]["ESICType"].ToString();
 
                         SetGrade();
@@ -3623,23 +3662,24 @@ namespace HRMS_2._0
                             SetGradeDtl(Convert.ToInt32(drpGrade.SelectedValue));
                         }
 
-                        SetSlab();
+                        //SetSlab();
 
-                        //SlabRowId
-                        if (Convert.ToDouble(DT.Rows[0]["SlabRowId"]) != 0)
-                        {
-                            drpSlab.SelectedValue = DT.Rows[0]["SlabRowId"].ToString();
-                        }
-                        else
-                        {
-                            drpSlab.SelectedIndex = -1;
-                        }
+                        ////SlabRowId
+                        //if (Convert.ToDouble(DT.Rows[0]["SlabRowId"]) != 0)
+                        //{
+                        //    drpSlab.SelectedValue = DT.Rows[0]["SlabRowId"].ToString();
+                        //}
+                        //else
+                        //{
+                        //    drpSlab.SelectedIndex = -1;
+                        //}
 
-                        SetSlabValue();
-                        drpSlabValue.SelectedValue = DT.Rows[0]["SlabValue"].ToString();
-                        SetSlabAmount();
+                        //SetSlabValue();
+                        //drpSlabValue.SelectedValue = DT.Rows[0]["SlabValue"].ToString();
+                        //SetSlabAmount();
 
                         //ESIC
+
                         if (drpESICDetails.SelectedItem.Text != "ESIC")
                         {
                             txtCurrentESICTobasic.Text = "0";
@@ -3873,6 +3913,7 @@ namespace HRMS_2._0
                             new SqlParameter("@RowID", SqlDbType.Int) { Value = payScaleStruRowId.Value },
                             new SqlParameter("@FromRequisition_Existing", SqlDbType.VarChar) { Value = FromRequisition_Existing },
                             new SqlParameter("@RequisitionRowID", SqlDbType.Int) { Value = RequisitionRowID },
+                            //new SqlParameter("@DivisionRowID", SqlDbType.Int) { Value = rdoDivisionOptions.SelectedValue },
                             new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = CompanyRowID },
                             new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = EmployeeRowID },
                             new SqlParameter("@EffectedFrom", SqlDbType.DateTime) { Value = string.IsNullOrEmpty(lblDate.Text) ? (object)DBNull.Value : Convert.ToDateTime(lblDate.Text).ToString("dd/MMM/yyyy") },
@@ -3882,8 +3923,8 @@ namespace HRMS_2._0
                             new SqlParameter("@GradeType", SqlDbType.VarChar) { Value = drpPFDetails.SelectedItem.Text },
                             new SqlParameter("@ESICType", SqlDbType.VarChar) { Value = drpESICDetails.SelectedItem.Text },
                             new SqlParameter("@GradeRowID", SqlDbType.Int) { Value = drpGrade.SelectedValue },
-                            new SqlParameter("@SlabRowId", SqlDbType.Int) { Value = drpSlab.SelectedValue },
-                            new SqlParameter("@SlabValue", SqlDbType.Int) { Value = drpSlabValue.SelectedValue },
+                            new SqlParameter("@SlabRowId", SqlDbType.Int) { Value = 0 },
+                            new SqlParameter("@SlabValue", SqlDbType.Int) { Value = 0 },
                             new SqlParameter("@Per_BasicAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentbasicToBasic.Text, out var Per_CurrentbasicTotal) ? Per_CurrentbasicTotal : 0 },
                             new SqlParameter("@BasicAmt_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentbasicTotal.Text, out var CurrentbasicTotal) ? CurrentbasicTotal : 0 },
                             new SqlParameter("@AllowancesPM_PMTotal", SqlDbType.Float) { Value = double.TryParse(txtCurrentAllowancesTotal.Text, out var CurrentAllowancesTotal) ? CurrentAllowancesTotal : 0 },
@@ -3900,7 +3941,7 @@ namespace HRMS_2._0
 
 
                             new SqlParameter("@MedicalAmt", SqlDbType.Float) { Value = 0 },
-                            new SqlParameter("@TransportAmt", SqlDbType.Float) { Value = 0 },
+                            new SqlParameter("@TransportAmt", SqlDbType.Float) { Value = double.TryParse(txtCurrentTransportSubTotal.Text, out var CurrentTransportSubTotal) ? CurrentTransportSubTotal : 0 },
                             new SqlParameter("@BooksAmt", SqlDbType.Float) { Value =0 },
                             new SqlParameter("@EducationAmt", SqlDbType.Float) { Value = 0 },
                             new SqlParameter("@TelephoneAmt", SqlDbType.Float) { Value = 0 },
@@ -4330,6 +4371,7 @@ namespace HRMS_2._0
 
                     litMessage.Visible = true;
                     litMessage.Text = dataService.DisplayMessageTextSuccess("Record Saved successfully...");
+                    //Response.Redirect("EmployeePayScaleStructure.aspx", false);
                 }
             }
             catch (Exception ex)
@@ -4524,6 +4566,7 @@ namespace HRMS_2._0
                         {
                             litMessage.Visible = true;
                             litMessage.Text = dataService.DisplayMessageTextSuccess("Record deleted successfully...!");
+                            TxtPayScaleStruRowId.Value = "0";
                         }
                         else
                         {
@@ -4536,8 +4579,6 @@ namespace HRMS_2._0
                         DivRemoveClass();
                         DivEmployeeList();
                     }
-                    //}
-
                 }
             }
             catch (Exception ex)
@@ -4552,6 +4593,7 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = false;
                 RetriveOldStructureNew();
+                DrpCheckOn.SelectedValue = "4";
                 //RetriveOldStructure();
                 //CalcValue();
                 //CalcValue();
@@ -4775,7 +4817,7 @@ namespace HRMS_2._0
                     //Current
                     htmlContent = htmlContent.Replace("[Current_BonusPer]", DTList.Rows[0]["Per_BasicAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_BasicSalaryTotal]", DTList.Rows[0]["BasicAmt_PMTotal"].ToString());
-                    
+
                     if (Convert.ToInt32(DTList.Rows[0]["CarCostAmt_PATotal"]) > 0)
                     {
                         htmlContent = htmlContent.Replace("[Current_HRAPer]", "LS");
@@ -4784,7 +4826,7 @@ namespace HRMS_2._0
                     else
                     {
                         htmlContent = htmlContent.Replace("[Current_HRAPer]", Math.Round(Convert.ToDecimal(DTList.Rows[0]["Per_HRAAmt"]), 2).ToString("0.00"));
-                        htmlContent = htmlContent.Replace("[Current_TransportPer]", "LS"); 
+                        htmlContent = htmlContent.Replace("[Current_TransportPer]", "LS");
                     }
 
                     htmlContent = htmlContent.Replace("[Current_HRAAmt]", DTList.Rows[0]["HRAAmt"].ToString());
@@ -4809,7 +4851,7 @@ namespace HRMS_2._0
                     //htmlContent = htmlContent.Replace("[Current_OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt]", DTList.Rows[0]["OtherSpecialAllowanceAmtAfterMonthlyBonusExGratiaAmt"].ToString());
                     //htmlContent = htmlContent.Replace("[Current_OthersAllowancAmt]", DTList.Rows[0]["OthersAllowancAmt"].ToString());
                     //htmlContent = htmlContent.Replace("[Current_MonthlyBonusExGratiaAmt]", DTList.Rows[0]["MonthlyBonusExGratiaAmt"].ToString());
-                    
+
                     htmlContent = htmlContent.Replace("[Current_MonthlyBonusExGratia_Per]", Math.Round(Convert.ToDecimal(DTList.Rows[0]["Per_MonthlyBonusExGratiaAmt"]), 2).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[Current_MonthlyBonusExGratiaAmt]", (Convert.ToDecimal(DTList.Rows[0]["MonthlyBonusExGratiaAmt"]) + Convert.ToDecimal(DTList.Rows[0]["BonusAmt"]) + Convert.ToDecimal(DTList.Rows[0]["ExGratiaAmt"])).ToString());
 
@@ -5020,7 +5062,7 @@ namespace HRMS_2._0
                         //SetText(txtCurrentAllowancesTotal, DT.Rows[0]["AllowancesPM_PMTotal"]);
                         SetText(txtCurrentHRATotal, DT.Rows[0]["HRAAmt"]);
 
-                     
+
 
                         //SetText(txtCurrentMedicalSubTotal, DT.Rows[0]["MedicalAmt"]);
                         //SetText(txtCurrentTransportSubTotal, DT.Rows[0]["TransportAmt"]);
@@ -5283,7 +5325,7 @@ namespace HRMS_2._0
 
                     //txtPreviousGROSSEARNINGSTotal.Text = (Convert.ToDecimal(txtPreviousNETTAKEHOMETotal.Text) + Convert.ToDecimal(txtPreviousAnnualEarningsTotal.Text)).ToString();//
                     txtPreviousGROSSEARNINGSTotal.Text = (Convert.ToDecimal(txtPreviousGROSSTAKEHOMETotal.Text) + Convert.ToDecimal(txtPreviousAnnualEarningsTotal.Text)).ToString();//
-                                                                                                                                                                                   //DT.Rows[0]["GrossEarnings_PMTotal"].ToString();
+                                                                                                                                                                                     //DT.Rows[0]["GrossEarnings_PMTotal"].ToString();
                     txtPreviousOthersTotal.Text = DT.Rows[0]["OthersAmt_PMTotal"].ToString();
                     txtPreviousESICCoContributionSubTotal.Text = DT.Rows[0]["ESICCompanyAmt"].ToString();
                     //txtPreviousPFAdminContributionSubTotal.Text = DT.Rows[0]["PFAdministrationAmt"].ToString();
@@ -5709,6 +5751,7 @@ namespace HRMS_2._0
         {
             try
             {
+                DrpCheckOn.SelectedValue = "1";
                 litMessage.Visible = false;
                 string OldGradeName = "";
                 double OldSlabValue = 0;
@@ -5723,15 +5766,15 @@ namespace HRMS_2._0
                     OldGradeName = drpGrade.SelectedItem.Text;
                 }
 
-                if (Convert.ToInt32(drpSlab.SelectedIndex.ToString()) >= 0)
-                {
-                    OldSlabValue = Convert.ToDouble(drpSlab.SelectedItem.Text);
-                }
+                //if (Convert.ToInt32(drpSlab.SelectedIndex.ToString()) >= 0)
+                //{
+                //    OldSlabValue = Convert.ToDouble(drpSlab.SelectedItem.Text);
+                //}
 
-                if (Convert.ToInt32(drpSlabValue.SelectedIndex.ToString()) >= 0)
-                {
-                    OldValue = drpSlabValue.SelectedItem.Text;
-                }
+                //if (Convert.ToInt32(drpSlabValue.SelectedIndex.ToString()) >= 0)
+                //{
+                //    OldValue = drpSlabValue.SelectedItem.Text;
+                //}
 
                 SetGrade();
                 SetCboGrade();
@@ -5755,41 +5798,43 @@ namespace HRMS_2._0
                 SetGradeDtl(Convert.ToInt32(drpGrade.SelectedValue.ToString()));
                 SetSlab();
 
-                try
-                {
-                    for (int i = 0; i < drpSlab.Items.Count; i++)
-                    {
-                        if (Convert.ToDouble(drpSlab.Items[i].Text) == OldSlabValue)
-                        {
-                            drpSlab.SelectedIndex = i;
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    litMessage.Visible = true;
-                    litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
-                }
+                //try
+                //{
+                //    for (int i = 0; i < drpSlab.Items.Count; i++)
+                //    {
+                //        if (Convert.ToDouble(drpSlab.Items[i].Text) == OldSlabValue)
+                //        {
+                //            drpSlab.SelectedIndex = i;
+                //        }
+                //    }
+                //}
+                //catch (Exception ex)
+                //{
+                //    litMessage.Visible = true;
+                //    litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                //}
 
-                // CboSlab.SelectedIndex = OldSlabIndex;
-                try
-                {
-                    for (int i = 0; i < drpSlabValue.Items.Count; i++)
-                    {
-                        if (drpSlabValue.Items[i].Text == OldValue)
-                        {
-                            drpSlabValue.SelectedIndex = i;
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    litMessage.Visible = true;
-                    litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
-                }
+                //// CboSlab.SelectedIndex = OldSlabIndex;
+                //try
+                //{
+                //    for (int i = 0; i < drpSlabValue.Items.Count; i++)
+                //    {
+                //        if (drpSlabValue.Items[i].Text == OldValue)
+                //        {
+                //            drpSlabValue.SelectedIndex = i;
+                //        }
+                //    }
+                //}
+                //catch (Exception ex)
+                //{
+                //    litMessage.Visible = true;
+                //    litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                //}
 
                 SetESIC();
+               
                 CalcValue();
+                DrpCheckOn.SelectedValue = "4";
             }
             catch (Exception ex)
             {
@@ -6861,7 +6906,7 @@ namespace HRMS_2._0
 
                     htmlContent = htmlContent.Replace("[Current_AnnualAmt_PMTotal]",
                        (Convert.ToDecimal(DTList.Rows[0]["AnnualAmt_PMTotal"]) - Convert.ToDecimal(DTList.Rows[0]["BonusAmt"]) - Convert.ToDecimal(DTList.Rows[0]["ExGratiaAmt"])).ToString());
-                  
+
                     //htmlContent = htmlContent.Replace("[Current_AnnualAmt_PMTotal]", DTList.Rows[i]["AnnualAmt_PMTotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_AnnualAmt_PATotal]", DTList.Rows[i]["AnnualAmt_PATotal"].ToString());
                     htmlContent = htmlContent.Replace("[Current_EPFCompanyPer]", DTList.Rows[i]["EPFCompanyPer"].ToString());
@@ -7217,9 +7262,10 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
+                //Response.Redirect("EmployeePayScaleStructure.aspx", false);
+
                 DivRemoveClass();
                 DivEmployeeList();
-
                 ClearAllTextBox();
             }
             catch (Exception ex)
@@ -7227,6 +7273,19 @@ namespace HRMS_2._0
                 litMessage.Visible = true;
                 litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
             }
+        }
+        protected void drpESICDetails_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                SetESIC();
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+            }
+
         }
     }
 }

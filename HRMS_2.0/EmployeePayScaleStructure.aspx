@@ -252,7 +252,7 @@
                                                     <asp:ListItem Value="1">PF</asp:ListItem>
                                                     <asp:ListItem Value="2">NON-PF</asp:ListItem>
                                                 </asp:DropDownList>
-                                                <asp:DropDownList ID="drpESICDetails" runat="server" CssClass="form-select d-inline" Style="width: 48%">
+                                                <asp:DropDownList ID="drpESICDetails" runat="server" CssClass="form-select d-inline" Style="width: 48%" AutoPostBack="true" OnSelectedIndexChanged="drpESICDetails_SelectedIndexChanged">
                                                     <asp:ListItem Value="0">--Select--</asp:ListItem>
                                                     <asp:ListItem Value="1">ESIC</asp:ListItem>
                                                     <asp:ListItem Value="2">NON-ESIC</asp:ListItem>
@@ -405,7 +405,7 @@
                                                         </tr>
                                                         <tr>
                                                             <td class="td1 text-center p-0 pe-2 align-middle"></td>
-                                                            <td class="td2 text-start align-middle p-0 ps-2">Wages</td>
+                                                            <td class="td2 text-start align-middle p-0 ps-2">Wages (1+2)</td>
                                                             <td class="td3 p-0 bg-info-subtle bg-gradient"></td>
                                                             <td class="td4 p-0 bg-warning-subtle bg-gradient"></td>
                                                             <td class="td5 p-0 bg-warning-subtle bg-gradient">
@@ -614,7 +614,8 @@
                                                             <td class="td1 text-end p-0 pe-2 align-middle"></td>
                                                             <td class="td2 text-start align-middle p-0 ps-2">GROSS TAKE HOME (1+2+3+4)</td>
                                                             <td class="td3 p-0 bg-info-subtle bg-gradient"></td>
-                                                            <td class="td4 p-0 bg-warning-subtle bg-gradient"></td>
+                                                            <td class="td4 p-0 bg-warning-subtle bg-gradient text-end align-middle">
+                                                                <asp:Label ID="lblGrossDiff" runat="server" ForeColor="Crimson"></asp:Label></td>
                                                             <td class="td5 p-0 bg-warning-subtle bg-gradient">
                                                                 <asp:TextBox ID="txtCurrentGROSSTAKEHOMETotal" runat="server" CssClass="form-control text-end fw-semibold bg-secondary bg-gradient" Text="0" ReadOnly="true"></asp:TextBox>
                                                             </td>
@@ -711,7 +712,8 @@
                                                             <td class="td1 text-end p-0 pe-2 align-middle"></td>
                                                             <td class="td2 text-start align-middle p-0 ps-2">NET TAKE HOME (I-II)</td>
                                                             <td class="td3 p-0 bg-info-subtle bg-gradient"></td>
-                                                            <td class="td4 p-0 bg-warning-subtle bg-gradient"></td>
+                                                            <td class="td4 p-0 bg-warning-subtle bg-gradient text-end align-middle">
+                                                                <asp:Label ID="lblNETtakeDiff" runat="server" ForeColor="Crimson"></asp:Label></td>
                                                             <td class="td5 p-0 bg-warning-subtle bg-gradient">
                                                                 <asp:TextBox ID="txtCurrentNETTAKEHOMETotal" runat="server" CssClass="form-control text-end fw-semibold bg-secondary bg-gradient" Text="0" ReadOnly="true"></asp:TextBox>
                                                             </td>
@@ -796,7 +798,9 @@
                                                             <td class="td1 text-end p-0 pe-2 align-middle"></td>
                                                             <td class="td2 text-start align-middle p-0 ps-2">GROSS EARNINGS(I+III)</td>
                                                             <td class="td3 p-0 bg-info-subtle bg-gradient"></td>
-                                                            <td class="td4 p-0 bg-warning-subtle bg-gradient"></td>
+                                                            <td class="td4 p-0 bg-warning-subtle bg-gradient text-end align-middle">
+                                                                <asp:Label ID="lblgrosseaDiff" runat="server" ForeColor="Crimson"></asp:Label>
+                                                            </td>
                                                             <td class="td5 p-0 bg-warning-subtle bg-gradient">
                                                                 <asp:TextBox ID="txtCurrentGROSSEARNINGSTotal" runat="server" CssClass="form-control text-end fw-semibold bg-secondary bg-gradient" Text="0" ReadOnly="true"></asp:TextBox></td>
                                                             <td class="td6 p-0 bg-warning-subtle bg-gradient">
@@ -921,7 +925,7 @@
                                                             <td class="td4 p-0 bg-warning-subtle bg-gradient"></td>
                                                             <td class="td5 p-0 bg-warning-subtle bg-gradient"></td>
                                                             <td class="td6 p-0 bg-warning-subtle bg-gradient">
-                                                                <asp:TextBox ID="txtCurrentCarCostEligibility5yearAmountPA" runat="server" CssClass="form-control text-end fw-semibold bg-warning bg-gradient" 
+                                                                <asp:TextBox ID="txtCurrentCarCostEligibility5yearAmountPA" runat="server" CssClass="form-control text-end fw-semibold bg-warning bg-gradient"
                                                                     OnTextChanged="txtCurrentCarCostEligibility5yearAmountPA_TextChanged" AutoPostBack="true"></asp:TextBox></td>
                                                             <td class="td7 p-0 bg-secondary-subtle bg-gradient"></td>
                                                             <td class="td8 p-0 bg-secondary-subtle bg-gradient"></td>
