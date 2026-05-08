@@ -42,6 +42,15 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.TextBox txtAdd_Designation;
 
         /// <summary>
+        /// txtSort_Designation control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtSort_Designation;
+
+        /// <summary>
         /// btnsaveDesignation control.
         /// </summary>
         /// <remarks>

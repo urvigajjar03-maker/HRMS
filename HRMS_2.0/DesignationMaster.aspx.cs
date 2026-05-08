@@ -177,17 +177,24 @@ namespace HRMS_2._0
                     ShowError("Designation Name Should Not Be Blank....!");
                     return;
                 }
+                if (txtSort_Designation.Text.Trim().Length > 30)
+                {
+                    ShowError("You cannot enter more than 30 characters in Sort Designation.");
+                    return;
+                }
+
                 SqlParameter[] parameters = {
                         new SqlParameter("@RowID", SqlDbType.Int) { Value = 0 },
-                        new SqlParameter("@DesignationName", SqlDbType.VarChar) { Value = txtAdd_Designation.Text }
+                        new SqlParameter("@DesignationName", SqlDbType.VarChar) { Value = txtAdd_Designation.Text },
+                        new SqlParameter("@SortDesignationName", SqlDbType.VarChar) { Value = txtSort_Designation.Text }
                 };
                 int LastInsertedID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_DesignationAddUpdate", parameters);
                 if (LastInsertedID > 0)
                 {
+                    BindGrid("");
                     litMessage.Visible = true;
                     ShowSuccess("The Designation record has been successfully added..!");
                     SendMail(LastInsertedID);
-                    BindGrid("");
                 }
                 else
                 {
@@ -214,7 +221,8 @@ namespace HRMS_2._0
                 {
                     SqlParameter[] parameters = {
                         new SqlParameter("@RowID", SqlDbType.Int) { Value = DesignationRowID },
-                        new SqlParameter("@DesignationName", SqlDbType.VarChar) { Value = txtAdd_Designation.Text }
+                        new SqlParameter("@DesignationName", SqlDbType.VarChar) { Value = txtAdd_Designation.Text },
+                         new SqlParameter("@SortDesignationName", SqlDbType.VarChar) { Value = txtSort_Designation.Text }
                     };
                     int LastInsertedID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_DesignationAddUpdate", parameters);
                     if (LastInsertedID > 0)

@@ -32,25 +32,27 @@
                             <div class="card-body">
                                 <div class="row g-3 pt-3">
                                     <asp:HiddenField ID="hdfRowIDMulti" runat="server" />
-
                                     <div class="col-md-9">
                                         <label for="inputName5" class="form-label fw-semibold">Designation Name</label>
-                                        <asp:TextBox ID="txtAdd_Designation" runat="server" CssClass="form-control" MaxLength="30"></asp:TextBox>
-                                        <small class="text-danger">Note: You cannot enter more than 30 characters.</small>
+                                        <asp:TextBox ID="txtAdd_Designation" runat="server" CssClass="form-control"></asp:TextBox>
                                     </div>
-
-                                <div class="text-left pt-2">
-                                    <asp:Button ID="btnsaveDesignation" runat="server" CssClass="btn btn-outline-success" Text="Save" OnClick="btnsaveDesignation_Click"></asp:Button>
-                                    <asp:Button ID="btnUpdateDesignation" runat="server" CssClass="btn btn-outline-success" Text="Update" OnClick="btnUpdateDesignation_Click" Visible="false"></asp:Button>
-                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                                    <div class="col-md-9">
+                                        <label for="inputName5" class="form-label fw-semibold">Sort Designation Name</label>
+                                        <asp:TextBox ID="txtSort_Designation" runat="server" CssClass="form-control" MaxLength="30"></asp:TextBox>
+                                        <small class="text-danger">Note: You cannot enter more than 30 characters in the Sort Designation field.</small>
+                                    </div>
+                                    <div class="text-left pt-2">
+                                        <asp:Button ID="btnsaveDesignation" runat="server" CssClass="btn btn-outline-success" Text="Save" OnClick="btnsaveDesignation_Click"></asp:Button>
+                                        <asp:Button ID="btnUpdateDesignation" runat="server" CssClass="btn btn-outline-success" Text="Update" OnClick="btnUpdateDesignation_Click" Visible="false"></asp:Button>
+                                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                    </asp:Panel>
                 </div>
-                </asp:Panel>
             </div>
         </div>
-    </div>
     </div>
     <main id="main" class="main">
         <div class="pagetitle">
