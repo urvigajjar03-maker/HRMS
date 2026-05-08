@@ -3256,7 +3256,8 @@ namespace HRMS_2._0
                         worksheet.Cell(row, col).Value = "Total\nAllowances"; //44 to 51 col
                         worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().
                             Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
-                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText()
+                        .Fill.BackgroundColor = lightGreen;
                         worksheet.Column(col).Width = 15;
                         col++;
 
@@ -3372,14 +3373,14 @@ namespace HRMS_2._0
                         worksheet.Column(col).Width = 10;
                         col++;
 
-                        worksheet.Cell(row, col).Value = "Amt.";
+                        worksheet.Cell(row, col).Value = "%";
                         worksheet.Range(row, col, row, col).Style.Font.SetBold().
                         Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         worksheet.Column(col).Width = 10;
                         col++;
 
-                        worksheet.Cell(row, col).Value = "%";
+                        worksheet.Cell(row, col).Value = "Amt";
                         worksheet.Range(row, col, row, col).Style.Font.SetBold().
                         Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
@@ -3724,7 +3725,7 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right);
                             col++;
 
-                            worksheet.Cell(row, col).Value = TBTemp.Rows[C]["LTAAmt"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["LTAAmt"]) : 0;
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[C]["LTAAmt_PMTotal"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["LTAAmt_PMTotal"]) : 0;
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).NumberFormat.SetFormat("#,##0");
                             col++;
@@ -3775,7 +3776,7 @@ namespace HRMS_2._0
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[C]["AllowancesPM_PMTotal"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["AllowancesPM_PMTotal"]) : 0;
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
-                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).NumberFormat.SetFormat("#,##0");
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).NumberFormat.SetFormat("#,##0").Fill.BackgroundColor = lightGreen;
                             worksheet.Column(col).Width = 15;
                             col++;
 
@@ -3818,7 +3819,7 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).NumberFormat.SetFormat("#,##0");
                             col++;
 
-                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[C]["ESICYes_NO"].ToString();
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right);
                             col++;
@@ -3947,25 +3948,34 @@ namespace HRMS_2._0
                         worksheet.Range(row, 1, row, lastCol).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).NumberFormat.SetFormat("#,##0.00").Alignment.SetWrapText();
 
-                        worksheet.Cell(row, 18).FormulaA1 = $"=ROUND(SUM(R{startRow}:R{endRow})/{divValueStr}, 2)";
-                        worksheet.Cell(row, 19).FormulaA1 = $"=ROUND(SUM(S{startRow}:S{endRow})/{divValueStr}, 2)";
-                        worksheet.Cell(row, 20).FormulaA1 = $"=ROUND(SUM(T{startRow}:T{endRow})/{divValueStr}, 2)";
-                        worksheet.Cell(row, 21).FormulaA1 = $"=ROUND(SUM(U{startRow}:U{endRow})/{divValueStr}, 2)";
-                        worksheet.Cell(row, 22).FormulaA1 = $"=ROUND(SUM(V{startRow}:V{endRow})/{divValueStr}, 2)";
-                        worksheet.Cell(row, 23).FormulaA1 = $"=ROUND(SUM(W{startRow}:W{endRow})/{divValueStr}, 2)";
-                        worksheet.Cell(row, 24).FormulaA1 = $"=ROUND(SUM(X{startRow}:X{endRow})/{divValueStr}, 0)";
-
-                        worksheet.Cell(row, 33).FormulaA1 = $"=ROUND(SUM(AG{startRow}:AG{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 18).FormulaA1 = $"=ROUND(SUM(R{startRow}:R{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 19).FormulaA1 = $"=ROUND(SUM(S{startRow}:S{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 20).FormulaA1 = $"=ROUND(SUM(T{startRow}:T{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 21).FormulaA1 = $"=ROUND(SUM(U{startRow}:U{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 22).FormulaA1 = $"=ROUND(SUM(V{startRow}:V{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 23).FormulaA1 = $"=ROUND(SUM(W{startRow}:W{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 25).FormulaA1 = $"=ROUND(SUM(Y{startRow}:Y{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 27).FormulaA1 = $"=ROUND(SUM(AA{startRow}:AA{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 28).FormulaA1 = $"=ROUND(SUM(AB{startRow}:AB{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 32).FormulaA1 = $"=ROUND(SUM(AF{startRow}:AF{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 36).FormulaA1 = $"=ROUND(SUM(AJ{startRow}:AJ{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 38).FormulaA1 = $"=ROUND(SUM(AL{startRow}:AL{endRow})/{divValueStr}, 0)";
                         worksheet.Cell(row, 39).FormulaA1 = $"=ROUND(SUM(AM{startRow}:AM{endRow})/{divValueStr}, 0)";
                         worksheet.Range(row, 39, row, 39).Style.Font.SetBold().Fill.BackgroundColor = lightGreen;
 
                         worksheet.Cell(row, 41).FormulaA1 = $"=ROUND(SUM(AO{startRow}:AO{endRow})/{divValueStr}, 0)";
                         worksheet.Cell(row, 43).FormulaA1 = $"=ROUND(SUM(AQ{startRow}:AQ{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 44).FormulaA1 = $"=ROUND(SUM(AR{startRow}:AR{endRow})/{divValueStr}, 0)";
+                        worksheet.Range(row, 44, row, 44).Style.Font.SetBold().Fill.BackgroundColor = lightGreen;
                         worksheet.Cell(row, 45).FormulaA1 = $"=ROUND(SUM(AS{startRow}:AS{endRow})/{divValueStr}, 0)";
+                        worksheet.Cell(row, 46).FormulaA1 = $"=ROUND(SUM(AT{startRow}:AT{endRow})/{divValueStr}, 0)";
                         worksheet.Cell(row, 47).FormulaA1 = $"=ROUND(SUM(AU{startRow}:AU{endRow})/{divValueStr}, 0)";
+                        worksheet.Range(row, 47, row, 47).Style.Font.SetBold().Fill.BackgroundColor = lightGreen; //NumberFormat.SetFormat("0.00")
+                        worksheet.Cell(row, 48).FormulaA1 = $"=ROUND(SUM(AV{startRow}:AV{endRow})/{divValueStr}, 0)";
                         worksheet.Cell(row, 49).FormulaA1 = $"=ROUND(SUM(AW{startRow}:AW{endRow})/{divValueStr}, 0)";
+                        worksheet.Range(row, 49, row, 49).Style.Font.SetBold().Fill.BackgroundColor = lightGreen; //.NumberFormat.SetFormat("0.00")
                         worksheet.Cell(row, 51).FormulaA1 = $"=ROUND(SUM(AY{startRow}:AY{endRow})/{divValueStr}, 0)";
-                        worksheet.Cell(row, 52).FormulaA1 = $"=ROUND(SUM(AZ{startRow}:AZ{endRow})/{divValueStr}, 0)";
+
                         worksheet.Cell(row, 53).FormulaA1 = $"=ROUND(SUM(BA{startRow}:BA{endRow})/{divValueStr}, 0)";
                         worksheet.Cell(row, 54).FormulaA1 = $"=ROUND(SUM(BB{startRow}:BB{endRow})/{divValueStr}, 0)";
                         worksheet.Cell(row, 55).FormulaA1 = $"=ROUND(SUM(BC{startRow}:BC{endRow})/{divValueStr}, 0)";
@@ -3973,33 +3983,14 @@ namespace HRMS_2._0
                         worksheet.Cell(row, 57).FormulaA1 = $"=ROUND(SUM(BE{startRow}:BE{endRow})/{divValueStr}, 0)";
                         worksheet.Cell(row, 58).FormulaA1 = $"=ROUND(SUM(BF{startRow}:BF{endRow})/{divValueStr}, 0)";
                         worksheet.Cell(row, 59).FormulaA1 = $"=ROUND(SUM(BG{startRow}:BG{endRow})/{divValueStr}, 0)";
-                        worksheet.Range(row, 59, row, 59).Style.Font.SetBold().Fill.BackgroundColor = lightGreen; //NumberFormat.SetFormat("0.00")
+
 
                         worksheet.Cell(row, 60).FormulaA1 = $"=ROUND(SUM(BH{startRow}:BH{endRow})/{divValueStr}, 0)";
                         worksheet.Cell(row, 61).FormulaA1 = $"=ROUND(SUM(BI{startRow}:BI{endRow})/{divValueStr}, 0)";
-                        worksheet.Range(row, 61, row, 61).Style.Font.SetBold().Fill.BackgroundColor = lightGreen; //.NumberFormat.SetFormat("0.00")
+
 
                         worksheet.Cell(row, 62).FormulaA1 = $"=ROUND(SUM(BJ{startRow}:BJ{endRow})/{divValueStr}, 0)";
-                        worksheet.Cell(row, 63).FormulaA1 = $"=ROUND(SUM(BK{startRow}:BK{endRow})/{divValueStr}, 0)";
-                        worksheet.Cell(row, 64).FormulaA1 = $"=ROUND(SUM(BL{startRow}:BL{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 65).FormulaA1 = $"=ROUND(SUM(BM{startRow}:BM{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 66).FormulaA1 = $"=ROUND(SUM(BN{startRow}:BN{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 67).FormulaA1 = $"=ROUND(SUM(BO{startRow}:BO{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 68).FormulaA1 = $"=ROUND(SUM(BP{startRow}:BP{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 69).FormulaA1 = $"=ROUND(SUM(BQ{startRow}:BQ{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 70).FormulaA1 = $"=ROUND(SUM(BR{startRow}:BR{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 71).FormulaA1 = $"=ROUND(SUM(BS{startRow}:BS{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 72).FormulaA1 = $"=ROUND(SUM(BT{startRow}:BT{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 73).FormulaA1 = $"=ROUND(SUM(BU{startRow}:BU{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 74).FormulaA1 = $"=ROUND(SUM(BV{startRow}:BV{endRow})/{divValueStr}, 0)";
-                        //worksheet.Range(row, 74, row, 74).Style.Font.SetBold().Fill.BackgroundColor = lightGreen; //.NumberFormat.SetFormat("0.00")
-                        //worksheet.Cell(row, 75).FormulaA1 = $"=ROUND(SUM(BW{startRow}:BW{endRow})/{divValueStr}, 0)";
 
-                        //worksheet.Cell(row, 79).FormulaA1 = $"=ROUND(SUM(CA{startRow}:CA{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 80).FormulaA1 = $"=ROUND(SUM(CB{startRow}:CB{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 81).FormulaA1 = $"=ROUND(SUM(CC{startRow}:CC{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 82).FormulaA1 = $"=ROUND(SUM(CD{startRow}:CD{endRow})/{divValueStr}, 0)";
-                        //worksheet.Cell(row, 83).FormulaA1 = $"=ROUND(SUM(CE{startRow}:CE{endRow})/{divValueStr}, 0)";
 
                         //---------------------------------- added Summary ----------------------------------
 
@@ -4020,7 +4011,7 @@ namespace HRMS_2._0
                            new SqlParameter("@div", SqlDbType.VarChar) { Value = Session_DivisionRowIDStr },
                            new SqlParameter("@Masterdiv", SqlDbType.VarChar) { Value = Session_MasterDivisionRowIDSelected },
                         };
-                        DataTable DTBANkDetails = dataService.CallStoredProcedureDataSet("HRMS2_PMS_PayRollRegister_New", _DTBankDetailsList).Tables[1];
+                        DataTable DTBANkDetails = dataService.CallStoredProcedureDataSet("HRMS2_PMS_PayRollRegister_New_U_ICL_2026", _DTBankDetailsList).Tables[1];
                         if (DTBANkDetails.Rows.Count > 0)
                         {
                             row++;
@@ -4058,6 +4049,7 @@ namespace HRMS_2._0
                 ShowError(ex.Message);
             }
         }
+
         //public void PMS_SalaryRegisterExcel()
         //{
         //    try
