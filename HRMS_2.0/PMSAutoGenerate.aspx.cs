@@ -496,6 +496,10 @@ namespace HRMS_2._0
                     htmlContent = htmlContent.Replace("[VESICAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VESICAmt"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VArrearsBasicAmtPMTotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_BasicAmt_PMTotal"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VBasicAmtPMTotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VBasicAmt_PMTotal"]).ToString("0.00"));
+
+                    htmlContent = htmlContent.Replace("[VArrearsLTATotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrearsLTATotal"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VLTATotal]", Convert.ToDecimal(DTPayroll.Rows[0]["Annual_LTAAmt"]).ToString("0.00"));
+                    
                     htmlContent = htmlContent.Replace("[VArrears_EPFAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_EPFAmt"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VEPFAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VEPFAmt"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VArrears_HRAAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_HRAAmt"]).ToString("0.00"));
@@ -526,7 +530,7 @@ namespace HRMS_2._0
                     htmlContent = htmlContent.Replace("[VArrears_OthersAllowancAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_OthersAllowancAmt"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VOthersAllowancAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VOthersAllowancAmt"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VArrears_MonthlyBonusExGratiaAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_MonthlyBonusExGratiaAmt"]).ToString("0.00"));
-                    htmlContent = htmlContent.Replace("[VMonthlyBonusExGratiaAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VMonthlyBonusExGratiaAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VMonthlyBonusExGratiaAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["MonthlyBonusAmt"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VPLVP]", Convert.ToDecimal(DTPayroll.Rows[0]["VPLVP"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VArrears_Current_GrossTakeHomeAmt_PMTotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_Current_GrossTakeHomeAmt_PMTotal"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VArrears_Current_LessAmt_PMTotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_Current_LessAmt_PMTotal"]).ToString("0.00"));
@@ -888,7 +892,7 @@ namespace HRMS_2._0
                         }
 
                         //---------------------------- Payroll Update
-                        SqlParameter[] _PMSPayrollList = {
+                            SqlParameter[] _PMSPayrollList = {
                                 new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value =Convert.ToInt32(DTTemp.Rows[0]["CompanyRowID"]) },
                                 new SqlParameter("@DepartmentRowId", SqlDbType.Int) { Value = Convert.ToInt32(DTTemp.Rows[0]["DepartmentRowId"]) },
                                 new SqlParameter("@EmployeeRowId", SqlDbType.Int) { Value = Convert.ToInt32(DTTemp.Rows[0]["EmployeeRowId"]) },
@@ -997,7 +1001,7 @@ namespace HRMS_2._0
 
                                 new SqlParameter("@CanteenCoupon", SqlDbType.Float) { Value = Convert.ToDouble(DTTemp.Rows[0]["CanteenCouponAmt"]) }
                             };
-                        int PMS_PayrollRowID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_PMS_Payroll_InsertUpdate", _PMSPayrollList);
+                            int PMS_PayrollRowID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_PMS_Payroll_InsertUpdate", _PMSPayrollList);
 
                         //----------------------------
                         SqlParameter[] _TDList = {

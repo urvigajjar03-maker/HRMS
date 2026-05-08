@@ -71,6 +71,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -99,6 +100,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -115,12 +117,14 @@ namespace HRMS_2._0
                         int EmpCount = Convert.ToInt32(dataService.GetDataTable("Select COUNT(*) as UsedCount from Master_EmployeeMaster where DesignationRowID = " + Rowid).Rows[0]["UsedCount"]);
                         if (EmpCount == 0)
                         {
+                            litMessage.Visible = true;
                             dataService.GetQueryWithoutDT("Delete From Master_DesignationMaster Where RowID = " + Rowid);
                             ShowSuccess("Deleted successfully...!");
                             BindGrid("");
                         }
                         else
                         {
+                            litMessage.Visible = true;
                             ShowError("You cannot delete this Designation because some employees are still assigned to it..!");
                         }
                     }
@@ -140,6 +144,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -155,6 +160,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -178,17 +184,20 @@ namespace HRMS_2._0
                 int LastInsertedID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_DesignationAddUpdate", parameters);
                 if (LastInsertedID > 0)
                 {
+                    litMessage.Visible = true;
                     ShowSuccess("The Designation record has been successfully added..!");
                     SendMail(LastInsertedID);
                     BindGrid("");
                 }
                 else
                 {
+                    litMessage.Visible = true;
                     ShowError("Failed to insert the Designation record into the database...!");
                 }
             }
             catch (Exception ex)
             {
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -225,6 +234,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -237,6 +247,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -304,6 +315,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }

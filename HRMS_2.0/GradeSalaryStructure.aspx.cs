@@ -1026,13 +1026,15 @@ namespace HRMS_2._0
                     return;
                 }
 
-                if (Convert.ToInt32(TxtGradeGroupDesignationRowID.Text) <= 0)
+                int gradeId;
+
+                if (int.TryParse(TxtGradeGroupDesignationRowID.Text, out gradeId))
                 {
-                    GradeDesignationRowID = 0;
+                    GradeDesignationRowID = gradeId;
                 }
                 else
                 {
-                    GradeDesignationRowID = Convert.ToInt32(TxtGradeGroupDesignationRowID.Text);
+                    GradeDesignationRowID = 0;
                 }
 
                 SqlParameter outParam = new SqlParameter("@OutRowID", SqlDbType.Int);

@@ -114,8 +114,20 @@ namespace HRMS_2._0
                 litMessage.Visible = false;
                 string OwnEmpList = "SELECT EMP.RowID, EMP.EmpFirstName + ' ' + EMP.EmpSurname AS EmpName FROM Master_EmployeeMaster EMP LEFT JOIN PMS_EmployeeSalStructure PMS ON EMP.RowID = PMS.EmployeeRowID " +
                                         "WHERE EMP.[Left] = 'N' AND ISNULL(PMS.CarCostAmt_PATotal, 0) > 0 GROUP BY EMP.RowID, EMP.EmpFirstName, EMP.EmpSurname ORDER BY EmpName;";
-                string StrCC = "Select Rowid,Car_CC From Master_CarPerquisiteMaster Where IsDeleted=0";
+                //string StrCC = "Select Rowid,Car_CC From Master_CarPerquisiteMaster Where IsDeleted=0";
                 string StrOwnderShip = "Select RowID,OwnerShipType from Master_CarOwnerShipType where Isdeleted = 0";
+
+
+                string StrCC = "";
+
+                if (Convert.ToDateTime(DateTime.Now) >= Convert.ToDateTime("2026-04-01"))
+                {
+                    StrCC = @"Select Rowid,Car_CC From Master_CarPerquisiteMaster Where IsDeleted = 0 And EffectiveDate = '2026-04-01'";
+                }
+                else
+                {
+                    StrCC = @"Select Rowid,Car_CC From Master_CarPerquisiteMaster Where IsDeleted = 0 And EffectiveDate <> '2026-04-01'";
+                }
 
                 DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
 

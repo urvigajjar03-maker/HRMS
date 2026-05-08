@@ -492,6 +492,15 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.TextBox txtPreviousMonthlyBonusExGratiaTotal;
 
         /// <summary>
+        /// lblGrossDiff control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblGrossDiff;
+
+        /// <summary>
         /// txtCurrentGROSSTAKEHOMETotal control.
         /// </summary>
         /// <remarks>
@@ -672,6 +681,15 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.TextBox txtPreviousIncomeTaxSubTotal;
 
         /// <summary>
+        /// lblNETtakeDiff control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblNETtakeDiff;
+
+        /// <summary>
         /// txtCurrentNETTAKEHOMETotal control.
         /// </summary>
         /// <remarks>
@@ -769,6 +787,15 @@ namespace HRMS_2._0
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPreviousEPFSubTotal;
+
+        /// <summary>
+        /// lblgrosseaDiff control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblgrosseaDiff;
 
         /// <summary>
         /// txtCurrentGROSSEARNINGSTotal control.

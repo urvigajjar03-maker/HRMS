@@ -1330,7 +1330,6 @@ namespace HRMS_2._0
                         txtCurrentAnnualLTASubTotal.Text = ((Convert.ToDouble(txtCurrentbasicTotal.Text) * Convert.ToDouble(txtCurrentAnnualLTAToBasic.Text)) / 100).ToString();
                         txtCurrentAnnualLTASubTotal.Text = (Math.Round(Convert.ToDouble(txtCurrentAnnualLTASubTotal.Text), 0)).ToString();
 
-
                         txtSubTotal_BasicLTA.Text = (Convert.ToDouble(txtCurrentbasicTotal.Text) + Convert.ToDouble(txtCurrentAnnualLTASubTotal.Text)).ToString();
 
                         //ESIC Condition
