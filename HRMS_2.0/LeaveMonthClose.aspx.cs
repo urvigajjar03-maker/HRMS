@@ -824,6 +824,7 @@ namespace HRMS_2._0
                             new SqlParameter("@LOP", SqlDbType.Int) { Value = Convert.ToInt32(TxtLop.Text) },
                             new SqlParameter("@CLBal", SqlDbType.Int) { Value = Convert.ToInt32(TxtCLBal.Text) },
                             new SqlParameter("@Credit", SqlDbType.Int) { Value = Convert.ToInt32(TxtCredit.Text) },
+                            new SqlParameter("@ApprovedByRowID", SqlDbType.Int) { Value = EmpRowID },
                             new SqlParameter("@NoOfSandwichCase", SqlDbType.Int) { Value = Convert.ToInt32(TxtNoOfSandwichCase.Text) },
                             new SqlParameter("@NoOfSandwichCasePH", SqlDbType.Int) { Value = Convert.ToInt32(TxtNoOfSandwichCasePH.Text) }
                     };
@@ -922,7 +923,12 @@ namespace HRMS_2._0
 
                     string sql = $@"SELECT TOP 1 RowID FROM LMS_LeaveMonthlyDetails WHERE EmpRowID = {empRowID} AND Month = {month} AND Year = {year} AND LeaveTypeRowId = {leaveTypeRowId}";
                     DataTable dtFind = dataService.GetDataTable(sql);
-                    int rowID = (dtFind.Rows.Count > 0) ? Convert.ToInt32(dtFind.Rows[0]["RowID"]) : 0;
+                    int rowID = 0;
+
+                    if (dtFind.Rows.Count > 0 && dtFind.Rows[0]["RowID"] != DBNull.Value)
+                    {
+                        rowID = Convert.ToInt32(dtFind.Rows[0]["RowID"]);
+                    }
 
                     // Parse values from cells
                     float opBal = GetSafeFloat(gvr.Cells[4].Text);

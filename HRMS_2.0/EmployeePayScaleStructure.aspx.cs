@@ -1374,7 +1374,6 @@ namespace HRMS_2._0
                             txtCurrentMonthlyBonusExGratiaTotal.Text = (Math.Round(MonthlyBounsvalue, 0)).ToString();
                         }
 
-
                         txtCurrentAllowancesTotal.Text = (Convert.ToDouble(txtCurrentHRATotal.Text) + Convert.ToDouble(txtCurrentTransportSubTotal.Text)).ToString();
 
                         txtCurrentGROSSTAKEHOMETotal.Text = Math.Round(Convert.ToDouble(txtSubTotal_BasicLTA.Text) + Convert.ToDouble(txtCurrentAllowancesTotal.Text) +
@@ -7222,6 +7221,23 @@ namespace HRMS_2._0
                                 Body += "<br>";
                                 Body += "This significant enhancement reflects our commitment to promoting a better work-life balance and rewarding your dedication. We believe these improvements will positively impact your overall well-being and productivity.";
                                 Body += "<br>";
+                            }
+                            else
+                            {
+                                Body += "<br>";
+                                Body += "Please be informed that the Bonus/Exgratia Payment of Rs. 700, which was earlier part of Gross Earning Per Month, are now part of Monthly Earning and are included in the Gross Take Home Per Month (GTH-PM). As a result, there will not be any Bonus/Exgratia payment, which the company used to pay before Diwali, with effect from 01/04/2026.";
+                                Body += "<br>";
+                                Body += "<br>";
+
+                                string ltaText = "";
+                                string grade = Convert.ToString(TempDT2.Rows[0]["StructureGrade"]);
+
+                                if (grade == "1-I-NPF-ID" || grade == "2-I-NPF" || grade == "2-II-NPF" || grade == "2-II-PF" || grade == "3-I-NPF" || grade == "3-I-PF" || grade == "3-II-PF" ||
+                                    grade == "4-I-NPF" || grade == "4-II-NPF" || grade == "4-III-NPF" || grade == "4-I-PF" || grade == "4-II-PF" || grade == "4-III-PF")
+                                {
+                                    Body += "Also Please be informed that the LTA Amount, which was earlier part of Gross Earning and the company used to pay the LTA Amount during April every year, has now been included in the Monthly Earning,i.e., LTA will be part of the Gross Take Home Per Month (GTH-PM). As a result, there will not be any LTA payment, which the company used to pay in April every year, with effect from 01/04/2026.";
+                                    Body += "<br>";
+                                }
                             }
 
                             Body += "<br>";
