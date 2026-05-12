@@ -242,7 +242,7 @@
                                                     </button>
                                                     <button class="nav-link w-15" id="btnPMSOTRegister" runat="server" data-bs-toggle="tab" data-bs-target="#PMSOTRegister"
                                                         type="button" role="tab" aria-controls="PMSOTRegister" aria-selected="true" clientidmode="Static">
-                                                        OT Register
+                                                        Performance based Incentive Report
                                                     </button>
                                                 </div>
                                             </nav>
@@ -338,7 +338,7 @@
                                                     </div>
                                                     <div class="row mt-2">
                                                         <div class="col-lg-2 col-md-4">
-                                                            <asp:Button ID="btn_OTReport" runat="server" Text="Overtime Report" CssClass="btn btn-outline-primary w-100" OnClick="btn_OTReport_Click" />
+                                                            <asp:Button ID="btn_OTReport" runat="server" Text="Performance based Incentive Report" CssClass="btn btn-outline-primary" OnClick="btn_OTReport_Click" />
                                                         </div>
                                                     </div>
                                                 </div>
