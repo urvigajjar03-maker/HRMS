@@ -1,8 +1,10 @@
-﻿using HRMS_2._0.Models;
+﻿using ClosedXML.Excel;
+using HRMS_2._0.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -178,7 +180,7 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
-        public bool IsMonthClosed(int month, int year,int EmpRowID)
+        public bool IsMonthClosed(int month, int year, int EmpRowID)
         {
             DataTable dt = dataService.GetDataTable("SELECT COUNT(*) FROM PMS_Payroll WHERE PMonth = " + month + " AND PYear = " + year + " AND EmployeeRowId = " + EmpRowID);
             int rowCount = Convert.ToInt32(dt.Rows[0][0]);
@@ -257,7 +259,6 @@ namespace HRMS_2._0
             ViewState["SortExpression"] = column;
             return sortDirection;
         }
-
         protected void btnManualPunch_Click(object sender, EventArgs e)
         {
             try
@@ -388,6 +389,113 @@ namespace HRMS_2._0
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
+        }
+        protected void btnExportToExcel_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+
+                DataTable dt = new DataTable();
+
+                dt.Columns.Add("Sr No");
+                dt.Columns.Add("Master Div");
+                dt.Columns.Add("Employee Code");
+                dt.Columns.Add("WeekOff");
+                dt.Columns.Add("Employee Name");
+                dt.Columns.Add("Department");
+                dt.Columns.Add("Atten Date");
+                dt.Columns.Add("In Time");
+                dt.Columns.Add("Out Time");
+                dt.Columns.Add("Working Hours");
+
+                for (int i = 0; i < GdMachineLog.Rows.Count; i++)
+                {
+                    GridViewRow row = GdMachineLog.Rows[i];
+                    string leaveAssignment = "";
+                    RadioButtonList rbl = (RadioButtonList)row.FindControl("rblAction");
+
+                    if (rbl != null && rbl.SelectedItem != null)
+                    {
+                        leaveAssignment = rbl.SelectedValue;
+                    }
+
+                    dt.Rows.Add(i + 1, GetCellValue(row.Cells[1]), GetCellValue(row.Cells[2]), GetCellValue(row.Cells[3]), GetCellValue(row.Cells[4]), GetCellValue(row.Cells[5]), GetCellValue(row.Cells[6]),
+                                GetCellValue(row.Cells[7]), GetCellValue(row.Cells[8]), GetCellValue(row.Cells[9]));
+                }
+                
+                //Generated Excel
+                XLWorkbook wb = new XLWorkbook();
+                var ws = wb.Worksheets.Add(dt, "MachineLog");
+
+                ws.Row(1).InsertRowsAbove(1);
+
+                //Title
+                DateTime attendanceDate = Convert.ToDateTime(txtDate.Text);
+                ws.Cell(1, 1).Value = "Date Of Attendance : " + attendanceDate.ToString("dd/MM/yyyy") + " [" + attendanceDate.ToString("dddd") + "]";
+                ws.Range(1, 1, 1, dt.Columns.Count).Merge();
+
+                ws.Row(1).Style.Font.Bold = true;
+                ws.Row(1).Style.Font.FontSize = 14;
+                ws.Row(1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+                //Get table
+                var table = ws.Table(0);
+                table.Theme = XLTableTheme.None;
+                table.ShowAutoFilter = false;
+
+                //Freeze Header Row
+                ws.SheetView.FreezeRows(2);
+
+                //Header normal
+                var headerRange1 = ws.Range(1, 1, 1, dt.Columns.Count);
+                var headerRange = ws.Range(2, 1, 2, dt.Columns.Count);
+
+                headerRange.Style.Font.Bold = true;
+                headerRange.Style.Fill.BackgroundColor = XLColor.White;
+                headerRange.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+                //Header Border
+                headerRange.Style.Border.TopBorder = XLBorderStyleValues.Thin;
+                headerRange.Style.Border.BottomBorder = XLBorderStyleValues.Thin;
+                headerRange.Style.Border.LeftBorder = XLBorderStyleValues.Thin;
+                headerRange.Style.Border.RightBorder = XLBorderStyleValues.Thin;
+              
+                var dataRange = ws.RangeUsed();
+                dataRange.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                dataRange.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+
+                // Current selected day
+                string selectedDay = attendanceDate.ToString("dddd");
+
+                // WeekOff Row Highlight
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    string weekOffDay = dt.Rows[i]["WeekOff"].ToString().Trim();
+                    // Excel row starts from 3
+                    int excelRow = i + 3;
+                    if (weekOffDay.Equals(selectedDay, StringComparison.OrdinalIgnoreCase))
+                    {
+                        ws.Range(excelRow, 1, excelRow, dt.Columns.Count).Style.Fill.BackgroundColor = XLColor.FromHtml("#fff3cd");
+                    }
+                }
+
+                //Adjust width
+                ws.Columns().AdjustToContents();
+
+                //Download Excel
+                string FileName = "FactoryEmployeeAttendance_" + DateTime.Now.ToString("ddMMyyyy");
+                dataService.DownloadExcels(wb, FileName);
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        string GetCellValue(TableCell cell)
+        {
+            return HttpUtility.HtmlDecode(cell.Text).Replace("&nbsp;", "").Trim();
         }
     }
 }

@@ -111,8 +111,9 @@
                                             AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" onclick="showLoader()" />
                                     </div>
                                 </div>
-                                <div class="col-lg-4 d-flex d-flex gap-2 align-items-end">
+                                <div class="col-lg-2 d-flex d-flex gap-2 align-items-end">
                                     <asp:Button ID="btnManualPunch" runat="server" Text="Add Manual Punch" CssClass="btn btn-outline-primary" OnClick="btnManualPunch_Click" />
+                                    <asp:Button ID="btnExportToExcel" runat="server" Text="Export to Excel" CssClass="btn btn-outline-primary" OnClick="btnExportToExcel_Click" />
                                 </div>
                             </div>
                             <div class="row mb-1">
