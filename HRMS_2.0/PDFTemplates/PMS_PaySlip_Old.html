@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    <!-- Header Section -->
+    <table style="width: 100%; font-size: small;">
+        <tr>
+            <td style="text-align: left; width: 10%;">
+                [ImageLogo]
+            </td>
+            <td style="text-align: left; width: 70%;"><b>[CompanyName]</b></td>
+            <td style="text-align: center; width: 20%; background-color: #000000">
+                <h3 style="color: #ffffff; margin: 0; ">
+                    PAYSLIP
+                    <br />
+                    [MonthName], [Year]
+                </h3>
+            </td>
+        </tr>
+    </table>
+    <table style="width: 100%; font-size: small; border: 2px solid #000000; border-collapse: collapse; margin-top:5px">
+        <tr>
+            <td colspan="12" style="padding: 5px; margin:2px">
+                <table style="width: 100%; border: 1px solid #000000; border-collapse: collapse;">
+                    <tr>
+                        <td style="width: 10px; font-size: 11px; padding: 3px; "><b>Name :</b></td>
+                        <td style="width: 40px; font-size: 11px; padding: 3px; "><b>[EmpName]</b></td>
+                        <td style="width: 10px; font-size: 11px; padding: 3px; ">Bank :</td>
+                        <td style="width: 40px; font-size: 11px; padding: 3px; ">[BankName]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 10px; font-size: 11px; padding: 3px; ">Designation :</td>
+                        <td style="width: 40px; font-size: 11px; padding: 3px; ">[Designation]</td>
+                        <td style="width: 10px; font-size: 11px; padding: 3px; ">A/c No. :</td>
+                        <td style="width: 40px; font-size: 11px; padding: 3px; ">[BankAcNo]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 10px; font-size: 11px; padding: 3px; ">Grade :</td>
+                        <td style="width: 40px; font-size: 11px; padding: 3px; ">[Grade]</td>
+                        <td style="width: 10px; font-size: 11px; padding: 3px; ">UAN No. :</td>
+                        <td style="width: 40px; font-size: 11px; padding: 3px; ">[BankUANNo]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 10px; font-size: 11px; padding: 3px; ">Place :</td>
+                        <td style="width: 40px; font-size: 11px; padding: 3px; ">[Place]</td>
+                        <td style="width: 10px; font-size: 11px; padding: 3px; ">PF No. :</td>
+                        <td style="width: 40px; font-size: 11px; padding: 3px; ">[BankPFNo]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 10px; font-size: 11px; padding: 3px; "></td>
+                        <td style="width: 40px; font-size: 11px; padding: 3px; "></td>
+                        <td style="width: 10px; font-size: 11px; padding: 3px; ">ESI No. :</td>
+                        <td style="width: 40px; font-size: 11px; padding: 3px; ">[BankESINo]</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="12" style="padding: 5px; margin:2px">
+                <table style="width: 100%; border: 1px solid #000000; border-collapse: collapse;">
+                    <tr>
+                        <td rowspan="2" style="width: 8px; font-size: 11px; padding: 3px; vertical-align: text-top; background-color: #a7a7a7; border-bottom: 1px solid #000000; font-weight: 800; ">Leave</td>
+                        <td colspan="2" style="width: 23px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">Op.Bal ([OpDate])</td>
+                        <td style="width: 23px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">Accrued Upto-[MonthName]</td>
+                        <td colspan="2" style="width: 23px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">Availed/Encash Upto-[MonthName]</td>
+                        <td style="width: 23px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">Clg.Bal. ([MonthName])</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="width: 23px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[LOpBal]</td>
+                        <td style="width: 23px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[LAccruedUPTo]</td>
+                        <td colspan="2" style="width: 23px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[LAvailedUpTo]</td>
+                        <td style="width: 23px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[LClBal]</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" style="width: 8px; font-size: 11px; padding: 3px; vertical-align: text-top; background-color: #a7a7a7; border-bottom: 1px solid #000000; font-weight: 800; ">Days</td>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">Present</td>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">W/Off</td>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">PH</td>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">LWP</td>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">LOP</td>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">Total</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; border-bottom: 1px solid #000000 ">[Present]</td>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; border-bottom: 1px solid #000000 ">[WOff]</td>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; border-bottom: 1px solid #000000 ">[PH]</td>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; border-bottom: 1px solid #000000 ">[LWP]</td>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; border-bottom: 1px solid #000000 ">[LOP]</td>
+                        <td style="width: 11.5px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; border-bottom: 1px solid #000000 ">[Total]</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" style="width: 8px; font-size: 11px; padding: 3px; vertical-align: text-top; background-color: #a7a7a7; font-weight: 800; ">Advance</td>
+                        <td colspan="2" style="width: 23px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">Op.Bal ([PMonth_FirstDate])</td>
+                        <td style="width: 23px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">Paid</td>
+                        <td colspan="2" style="width: 23px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">Recovered/Refund</td>
+                        <td style="width: 23px; font-size: 11px; padding: 3px; text-align: center; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 800; ">Clg.Bal. ([PMonth_LastDate])</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="width: 23px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; ">[Adv_OpBal]</td>
+                        <td style="width: 23px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; ">[Adv_PaidAmt]</td>
+                        <td colspan="2" style="width: 23px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; ">[Adv_RecoveryPayrollAmt]</td>
+                        <td style="width: 23px; font-size: 11px; padding: 3px; text-align: center; border-left: 1px solid #000000; ">[Adv_ClgBal]</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="12" style="padding: 5px; margin:2px">
+                <table style="width: 100%; border: 1px solid #000000; border-collapse: collapse;">
+                    <tr>
+                        <td style="width: 25px; font-size: smaller; padding: 3px; text-align: center; background-color: #a7a7a7; border-bottom: 1px solid #000000; font-weight:700">Earnings</td>
+                        <td style="width: 12.5px; font-size: smaller; padding: 3px; text-align: center; background-color: #a7a7a7; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 700">Arrears</td>
+                        <td style="width: 12.5px; font-size: smaller; padding: 3px; text-align: center; background-color: #a7a7a7; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 700">Current</td>
+                        <td style="width: 25px; font-size: smaller; padding: 3px; text-align: center; background-color: #a7a7a7; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 700">Deductions</td>
+                        <td style="width: 12.5px; font-size: smaller; padding: 3px; text-align: center; background-color: #a7a7a7; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 700">Arrears</td>
+                        <td style="width: 12.5px; font-size: smaller; padding: 3px; text-align: center; background-color: #a7a7a7; border-left: 1px solid #000000; border-bottom: 1px solid #000000; font-weight: 700">Current</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; font-weight: 800 ">[A] Fixed Pay</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">ESI Contribution</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrearsESICAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VESICAmt]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; ">Basic</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrearsBasicAmtPMTotal]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VBasicAmtPMTotal]</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">PF Contribution</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_EPFAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VEPFAmt]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; ">HRA</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_HRAAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VHRAAmt]</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">Professional Tax</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_PTAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VPTAmt]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; ">Medical</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_MedicalAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VMedicalAmt]</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">Income Tax</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_TDSAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VTDSAmt]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; ">Conveyance</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_TransportAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VTransportAmt]</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">GLW</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_GLW]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VGLW]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; ">Special Allowance</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">Loan</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_Loan]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VLoan]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; ">Education</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_EducationAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VEducationAmt]</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">Advances</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_Advance]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VAdvance]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; ">Telephone</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_TelephoneAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VTelephoneAmt]</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">Transportation</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[Arrears_Jeep_Tran]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VJeep_Tran]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; ">Books</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_BooksAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VBooksAmt]</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">Canteen Coupon</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">0.00</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VCanteencoupon]</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; ">Others</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_OthersAllowancAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VOthersAllowancAmt]</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; ">Bonus/ Ex-Gratia</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_MonthlyBonusExGratiaAmt]</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VMonthlyBonusExGratiaAmt]</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; font-weight: 800; ">[B] Performance Linked <br />Variable Pay(PLVP)</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; "></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; ">[VPLVP]</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000;"></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000 "></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; "></td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000; ">&nbsp;</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">&nbsp;</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">&nbsp;</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">&nbsp;</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">&nbsp;</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-bottom: 1px solid #000000;">Total Earnings (Current+Arrears)</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_Current_GrossTakeHomeAmt_PMTotal]</td>
+                        <td style="width: 25px; font-size: 11px; padding: 3px; text-align: left; background-color: #dadada; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">Total Deductions (Current+Arrears)</td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; "></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; border-bottom: 1px solid #000000; ">[VArrears_Current_LessAmt_PMTotal]</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" style="width: 25px; font-size: 11px; padding: 3px; text-align: left;"></td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; background-color: #a7a7a7; ">Net Pay </td>
+                        <td style="width: 12.5px; font-size: 11px; padding: 3px; text-align: right; border-left: 1px solid #000000; ">[VNetPay]</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="12" style="padding: 5px; margin:1px">
+                <table style="width: 100%; border: 1px solid #000000; border-collapse: collapse;">
+                    <tr>
+                        <td style="text-align: right; font-size: 11px; padding: 3px;">
+                            For, <b>[CompanyName]</b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: right; font-size: 11px; padding: 3px; height: 30px ">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: right; font-size: 11px; padding: 3px;">
+                            <b>Authorised Signatory</b>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <label style="padding:3px; font-size:11px;">  This is a system generated document & hence signature is not required.</label>
+</body>
+</html>

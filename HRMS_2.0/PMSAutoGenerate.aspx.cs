@@ -499,7 +499,7 @@ namespace HRMS_2._0
 
                     htmlContent = htmlContent.Replace("[VArrearsLTATotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrearsLTATotal"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VLTATotal]", Convert.ToDecimal(DTPayroll.Rows[0]["Annual_LTAAmt"]).ToString("0.00"));
-                    
+
                     htmlContent = htmlContent.Replace("[VArrears_EPFAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_EPFAmt"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VEPFAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VEPFAmt"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VArrears_HRAAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_HRAAmt"]).ToString("0.00"));
@@ -531,6 +531,120 @@ namespace HRMS_2._0
                     htmlContent = htmlContent.Replace("[VOthersAllowancAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VOthersAllowancAmt"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VArrears_MonthlyBonusExGratiaAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_MonthlyBonusExGratiaAmt"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VMonthlyBonusExGratiaAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["MonthlyBonusAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VPLVP]", Convert.ToDecimal(DTPayroll.Rows[0]["VPLVP"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_Current_GrossTakeHomeAmt_PMTotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_Current_GrossTakeHomeAmt_PMTotal"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_Current_LessAmt_PMTotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_Current_LessAmt_PMTotal"]).ToString("0.00"));
+
+                    htmlContent = htmlContent.Replace("[VNetPay]", Convert.ToDecimal(DTPayroll.Rows[0]["VNetPay"]).ToString("0.00"));
+                    return htmlContent;
+                }
+                else
+                {
+                    return "";
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                return "";
+            }
+        }
+        private string PrintSalSlipOLD(int _PayrollRowID)
+        {
+            try
+            {
+                string htmlContent = "";
+                SqlParameter[] _DTStrQry = {
+                                new SqlParameter("@PayRollRiwID", SqlDbType.VarChar) { Value = _PayrollRowID },
+                                new SqlParameter("@IsArrear", SqlDbType.VarChar) { Value = "0" }
+                            };
+                DataTable DTPayroll = dataService.CallStoredProcedureDataTable("PMS_PaySlip", _DTStrQry);
+                if (DTPayroll.Rows.Count > 0)
+                {
+                    string htmlFilePath = HttpContext.Current.Server.MapPath("~/PDFTemplates/PMS_PaySlip_Old.html");
+                    htmlContent = File.ReadAllText(htmlFilePath);
+
+                    string DepartmentName = DTPayroll.Rows[0]["DepartmentName"].ToString();
+                    if (DepartmentName.Contains("&"))
+                    {
+                        DepartmentName = DepartmentName.Replace("&", "&amp;");
+                    }
+
+                    string imagePath = Server.MapPath("~/master_css/assets/img/Italia_Logo.bmp");
+                    string absoluteImagePath = new Uri(imagePath).AbsoluteUri;
+                    iTextSharp.text.Image logo = iTextSharp.text.Image.GetInstance(imagePath);
+
+                    htmlContent = htmlContent.Replace("[ImageLogo]", $"<img src='{absoluteImagePath}' style='width:30%; height:45%' />");
+                    htmlContent = htmlContent.Replace("[CompanyName]", DTPayroll.Rows[0]["CompanyName"].ToString());
+                    htmlContent = htmlContent.Replace("[MonthName]", DTPayroll.Rows[0]["MonthName"].ToString());
+                    htmlContent = htmlContent.Replace("[Year]", DTPayroll.Rows[0]["PYear"].ToString());
+
+                    htmlContent = htmlContent.Replace("[EmpName]", DTPayroll.Rows[0]["EmpName"].ToString());
+                    htmlContent = htmlContent.Replace("[BankName]", DTPayroll.Rows[0]["BankName"].ToString());
+                    htmlContent = htmlContent.Replace("[Designation]", DTPayroll.Rows[0]["Designation"].ToString());
+                    htmlContent = htmlContent.Replace("[BankAcNo]", DTPayroll.Rows[0]["AcNo"].ToString());
+                    htmlContent = htmlContent.Replace("[Grade]", DTPayroll.Rows[0]["Grade"].ToString());
+                    htmlContent = htmlContent.Replace("[BankUANNo]", DTPayroll.Rows[0]["UANNo"].ToString());
+                    htmlContent = htmlContent.Replace("[Place]", DTPayroll.Rows[0]["CityName"].ToString());
+                    htmlContent = htmlContent.Replace("[BankPFNo]", DTPayroll.Rows[0]["PFNo"].ToString());
+                    htmlContent = htmlContent.Replace("[BankESINo]", DTPayroll.Rows[0]["ESINo"].ToString());
+
+                    htmlContent = htmlContent.Replace("[OpDate]", Convert.ToDateTime(DTPayroll.Rows[0]["LOpBalStartDate"]).ToString("dd/MM/yyyy"));
+                    htmlContent = htmlContent.Replace("[LOpBal]", DTPayroll.Rows[0]["LOpBal"].ToString());
+                    htmlContent = htmlContent.Replace("[LAccruedUPTo]", DTPayroll.Rows[0]["LAccruedUPTo"].ToString());
+                    htmlContent = htmlContent.Replace("[LAvailedUpTo]", DTPayroll.Rows[0]["LAvailedUpTo"].ToString());
+                    htmlContent = htmlContent.Replace("[LClBal]", DTPayroll.Rows[0]["LClBal"].ToString());
+
+                    htmlContent = htmlContent.Replace("[Present]", DTPayroll.Rows[0]["PresentDays"].ToString());
+                    htmlContent = htmlContent.Replace("[WOff]", DTPayroll.Rows[0]["WOff"].ToString());
+                    htmlContent = htmlContent.Replace("[PH]", DTPayroll.Rows[0]["PH"].ToString());
+                    htmlContent = htmlContent.Replace("[LWP]", DTPayroll.Rows[0]["LWP"].ToString());
+                    htmlContent = htmlContent.Replace("[LOP]", DTPayroll.Rows[0]["LOP"].ToString());
+                    htmlContent = htmlContent.Replace("[Total]", DTPayroll.Rows[0]["Total"].ToString());
+
+                    htmlContent = htmlContent.Replace("[PMonth_FirstDate]", Convert.ToDateTime(DTPayroll.Rows[0]["PMonth_FirstDate"]).ToString("dd/MM/yyyy"));
+                    htmlContent = htmlContent.Replace("[PMonth_LastDate]", Convert.ToDateTime(DTPayroll.Rows[0]["PMonth_LastDate"]).ToString("dd/MM/yyyy"));
+                    htmlContent = htmlContent.Replace("[Adv_OpBal]", DTPayroll.Rows[0]["Adv_OpBal"].ToString());
+                    htmlContent = htmlContent.Replace("[Adv_PaidAmt]", DTPayroll.Rows[0]["Adv_PaidAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Adv_RecoveryPayrollAmt]", DTPayroll.Rows[0]["Adv_RecoveryPayrollAmt"].ToString());
+                    htmlContent = htmlContent.Replace("[Adv_ClgBal]", DTPayroll.Rows[0]["Adv_ClgBal"].ToString());
+
+                    htmlContent = htmlContent.Replace("[VArrearsESICAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_ESICAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VESICAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VESICAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrearsBasicAmtPMTotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_BasicAmt_PMTotal"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VBasicAmtPMTotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VBasicAmt_PMTotal"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_EPFAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_EPFAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VEPFAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VEPFAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_HRAAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_HRAAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VHRAAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VHRAAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_PTAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_PTAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VPTAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VPTAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_MedicalAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_MedicalAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VMedicalAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VMedicalAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_TDSAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_TDSAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VTDSAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VTDSAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_TransportAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_TransportAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VTransportAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VTransportAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_GLW]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_GLW"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VGLW]", Convert.ToDecimal(DTPayroll.Rows[0]["VGLW"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_Loan]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_Loan"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VLoan]", Convert.ToDecimal(DTPayroll.Rows[0]["VLoan"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_EducationAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_EducationAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VEducationAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VEducationAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_Advance]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_Advance"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VAdvance]", Convert.ToDecimal(DTPayroll.Rows[0]["VAdvance"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_TelephoneAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_TelephoneAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VTelephoneAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VTelephoneAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[Arrears_Jeep_Tran]", Convert.ToDecimal(DTPayroll.Rows[0]["Arrears_Jeep_Tran"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VJeep_Tran]", Convert.ToDecimal(DTPayroll.Rows[0]["VJeep_Tran"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_BooksAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_BooksAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VBooksAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VBooksAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VCanteencoupon]", Convert.ToDecimal(DTPayroll.Rows[0]["VCanteencoupon"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_OthersAllowancAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_OthersAllowancAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VOthersAllowancAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VOthersAllowancAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VArrears_MonthlyBonusExGratiaAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_MonthlyBonusExGratiaAmt"]).ToString("0.00"));
+                    htmlContent = htmlContent.Replace("[VMonthlyBonusExGratiaAmt]", Convert.ToDecimal(DTPayroll.Rows[0]["VMonthlyBonusExGratiaAmt"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VPLVP]", Convert.ToDecimal(DTPayroll.Rows[0]["VPLVP"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VArrears_Current_GrossTakeHomeAmt_PMTotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_Current_GrossTakeHomeAmt_PMTotal"]).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[VArrears_Current_LessAmt_PMTotal]", Convert.ToDecimal(DTPayroll.Rows[0]["VArrears_Current_LessAmt_PMTotal"]).ToString("0.00"));
@@ -687,7 +801,7 @@ namespace HRMS_2._0
                 HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"] = rdoMasterDivisionList.SelectedValue;
                 Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
                 drpCompanyName.SelectedValue = HttpContext.Current.Session["Session_EmployeeCompanyRowID"].ToString();
-                Refreshall();           
+                Refreshall();
             }
             catch (Exception ex)
             {
@@ -892,7 +1006,7 @@ namespace HRMS_2._0
                         }
 
                         //---------------------------- Payroll Update
-                            SqlParameter[] _PMSPayrollList = {
+                        SqlParameter[] _PMSPayrollList = {
                                 new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value =Convert.ToInt32(DTTemp.Rows[0]["CompanyRowID"]) },
                                 new SqlParameter("@DepartmentRowId", SqlDbType.Int) { Value = Convert.ToInt32(DTTemp.Rows[0]["DepartmentRowId"]) },
                                 new SqlParameter("@EmployeeRowId", SqlDbType.Int) { Value = Convert.ToInt32(DTTemp.Rows[0]["EmployeeRowId"]) },
@@ -1001,7 +1115,7 @@ namespace HRMS_2._0
 
                                 new SqlParameter("@CanteenCoupon", SqlDbType.Float) { Value = Convert.ToDouble(DTTemp.Rows[0]["CanteenCouponAmt"]) }
                             };
-                            int PMS_PayrollRowID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_PMS_Payroll_InsertUpdate", _PMSPayrollList);
+                        int PMS_PayrollRowID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_PMS_Payroll_InsertUpdate", _PMSPayrollList);
 
                         //----------------------------
                         SqlParameter[] _TDList = {
@@ -1162,7 +1276,15 @@ namespace HRMS_2._0
                         if (int.TryParse(_PayrollRowID?.Value, out PayrollRowID) && PayrollRowID > 0) ;
                         if (chk != null && chk.Checked)
                         {
-                            string htmlContent0 = PrintSalSlip(Convert.ToInt32(PayrollRowID));
+                            string htmlContent0 = "";
+                            if (Convert.ToInt32(drpFYear.SelectedItem.Text) > 2026 || (Convert.ToInt32(drpFYear.SelectedItem.Text) == 2026 && Convert.ToInt32(drpMonth.SelectedValue) >= 4))
+                            {
+                                htmlContent0 = PrintSalSlip(Convert.ToInt32(PayrollRowID));
+                            }
+                            else
+                            {
+                                htmlContent0 = PrintSalSlipOLD(Convert.ToInt32(PayrollRowID));
+                            }
                             //--------------------------- Download PDF ----------------------------------
                             string[] GeneratePDFs = { HttpContext.Current.Server.MapPath("~/Report/PMS_PaySlip01_" + TodayDate + ".pdf") };
                             dataService.DeleteFileDirectory(GeneratePDFs);
@@ -1190,10 +1312,11 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = false;
                 //ScriptManager.RegisterStartupScript(this, this.GetType(), "openModal", "$('#myProcessingModal').modal('show');", true);
-                Task.Run(() => {
+                Task.Run(() =>
+                {
                     SendMailSalaryCerti();
                 }).Wait();
-              
+
                 //ScriptManager.RegisterStartupScript(this, this.GetType(), "CloseModal", "$('#myProcessingModal').modal('hide');", true);
                 litMessage.Visible = true;
                 litMessage.Text = dataService.DisplayMessageTextSuccess("All Mail Sent Successfully...!");
@@ -1344,7 +1467,7 @@ namespace HRMS_2._0
                     else
                     {
                         lbMailSent.Text = "No";
-                        lbMailSent.ForeColor = Color.Red; 
+                        lbMailSent.ForeColor = Color.Red;
                     }
                 }
             }
