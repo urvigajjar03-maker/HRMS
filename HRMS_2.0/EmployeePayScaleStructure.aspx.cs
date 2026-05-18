@@ -1140,21 +1140,15 @@ namespace HRMS_2._0
 
                     if (drpESICDetails.SelectedItem.Text == "ESIC")
                     {
-                        //txtCurrentESICTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["ESICper"]).ToString("0.00");
                         txtCurrentESICTobasic.Text = ESICPer.ToString();
                         txtCurrentESICCoContributionTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["ESICper"]).ToString("0.00");
                     }
 
                     if (drpESICDetails.SelectedItem.Text == "PF")
                     {
-                        //txtCurrentESICTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["ESICper"]).ToString("0.00");
                         txtCurrentEPFFPFTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["EPFper"]).ToString("0.00");
                         txtCurrentEPFToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["EPFper"]).ToString("0.00");
                     }
-
-                    //txtCurrentSpecialAllowanceTobasic.Text = Convert.ToDecimal(TempDT.Rows[0]["SpecialAllowancePer"]).ToString("0.00");
-                    //txtCurrentAnnualBonusExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BonusPer"]).ToString("0.00");
-                    //txtCurrentAnnualExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["ExGratiaPer"]).ToString("0.00");
                 }
 
                 string ISPF;
@@ -1165,20 +1159,7 @@ namespace HRMS_2._0
 
                 SetParameter();
 
-                decimal TotalAllowancePer = 0;
-                decimal TotalAnnualPer = 0;
-                decimal TotalOtherPer = 0;
-                decimal TotalPer = 0;
-
                 txtCurrentbasicTotal.Text = decimal.TryParse(txtCurrentbasicTotal.Text, out decimal CurrentbasicTotal) ? CurrentbasicTotal.ToString("0.##") : "0";
-
-                //---------------------------------------- changes done by samir sir 09th Dec 2025 ----------------------------------------
-                //if (CurrentbasicTotal >= 21000)
-                //{
-                //    // Ex-gratia applicable
-                //    //txtCurrentAnnualBonusExGratiaToBasic.Text = Convert.ToDecimal(0).ToString("0.00");
-                //    //txtCurrentAnnualExGratiaToBasic.Text = Convert.ToDecimal(TempDT.Rows[0]["BonusPer"]).ToString("0.00");
-                //}
 
                 txtPreviousbasicTotal.Text = decimal.TryParse(txtPreviousbasicTotal.Text, out decimal PreviousbasicTotal) ? PreviousbasicTotal.ToString("0.##") : "0";
                 txtCurrentHRAToBasic.Text = decimal.TryParse(txtCurrentHRAToBasic.Text, out decimal CurrentHRAToBasic) ? CurrentHRAToBasic.ToString("0.00") : "0";
@@ -1186,34 +1167,8 @@ namespace HRMS_2._0
                 txtPreviousHRATotal.Text = decimal.TryParse(txtPreviousHRATotal.Text, out decimal PreviousHRATotal) ? PreviousHRATotal.ToString("0.##") : "0";
                 txtCurrentAllowancesTotal.Text = decimal.TryParse(txtCurrentAllowancesTotal.Text, out decimal CurrentAllowancesTotal) ? CurrentAllowancesTotal.ToString("0.##") : "0";
                 txtPreviousAllowancesTotal.Text = decimal.TryParse(txtPreviousAllowancesTotal.Text, out decimal PreviousAllowancesTotal) ? PreviousAllowancesTotal.ToString("0.##") : "0";
-                //txtCurrentMedicalTobasic.Text = decimal.TryParse(txtCurrentMedicalTobasic.Text, out decimal CurrentMedicalTobasic) ? CurrentMedicalTobasic.ToString("0.00") : "0";
-                //txtCurrentMedicalSubTotal.Text = decimal.TryParse(txtCurrentMedicalSubTotal.Text, out decimal CurrentMedicalSubTotal) ? CurrentMedicalSubTotal.ToString("0.##") : "0";
-                //txtPreviousMedicalSubTotal.Text = decimal.TryParse(txtPreviousMedicalSubTotal.Text, out decimal PreviousMedicalSubTotal) ? PreviousMedicalSubTotal.ToString("0.##") : "0";
-                //txtCurrentTransportTobasic.Text = decimal.TryParse(txtCurrentTransportTobasic.Text, out decimal CurrentTransportTobasic) ? CurrentTransportTobasic.ToString("0.00") : "0";
                 txtCurrentTransportSubTotal.Text = decimal.TryParse(txtCurrentTransportSubTotal.Text, out decimal CurrentTransportSubTotal) ? CurrentTransportSubTotal.ToString("0.##") : "0";
                 txtPreviousTransportSubTotal.Text = decimal.TryParse(txtPreviousTransportSubTotal.Text, out decimal PreviousTransportSubTotal) ? PreviousTransportSubTotal.ToString("0.##") : "0";
-                //txtCurrentBooksPeriodicalsTobasic.Text = decimal.TryParse(txtCurrentBooksPeriodicalsTobasic.Text, out decimal CurrentBooksPeriodicalsTobasic) ? CurrentBooksPeriodicalsTobasic.ToString("0.00") : "0";
-                //txtCurrentBooksPeriodicalsSubTotal.Text = decimal.TryParse(txtCurrentBooksPeriodicalsSubTotal.Text, out decimal CurrentBooksPeriodicalsSubTotal) ? CurrentBooksPeriodicalsSubTotal.ToString("0.##") : "0";
-                //txtPreviousBooksPeriodicalsSubTotal.Text = decimal.TryParse(txtPreviousBooksPeriodicalsSubTotal.Text, out decimal PreviousBooksPeriodicalsSubTotal) ? PreviousBooksPeriodicalsSubTotal.ToString("0.##") : "0";
-                //txtCurrentEducationTobasic.Text = decimal.TryParse(txtCurrentEducationTobasic.Text, out decimal CurrentEducationTobasic) ? CurrentEducationTobasic.ToString("0.00") : "0";
-                //txtCurrentEducationSubTotal.Text = decimal.TryParse(txtCurrentEducationSubTotal.Text, out decimal CurrentEducationSubTotal) ? CurrentEducationSubTotal.ToString("0.##") : "0";
-                //txtPreviousEducationSubTotal.Text = decimal.TryParse(txtPreviousEducationSubTotal.Text, out decimal PreviousEducationSubTotal) ? PreviousEducationSubTotal.ToString("0.##") : "0";
-                //txtCurrentTelephoneTobasic.Text = decimal.TryParse(txtCurrentTelephoneTobasic.Text, out decimal CurrentTelephoneTobasic) ? CurrentTelephoneTobasic.ToString("0.00") : "0";
-                //txtCurrentTelephoneSubTotal.Text = decimal.TryParse(txtCurrentTelephoneSubTotal.Text, out decimal CurrentTelephoneSubTotal) ? CurrentTelephoneSubTotal.ToString("0.##") : "0";
-                //txtPreviousTelephoneSubTotal.Text = decimal.TryParse(txtPreviousTelephoneSubTotal.Text, out decimal PreviousTelephoneSubTotal) ? PreviousTelephoneSubTotal.ToString("0.##") : "0";
-                //txtCurrentSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentSpecialAllowanceTobasic.Text, out decimal CurrentSpecialAllowanceTobasic) ? CurrentSpecialAllowanceTobasic.ToString("0.00") : "0";
-                //txtCurrentSpecialAllowanceSubTotal.Text = decimal.TryParse(txtCurrentSpecialAllowanceSubTotal.Text, out decimal CurrentSpecialAllowanceSubTotal) ? CurrentSpecialAllowanceSubTotal.ToString("0.##") : "0";
-                //txtPreviousSpecialAllowanceSubTotal.Text = decimal.TryParse(txtPreviousSpecialAllowanceSubTotal.Text, out decimal PreviousSpecialAllowanceSubTotal) ? PreviousSpecialAllowanceSubTotal.ToString("0.##") : "0";
-                ////txtCurrentOtherSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceTobasic.Text, out decimal CurrentOtherSpecialAllowanceTobasic) ? CurrentOtherSpecialAllowanceTobasic.ToString("0.00") : "0";
-                //txtCurrentOtherSpecialAllowanceTobasic.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceTobasic.Text, out decimal CurrentOtherSpecialAllowanceTobasic) ? CurrentOtherSpecialAllowanceTobasic.ToString("0.00") : "LS";
-                //TxtOtherSpecialAllowanceAmt.Text = decimal.TryParse(TxtOtherSpecialAllowanceAmt.Text, out decimal OtherSpecialAllowanceAmt) ? OtherSpecialAllowanceAmt.ToString("0.##") : "0";
-                //txtCurrentOtherSpecialAllowanceSubTotal.Text = decimal.TryParse(txtCurrentOtherSpecialAllowanceSubTotal.Text, out decimal CurrentOtherSpecialAllowanceSubTotal) ? CurrentOtherSpecialAllowanceSubTotal.ToString("0.##") : "0";
-                //TxtOtherSpecialAllowanceAmt_Prev.Text = decimal.TryParse(TxtOtherSpecialAllowanceAmt_Prev.Text, out decimal OtherSpecialAllowanceAmt_Prev) ? OtherSpecialAllowanceAmt_Prev.ToString("0.##") : "0";
-                //txtPreviousOtherSpecialAllowanceSubTotal.Text = decimal.TryParse(txtPreviousOtherSpecialAllowanceSubTotal.Text, out decimal PreviousOtherSpecialAllowanceSubTotal) ? PreviousOtherSpecialAllowanceSubTotal.ToString("0.##") : "0";
-                ////txtCurrentOtherTobasic.Text = decimal.TryParse(txtCurrentOtherTobasic.Text, out decimal CurrentOtherTobasic) ? CurrentOtherTobasic.ToString("0.00") : "0";
-                //txtCurrentOtherTobasic.Text = decimal.TryParse(txtCurrentOtherTobasic.Text, out decimal CurrentOtherTobasic) ? CurrentOtherTobasic.ToString("0.00") : "LS";
-                //txtCurrentOtherSubTotal.Text = decimal.TryParse(txtCurrentOtherSubTotal.Text, out decimal CurrentOtherSubTotal) ? CurrentOtherSubTotal.ToString("0.##") : "0";
-                //txtPreviousOtherSubTotal.Text = decimal.TryParse(txtPreviousOtherSubTotal.Text, out decimal PreviousOtherSubTotal) ? PreviousOtherSubTotal.ToString("0.##") : "0";
                 txtCurrentMonthlyBonusExGratiaTobasic.Text = decimal.TryParse(txtCurrentMonthlyBonusExGratiaTobasic.Text, out decimal CurrentMonthlyBonusExGratiaTobasic) ? CurrentMonthlyBonusExGratiaTobasic.ToString("0.00") : "LS";
                 txtCurrentMonthlyBonusExGratiaTotal.Text = decimal.TryParse(txtCurrentMonthlyBonusExGratiaTotal.Text, out decimal CurrentMonthlyBonusExGratiaTotal) ? CurrentMonthlyBonusExGratiaTotal.ToString("0.##") : "0";
                 txtPreviousMonthlyBonusExGratiaTotal.Text = decimal.TryParse(txtPreviousMonthlyBonusExGratiaTotal.Text, out decimal PreviousMonthlyBonusExGratiaTotal) ? PreviousMonthlyBonusExGratiaTotal.ToString("0.##") : "0";
@@ -1248,12 +1203,6 @@ namespace HRMS_2._0
                 txtCurrentEPFToBasic.Text = decimal.TryParse(txtCurrentEPFToBasic.Text, out decimal CurrentEPFToBasic) ? CurrentEPFToBasic.ToString("0.00") : "0";
                 txtCurrentEPFSubTotal.Text = decimal.TryParse(txtCurrentEPFSubTotal.Text, out decimal CurrentEPFSubTotal) ? CurrentEPFSubTotal.ToString("0.##") : "0";
                 txtPreviousEPFSubTotal.Text = decimal.TryParse(txtPreviousEPFSubTotal.Text, out decimal PreviousEPFSubTotal) ? PreviousEPFSubTotal.ToString("0.##") : "0";
-                //txtCurrentAnnualBonusExGratiaToBasic.Text = decimal.TryParse(txtCurrentAnnualBonusExGratiaToBasic.Text, out decimal CurrentAnnualBonusExGratiaToBasic) ? CurrentAnnualBonusExGratiaToBasic.ToString("0.00") : "0";
-                //txtCurrentAnnualBonusExGratiaSubTotal.Text = decimal.TryParse(txtCurrentAnnualBonusExGratiaSubTotal.Text, out decimal CurrentAnnualBonusExGratiaSubTotal) ? CurrentAnnualBonusExGratiaSubTotal.ToString("0.##") : "0";
-                //txtPreviousAnnualBonusExGratiaSubTotal.Text = decimal.TryParse(txtPreviousAnnualBonusExGratiaSubTotal.Text, out decimal PreviousAnnualBonusExGratiaSubTotal) ? PreviousAnnualBonusExGratiaSubTotal.ToString("0.##") : "0";
-                //txtCurrentAnnualExGratiaToBasic.Text = decimal.TryParse(txtCurrentAnnualExGratiaToBasic.Text, out decimal CurrentAnnualExGratiaToBasic) ? CurrentAnnualExGratiaToBasic.ToString("0.00") : "0";
-                //txtCurrentAnnualExGratiaSubTotal.Text = decimal.TryParse(txtCurrentAnnualExGratiaSubTotal.Text, out decimal CurrentAnnualExGratiaSubTotal) ? CurrentAnnualExGratiaSubTotal.ToString("0.##") : "0";
-                //txtPreviousAnnualExGratiaSubTotal.Text = decimal.TryParse(txtPreviousAnnualExGratiaSubTotal.Text, out decimal PreviousAnnualExGratiaSubTotal) ? PreviousAnnualExGratiaSubTotal.ToString("0.##") : "0";
                 txtCurrentAnnualLTAToBasic.Text = decimal.TryParse(txtCurrentAnnualLTAToBasic.Text, out decimal CurrentAnnualLTAToBasic) ? CurrentAnnualLTAToBasic.ToString("0.00") : "0";
                 txtCurrentAnnualLTASubTotal.Text = decimal.TryParse(txtCurrentAnnualLTASubTotal.Text, out decimal CurrentAnnualLTASubTotal) ? CurrentAnnualLTASubTotal.ToString("0.##") : "0";
                 txtPreviousAnnualLTASubTotal.Text = decimal.TryParse(txtPreviousAnnualLTASubTotal.Text, out decimal PreviousAnnualLTASubTotal) ? PreviousAnnualLTASubTotal.ToString("0.##") : "0";
@@ -1268,9 +1217,6 @@ namespace HRMS_2._0
                 txtCurrentESICCoContributionTobasic.Text = decimal.TryParse(txtCurrentESICCoContributionTobasic.Text, out decimal CurrentESICCoContributionTobasic) ? CurrentESICCoContributionTobasic.ToString("0.##") : "0";
                 txtCurrentESICCoContributionSubTotal.Text = decimal.TryParse(txtCurrentESICCoContributionSubTotal.Text, out decimal CurrentESICCoContributionSubTotal) ? CurrentESICCoContributionSubTotal.ToString("0.##") : "0";
                 txtPreviousESICCoContributionSubTotal.Text = decimal.TryParse(txtPreviousESICCoContributionSubTotal.Text, out decimal PreviousESICCoContributionSubTotal) ? PreviousESICCoContributionSubTotal.ToString("0.##") : "0";
-                //txtCurrentPFAdminContributionTobasic.Text = decimal.TryParse(txtCurrentPFAdminContributionTobasic.Text, out decimal CurrentPFAdminContributionTobasic) ? CurrentPFAdminContributionTobasic.ToString("0.00") : "0";
-                //txtCurrentPFAdminContributionSubTotal.Text = decimal.TryParse(txtCurrentPFAdminContributionSubTotal.Text, out decimal CurrentPFAdminContributionSubTotal) ? CurrentPFAdminContributionSubTotal.ToString("0.##") : "0";
-                //txtPreviousPFAdminContributionSubTotal.Text = decimal.TryParse(txtPreviousPFAdminContributionSubTotal.Text, out decimal PreviousPFAdminContributionSubTotal) ? PreviousPFAdminContributionSubTotal.ToString("0.##") : "0";
                 txtCurrentLeaveTobasic.Text = decimal.TryParse(txtCurrentLeaveTobasic.Text, out decimal CurrentLeaveTobasic) ? CurrentLeaveTobasic.ToString("0.00") : "0";
                 txtCurrentLeaveSubTotal.Text = decimal.TryParse(txtCurrentLeaveSubTotal.Text, out decimal CurrentLeaveSubTotal) ? CurrentLeaveSubTotal.ToString("0.##") : "0";
                 txtPreviousLeaveSubTotal.Text = decimal.TryParse(txtPreviousLeaveSubTotal.Text, out decimal PreviousLeaveSubTotal) ? PreviousLeaveSubTotal.ToString("0.##") : "0";
@@ -1291,23 +1237,16 @@ namespace HRMS_2._0
                 txtPreviousVARIABLEAmountPA.Text = decimal.TryParse(txtPreviousVARIABLEAmountPA.Text, out decimal PreviousVARIABLEAmountPA) ? PreviousVARIABLEAmountPA.ToString("0.##") : "0";
                 TxtHRAPerTemp.Text = decimal.TryParse(TxtHRAPerTemp.Text, out decimal HRAPerTemp) ? HRAPerTemp.ToString("0.##") : "0";
                 TxtHRAAmtTemp.Text = decimal.TryParse(TxtHRAAmtTemp.Text, out decimal HRAAmtTemp) ? HRAAmtTemp.ToString("0.##") : "0";
-                //txtSlabvalue.Text = decimal.TryParse(txtSlabvalue.Text, out decimal Slabvalue) ? Slabvalue.ToString("0.##") : "0";
                 txtSlabvalue.Text = "0";
                 txtSubTotal_BasicLTA.Text = decimal.TryParse(txtSubTotal_BasicLTA.Text, out decimal SubTotal_BasicLTA) ? SubTotal_BasicLTA.ToString("0.##") : "0";
 
                 //---------------------------------- If MinimumWages Effect from GTH --------------------------------------------------- 
 
-                //if (Convert.ToDateTime(txtEffectiveDate.Text) >= Convert.ToDateTime("01-Apr-2026"))
-                //{
-                //    txtCurrentTransportSubTotal.Text = "0";
-                //}
-
-
                 if (chksameGTH.Checked == false)
                 {
-                    //Basic cal
                     if (DrpCheckOn.SelectedItem.Text == "CTC")
                     {
+                        //========================= Basic (including DA) 
                         double basicvalue = (Convert.ToDouble(TxtCheckOn.Text) * Convert.ToDouble(txtCurrentbasicToBasic.Text)) / 100;
                         txtCurrentbasicTotal.Text = (Math.Round(basicvalue / 10, 0) * 10).ToString();
 
@@ -1320,19 +1259,18 @@ namespace HRMS_2._0
                             txtCurrentbasicTotal.Text = (Math.Round(basicvalue / 10, 0) * 10).ToString();
                         }
 
+                        //PF Condition Basic 
                         if (drpPFDetails.SelectedItem.Text == "NON-PF" && Convert.ToDouble(txtCurrentbasicTotal.Text) <= EPFBasicLimit)
                         {
                             //txtCurrentbasicTotal.Text  = (Math.Ceiling(EPFBasicLimit / 25.0) * 25).ToString();
                             txtCurrentbasicTotal.Text = (Convert.ToDecimal(EPFBasicLimit) + 25).ToString();
                         }
-                        //else
-                        //{
-                        //    txtCurrentbasicTotal.Text = (Math.Round(basicvalue / 10, 0) * 10).ToString();
-                        //}
 
+                        //========================= LTA 
                         txtCurrentAnnualLTASubTotal.Text = ((Convert.ToDouble(txtCurrentbasicTotal.Text) * Convert.ToDouble(txtCurrentAnnualLTAToBasic.Text)) / 100).ToString();
                         txtCurrentAnnualLTASubTotal.Text = (Math.Round(Convert.ToDouble(txtCurrentAnnualLTASubTotal.Text), 0)).ToString();
 
+                        //========================= Wages (1+2) = (Basic (including DA) + LTA) 
                         txtSubTotal_BasicLTA.Text = (Convert.ToDouble(txtCurrentbasicTotal.Text) + Convert.ToDouble(txtCurrentAnnualLTASubTotal.Text)).ToString();
 
                         //ESIC Condition
@@ -1352,7 +1290,7 @@ namespace HRMS_2._0
                             }
                         }
 
-                        //PF Condition
+                        //PF Condition Subtotal
                         if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) < EPFBasicLimit && drpPFDetails.SelectedItem.Text == "NON-PF")
                         {
                             litMessage.Visible = true;
@@ -1360,9 +1298,11 @@ namespace HRMS_2._0
                             return;
                         }
 
+                        //========================= HRA 
                         double HRAvalue = (Convert.ToDouble(txtCurrentbasicTotal.Text) * Convert.ToDouble(txtCurrentHRAToBasic.Text)) / 100;
                         txtCurrentHRATotal.Text = (Math.Round(HRAvalue, 0)).ToString();
 
+                        //========================= Monthly Bonus 
                         if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) > MinWages)
                         {
                             double MonthlyBounsvalue = (MinWages * Convert.ToDouble(txtCurrentMonthlyBonusExGratiaTobasic.Text)) / 100;
@@ -1374,180 +1314,26 @@ namespace HRMS_2._0
                             txtCurrentMonthlyBonusExGratiaTotal.Text = (Math.Round(MonthlyBounsvalue, 0)).ToString();
                         }
 
+                        //========================= 3. Allowances
                         txtCurrentAllowancesTotal.Text = (Convert.ToDouble(txtCurrentHRATotal.Text) + Convert.ToDouble(txtCurrentTransportSubTotal.Text)).ToString();
 
+                        //========================= GROSS TAKE HOME (1+2+3+4) 
                         txtCurrentGROSSTAKEHOMETotal.Text = Math.Round(Convert.ToDouble(txtSubTotal_BasicLTA.Text) + Convert.ToDouble(txtCurrentAllowancesTotal.Text) +
                             Convert.ToDouble(txtCurrentMonthlyBonusExGratiaTotal.Text), 0).ToString();
 
                         CurrentGROSSTAKEHOMEAmountPA = Math.Round(Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) * 12, 0);
                         txtCurrentGROSSTAKEHOMEAmountPA.Text = CurrentGROSSTAKEHOMEAmountPA.ToString("0");
+
                     }
-
-                    //if (DrpCheckOn.SelectedItem.Text == "GE")
-                    //{
-                    //    if (Convert.ToDouble(TxtCheckOn.Text) < Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text))
-                    //    {
-
-                    //    }
-                    //}
-                    //if (DrpCheckOn.SelectedItem.Text == "GTH")
-                    //{
-                    //    double checkOn1 = string.IsNullOrWhiteSpace(TxtCheckOn.Text) ? 0 : Convert.ToDouble(TxtCheckOn.Text);
-                    //    double grossTakeHome = string.IsNullOrWhiteSpace(txtCurrentGROSSTAKEHOMETotal.Text) ? 0 : Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text);
-
-                    //    if (checkOn1 < grossTakeHome)
-                    //    {
-
-                    //    }
-                    //}
-                    //if (DrpCheckOn.SelectedItem.Text == "NTH")
-                    //{
-                    //    if (Convert.ToDouble(TxtCheckOn.Text) < Convert.ToDouble(txtCurrentNETTAKEHOMETotal.Text))
-                    //    {
-
-                    //    }
-                    //}
-
-
-
-                    //TotalAllowancePer = Math.Round(CurrentHRAToBasic + CurrentMedicalTobasic + CurrentTransportTobasic + CurrentBooksPeriodicalsTobasic + CurrentEducationTobasic + CurrentTelephoneTobasic + CurrentSpecialAllowanceTobasic + CurrentOtherSpecialAllowanceTobasic + CurrentOtherTobasic, 2);
-                    // TotalAllowancePer = Math.Round(CurrentHRAToBasic + CurrentTransportTobasic, 2);
-                    //TotalAnnualPer = Math.Round(CurrentEPFToBasic + CurrentAnnualBonusExGratiaToBasic + CurrentAnnualExGratiaToBasic + CurrentAnnualLTAToBasic, 2);
-                    //TotalAnnualPer = Math.Round(CurrentEPFToBasic + CurrentAnnualLTAToBasic, 2);
-                    //TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
-
-                    //Changes 17/04/2025 : as par old HRMS 
-                    //if (txtEffectiveDate.Text != "")
-                    //{
-                    //    if (Convert.ToDateTime(txtEffectiveDate.Text) >= Convert.ToDateTime(UpdatedLeaveFDate))
-                    //    {
-                    //        if (Convert.ToDouble(CurrentLeaveTobasic) == 0)
-                    //        {
-                    //            TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
-                    //        }
-                    //        else
-                    //        {
-                    //            TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + Convert.ToDecimal(LeavePerValue) + CurrentGratuityTobasic, 2);
-                    //        }
-                    //    }
-                    //    else
-                    //    {
-                    //        TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentPFAdminContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
-                    //    }
-                    //}
-
-                    if (txtEffectiveDate.Text != "")
-                    {
-                        if (Convert.ToDateTime(txtEffectiveDate.Text) >= Convert.ToDateTime(UpdatedLeaveFDate))
-                        {
-                            if (Convert.ToDouble(CurrentLeaveTobasic) == 0)
-                            {
-                                TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
-                            }
-                            else
-                            {
-                                TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + Convert.ToDecimal(LeavePerValue) + CurrentGratuityTobasic, 2);
-                            }
-                        }
-                        else
-                        {
-                            TotalOtherPer = Math.Round(CurrentESICCoContributionTobasic + CurrentLeaveTobasic + CurrentGratuityTobasic, 2);
-                        }
-                    }
-
-                    TotalPer = Math.Round((TotalAllowancePer + TotalAnnualPer + TotalOtherPer) / 100, 4);
-
-                    // txtSlabvalue.Text = Slabvalue.ToString();
-                    //decimal Slabvalue = 0;
-                    //decimal result = Slabvalue / (TotalPer + 1);
-
-
-
-
-                    //txtCurrentbasicTotal.Text = result.ToString("0.##");
-                    //txtCurrentbasicTotal.Text = txtCurrentbasicTotal.Text;
-                    //txtCurrentbasicTotal.Text = Ceiling(Convert.ToDouble(string.IsNullOrWhiteSpace(txtCurrentbasicTotal.Text) ? "0" : txtCurrentbasicTotal.Text), CeilingValue).ToString("0");
-                    //CurrentbasicTotal = Convert.ToInt32(txtCurrentbasicTotal.Text);
-
-                    ////Monthly Earnings  
-                    //if (chkNoHRA.Checked == false)
-                    //{
-                    //CurrentHRATotal = (CurrentbasicTotal * CurrentHRAToBasic) / 100;
-                    //txtCurrentHRATotal.Text = CurrentHRATotal.ToString("0"); // $"{(CurrentbasicTotal * CurrentHRAToBasic) / 100:0}";
-
-                    //TxtHRAPerTemp.Text = "0";
-                    //TxtHRAAmtTemp.Text = "";
-                    //}
-                    //else
-                    //{
-                    //txtCurrentHRATotal.Text = "";
-                    //TxtHRAPerTemp.Text = CurrentHRAToBasic.ToString("0");
-                    //TxtHRAAmtTemp.Text = $"{(CurrentbasicTotal * HRAPerTemp) / 100:0}";
-                    //txtCurrentHRAToBasic.Text = "0";
-                    //}
-
-                    //CurrentMedicalSubTotal = Math.Round((CurrentbasicTotal * CurrentMedicalTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentMedicalSubTotal.Text
-                    //txtCurrentMedicalSubTotal.Text = CurrentMedicalSubTotal.ToString();
-
-                    //----------------------------
-                    //CurrentTransportSubTotal = Math.Round((CurrentbasicTotal * CurrentTransportTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentTransportSubTotal.Text
-                    //txtCurrentTransportSubTotal.Text = CurrentTransportSubTotal.ToString();
-
-                    //CurrentBooksPeriodicalsSubTotal = Math.Round((CurrentbasicTotal * CurrentBooksPeriodicalsTobasic / 100), 0, MidpointRounding.AwayFromZero);  //txtCurrentBooksPeriodicalsSubTotal.Text
-                    //txtCurrentBooksPeriodicalsSubTotal.Text = CurrentBooksPeriodicalsSubTotal.ToString("0");
-
-                    //CurrentEducationSubTotal = Math.Round((CurrentbasicTotal * CurrentEducationTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentEducationSubTotal.Text
-                    //txtCurrentEducationSubTotal.Text = CurrentEducationSubTotal.ToString("0");
-
-                    //CurrentTelephoneSubTotal = Math.Round((CurrentbasicTotal * CurrentTelephoneTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentTelephoneSubTotal.Text
-                    //txtCurrentTelephoneSubTotal.Text = CurrentTelephoneSubTotal.ToString("0");
-
-                    //if (chkNoHRA.Checked == false)
-                    //{
-                    //    CurrentSpecialAllowanceSubTotal = Math.Round((CurrentbasicTotal * CurrentSpecialAllowanceTobasic / 100), 0, MidpointRounding.AwayFromZero); // txtCurrentSpecialAllowanceSubTotal.Text
-                    //    txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
-                    //}
-                    //else
-                    //{
-                    //    CurrentSpecialAllowanceSubTotal = Math.Round((CurrentbasicTotal * CurrentSpecialAllowanceTobasic / 100), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceSubTotal.Text
-                    //    txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
-
-                    //    txtCurrentSpecialAllowanceTobasic.Text = TempDT.Rows[0]["SpecialAllowancePer"].ToString();
-
-                    //    CurrentSpecialAllowanceTobasic = Math.Round((CurrentSpecialAllowanceTobasic + HRAPerTemp), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceTobasic.Text
-                    //    txtCurrentSpecialAllowanceTobasic.Text = CurrentSpecialAllowanceTobasic.ToString("0");
-
-                    //    CurrentSpecialAllowanceSubTotal = Math.Round((CurrentSpecialAllowanceSubTotal + HRAAmtTemp), 0, MidpointRounding.AwayFromZero); //txtCurrentSpecialAllowanceSubTotal.Text
-                    //    txtCurrentSpecialAllowanceSubTotal.Text = CurrentSpecialAllowanceSubTotal.ToString("0");
-                    //}
-
-                    //CurrentAllowancesTotal = Math.Round((CurrentMedicalSubTotal + CurrentTransportSubTotal + CurrentBooksPeriodicalsSubTotal + CurrentEducationSubTotal + CurrentTelephoneSubTotal + CurrentSpecialAllowanceSubTotal + CurrentOtherSpecialAllowanceSubTotal + CurrentOtherSubTotal), 0);
-                    //CurrentAllowancesTotal = Math.Round((CurrentTransportSubTotal), 0);
-                    //txtCurrentAllowancesTotal.Text = CurrentAllowancesTotal.ToString("0");
-
-
-
-
                 }
                 else
                 {
                     FillPayStructureDTL_Previous(EmpRowID, 0);
                     txtCurrentbasicTotal.Text = txtPreviousbasicTotal.Text;
                     txtCurrentHRATotal.Text = txtPreviousHRATotal.Text;
-                    //txtCurrentMedicalSubTotal.Text = txtPreviousMedicalSubTotal.Text;
                     txtCurrentTransportSubTotal.Text = txtPreviousTransportSubTotal.Text;
                     txtCurrentTransportSubTotal.Text = txtPreviousTransportSubTotal.Text;
-                    //txtCurrentEducationSubTotal.Text = txtPreviousEducationSubTotal.Text;
-                    //txtCurrentBooksPeriodicalsSubTotal.Text = txtPreviousBooksPeriodicalsSubTotal.Text;
-                    //txtCurrentTelephoneSubTotal.Text = txtPreviousTelephoneSubTotal.Text;
-                    //txtCurrentSpecialAllowanceSubTotal.Text = txtPreviousSpecialAllowanceSubTotal.Text;
-
-                    //TxtOtherSpecialAllowanceAmt.Text = TxtOtherSpecialAllowanceAmt_Prev.Text;
-                    //txtCurrentOtherSpecialAllowanceSubTotal.Text = txtPreviousOtherSpecialAllowanceSubTotal.Text;
                     txtCurrentMonthlyBonusExGratiaTotal.Text = txtPreviousMonthlyBonusExGratiaTotal.Text;
-
-                    //txtCurrentOtherSubTotal.Text = txtPreviousOtherSubTotal.Text;
-
                     txtCurrentAllowancesTotal.Text = txtPreviousAllowancesTotal.Text;
                     txtCurrentGROSSTAKEHOMETotal.Text = txtPreviousGROSSTAKEHOMETotal.Text;
                     txtCurrentGROSSTAKEHOMEAmountPA.Text = txtPreviousGROSSTAKEHOMEAmountPA.Text;
@@ -1564,7 +1350,6 @@ namespace HRMS_2._0
                         DateTime referenceDate = new DateTime(2019, 3, 31);
 
                         double _basicSubTotal = Convert.ToDouble(txtSubTotal_BasicLTA.Text); //Subtotal (basic + LTA )
-                        //double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
                         double epfPer = Convert.ToDouble(txtCurrentEPFFPFTobasic.Text);
                         double minWages = MinWages;
                         double epfLimit = EPFBasicLimit;
@@ -1591,17 +1376,8 @@ namespace HRMS_2._0
                             }
                             else
                             {
-                                //if ((_basicSubTotal) < minWages)
-                                //{
-                                //    CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(minWages) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                //    txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((minWages * epfPer) / 100).ToString("0");
-                                //}
-                                //else
-                                //{
                                 CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(_basicSubTotal) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
                                 txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0");
-                                //txtCurrentEPFFPFSubTotal.Text = (((basicTotal + allowancesTotal) * epfPer) / 100).ToString("0");
-                                //}
                             }
                         }
                         else
@@ -1613,16 +1389,8 @@ namespace HRMS_2._0
                             }
                             else
                             {
-                                //if (_basicSubTotal < minWages)
-                                //{
-                                //    CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(minWages) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
-                                //    txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((minWages * epfPer) / 100).ToString("0");
-                                //}
-                                //else
-                                //{
                                 CurrentEPFFPFSubTotal = (decimal)Math.Round((((double)(_basicSubTotal) * (double)epfPer) / 100), 0, MidpointRounding.AwayFromZero);
                                 txtCurrentEPFFPFSubTotal.Text = CurrentEPFFPFSubTotal.ToString("0"); //((basicTotal * epfPer) / 100).ToString("0");
-                                //}
                             }
                         }
                     }
@@ -1630,9 +1398,6 @@ namespace HRMS_2._0
 
                 CurrentProfessionalTaxSubTotal = Convert.ToDecimal(GetPT());
                 txtCurrentProfessionalTaxSubTotal.Text = CurrentProfessionalTaxSubTotal.ToString("0");
-
-                //CurrentHRATotal = Math.Round((CurrentbasicTotal * CurrentHRAToBasic) / 100, 0, MidpointRounding.AwayFromZero);
-                //txtCurrentHRATotal.Text = CurrentHRATotal.ToString("0");
 
                 CurrentLessDeductionsTotal = Math.Round(CurrentESICSubTotal + CurrentEPFFPFSubTotal + CurrentProfessionalTaxSubTotal + CurrentIncomeTaxSubTotal, 0, MidpointRounding.AwayFromZero);
                 txtCurrentLessDeductionsTotal.Text = CurrentLessDeductionsTotal.ToString("0");
@@ -1654,32 +1419,20 @@ namespace HRMS_2._0
                     DateTime effectedFromDate = Convert.ToDateTime(txtEffectiveDate.Text);
                     DateTime comparisonDate = new DateTime(2019, 3, 31);
 
-                    //double basicTotal = Convert.ToDouble(txtCurrentbasicTotal.Text);
-                    double _basicSubTotal = Convert.ToDouble(txtSubTotal_BasicLTA.Text); //Subtotal (basic + LTA )
-                    //double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
+                    double _basicSubTotal = Convert.ToDouble(txtSubTotal_BasicLTA.Text);
                     double epfCompanyPer = Convert.ToDouble(txtCurrentEPFToBasic.Text);
-
-                    //double EPFBasicLimit = Convert.ToDouble(EPFBasicLimit);
 
                     if (effectedFromDate > comparisonDate)
                     {
                         if ((_basicSubTotal) >= EPFBasicLimit)
                         {
                             CurrentEPFSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((EPFBasicLimit * epfCompanyPer) / 100).ToString("0.##");
+                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); 
                         }
                         else
                         {
-                            //if ((_basicSubTotal) < MinWages)
-                            //{
-                            //    CurrentEPFSubTotal = (decimal)Math.Round(((MinWages * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                            //    txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((MinWages * epfCompanyPer) / 100).ToString("0");
-                            //}
-                            //else
-                            //{
                             CurrentEPFSubTotal = (decimal)Math.Round((((double)(_basicSubTotal) * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //(((basicTotal + allowancesTotal) * epfCompanyPer) / 100).ToString("0");
-                            //}
+                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0");
                         }
                     }
                     else
@@ -1687,65 +1440,28 @@ namespace HRMS_2._0
                         if (_basicSubTotal >= EPFBasicLimit)
                         {
                             CurrentEPFSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((EPFBasicLimit * epfCompanyPer) / 100).ToString("0");
+                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); 
                         }
                         else
                         {
-                            //if (_basicSubTotal < MinWages)
-                            //{
-                            //    CurrentEPFSubTotal = (decimal)Math.Round(((MinWages * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                            //    txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((MinWages * epfCompanyPer) / 100).ToString("0");
-                            //}
-                            //else
-                            //{
                             CurrentEPFSubTotal = (decimal)Math.Round(((((double)_basicSubTotal * epfCompanyPer) * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); //((basicTotal * epfCompanyPer) / 100).ToString("0");
-                            //}
+                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); 
                         }
                     }
 
                     //ESic
                     CurrentESICCoContributionSubTotal = Math.Round(((Convert.ToDecimal(_basicSubTotal) * CurrentESICCoContributionTobasic) / 100), 0, MidpointRounding.AwayFromZero);
                     txtCurrentESICCoContributionSubTotal.Text = CurrentESICCoContributionSubTotal.ToString("0");
-
                 }
 
-                //if (Convert.ToDouble(txtCurrentbasicTotal.Text) >= BonusLimit)
-                //{
-                //    CurrentAnnualBonusExGratiaSubTotal = Math.Round((Convert.ToDecimal(BonusLimit) * CurrentAnnualBonusExGratiaToBasic / 100), 0, MidpointRounding.AwayFromZero);
-                //    txtCurrentAnnualBonusExGratiaSubTotal.Text = CurrentAnnualBonusExGratiaSubTotal.ToString("0");
-                //}
-                //else
-                //{
-                //    CurrentAnnualBonusExGratiaSubTotal = Math.Round((CurrentbasicTotal * CurrentAnnualBonusExGratiaToBasic) / 100, 0, MidpointRounding.AwayFromZero);
-                //    txtCurrentAnnualBonusExGratiaSubTotal.Text = CurrentAnnualBonusExGratiaSubTotal.ToString("0");
-                //}
-
-                //if (Convert.ToDouble(txtCurrentbasicTotal.Text) >= ExGratiaLimit)
-                //{
-                //    CurrentAnnualExGratiaSubTotal = Math.Round((Convert.ToDecimal(ExGratiaLimit) * (CurrentAnnualExGratiaToBasic) / 100), 0, MidpointRounding.AwayFromZero);
-                //    txtCurrentAnnualExGratiaSubTotal.Text = CurrentAnnualExGratiaSubTotal.ToString("0");
-                //}
-                //else
-                //{
-                //    CurrentAnnualExGratiaSubTotal = Math.Round(((CurrentbasicTotal * CurrentAnnualExGratiaToBasic) / 100), 0, MidpointRounding.AwayFromZero);
-                //    txtCurrentAnnualExGratiaSubTotal.Text = CurrentAnnualExGratiaSubTotal.ToString("0");
-                //}
-
-                //SubTotal_BasicLTA = Math.Round(CurrentbasicTotal + CurrentAnnualLTAToBasic);
-                //txtSubTotal_BasicLTA.Text = SubTotal_BasicLTA.ToString("0");
-
-
-
-                //CurrentAnnualEarningsTotal = Math.Round((CurrentEPFSubTotal + CurrentAnnualBonusExGratiaSubTotal + CurrentAnnualExGratiaSubTotal + CurrentAnnualLTASubTotal), 0, MidpointRounding.AwayFromZero);
-                //CurrentAnnualEarningsTotal = Math.Round((CurrentEPFSubTotal + CurrentAnnualLTASubTotal), 0, MidpointRounding.AwayFromZero);
+    
                 CurrentAnnualEarningsTotal = Math.Round((CurrentEPFSubTotal), 0, MidpointRounding.AwayFromZero);
                 txtCurrentAnnualEarningsTotal.Text = CurrentAnnualEarningsTotal.ToString("0");
 
                 CurrentAnnualEarningsAmountPA = Math.Round((CurrentAnnualEarningsTotal * 12), 0, MidpointRounding.AwayFromZero);
                 txtCurrentAnnualEarningsAmountPA.Text = CurrentAnnualEarningsAmountPA.ToString("0");
 
-                CurrentGROSSEARNINGSTotal = Math.Round((CurrentGROSSTAKEHOMETotal + CurrentAnnualEarningsTotal), 0, MidpointRounding.AwayFromZero);
+                CurrentGROSSEARNINGSTotal = Math.Round((Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) + CurrentAnnualEarningsTotal), 0, MidpointRounding.AwayFromZero);
                 txtCurrentGROSSEARNINGSTotal.Text = CurrentGROSSEARNINGSTotal.ToString("0");
 
                 CurrentGROSSEARNINGSAmountPA = Math.Round((CurrentGROSSEARNINGSTotal * 12), 0, MidpointRounding.AwayFromZero);
@@ -1755,9 +1471,6 @@ namespace HRMS_2._0
 
                 //---------------------------------- Start Otehrs ----------------------------------------------------------------------------------------------------------------------
 
-                //CurrentESICCoContributionSubTotal = Math.Round(((CurrentGROSSTAKEHOMETotal * CurrentESICCoContributionTobasic) / 100), 0, MidpointRounding.AwayFromZero);
-                //txtCurrentESICCoContributionSubTotal.Text = CurrentESICCoContributionSubTotal.ToString("0");
-
                 if (!string.IsNullOrEmpty(txtEffectiveDate.Text))
                 {
                     DateTime effectedFromDate = Convert.ToDateTime(txtEffectiveDate.Text);
@@ -1765,107 +1478,34 @@ namespace HRMS_2._0
 
                     double basicTotal = Convert.ToDouble(txtCurrentbasicTotal.Text);
                     double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
-                    //double pfAdministrationPer = Convert.ToDouble(txtCurrentPFAdminContributionTobasic.Text);
-
-                    //if (effectedFromDate > comparisonDate)
-                    //{
-                    //    if ((basicTotal + allowancesTotal) >= EPFBasicLimit)
-                    //    {
-                    //        CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                    //        txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((EPFBasicLimit * pfAdministrationPer) / 100).ToString("0");
-                    //    }
-                    //    else
-                    //    {
-                    //        if ((basicTotal + allowancesTotal) < MinWages)
-                    //        {
-                    //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((MinWages * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                    //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((MinWages * pfAdministrationPer) / 100).ToString("0");
-                    //        }
-                    //        else
-                    //        {
-                    //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round((((double)(basicTotal + allowancesTotal) * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                    //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //(((basicTotal + allowancesTotal) * pfAdministrationPer) / 100).ToString("0");
-                    //        }
-                    //    }
-                    //}
-                    //else
-                    //{
-                    //    if (basicTotal >= EPFBasicLimit)
-                    //    {
-                    //        CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                    //        txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((EPFBasicLimit * pfAdministrationPer) / 100).ToString("0");
-                    //    }
-                    //    else
-                    //    {
-                    //        if (basicTotal < MinWages)
-                    //        {
-                    //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round(((MinWages * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                    //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0"); //((MinWages * pfAdministrationPer) / 100).ToString("0");
-                    //        }
-                    //        else
-                    //        {
-                    //            CurrentPFAdminContributionSubTotal = (decimal)Math.Round((((double)(basicTotal) * (double)pfAdministrationPer) / 100), 0, MidpointRounding.AwayFromZero);
-                    //            txtCurrentPFAdminContributionSubTotal.Text = CurrentPFAdminContributionSubTotal.ToString("0");//((basicTotal * pfAdministrationPer) / 100).ToString("0");
-                    //        }
-                    //    }
-                    //}
+                    
                 }
 
-                //CurrentLeaveSubTotal = Math.Round((CurrentbasicTotal * CurrentLeaveTobasic / 100), 0, MidpointRounding.AwayFromZero);
                 decimal subTotalbasicLTA = 0;
                 decimal.TryParse(txtSubTotal_BasicLTA.Text, out subTotalbasicLTA);
 
                 CurrentLeaveSubTotal = Math.Round((subTotalbasicLTA * CurrentLeaveTobasic / 100), 0, MidpointRounding.AwayFromZero);
-                txtCurrentLeaveSubTotal.Text = CurrentLeaveSubTotal.ToString("0"); //(CurrentbasicTotal * CurrentLeaveTobasic / 100)
+                txtCurrentLeaveSubTotal.Text = CurrentLeaveSubTotal.ToString("0"); 
 
                 CurrentGratuitySubTotal = Math.Round((subTotalbasicLTA * CurrentGratuityTobasic / 100), 0, MidpointRounding.AwayFromZero);
-                txtCurrentGratuitySubTotal.Text = CurrentGratuitySubTotal.ToString("0"); //(CurrentbasicTotal * CurrentGratuityTobasic / 100).ToString("0");
+                txtCurrentGratuitySubTotal.Text = CurrentGratuitySubTotal.ToString("0");
 
-                //CurrentOthersTotal = Math.Round((CurrentESICCoContributionSubTotal + CurrentPFAdminContributionSubTotal + CurrentLeaveSubTotal + CurrentGratuitySubTotal), 0, MidpointRounding.AwayFromZero);
                 CurrentOthersTotal = Math.Round((CurrentESICCoContributionSubTotal + CurrentLeaveSubTotal + CurrentGratuitySubTotal), 0, MidpointRounding.AwayFromZero);
-                txtCurrentOthersTotal.Text = CurrentOthersTotal.ToString("0"); //Convert.ToDouble(CurrentESICCoContributionSubTotal + CurrentPFAdminContributionSubTotal + CurrentLeaveSubTotal + CurrentGratuitySubTotal)
+                txtCurrentOthersTotal.Text = CurrentOthersTotal.ToString("0");
 
                 CurrentOthersAmountPA = Math.Round((CurrentOthersTotal * 12), 0, MidpointRounding.AwayFromZero);
-                txtCurrentOthersAmountPA.Text = CurrentOthersAmountPA.ToString("0"); //Convert.ToDouble(CurrentOthersTotal * 12).ToString("0");
+                txtCurrentOthersAmountPA.Text = CurrentOthersAmountPA.ToString("0");
 
                 CurrentCTCTotal = Math.Round((CurrentGROSSEARNINGSTotal + CurrentOthersTotal), 0, MidpointRounding.AwayFromZero);
-                txtCurrentCTCTotal.Text = CurrentCTCTotal.ToString("0"); //Convert.ToDouble(CurrentGROSSEARNINGSTotal + CurrentOthersTotal).ToString("0");
+                txtCurrentCTCTotal.Text = CurrentCTCTotal.ToString("0"); 
 
                 CurrentCTCAmountPA = Math.Round((CurrentCTCTotal * 12), 0, MidpointRounding.AwayFromZero);
-                txtCurrentCTCAmountPA.Text = CurrentCTCAmountPA.ToString("0"); // (CurrentCTCTotal * 12).ToString("0");
+                txtCurrentCTCAmountPA.Text = CurrentCTCAmountPA.ToString("0"); 
 
                 //--------------------------------------------- End Otehrs --------------------------------------------------------
 
                 CurrentVARIABLEAmountPA = Math.Round((CurrentVARIABLESALARYTotal * 12), 0, MidpointRounding.AwayFromZero);
-                txtCurrentVARIABLEAmountPA.Text = CurrentVARIABLEAmountPA.ToString("0"); //(CurrentVARIABLESALARYTotal * 12).ToString("0");
-
-                //---------------------------- OtherSpecialAllowance: -------------------------------------------------------------
-                //if (Convert.ToDouble(txtCurrentbasicTotal.Text) > EPFBasicLimit)
-                //{
-                //    OtherSpecialAllowanceAmt = ((CurrentbasicTotal - Convert.ToDecimal(EPFBasicLimit)) * CurrentEPFToBasic / 100) +
-                //                            ((CurrentbasicTotal - Convert.ToDecimal(EPFBasicLimit)) * CurrentPFAdminContributionTobasic / 100);
-                //}
-                //else
-                //{
-                //    OtherSpecialAllowanceAmt = 0;
-                //}
-
-                //// Bonus & Ex-Gratia Calculation
-                //if (Convert.ToDouble(txtCurrentbasicTotal.Text) > BonusLimit)
-                //{
-                //    OtherSpecialAllowanceAmt += (CurrentbasicTotal - Convert.ToDecimal(BonusLimit)) * (CurrentAnnualBonusExGratiaToBasic + CurrentAnnualExGratiaToBasic) / 100;
-                //}
-                //else
-                //{
-                //    OtherSpecialAllowanceAmt += 0;
-                //}
-
-                //TxtOtherSpecialAllowanceAmt.Text = Math.Round(Math.Ceiling(Convert.ToDouble(OtherSpecialAllowanceAmt) / CeilingValue) * CeilingValue, 0).ToString();
-                //OtherSpecialAllowanceAmt = Convert.ToDecimal(TxtOtherSpecialAllowanceAmt.Text);
-
-                //TxtOtherSpecialAllowanceAmt.Text = TxtOtherSpecialAllowanceAmt.Text;
-                //txtCurrentOtherSpecialAllowanceSubTotal.Text = TxtOtherSpecialAllowanceAmt.Text;
-                //txtCurrentMonthlyBonusExGratiaTotal.Text = "";
+                txtCurrentVARIABLEAmountPA.Text = CurrentVARIABLEAmountPA.ToString("0"); 
 
                 if (!string.IsNullOrEmpty(txtEffectiveDate.Text))
                 {
@@ -1891,26 +1531,11 @@ namespace HRMS_2._0
                         double VBonusAmtFIX = 0;
                         VBonusAmt = Math.Round(Convert.ToDouble(VBonusBasic) * 20 / 100, 0, MidpointRounding.AwayFromZero);
                         VBonusAmtFIX = Math.Round(Convert.ToDouble(VBonusBasic) * 20 / 100, 0, MidpointRounding.AwayFromZero);
-
-                        //VBonusAmt -= (Convert.ToDouble(CurrentAnnualBonusExGratiaSubTotal) + Convert.ToDouble(CurrentAnnualExGratiaSubTotal));
-
-                        //if (VBonusAmtFIX > VBonusAmt)
-                        //{
-                        //    //CurrentOtherSpecialAllowanceSubTotal = Math.Round(OtherSpecialAllowanceAmt - (decimal)VBonusAmt, 0, MidpointRounding.AwayFromZero);
-                        //    //txtCurrentOtherSpecialAllowanceSubTotal.Text = CurrentOtherSpecialAllowanceSubTotal.ToString("0"); //(Convert.ToDouble(OtherSpecialAllowanceAmt) - VBonusAmt).ToString("0");
-                        //    txtCurrentMonthlyBonusExGratiaTotal.Text = VBonusAmt.ToString("0");
-                        //}
-                        //else
-                        //{
-                        //    //CurrentOtherSpecialAllowanceSubTotal = OtherSpecialAllowanceAmt;
-                        //    //txtCurrentOtherSpecialAllowanceSubTotal.Text = TxtOtherSpecialAllowanceAmt.Text;
-                        //    txtCurrentMonthlyBonusExGratiaTotal.Text = "0";
-                        //}
                     }
                 }
 
                 CurrentNOTIONALAmountPA = Math.Round(Convert.ToDecimal(CurrentCTCAmountPA) + Convert.ToDecimal(CurrentCarCostEligibility5yearAmountPA), 0, MidpointRounding.AwayFromZero);
-                txtCurrentNOTIONALAmountPA.Text = CurrentNOTIONALAmountPA.ToString("0"); //Convert.ToDouble(Convert.ToDouble(CurrentCTCAmountPA) + Convert.ToDouble(CurrentCarCostEligibility5yearAmountPA)).ToString("0");
+                txtCurrentNOTIONALAmountPA.Text = CurrentNOTIONALAmountPA.ToString("0");
                 //---------------------------- OtherSpecialAllowance: -------------------------------------------------------------
 
                 //	Transport./Conv. Allowance
@@ -1972,20 +1597,16 @@ namespace HRMS_2._0
                     txtCurrentGROSSEARNINGSAmountPA.Text = CurrentGROSSEARNINGSAmountPA.ToString("0");
 
                     CurrentCTCTotal = Math.Round((CurrentGROSSEARNINGSTotal + CurrentOthersTotal), 0, MidpointRounding.AwayFromZero);
-                    txtCurrentCTCTotal.Text = CurrentCTCTotal.ToString("0"); //Convert.ToDouble(CurrentGROSSEARNINGSTotal + CurrentOthersTotal).ToString("0");
+                    txtCurrentCTCTotal.Text = CurrentCTCTotal.ToString("0");
 
                     CurrentCTCAmountPA = Math.Round((CurrentCTCTotal * 12), 0, MidpointRounding.AwayFromZero);
-                    txtCurrentCTCAmountPA.Text = CurrentCTCAmountPA.ToString("0"); // (CurrentCTCTotal * 12).ToString("0");
+                    txtCurrentCTCAmountPA.Text = CurrentCTCAmountPA.ToString("0");
 
                 }
 
                 lblGrossDiff.Text = (Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text) - Convert.ToDouble(txtPreviousGROSSTAKEHOMETotal.Text)).ToString("0");
                 lblNETtakeDiff.Text = (Convert.ToDouble(txtCurrentNETTAKEHOMETotal.Text) - Convert.ToDouble(txtPreviousNETTAKEHOMETotal.Text)).ToString("0");
                 lblgrosseaDiff.Text = (Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text) - Convert.ToDouble(txtPreviousGROSSEARNINGSTotal.Text)).ToString("0");
-
-                //lblGrossDiff.Text = (Convert.ToDouble(txtPreviousGROSSTAKEHOMETotal.Text) - Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text)).ToString("0");
-                //lblNETtakeDiff.Text = (Convert.ToDouble(txtPreviousNETTAKEHOMETotal.Text) - Convert.ToDouble(txtCurrentNETTAKEHOMETotal.Text)).ToString("0");
-                //lblgrosseaDiff.Text = (Convert.ToDouble(txtPreviousGROSSEARNINGSTotal.Text) - Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text)).ToString("0");
 
                 LblCTCDiff.Text = (Convert.ToDouble(CurrentCTCTotal) - Convert.ToDouble(PreviousCTCTotal)).ToString("0");
             }
