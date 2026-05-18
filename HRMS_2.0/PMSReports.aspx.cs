@@ -13627,7 +13627,7 @@ namespace HRMS_2._0
 
                                         //Row 20 + 4 
                                         if (TBTemp.Rows[C]["Arrears_ShowInReport"].ToString() == "S")
-                                        { 
+                                        {
                                             //Row 24
                                             worksheet.Range(row, colData, row, colData).Value = TBTemp.Rows[C]["Arrears_BasicAmt_PMTotal"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["Arrears_BasicAmt_PMTotal"]) : 0;
                                             worksheet.Range(row, colData, row, colData).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
@@ -13879,7 +13879,7 @@ namespace HRMS_2._0
                                         //OTAmount + BonusOrExgratiaAmt //Row 56
                                         decimal bonus = TBTemp.Rows[C]["BonusOrExgratiaAmt"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["BonusOrExgratiaAmt"]) : 0;
                                         decimal Ot = TBTemp.Rows[C]["OTAmount"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["OTAmount"]) : 0;
-                                        
+
                                         worksheet.Range(row, colData, row, colData).Value = bonus + Ot;
                                         worksheet.Range(row, colData, row, colData).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText().NumberFormat.SetFormat("#,##0");
@@ -24082,6 +24082,26 @@ namespace HRMS_2._0
                     Other_GratuityProvisionalDate = DateTime.Now;
                 }
 
+                if (Other_GratuityProvisionalDate >= new DateTime(2026, 4, 1))
+                {
+                    GratuityReport_2026(Other_GratuityProvisionalDate);
+                }
+                else
+                {
+                    GratuityReport(Other_GratuityProvisionalDate);
+                }
+            }
+            catch (Exception ex)
+            {
+                DivDefaultClose_OtherGratuity();
+                ShowError(ex.Message);
+            }
+        }
+        public void GratuityReport(DateTime Other_GratuityProvisionalDate)
+        {
+            try
+            {
+              
                 DataTable TBTemp = new DataTable();
                 SqlParameter[] _DTEmpList = {
                     new SqlParameter("@MasterDivisionId", SqlDbType.Int) { Value = Convert.ToInt32(rdoMasterDivisionList.SelectedValue) },
@@ -24265,6 +24285,276 @@ namespace HRMS_2._0
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["BasicSalary"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["BasicSalary"]) : 0;
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["DateOfBirth"] != DBNull.Value ? Convert.ToDateTime(TBTemp.Rows[i]["DateOfBirth"]) : (DateTime?)null;
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["GratuityDoJ"] != DBNull.Value ? Convert.ToDateTime(TBTemp.Rows[i]["GratuityDoJ"]) : (DateTime?)null;
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["GratuityNoOfYear"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["GratuityNoOfYear"]) : 0;
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["GratuityAmount"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["GratuityAmount"]) : 0;
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["Paid"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["Paid"]) : 0;
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["Unpaid"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["Unpaid"]) : 0;
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText();
+                            col++;
+
+                            if (TBTemp.Rows[i]["Left"].ToString() == "Y")
+                            {
+                                worksheet.Range(row, 1, row, lastCol).Style.Font.FontColor = XLColor.Red;
+                            }
+
+                            worksheet.Row(row).Height = 19.5;
+                            row++;
+                        }
+
+                        //---------------------------------------------- Last Total Tab  ------------------------------------------------------------- 
+                        int SCol = dataStartRow;
+                        int ECol = row - 1;
+                        worksheet.Row(row).Height = 19.5;
+
+                        worksheet.Cell(row, 2).Value = "Total";
+                        worksheet.Cell(row, 7).FormulaA1 = $"=SUM(G{SCol}:G{ECol})";
+
+
+                        for (int colT = 10; colT <= lastCol; colT++)
+                        {
+                            string colLetter = XLHelper.GetColumnLetterFromNumber(colT);
+                            worksheet.Cell(row, colT).FormulaA1 = $"=SUM({colLetter}{SCol}:{colLetter}{ECol})";
+                        }
+
+                        var rangeTotal = worksheet.Range(row, 1, row, lastCol);
+                        rangeTotal.Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText().Fill.SetBackgroundColor(XLColor.LightGray);
+
+                        //-------------------------------------------------------- Download ExcelSheets -----------------------------------------------------------------
+                        worksheet.SheetView.FreezeRows(6);
+                        worksheet.SheetView.FreezeColumns(5);
+
+                        string ReportName = "Gratuity_" + Convert.ToDateTime(TBTemp.Rows[0]["EDate"]).ToString("dd/MM/yy");
+                        dataService.DownloadExcels(wb, ReportName);
+
+                    }
+                }
+                else
+                {
+                    DivDefaultClose_OtherGratuity();
+                    ShowError("Record Not Found...!");
+                }
+            }
+            catch (Exception ex)
+            {
+                DivDefaultClose_OtherGratuity();
+                ShowError(ex.Message);
+            }
+        }
+        public void GratuityReport_2026(DateTime Other_GratuityProvisionalDate)
+        {
+            try
+            {
+                DataTable TBTemp = new DataTable();
+                SqlParameter[] _DTEmpList = {
+                    new SqlParameter("@MasterDivisionId", SqlDbType.Int) { Value = Convert.ToInt32(rdoMasterDivisionList.SelectedValue) },
+                    new SqlParameter("@DivisionStr", SqlDbType.VarChar) { Value = DivStr },
+                    new SqlParameter("@CompanyRowId", SqlDbType.VarChar) { Value = Convert.ToInt32(drpOther_GratuityCompany.SelectedValue) },
+                    new SqlParameter("@ProvisionalDate", SqlDbType.DateTime) { Value = Other_GratuityProvisionalDate }
+                };
+                TBTemp = dataService.CallStoredProcedureDataTable("HRMS2_PMS_ExgrBonusLTALeaveGratuityNewMonthwiseAndArrearsEffect_GratuityNew2TestICL_2026", _DTEmpList);
+
+                if (TBTemp.Rows.Count > 0)
+                {
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        int IntR = TBTemp.Rows.Count;
+                        int row = 1;
+                        int col = 1;
+                        int lastCol = 13;
+
+                        var worksheet = wb.Worksheets.Add("Gratuity");
+                        string ReportTitle = TBTemp.Rows[0]["CompanyName"].ToString();
+                        string ReportTitle1 = "";
+
+                        if (!string.IsNullOrWhiteSpace(txtOther_GratuityProvisionalDate.Text))
+                        {
+                            ReportTitle1 = "Gratuity Report for : " + Convert.ToDateTime(TBTemp.Rows[0]["EDate"]).ToString("dd/MM/yy");
+                        }
+                        else
+                        {
+                            ReportTitle1 = "Gratuity Report for : " + DateTime.Now.ToString("dd/MM/yy");
+                        }
+
+                        worksheet.Style.Font.FontName = "Calibri";
+                        worksheet.Style.Font.FontSize = 9;
+
+                        worksheet.Row(row).Height = 15;
+                        row++; //1
+
+                        //New Row  Title Row
+                        worksheet.Cell(row, col).Value = ReportTitle;
+                        worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Font.SetFontSize(12).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
+                        worksheet.Row(row).Height = 15;
+                        row++; //2
+
+                        //New Row  Sub-Title Row 2
+                        worksheet.Cell(row, col).Value = ReportTitle1;
+                        worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Font.SetFontSize(11).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
+                        worksheet.Row(row).Height = 15;
+                        row++; //3
+
+                        //-------------------------------------------------------------- New Row Header 01 ---------------------------------------------------------------------
+                        col = 1;
+                        worksheet.Cell(row, col).Value = "Sr. No.";
+                        worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 5;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Master Division";
+                        worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 15;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Division";
+                        worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 10;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "EmpID";
+                        worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "EMPLOYEE NAME";
+                        worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 30;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Grade";
+                        worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Wages";
+                        worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Gratuity Provision";
+                        worksheet.Range(row, col, row, col + 5).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText().Fill.SetBackgroundColor(XLColor.LightPastelPurple);
+                        col = col + 5;
+                        col++;
+
+                        worksheet.Row(row).Height = 15;
+                        row++;
+
+                        //-------------------------------------------------------------- New Row Header 02 ---------------------------------------------------------------------
+                        col = 8;
+
+                        worksheet.Cell(row, col).Value = Convert.ToDateTime(TBTemp.Rows[0]["EDate"]).ToString("dd/MM/yy");
+                        worksheet.Range(row, col, row, col + 3).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Fill.SetBackgroundColor(XLColor.LightPastelPurple);
+                        col = col + 3;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Paid";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Fill.SetBackgroundColor(XLColor.LightPastelPurple);
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "UnPaid";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Fill.SetBackgroundColor(XLColor.LightPastelPurple);
+                        col++;
+
+                        worksheet.Row(row).Height = 15;
+                        row++;
+
+                        //-------------------------------------------------------------- New Row Header 03 ---------------------------------------------------------------------
+                        col = 8;
+
+                        worksheet.Cell(row, col).Value = "DOB";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Fill.SetBackgroundColor(XLColor.LightPastelPurple);
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "DOJ";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Fill.SetBackgroundColor(XLColor.LightPastelPurple);
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Year";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Fill.SetBackgroundColor(XLColor.LightPastelPurple);
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Amount";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Fill.SetBackgroundColor(XLColor.LightPastelPurple);
+                        col++;
+
+                        worksheet.Row(row).Height = 15;
+                        row++;
+
+                        //------------------------------------------------------------- Data Loop -------------------------------------------------------------
+                        int dataStartRow = row;
+                        for (int i = 0; i < TBTemp.Rows.Count; i++)
+                        {
+                            col = 1;
+                            worksheet.Cell(row, col).Value = i + 1;
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["MasterDivisionName"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["Division"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["NewID"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["EmpName"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["GradeName"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["WagesAmt"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["WagesAmt"]) : 0;
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText();
                             col++;
