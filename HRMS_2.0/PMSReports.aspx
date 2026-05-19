@@ -159,6 +159,16 @@
             initializeDatePicker("<%= txtOther_GratuityProvisionalDate.ClientID %>");
         });
     </script>
+    <style>
+        .chkHighlight label {
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .chkHighlight input {
+            margin-right: 5px;
+        }
+    </style>
     <%-- <div class="modal fade" id="myProcessingModal" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -334,6 +344,11 @@
                                                         <div class="col-6 col-md-2">
                                                             <label class="fw-semibold">Year</label>
                                                             <asp:DropDownList ID="drpPMSOT_Year" runat="server" CssClass="form-select"></asp:DropDownList>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row g-2 align-items-center">
+                                                        <div class="col-12 col-md-3">
+                                                            <asp:CheckBox ID="chkAddWithCalculation" runat="server" Text="With Calculation" CssClass="chkHighlight" />
                                                         </div>
                                                     </div>
                                                     <div class="row mt-2">
