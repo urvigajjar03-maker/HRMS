@@ -376,7 +376,31 @@ namespace HRMS_2._0
                 string action = ddl.SelectedValue;
 
                 int EmpPunchNo = Convert.ToInt32(row.Cells[2].Text);
-                int EmpRowID = Convert.ToInt32(dataService.GetDataTable("SELECT DISTINCT EmployeeRowID FROM Master_EmployeePunchNo where PunchNo = " + EmpPunchNo).Rows[0][0]);
+                int EmpRowID = 0;
+                if (EmpPunchNo == 1010)
+                {
+                    EmpPunchNo = 8;
+                }
+
+                DataTable dtEmp = dataService.GetDataTable("SELECT DISTINCT EmployeeRowID FROM Master_EmployeePunchNo WHERE PunchNo = " + EmpPunchNo);
+                if (dtEmp.Rows.Count >= 0)
+                {
+                    EmpRowID = Convert.ToInt32(dtEmp.Rows[0]["EmployeeRowID"]);
+                }
+                else
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage,"Employee not found for Punch No : " + EmpPunchNo,UIHelper.MessageType.Error);
+                    return;
+                }
+
+                //Month-Close
+                if (IsMonthClosed(logDate.Month, logDate.Year, EmpRowID))
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, $"Payroll for {logDate.Month:D2}/{logDate.Year} is already closed...!", UIHelper.MessageType.Error);
+                    return;
+                }
 
                 string query = "UPDATE HRMS2_FactoryTMSMachineLOG SET PunchStatus='" + action + "' , AddedByEmpRowID = " + SessionEmpRowID + " WHERE RowID = " + rowID;
                 dataService.GetQueryWithoutDT(query);
@@ -429,6 +453,10 @@ namespace HRMS_2._0
                 string FromDate = fromDate.ToString("ddMMMyyyy");
                 string ToDate = toDate.ToString("ddMMMyyyy");
 
+                if (EmpPunchNo == 8)
+                {
+                    EmpPunchNo = 1010;
+                }
                 BindGrid(EmpPunchNo, FromDate, ToDate);
             }
             catch (Exception ex)
