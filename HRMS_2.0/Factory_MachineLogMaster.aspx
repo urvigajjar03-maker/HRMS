@@ -72,7 +72,6 @@
             </div>
         </div>
     </div>
-
     <main id="main" class="main">
         <div class="pagetitle">
             <h1>Employee Machine Log</h1>
@@ -121,73 +120,76 @@
                                     <div class="col-lg-2 col-md-4 d-flex gap-2 align-items-end">
                                         <asp:Button ID="btnFilter" runat="server" Text="Search" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="btnFilter_Click" />
                                         <asp:Button ID="btnclearFilter" runat="server" Text="Clear" CssClass="btn btn-outline-secondary w-100 show-loader" OnClick="btnclearFilter_Click" />
-                                        <asp:Button ID="Button2" runat="server" Text="Attendance EmployeeWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button2_Click" Visible="false" />
-                                        <asp:Button ID="Button1" runat="server" Text="Attendance DateWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button1_Click" Visible="false" />
+                                    </div>
+                                </div>
+                                <div class="row mt-3 mb-1">
+                                    <div class="col-lg-2 col-md-4 d-flex gap-2 align-items-end">
+                                        <asp:Button ID="Button2" runat="server" Text="Attendance EmployeeWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button2_Click" Visible="True" />
+                                        <asp:Button ID="Button1" runat="server" Text="Attendance DateWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button1_Click" Visible="True" />
                                         <asp:Button ID="Button3" runat="server" Text="Punch IN/OUT DateWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button3_Click" Visible="false" />
                                     </div>
-                                    <%-- <div class="col-lg-1 col-md-4 label mt-2 fw-bold">Month</div>
+                                </div>
+                                <%-- <div class="col-lg-1 col-md-4 label mt-2 fw-bold">Month</div>
                                     <div class="col-lg-2 col-md-8">
                                         <asp:DropDownList ID="drpMonth" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="drpMonth_SelectedIndexChanged"></asp:DropDownList>
                                     </div>--%>
-                                </div>
-                                <br />
-                                <div class="row mt-4 mb-1">
-                                    <div class="card-body table-responsive">
-                                        <div class="col-md-12 p-0" style="height: 500px; overflow-y: auto;">
-                                            <asp:GridView ID="GdMachineLog" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false"
-                                                EmptyDataText="No Record Found" EmptyDataRowStyle-HorizontalAlign="Center" EmptyDataRowStyle-VerticalAlign="Middle" OnRowDataBound="GdMachineLog_RowDataBound">
-                                                <Columns>
-                                                    <asp:TemplateField HeaderText="Sr.No." ItemStyle-Width="30px" ItemStyle-CssClass="align-middle text-center"
-                                                        HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
-                                                        <ItemTemplate>
-                                                            <%# Container.DataItemIndex + 1 %>
-                                                            <asp:HiddenField ID="HDF_RowID" runat="server" Value='<%# Eval("RowId") %>' />
-                                                            <asp:HiddenField ID="HDF_MachineLogRowID" runat="server" Value='<%# Eval("MachineLogRowID") %>' />
-                                                            <asp:HiddenField ID="HDF_MachineRowID" runat="server" Value='<%# Eval("MachineRowID") %>' />
-                                                        </ItemTemplate>
-                                                    </asp:TemplateField>
-                                                    <asp:BoundField DataField="MasterDivisionName" HeaderText="MasterDiv" ItemStyle-Width="50px" ApplyFormatInEditMode="false"
-                                                        ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                    <asp:BoundField DataField="PunchNo" HeaderText="Emp Code" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
-                                                        ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                    <asp:BoundField DataField="EmpName" HeaderText="Employee Name" ItemStyle-Width="300px" ApplyFormatInEditMode="false"
-                                                        ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                    <asp:BoundField DataField="LogDate" HeaderText="Log Date" DataFormatString="{0:dd/MM/yy}" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
-                                                        ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                    <asp:BoundField DataField="WeekName" HeaderText="WeekName" ItemStyle-Width="50px" ApplyFormatInEditMode="false"
-                                                        ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                    <asp:BoundField DataField="TimeWise" HeaderText="Time Wise" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
-                                                        ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                    <asp:BoundField DataField="PunchStatus" HeaderText="Punch Type" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
-                                                        ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                    <asp:BoundField DataField="TransferType" HeaderText="Transfer Type" ItemStyle-Width="100px" ApplyFormatInEditMode="false"
-                                                        ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                    <asp:TemplateField HeaderText="Action" ItemStyle-Width="150px" ItemStyle-CssClass="align-middle text-center"
-                                                        HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
-                                                        <ItemTemplate>
-                                                            <asp:HiddenField ID="hfLogDate" runat="server" Value='<%# Eval("LogDate") %>' />
-                                                            <asp:DropDownList ID="ddlAction" runat="server" CssClass="form-select form-select-sm loader-control" AutoPostBack="true"
-                                                                OnSelectedIndexChanged="ddlAction_SelectedIndexChanged">
-                                                                <asp:ListItem Text="Select Type" Value="0"></asp:ListItem>
-                                                                <asp:ListItem Text="Ignored Punch" Value="Ignored"></asp:ListItem>
-                                                                <%--<asp:ListItem Text="OT" Value="OT"></asp:ListItem>--%>
-                                                            </asp:DropDownList>
-                                                        </ItemTemplate>
-                                                    </asp:TemplateField>
-                                                </Columns>
-                                            </asp:GridView>
-                                        </div>
+                            </div>
+                            <br />
+                            <div class="row mt-4 mb-1">
+                                <div class="card-body table-responsive">
+                                    <div class="col-md-12 p-0" style="height: 500px; overflow-y: auto;">
+                                        <asp:GridView ID="GdMachineLog" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false"
+                                            EmptyDataText="No Record Found" EmptyDataRowStyle-HorizontalAlign="Center" EmptyDataRowStyle-VerticalAlign="Middle" OnRowDataBound="GdMachineLog_RowDataBound">
+                                            <Columns>
+                                                <asp:TemplateField HeaderText="Sr.No." ItemStyle-Width="30px" ItemStyle-CssClass="align-middle text-center"
+                                                    HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
+                                                    <ItemTemplate>
+                                                        <%# Container.DataItemIndex + 1 %>
+                                                        <asp:HiddenField ID="HDF_RowID" runat="server" Value='<%# Eval("RowId") %>' />
+                                                        <asp:HiddenField ID="HDF_MachineLogRowID" runat="server" Value='<%# Eval("MachineLogRowID") %>' />
+                                                        <asp:HiddenField ID="HDF_MachineRowID" runat="server" Value='<%# Eval("MachineRowID") %>' />
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:BoundField DataField="MasterDivisionName" HeaderText="MasterDiv" ItemStyle-Width="50px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="PunchNo" HeaderText="Emp Code" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="EmpName" HeaderText="Employee Name" ItemStyle-Width="300px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="LogDate" HeaderText="Log Date" DataFormatString="{0:dd/MM/yy}" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="WeekName" HeaderText="WeekName" ItemStyle-Width="50px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="TimeWise" HeaderText="Time Wise" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="PunchStatus" HeaderText="Punch Type" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="TransferType" HeaderText="Transfer Type" ItemStyle-Width="100px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:TemplateField HeaderText="Action" ItemStyle-Width="150px" ItemStyle-CssClass="align-middle text-center"
+                                                    HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
+                                                    <ItemTemplate>
+                                                        <asp:HiddenField ID="hfLogDate" runat="server" Value='<%# Eval("LogDate") %>' />
+                                                        <asp:DropDownList ID="ddlAction" runat="server" CssClass="form-select form-select-sm loader-control" AutoPostBack="true"
+                                                            OnSelectedIndexChanged="ddlAction_SelectedIndexChanged">
+                                                            <asp:ListItem Text="Select Type" Value="0"></asp:ListItem>
+                                                            <asp:ListItem Text="Ignored Punch" Value="Ignored"></asp:ListItem>
+                                                        </asp:DropDownList>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                            </Columns>
+                                        </asp:GridView>
                                     </div>
                                 </div>
-                                <br />
-                                <%--  <div class="row mt-3 mb-1">
+                            </div>
+                            <br />
+                            <%--  <div class="row mt-3 mb-1">
                                     <div class="col-lg-12 d-flex gap-2 align-items-end">
                                       
                                         <%-- <asp:TextBox ID="txtdate_ReTransfer" runat="server" CssClass="form-control w-25" Placeholder="Enter Date to Re-Transfer Machine Log"></asp:TextBox>
                                         <asp:Button ID="btnReTransfer" runat="server" Text="Re-Transfer Machine Log" CssClass="btn btn-outline-primary" OnClick="btnReTransfer_Click" />
                                     </div>
                                 </div>--%>
-                            </div>
                         </div>
                     </div>
                 </div>

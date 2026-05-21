@@ -204,6 +204,11 @@ namespace HRMS_2._0
                     UIMessage.ShowMessage(this, litMessage, "Please Select Employee First...!", UIHelper.MessageType.Error);
                     return;
                 }
+
+                txtMPDate.Text = "";
+                txtTime.Text = "";
+                btnSavePunch.Enabled = true;
+                btnSavePunch.Text = "Save";
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
             }
             catch (Exception ex)
@@ -223,6 +228,8 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
+                btnSavePunch.Enabled = false;
+                btnSavePunch.Text = "Saving...";
 
                 if (txtMPDate.Text == "")
                 {
@@ -236,6 +243,8 @@ namespace HRMS_2._0
                 //    UIMessage.ShowMessage(this, litMessage, "Please Select In/Out..!", UIHelper.MessageType.Error);
                 //    return;
                 //}
+                //string punchType = drpInOut.SelectedItem.Text;
+
                 else if (txtTime.Text == "Select")
                 {
                     litMessage.Visible = true;
@@ -261,8 +270,6 @@ namespace HRMS_2._0
                 }
 
                 DateTime punchDateTime = Convert.ToDateTime(txtMPDate.Text + " " + txtTime.Text);
-                //string punchType = drpInOut.SelectedItem.Text;
-
                 SqlParameter[] param = {
                     new SqlParameter("@PunchNo", SqlDbType.Int) { Value = EmpPunchNo },
                     new SqlParameter("@LogDate", SqlDbType.DateTime) { Value = punchDateTime },
@@ -277,11 +284,14 @@ namespace HRMS_2._0
 
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, "Manual punch added and attendance updated successfully...!", UIHelper.MessageType.Success);
+                    btnSavePunch.Enabled = false;
                 }
                 else
                 {
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, "Punch not added. Please try again.", UIHelper.MessageType.Error);
+                    btnSavePunch.Enabled = true;
+                    btnSavePunch.Text = "Save";
                 }
             }
             catch (Exception ex)
@@ -472,10 +482,10 @@ namespace HRMS_2._0
 
                 // Get Daily Attendance
                 SqlParameter[] _List = {
-                        new SqlParameter("@empRowID", SqlDbType.Int) { Value = EmpRowID },
-                        new SqlParameter("@TransferDate", SqlDbType.DateTime) { Value = formattedDate },
-                        new SqlParameter("@TransferType", SqlDbType.VarChar) { Value = "Transfer" }
-                    };
+                    new SqlParameter("@empRowID", SqlDbType.Int) { Value = EmpRowID },
+                    new SqlParameter("@TransferDate", SqlDbType.DateTime) { Value = formattedDate },
+                    new SqlParameter("@TransferType", SqlDbType.VarChar) { Value = "Transfer" }
+                };
                 DataTable DTMachine = dataService.CallStoredProcedureDataTable("TMS_GetDailyAttendance", _List);
                 //DataTable DTMachine = dataService.CallStoredProcedureDataTable("TMS_GetDailyAttendance_Factory", _List);
             }

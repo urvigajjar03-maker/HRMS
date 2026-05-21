@@ -264,6 +264,10 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
+                txtMPDate.Text = "";
+                txtTime.Text = "";
+                btnSavePunch.Enabled = true;
+                btnSavePunch.Text = "Save";
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
             }
             catch (Exception ex)
@@ -277,6 +281,8 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
+                btnSavePunch.Enabled = false;
+                btnSavePunch.Text = "Saving...";
 
                 if (txtMPDate.Text == "")
                 {
@@ -335,11 +341,14 @@ namespace HRMS_2._0
 
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, "Manual punch added and attendance updated successfully...!", UIHelper.MessageType.Success);
+                    btnSavePunch.Enabled = false;
                 }
                 else
                 {
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, "Punch not added. Please try again.", UIHelper.MessageType.Error);
+                    btnSavePunch.Enabled = true;
+                    btnSavePunch.Text = "Save";
                 }
             }
             catch (Exception ex)
