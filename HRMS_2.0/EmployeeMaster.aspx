@@ -347,7 +347,7 @@
                                                 </div>
                                                 <div class="col-lg-2 col-md-4 d-flex align-items-center gap-2">
                                                     <label for="chkIsdeath" class="form-label fw-normal text-black mb-0 pb-1">Death</label>
-                                                    <asp:CheckBox ID="chkIsdeath" runat="server"/>
+                                                    <asp:CheckBox ID="chkIsdeath" runat="server" />
                                                 </div>
                                             </div>
                                             <div class="row mb-3">
@@ -597,6 +597,7 @@
                                                                     </asp:TemplateField>
                                                                     <asp:BoundField DataField="DayName" HeaderText="Day" ItemStyle-Width="50px" ApplyFormatInEditMode="false" />
                                                                     <asp:BoundField DataField="ShiftName" HeaderText="Shift Name" ItemStyle-Width="150px" ApplyFormatInEditMode="false" />
+                                                                    <asp:BoundField DataField="ShortName" HeaderText="Shift Timing" ItemStyle-Width="150px" ApplyFormatInEditMode="false" />
                                                                 </Columns>
                                                             </asp:GridView>
                                                         </div>
