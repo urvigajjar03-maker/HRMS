@@ -1,6 +1,8 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/FactoryHRMSMaster.Master" AutoEventWireup="true" CodeBehind="FactoryAttendanceReport.aspx.cs" Inherits="HRMS_2._0.FactoryAttendanceReport" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <script src="NewCss/vendor/jquery/jquery-3.2.1.min.js"></script>
+    <script src="master_css/assets/js/hrmsJs.js"></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script type="text/javascript">
