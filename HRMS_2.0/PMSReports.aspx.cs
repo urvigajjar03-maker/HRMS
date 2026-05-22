@@ -8308,7 +8308,16 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right); //.NumberFormat.SetFormat("#,##0.00");
                             col++;
 
-                            worksheet.Cell(row, col).Value = TBTemp.Rows[C]["PFCalcOn"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["PFCalcOn"]) : 0;
+                            decimal EPSWages = 0;
+                            if (TBTemp.Rows[C]["pf833per"] != DBNull.Value && Convert.ToDecimal(TBTemp.Rows[C]["pf833per"]) != 0)
+                            {
+                                EPSWages = Convert.ToDecimal(TBTemp.Rows[C]["PFCalcOn"]);
+                            }
+                            else
+                            {
+                                EPSWages = 0;
+                            }
+                            worksheet.Cell(row, col).Value = EPSWages;
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right); //.NumberFormat.SetFormat("#,##0.00");
                             col++;
