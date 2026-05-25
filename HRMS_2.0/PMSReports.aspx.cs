@@ -901,7 +901,7 @@ namespace HRMS_2._0
                             else
                             {
                                 PMS_OTExcelForFactory_WOCal_2026();
-                            }   
+                            }
                         }
                         else
                         {
@@ -7207,7 +7207,7 @@ namespace HRMS_2._0
                         col++;
 
                         worksheet.Cell(row, col).Value = "Account No.";
-                        worksheet.Range(row, col, row , col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         worksheet.Column(col).Width = 18;
                         col++;
@@ -8900,13 +8900,21 @@ namespace HRMS_2._0
                         col = col + 1;
                         col++;
 
-                        object cellValue = worksheet.Cell(row - 7, 4).Value;
-                        decimal d = 0;
-                        if (decimal.TryParse(cellValue?.ToString(), out decimal parsedValue))
+                        if (EDLISINSFUNDADMNCHGS == 0)
                         {
-                            d = parsedValue / 10000;
+                            worksheet.Cell(row, col).Value = 0;
                         }
-                        worksheet.Cell(row, col).FormulaA1 = $"=ROUNDUP({d},0)";
+                        else
+                        {
+                            object cellValue = worksheet.Cell(row - 7, 4).Value;
+                            decimal d = 0;
+                            if (decimal.TryParse(cellValue?.ToString(), out decimal parsedValue))
+                            {
+                                d = parsedValue / 10000;
+                                worksheet.Cell(row, col).FormulaA1 = $"=ROUNDUP({d},0)";
+                            }
+                        }
+                       
                         worksheet.Range(row, col, row, col + 1).Merge().Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).NumberFormat.SetFormat("#,##0").Alignment.SetWrapText();
                         col = col + 1;
@@ -9073,18 +9081,24 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText().NumberFormat.SetFormat("#,##0");
                             col++;
 
-                            var cell = worksheet.Cell(row, 3);
-                            decimal d1 = 0;
-                            if (!cell.IsEmpty())
+                            if (EDLISINSFUNDADMNCHGS == 0)
                             {
-                                var cellValue1 = cell.Value;
-                                if (decimal.TryParse(cellValue1.ToString(), out decimal parsedValue1) && parsedValue1 > 0)
-                                {
-                                    d1 = parsedValue1 / 10000;
-                                }
+                                worksheet.Cell(row, col).Value = 0;
                             }
-
-                            worksheet.Cell(row, col).FormulaA1 = $"=ROUND({d1},0)";
+                            else
+                            {
+                                var cell = worksheet.Cell(row, 3);
+                                decimal d1 = 0;
+                                if (!cell.IsEmpty())
+                                {
+                                    var cellValue1 = cell.Value;
+                                    if (decimal.TryParse(cellValue1.ToString(), out decimal parsedValue1) && parsedValue1 > 0)
+                                    {
+                                        d1 = parsedValue1 / 10000;
+                                    }
+                                }
+                                worksheet.Cell(row, col).FormulaA1 = $"=ROUNDUP({d1},0)";
+                            }
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText().NumberFormat.SetFormat("#,##0");
                             col++;
@@ -24739,7 +24753,7 @@ namespace HRMS_2._0
         {
             try
             {
-              
+
                 DataTable TBTemp = new DataTable();
                 SqlParameter[] _DTEmpList = {
                     new SqlParameter("@MasterDivisionId", SqlDbType.Int) { Value = Convert.ToInt32(rdoMasterDivisionList.SelectedValue) },
