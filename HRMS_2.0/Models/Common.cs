@@ -831,7 +831,7 @@ namespace HRMS_2._0.Models
 
                 var pageSize = PageSize.A4.Rotate();
                 Document document = new Document(pageSize, 10f, 10f, 10f, 10f);
-                PdfWriter writer = PdfWriter.GetInstance(document,new FileStream(filePath, FileMode.Create));
+                PdfWriter writer = PdfWriter.GetInstance(document, new FileStream(filePath, FileMode.Create));
 
                 /* VERY IMPORTANT */
                 writer.AddViewerPreference(PdfName.PRINTSCALING, PdfName.NONE);
@@ -843,7 +843,7 @@ namespace HRMS_2._0.Models
 
                 using (StringReader sr = new StringReader(HTMLData))
                 {
-                    XMLWorkerHelper.GetInstance().ParseXHtml(writer,document,sr);
+                    XMLWorkerHelper.GetInstance().ParseXHtml(writer, document, sr);
                 }
 
                 document.Close();
@@ -1162,7 +1162,88 @@ namespace HRMS_2._0.Models
             //int _EmpPunchNO = Convert.ToInt32(GetDataTable("SELECT DISTINCT PunchNo FROM Master_EmployeePunchNo where EmployeeRowID =" + EmpRowID).Rows[0][0]);
             return _EmpPunchNO;
         }
+        public DataTable IsAttendanceLocked(DateTime dt, int MDiv)
+        {
+            try
+            {
+                string query = "";
+                if (MDiv == 0)
+                {
+                    query = @"SELECT * FROM HRMS2_Factory_AttendanceDateLock WHERE CAST(LockDate AS DATE) = CAST('" + dt.ToString("yyyy-MM-dd") + @"' AS DATE)
+                         AND IsLocked = 1";
+                }
+                else
+                {
+                    query = @"SELECT * FROM HRMS2_Factory_AttendanceDateLock WHERE CAST(LockDate AS DATE) = CAST('" + dt.ToString("yyyy-MM-dd") + @"' AS DATE)
+                         AND IsLocked = 1 AND (MasterDivisionRowID = 0 OR MasterDivisionRowID = " + MDiv + ")";
+                }
+                return GetDataTable(query);
+            }
+            catch (Exception)
+            {
+                return new DataTable();
+            }
+        }
+        public DataTable IsAttendanceLockedPunchNo(DateTime dt, int MDiv, int PunchNO)
+        {
+            try
+            {
+                string query = "";
+                if (MDiv == 0)
+                {
+                    query = @"SELECT * FROM HRMS2_Factory_AttendanceDateLock WHERE CAST(LockDate AS DATE) = CAST('" + dt.ToString("yyyy-MM-dd") + @"' AS DATE)
+                         AND IsLocked = 1 AND EmpPunchNo = " + PunchNO;
+                }
+                else
+                {
+                    query = @"SELECT * FROM HRMS2_Factory_AttendanceDateLock WHERE CAST(LockDate AS DATE) = CAST('" + dt.ToString("yyyy-MM-dd") + @"' AS DATE)
+                         AND IsLocked = 1 AND (MasterDivisionRowID = 0 OR MasterDivisionRowID = " + MDiv + ") AND EmpPunchNo = " + PunchNO;
+                }
+                return GetDataTable(query);
+            }
+            catch (Exception)
+            {
+                return new DataTable();
+            }
+        }
+        public DataTable IsAttendanceLocked_PunchNoWOMDiv(DateTime dt, int PunchNO)
+        {
+            try
+            {
+                string query = @"SELECT * FROM HRMS2_Factory_AttendanceDateLock WHERE CAST(LockDate AS DATE) = CAST('" + dt.ToString("yyyy-MM-dd") + @"' AS DATE)
+                         AND IsLocked = 1 AND EmpPunchNo = " + PunchNO;
+               
+                return GetDataTable(query);
+            }
+            catch (Exception)
+            {
+                return new DataTable();
+            }
+        }
+        public bool IsAttendanceLocked_ForMDiv(DateTime dt, int MDiv)
+        {
+            try
+            {
+                string query = "";
+                if (MDiv == 0)
+                {
+                    query = @"SELECT * FROM HRMS2_Factory_AttendanceDateLock WHERE CAST(LockDate AS DATE) = CAST('" + dt.ToString("yyyy-MM-dd") + @"' AS DATE)
+                         AND IsLocked = 1";
+                }
+                else
+                {
+                    query = @"SELECT * FROM HRMS2_Factory_AttendanceDateLock WHERE CAST(LockDate AS DATE) = CAST('" + dt.ToString("yyyy-MM-dd") + @"' AS DATE)
+                         AND IsLocked = 1 AND (MasterDivisionRowID = 0 OR MasterDivisionRowID = " + MDiv + ")";
+                }
 
+                int count = Convert.ToInt32(GetDataTable(query).Rows[0][0]);
+                return count > 0;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
         #endregion
 
     }
