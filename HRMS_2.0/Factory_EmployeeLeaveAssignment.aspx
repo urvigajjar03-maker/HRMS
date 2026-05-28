@@ -19,16 +19,13 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function () {
-            // Datepicker initialization
             initializeDatePicker("<%= txtDate.ClientID %>");
-            initializeDatePicker("<%= txtMPDate.ClientID %>");
+            initializeDatePickerSelected("<%= txtMPDate.ClientID %>", "<%= hdnDisabledDates.ClientID %>");
         });
-
         function openModal() {
             var myModal = new bootstrap.Modal(document.getElementById('myModal'));
             myModal.show();
         }
-
     </script>
     <style>
         .ui-datepicker {
@@ -45,6 +42,11 @@
 
         .highlightRow td {
             background-color: #fff3cd !important;
+        }
+
+        .locked-row td {
+            background-color: #e2e3e5 !important;
+            cursor: not-allowed;
         }
     </style>
     <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
@@ -63,7 +65,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="fw-bold">Select Employee</label>
-                            <asp:DropDownList ID="drpEmpList" runat="server" CssClass="form-select"></asp:DropDownList>
+                            <asp:DropDownList ID="drpEmpList" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="drpEmpList_SelectedIndexChanged"></asp:DropDownList>
                         </div>
                     </div>
                     <div class="row mt-3">
@@ -112,8 +114,11 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-2 d-flex d-flex gap-2 align-items-end">
+                                    <asp:HiddenField ID="hdnDisabledDates" runat="server" />
                                     <asp:Button ID="btnManualPunch" runat="server" Text="Add Manual Punch" CssClass="btn btn-outline-primary" OnClick="btnManualPunch_Click" />
                                     <asp:Button ID="btnExportToExcel" runat="server" Text="Export to Excel" CssClass="btn btn-outline-primary" OnClick="btnExportToExcel_Click" />
+                                    <asp:Button ID="btnLockAttendance" runat="server" Text="Lock Attendance" CssClass="btn btn-outline-danger" OnClick="btnLockAttendance_Click" Visible="false" />
+                                    <asp:Button ID="btnUNLockAttendance" runat="server" Text="UnLock Attendance" CssClass="btn btn-outline-success" OnClick="btnUNLockAttendance_Click" Visible="false" />
                                 </div>
                             </div>
                             <div class="row mb-1">
@@ -140,6 +145,7 @@
                                                         <%# Container.DataItemIndex + 1 %>
                                                         <asp:HiddenField ID="HDF_RowID" runat="server" Value='<%# Eval("RowID") %>' />
                                                         <asp:HiddenField ID="HDF_EmpRowID" runat="server" Value='<%# Eval("EmpRowID") %>' />
+                                                        <asp:HiddenField ID="HDF_MasterDivisionID" runat="server" Value='<%# Eval("MasterDivisionID") %>' />
                                                         <asp:HiddenField ID="HDF_Factory_Manual_Remarks" runat="server" Value='<%# Eval("Factory_Manual_Remarks") %>' />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>

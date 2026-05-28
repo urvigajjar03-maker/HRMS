@@ -1,4 +1,7 @@
-﻿using DocumentFormat.OpenXml.Bibliography;
+﻿using AjaxControlToolkit.HtmlEditor.ToolbarButtons;
+using DocumentFormat.OpenXml.Bibliography;
+using DocumentFormat.OpenXml.Drawing.Charts;
+using DocumentFormat.OpenXml.Math;
 using DocumentFormat.OpenXml.VariantTypes;
 using DocumentFormat.OpenXml.Wordprocessing;
 using HRMS_2._0.Models;
@@ -15,6 +18,7 @@ using System.Runtime.InteropServices.ComTypes;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using DataTable = System.Data.DataTable;
 
 namespace HRMS_2._0
 {
@@ -48,8 +52,8 @@ namespace HRMS_2._0
                     {
                         dataService.FillComboRadioList("Select RowID,MainDivisionName From Master_MainDivisionMaster Order by RowID", rdoMasterDivisionList);
                         rdoMasterDivisionList.SelectedValue = "0";
-
                         BindDropdown();
+                        DiabledDates();
                     }
                 }
             }
@@ -68,6 +72,7 @@ namespace HRMS_2._0
                 Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
                 rdoMasterDivisionList.SelectedValue = Session_MasterDivisionRowIDSelected.ToString();
                 BindDropdown();
+                DiabledDates();
 
                 GdMachineLog.DataSource = null;
                 GdMachineLog.DataBind();
@@ -166,6 +171,7 @@ namespace HRMS_2._0
                 string ToDate = toDate.ToString("ddMMMyyyy");
 
                 BindGrid(EmpPunchNo, FromDate, ToDate);
+                DiabledDates();
             }
             catch (Exception ex)
             {
@@ -204,7 +210,7 @@ namespace HRMS_2._0
                     UIMessage.ShowMessage(this, litMessage, "Please Select Employee First...!", UIHelper.MessageType.Error);
                     return;
                 }
-
+                DiabledDates();
                 txtMPDate.Text = "";
                 txtTime.Text = "";
                 btnSavePunch.Enabled = true;
@@ -228,33 +234,27 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                btnSavePunch.Enabled = false;
-                btnSavePunch.Text = "Saving...";
 
-                if (txtMPDate.Text == "")
-                {
-                    litMessage.Visible = true;
-                    UIMessage.ShowMessage(this, litMessage, "Please Select Punch text..!", UIHelper.MessageType.Error);
-                    return;
-                }
-                //else if (drpInOut.SelectedItem.Text == "Select")
-                //{
-                //    litMessage.Visible = true;
-                //    UIMessage.ShowMessage(this, litMessage, "Please Select In/Out..!", UIHelper.MessageType.Error);
-                //    return;
-                //}
-                //string punchType = drpInOut.SelectedItem.Text;
-
-                else if (txtTime.Text == "Select")
-                {
-                    litMessage.Visible = true;
-                    UIMessage.ShowMessage(this, litMessage, "Please Select Time..!", UIHelper.MessageType.Error);
-                    return;
-                }
                 if (drpEmpList.SelectedValue == "0")
                 {
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, "Please Select Employee First...!", UIHelper.MessageType.Error);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
+                    return;
+                }
+
+                if (txtMPDate.Text == "")
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, "Please Select Punch date..!", UIHelper.MessageType.Error);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
+                    return;
+                }
+                else if (txtTime.Text.Trim() == "00:00" || txtTime.Text.Trim() == "")
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, "Please Select Time..!", UIHelper.MessageType.Error);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
                     return;
                 }
 
@@ -266,8 +266,12 @@ namespace HRMS_2._0
                 {
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, $"Payroll for {requestDate.Month:D2}/{requestDate.Year} is already closed...!", UIHelper.MessageType.Error);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
                     return;
                 }
+
+                btnSavePunch.Enabled = false;
+                btnSavePunch.Text = "Saving...";
 
                 DateTime punchDateTime = Convert.ToDateTime(txtMPDate.Text + " " + txtTime.Text);
                 SqlParameter[] param = {
@@ -324,6 +328,11 @@ namespace HRMS_2._0
                 {
                     string date = Convert.ToDateTime(DataBinder.Eval(e.Row.DataItem, "LogDate")).ToString("dd/MM/yy");
                     string punchStatus = DataBinder.Eval(e.Row.DataItem, "PunchStatus").ToString();
+                    int EmpPunchNo = Convert.ToInt32(DataBinder.Eval(e.Row.DataItem, "PunchNo").ToString());
+                    string _TimeWise = Convert.ToDateTime(DataBinder.Eval(e.Row.DataItem, "TimeWise")).ToString("HH:mm");
+                    HiddenField HDF_Islocked = (HiddenField)e.Row.FindControl("HDF_Islocked");
+                    bool isLocked = Convert.ToBoolean(HDF_Islocked.Value);
+
                     DropDownList ddlAction = (DropDownList)e.Row.FindControl("ddlAction");
                     if (ddlAction != null && !string.IsNullOrEmpty(punchStatus))
                     {
@@ -338,19 +347,40 @@ namespace HRMS_2._0
                         }
                     }
 
-                    //if (datePunchCount.ContainsKey(date) && datePunchCount[date] >= 3)
-                    //{
-                    //    ddlAction.Visible = true;
-                    //}
-                    //else
-                    //{
-                    //    ddlAction.Visible = false;
-                    //}
-
                     string transferType = DataBinder.Eval(e.Row.DataItem, "TransferType").ToString();
                     if (transferType == "Manual")
                     {
                         e.Row.Cells[8].CssClass += "align-middle text-center text-purple";
+                    }
+
+                    //Attendance Locked
+                    if (isLocked)
+                    {
+                        foreach (System.Web.UI.WebControls.TableCell cell in e.Row.Cells)
+                        {
+                            cell.Style.Add("background-color", "#e2e3e5");
+                            cell.Style.Add("cursor", "not-allowed");
+                        }
+
+                        if (ddlAction != null)
+                        {
+                            ddlAction.Enabled = false;
+                        }
+
+                        e.Row.ToolTip = "Attendance Locked";
+                    }
+                    else
+                    {
+                        //foreach (System.Web.UI.WebControls.TableCell cell in e.Row.Cells)
+                        //{
+                        //    cell.Style.Remove("background-color");
+                        //    cell.Style.Remove("cursor");
+                        //}
+
+                        if (ddlAction != null)
+                        {
+                            ddlAction.Enabled = true;
+                        }
                     }
                 }
             }
@@ -390,7 +420,7 @@ namespace HRMS_2._0
                 else
                 {
                     litMessage.Visible = true;
-                    UIMessage.ShowMessage(this, litMessage,"Employee not found for Punch No : " + EmpPunchNo,UIHelper.MessageType.Error);
+                    UIMessage.ShowMessage(this, litMessage, "Employee not found for Punch No : " + EmpPunchNo, UIHelper.MessageType.Error);
                     return;
                 }
 
@@ -437,6 +467,12 @@ namespace HRMS_2._0
 
                 for (DateTime dt = fromDate_Auto; dt <= toDate_Auto; dt = dt.AddDays(1))
                 {
+                    DataTable isLocked = dataService.IsAttendanceLockedPunchNo(dt, Convert.ToInt32(rdoMasterDivisionList.SelectedValue), EmpPunchNo);
+                    // Locked hoy to skip
+                    if (isLocked.Rows.Count != 0)
+                    {
+                        continue;
+                    }
                     string formattedDate = dt.ToString("ddMMMyyyy");
                     SqlParameter[] _List = {
                         new SqlParameter("@empRowID", SqlDbType.Int) { Value = EmpRowID },
@@ -465,6 +501,77 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+        public void DiabledDates()
+        {
+            try
+            {
+                litMessage.Visible = false;
+                List<string> disabledDates = new List<string>();
+
+                if (drpEmpList.SelectedValue != "0")
+                {
+                    int EmpRowID = Convert.ToInt32(drpEmpList.SelectedValue);
+                    int EmpPunchNo = dataService.EmpPunchNo(EmpRowID);
+
+                    DataTable DTLockedDate = dataService.GetDataTable("Select distinct LockDate from HRMS2_Factory_AttendanceDateLock WHERE IsLocked = 1 And EmpPunchNo = " + EmpPunchNo);
+                    foreach (DataRow row in DTLockedDate.Rows)
+                    {
+                        DateTime date = Convert.ToDateTime(row["LockDate"]);
+                        DataTable isLocked = dataService.IsAttendanceLocked_PunchNoWOMDiv(Convert.ToDateTime(date), EmpPunchNo);
+                        if (isLocked.Rows.Count > 0)
+                        {
+                            disabledDates.Add(date.ToString("dd/MM/yy"));
+                        }
+                    }
+                    hdnDisabledDates.Value = string.Join(",", disabledDates);
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+
+        //public void DiabledDates()
+        //{
+        //    try
+        //    {
+        //        litMessage.Visible = false;
+        //        List<string> disabledDates = new List<string>();
+
+        //        DateTime fromDate = Convert.ToDateTime(txtMultiPle_FDate.Text);
+        //        DateTime toDate = Convert.ToDateTime(txtMultiPle_TDate.Text);
+        //        string FromDate = fromDate.ToString("ddMMMyyyy");
+        //        string ToDate = toDate.ToString("ddMMMyyyy");
+
+        //        for (DateTime date = fromDate; date <= toDate; date = date.AddDays(1))
+        //        {
+        //            DataTable isLocked = dataService.IsAttendanceLocked(Convert.ToDateTime(date), Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
+        //            if (isLocked.Rows.Count != 0)
+        //            {
+        //                disabledDates.Add(date.ToString("dd/MM/yy"));
+        //            }
+        //        }
+        //        hdnDisabledDates.Value = string.Join(",", disabledDates);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        litMessage.Visible = true;
+        //        UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+        //    }
+        //}
+
+        //public void EnabledList()
+        //{
+        //    btnManualPunch.Enabled = false;
+        //    GdMachineLog.Enabled = false;
+        //}
+        //public void DisabledList()
+        //{
+        //    btnManualPunch.Enabled = true;
+        //    GdMachineLog.Enabled = true;
+        //}
 
         #region TEST
         private void SetEmpStrFactory_ICL()

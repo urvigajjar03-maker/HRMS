@@ -6,6 +6,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.IO;
 using System.Linq;
+using System.Security.Policy;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -51,6 +52,18 @@ namespace HRMS_2._0
                         DateTime dt = DateTime.Now.AddDays(-1);
                         txtDate.Text = dt.ToString("dd/MM/yy");
                         lblWeekName.Text = dt.ToString("dddd");
+
+                        DiabledDates();
+
+                        DataTable isLocked = dataService.IsAttendanceLocked(dt, Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
+                        if (isLocked.Rows.Count != 0)
+                        {
+                            EnabledList();
+                        }
+                        else
+                        {
+                            DisabledList();
+                        }
                         BindGrid(txtDate.Text);
                     }
                 }
@@ -69,6 +82,30 @@ namespace HRMS_2._0
                 Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
                 rdoMasterDivisionList.SelectedValue = Session_MasterDivisionRowIDSelected.ToString();
                 BindGrid(txtDate.Text);
+                DiabledDates();
+
+                CheckData();
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        public void CheckData()
+        {
+            try
+            {
+                litMessage.Visible = false;
+                bool Islocked = dataService.IsAttendanceLocked_ForMDiv(Convert.ToDateTime(txtDate.Text), Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
+                if (Islocked)
+                {
+                    EnabledList();
+                }
+                else
+                {
+                    DisabledList();
+                }
             }
             catch (Exception ex)
             {
@@ -107,6 +144,9 @@ namespace HRMS_2._0
                     RadioButtonList rbl = (RadioButtonList)e.Row.FindControl("rblAction");
                     var remarks = DataBinder.Eval(e.Row.DataItem, "Factory_Manual_Remarks");
                     var isWeekOff = DataBinder.Eval(e.Row.DataItem, "IsWeekOff");
+                    var EmpPunchNo = DataBinder.Eval(e.Row.DataItem, "EmpCode");
+                    HiddenField hdnMDiv = (HiddenField)e.Row.FindControl("HDF_MasterDivisionID");
+                    int MasterDivisionID = Convert.ToInt32(hdnMDiv.Value);
 
                     if (Convert.ToInt32(isWeekOff) == 1)
                     {
@@ -148,12 +188,22 @@ namespace HRMS_2._0
 
                     DateTime selectedDate = DateTime.Parse(txtDate.Text);
                     string selectedDay = selectedDate.ToString("dddd");
-
                     string rowDay = DataBinder.Eval(e.Row.DataItem, "WeekOffDaysName")?.ToString();
-
                     if (rowDay == selectedDay)
                     {
                         e.Row.CssClass = "highlightRow";
+                    }
+
+                    //============================ Locked Attendance =====================================
+                    DataTable isLocked = dataService.IsAttendanceLockedPunchNo(selectedDate, Convert.ToInt32(MasterDivisionID), Convert.ToInt32(EmpPunchNo));
+                    if (isLocked.Rows.Count > 0)
+                    {
+                        rbl.Enabled = false;
+                        rbl.ToolTip = "Attendance Locked";
+                    }
+                    else
+                    {
+                        rbl.Enabled = true;
                     }
                 }
             }
@@ -172,6 +222,16 @@ namespace HRMS_2._0
                 txtDate.Text = dt.ToString("dd/MM/yy");
                 lblWeekName.Text = dt.ToString("dddd");
 
+                DataTable isLocked = dataService.IsAttendanceLocked(dt, Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
+                if (isLocked.Rows.Count != 0)
+                {
+                    EnabledList();
+                }
+                else
+                {
+                    DisabledList();
+                }
+                DiabledDates();
                 BindGrid(txtDate.Text);
             }
             catch (Exception ex)
@@ -281,16 +341,6 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                btnSavePunch.Enabled = false;
-                btnSavePunch.Text = "Saving...";
-
-                if (txtMPDate.Text == "")
-                {
-                    litMessage.Visible = true;
-                    UIMessage.ShowMessage(this, litMessage, "Please Select Punch text..!", UIHelper.MessageType.Error);
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
-                    return;
-                }
                 if (drpEmpList.SelectedValue == "0")
                 {
                     litMessage.Visible = true;
@@ -298,13 +348,21 @@ namespace HRMS_2._0
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
                     return;
                 }
-                else if (txtTime.Text == "Select")
+                else if (txtMPDate.Text == "")
                 {
                     litMessage.Visible = true;
-                    UIMessage.ShowMessage(this, litMessage, "Please Select Time..!", UIHelper.MessageType.Error);
+                    UIMessage.ShowMessage(this, litMessage, "Please Select Punch date..!", UIHelper.MessageType.Error);
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
                     return;
                 }
+                else if (txtTime.Text.Trim() == "00:00" || txtTime.Text.Trim() == "")
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, "Please select valid time...!", UIHelper.MessageType.Error);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
+                    return;
+                }
+
                 if (drpEmpList.SelectedValue == "0")
                 {
                     litMessage.Visible = true;
@@ -321,8 +379,12 @@ namespace HRMS_2._0
                 {
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, $"Payroll for {requestDate.Month:D2}/{requestDate.Year} is already closed...!", UIHelper.MessageType.Error);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
                     return;
                 }
+
+                btnSavePunch.Enabled = false;
+                btnSavePunch.Text = "Saving...";
 
                 DateTime punchDateTime = Convert.ToDateTime(txtMPDate.Text + " " + txtTime.Text);
                 //string punchType = drpInOut.SelectedItem.Text;
@@ -365,9 +427,9 @@ namespace HRMS_2._0
 
                 // Update Punch Status
                 SqlParameter[] _ListU = {
-                        new SqlParameter("@EmpPunchNo", SqlDbType.Int) { Value = EmpPunchNo },
-                        new SqlParameter("@SelectedDate", SqlDbType.DateTime) { Value = fromDate_Auto.ToString("ddMMMyyyy") }
-                    };
+                    new SqlParameter("@EmpPunchNo", SqlDbType.Int) { Value = EmpPunchNo },
+                    new SqlParameter("@SelectedDate", SqlDbType.DateTime) { Value = fromDate_Auto.ToString("ddMMMyyyy") }
+                };
                 dataService.CallStoredProcedure("HRMS2_FactoryUpdatePunchStatus", _ListU);
 
                 // Reset Daily Attendance
@@ -375,6 +437,13 @@ namespace HRMS_2._0
                 fromDate_Auto = fromDate_Auto.AddDays(-1);
                 for (DateTime dt = fromDate_Auto; dt <= toDate_Auto; dt = dt.AddDays(1))
                 {
+                    DataTable isLocked = dataService.IsAttendanceLockedPunchNo(dt, Convert.ToInt32(rdoMasterDivisionList.SelectedValue), EmpPunchNo);
+
+                    // Locked hoy to skip
+                    if (isLocked.Rows.Count != 0)
+                    {
+                        continue;
+                    }
                     string formattedDate = dt.ToString("ddMMMyyyy");
                     SqlParameter[] _List = {
                         new SqlParameter("@empRowID", SqlDbType.Int) { Value = EmpRowID },
@@ -432,7 +501,7 @@ namespace HRMS_2._0
                     dt.Rows.Add(i + 1, GetCellValue(row.Cells[1]), GetCellValue(row.Cells[2]), GetCellValue(row.Cells[3]), GetCellValue(row.Cells[4]), GetCellValue(row.Cells[5]), GetCellValue(row.Cells[6]),
                                 GetCellValue(row.Cells[7]), GetCellValue(row.Cells[8]), GetCellValue(row.Cells[9]));
                 }
-                
+
                 //Generated Excel
                 XLWorkbook wb = new XLWorkbook();
                 var ws = wb.Worksheets.Add(dt, "MachineLog");
@@ -469,7 +538,7 @@ namespace HRMS_2._0
                 headerRange.Style.Border.BottomBorder = XLBorderStyleValues.Thin;
                 headerRange.Style.Border.LeftBorder = XLBorderStyleValues.Thin;
                 headerRange.Style.Border.RightBorder = XLBorderStyleValues.Thin;
-              
+
                 var dataRange = ws.RangeUsed();
                 dataRange.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
                 dataRange.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
@@ -506,5 +575,298 @@ namespace HRMS_2._0
         {
             return HttpUtility.HtmlDecode(cell.Text).Replace("&nbsp;", "").Trim();
         }
+        protected void btnLockAttendance_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DateTime EffectiveDate = new DateTime(2026, 5, 1);
+                DateTime selectedDate = Convert.ToDateTime(txtDate.Text);
+                if (selectedDate > EffectiveDate)
+                {
+                    DateTime previousDate = selectedDate.AddDays(-1);
+
+                    string query = @"SELECT m.RowID, m.MainDivisionName FROM Master_MainDivisionMaster m WHERE m.RowID IN (1, 2) AND NOT EXISTS
+                                    (SELECT 1 FROM HRMS2_Factory_AttendanceDateLock l WHERE l.MasterDivisionRowID = m.RowID AND CAST(l.LockDate AS DATE) = '" + previousDate.ToString("yyyy-MM-dd") + "' AND l.IsLocked = 1)";
+                    DataTable dt = dataService.GetDataTable(query);
+
+                    if (dt.Rows.Count > 0)
+                    {
+                        List<string> pendingDivisions = dt.AsEnumerable().Select(r => r["MainDivisionName"].ToString()).ToList();
+                        string divisionNames = string.Join(", ", pendingDivisions);
+
+                        //if (rdoMasterDivisionList.SelectedValue == "0")
+                        //{
+                        litMessage.Visible = true;
+                        UIMessage.ShowMessage(this, litMessage, "Please lock previous date attendance for " + divisionNames + " first.", UIHelper.MessageType.Error);
+                        return;
+                        //}
+                        //else
+                        //{
+                        //    litMessage.Visible = true;
+                        //    UIMessage.ShowMessage(this, litMessage, "Please lock the previous date attendance first...!", UIHelper.MessageType.Error);
+                        //    return;
+                        //}
+                    }
+                }
+
+                int divisionID = Convert.ToInt32(dataService.GetDataTable("Select RowId from Master_DivisionMaster where DivisionName = 'Factory'").Rows[0][0]);
+                DataTable dtLock = new DataTable();
+
+                dtLock.Columns.Add("EMPMasterDiv", typeof(int));
+                dtLock.Columns.Add("EMPPunchNo", typeof(int));
+                dtLock.Columns.Add("LockDate", typeof(DateTime));
+                dtLock.Columns.Add("LockInTime", typeof(DateTime));
+                dtLock.Columns.Add("LockOutTime", typeof(DateTime));
+
+                foreach (GridViewRow row in GdMachineLog.Rows)
+                {
+                    HiddenField hdfMasterDivisionID = (HiddenField)row.FindControl("HDF_MasterDivisionID");
+                    HiddenField hfLogDate = (HiddenField)row.FindControl("hfLogDate");
+
+                    if (hdfMasterDivisionID == null || hfLogDate == null)
+                        continue;
+
+                    string punchNo = row.Cells[2].Text.Trim(); //PUNCH NO
+                    string inTime = row.Cells[7].Text.Trim().Replace("&nbsp;", ""); //IN TIME
+                    string outTime = row.Cells[8].Text.Trim().Replace("&nbsp;", ""); //OUT TIME
+
+                    DateTime? inDateTime = null;
+                    DateTime? outDateTime = null;
+
+                    DateTime attenDate = Convert.ToDateTime(hfLogDate.Value);
+
+                    if (!string.IsNullOrWhiteSpace(inTime) && inTime != "&nbsp;")
+                    {
+                        inDateTime = DateTime.ParseExact(attenDate.ToString("dd/MM/yyyy") + " " + inTime, "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(outTime) && outTime != "&nbsp;")
+                    {
+                        DateTime outDate = attenDate;
+                        // Night Shift Logic
+                        if (inDateTime != null && Convert.ToDateTime(outTime) < Convert.ToDateTime(inTime))
+                        {
+                            outDate = attenDate.AddDays(1);
+                        }
+                        outDateTime = DateTime.ParseExact(outDate.ToString("dd/MM/yyyy") + " " + outTime, "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                    }
+                    dtLock.Rows.Add(Convert.ToInt32(hdfMasterDivisionID.Value), Convert.ToInt32(punchNo), attenDate, inDateTime, outDateTime);
+                }
+
+                if (dtLock.Rows.Count > 0)
+                {
+                    SqlParameter[] _List = {
+                        new SqlParameter("@DivisionID", SqlDbType.Int) { Value = divisionID },
+                        new SqlParameter("@EmpID", SqlDbType.Int) { Value = SessionEmpRowID },
+                        new SqlParameter("@LockTable", SqlDbType.Structured) { TypeName = "dbo.HRMS2_FactoryAttendanceLockType", Value = dtLock }
+                    };
+                    dataService.CallStoredProcedure("HRMS2_Factory_AttendanceDateLockSP", _List);
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, "Attendance Locked Successfully...!", UIHelper.MessageType.Success);
+                    EnabledList();
+                }
+                else
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, "No Valid Attendance Found...!", UIHelper.MessageType.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        public void EnabledList()
+        {
+            btnSaveAll.Enabled = false;
+            btnManualPunch.Enabled = false;
+            GdMachineLog.Enabled = false;
+            btnLockAttendance.Enabled = false;
+            btnUNLockAttendance.Enabled = true;
+        }
+        public void DisabledList()
+        {
+            btnSaveAll.Enabled = true;
+            btnManualPunch.Enabled = true;
+            GdMachineLog.Enabled = true;
+            btnLockAttendance.Enabled = true;
+            btnUNLockAttendance.Enabled = false;
+        }
+        public void DiabledDates()
+        {
+            try
+            {
+                litMessage.Visible = false;
+                List<string> disabledDates = new List<string>();
+
+                if (drpEmpList.SelectedValue != "0")
+                {
+                    int EmpRowID = Convert.ToInt32(drpEmpList.SelectedValue);
+                    int EmpPunchNo = dataService.EmpPunchNo(EmpRowID);
+
+                    DataTable DTLockedDate = dataService.GetDataTable("Select distinct LockDate from HRMS2_Factory_AttendanceDateLock WHERE IsLocked = 1 And EmpPunchNo = " + EmpPunchNo);
+                    foreach (DataRow row in DTLockedDate.Rows)
+                    {
+                        DateTime date = Convert.ToDateTime(row["LockDate"]);
+                        DataTable isLocked = dataService.IsAttendanceLocked_PunchNoWOMDiv(Convert.ToDateTime(date), EmpPunchNo);
+                        if (isLocked.Rows.Count > 0)
+                        {
+                            disabledDates.Add(date.ToString("dd/MM/yy"));
+                        }
+                    }
+                    hdnDisabledDates.Value = string.Join(",", disabledDates);
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        protected void drpEmpList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                DiabledDates();
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        protected void btnUNLockAttendance_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                DateTime selectedDate = Convert.ToDateTime(txtDate.Text);
+                DataTable DT = dataService.GetDataTable("Select * from HRMS2_Factory_AttendanceDateLock Where CAST(LockDate AS DATE) = '" + selectedDate.ToString("yyyy-MM-dd") + "' AND IsLocked = 1 ");
+
+                int divisionID = Convert.ToInt32(dataService.GetDataTable("SELECT RowId FROM Master_DivisionMaster WHERE DivisionName = 'Factory'").Rows[0][0]);
+
+                DataTable dtUnlock = new DataTable();
+
+                dtUnlock.Columns.Add("EMPMasterDiv", typeof(int));
+                dtUnlock.Columns.Add("EMPPunchNo", typeof(int));
+                dtUnlock.Columns.Add("LockDate", typeof(DateTime));
+
+                foreach (GridViewRow row in GdMachineLog.Rows)
+                {
+                    HiddenField hdfMasterDivisionID = (HiddenField)row.FindControl("HDF_MasterDivisionID");
+                    HiddenField hfLogDate = (HiddenField)row.FindControl("hfLogDate");
+
+                    if (hdfMasterDivisionID == null || hfLogDate == null)
+                        continue;
+
+                    string punchNo = row.Cells[2].Text.Trim();
+                    DateTime attenDate = Convert.ToDateTime(hfLogDate.Value);
+                    dtUnlock.Rows.Add(Convert.ToInt32(hdfMasterDivisionID.Value), Convert.ToInt32(punchNo), attenDate);
+                }
+
+                if (dtUnlock.Rows.Count > 0)
+                {
+                    SqlParameter[] _List = {
+                        new SqlParameter("@DivisionID", SqlDbType.Int){Value = divisionID},
+                        new SqlParameter("@EmpID", SqlDbType.Int){Value = SessionEmpRowID},
+                        new SqlParameter("@UnlockTable", SqlDbType.Structured){TypeName = "dbo.HRMS2_FactoryAttendanceLockType",Value = dtUnlock}
+                    };
+                    dataService.CallStoredProcedure("HRMS2_Factory_AttendanceDateUnlockSP", _List);
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, "Attendance Unlocked Successfully...!", UIHelper.MessageType.Success);
+                    EnabledList();
+                }
+                else
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, "No Locked Attendance Found...!", UIHelper.MessageType.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+
+        //public void DiabledDates()
+        //{
+        //    try
+        //    {
+        //        litMessage.Visible = false;
+        //        List<string> disabledDates = new List<string>();
+
+        //        DataTable dt = GetAttendanceLockedDates(Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
+
+        //        foreach (DataRow row in dt.Rows)
+        //        {
+        //            DateTime lockDate = Convert.ToDateTime(row["LockDate"]);
+        //            disabledDates.Add(lockDate.ToString("dd/MM/yy"));
+        //        }
+        //        hdnDisabledDates.Value = string.Join(",", disabledDates);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        litMessage.Visible = true;
+        //        UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+        //    }
+        //}
+        //public DataTable GetAttendanceLockedDates(int MDivID)
+        //{
+        //    string query = "";
+        //    if (MDivID == 0)
+        //    {
+        //        query = @"SELECT distinct LockDate From HRMS2_Factory_AttendanceDateLock WHERE IsLocked = 1";
+        //    }
+        //    else
+        //    {
+        //        query = @"SELECT distinct LockDate From HRMS2_Factory_AttendanceDateLock WHERE (MasterDivisionRowID = " + MDivID + " OR MasterDivisionRowID = 0) AND IsLocked = 1";
+        //    }
+        //    return dataService.GetDataTable(query);
+        //}
+
+
+        //protected void btnLockAttendance_Click(object sender, EventArgs e)
+        //{
+        //    try
+        //    {
+        //        litMessage.Visible = false;
+        //        DateTime lockDate = Convert.ToDateTime(txtDate.Text);
+        //        int divisionID = Convert.ToInt32(dataService.GetDataTable("Select RowId from Master_DivisionMaster where DivisionName = 'Factory'").Rows[0][0]);
+        //        int MasterdivisionID = Convert.ToInt32(rdoMasterDivisionList.SelectedValue);
+
+        //        SqlParameter[] _List = {
+        //            new SqlParameter("@LockDate", SqlDbType.Date) { Value = lockDate },
+        //            new SqlParameter("@LockInTime", SqlDbType.DateTime) { Value = lockDate },
+        //            new SqlParameter("@LockOutTime", SqlDbType.DateTime) { Value = lockDate },
+        //            new SqlParameter("@MasterDivisionID", SqlDbType.Int) { Value = MasterdivisionID },
+        //            new SqlParameter("@DivisionID", SqlDbType.Int) { Value = divisionID },
+        //            new SqlParameter("@EmpID", SqlDbType.Int) { Value = SessionEmpRowID }
+        //        };
+        //        int insertedRowID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_Factory_AttendanceDateLockSP", _List);
+
+        //        if (insertedRowID > 0)
+        //        {
+        //            btnSaveAll.Enabled = false;
+        //            btnManualPunch.Enabled = false;
+        //            btnLockAttendance.Enabled = false;
+        //            litMessage.Visible = true;
+        //            UIMessage.ShowMessage(this, litMessage, "Attendance Locked Successfully..!", UIHelper.MessageType.Success);
+        //        }
+        //        else
+        //        {
+        //            litMessage.Visible = true;
+        //            UIMessage.ShowMessage(this, litMessage, "Something went wrong for Locking Attendance...!", UIHelper.MessageType.Error);
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        litMessage.Visible = true;
+        //        UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+        //    }
+        //}
     }
 }

@@ -22,7 +22,7 @@
             // Datepicker initialization
             initializeDatePicker("<%= txtMultiPle_FDate.ClientID %>");
             initializeDatePicker("<%= txtMultiPle_TDate.ClientID %>");
-            initializeDatePicker("<%= txtMPDate.ClientID %>");
+            initializeDatePickerSelected("<%= txtMPDate.ClientID %>", "<%= hdnDisabledDates.ClientID %>");
         });
 
         function openModal() {
@@ -38,6 +38,12 @@
         .text-purple {
             color: purple !important;
             font-weight: bold !important;
+        }
+
+        .locked-date a {
+            background: #ffcccc !important;
+            color: #999 !important;
+            cursor: not-allowed !important;
         }
     </style>
     <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
@@ -118,14 +124,15 @@
                                         <asp:TextBox ID="txtMultiPle_TDate" runat="server" CssClass="form-control"></asp:TextBox>
                                     </div>
                                     <div class="col-lg-2 col-md-4 d-flex gap-2 align-items-end">
+                                        <asp:HiddenField ID="hdnDisabledDates" runat="server" />
                                         <asp:Button ID="btnFilter" runat="server" Text="Search" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="btnFilter_Click" />
                                         <asp:Button ID="btnclearFilter" runat="server" Text="Clear" CssClass="btn btn-outline-secondary w-100 show-loader" OnClick="btnclearFilter_Click" />
                                     </div>
                                 </div>
                                 <div class="row mt-3 mb-1">
                                     <div class="col-lg-2 col-md-4 d-flex gap-2 align-items-end">
-                                        <asp:Button ID="Button2" runat="server" Text="Attendance EmployeeWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button2_Click" Visible="True" />
-                                        <asp:Button ID="Button1" runat="server" Text="Attendance DateWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button1_Click" Visible="True" />
+                                        <asp:Button ID="Button2" runat="server" Text="Attendance EmployeeWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button2_Click" Visible="false" />
+                                        <asp:Button ID="Button1" runat="server" Text="Attendance DateWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button1_Click" Visible="false" />
                                         <asp:Button ID="Button3" runat="server" Text="Punch IN/OUT DateWise" CssClass="btn btn-outline-primary w-100 show-loader" OnClick="Button3_Click" Visible="false" />
                                     </div>
                                 </div>
@@ -148,6 +155,7 @@
                                                         <asp:HiddenField ID="HDF_RowID" runat="server" Value='<%# Eval("RowId") %>' />
                                                         <asp:HiddenField ID="HDF_MachineLogRowID" runat="server" Value='<%# Eval("MachineLogRowID") %>' />
                                                         <asp:HiddenField ID="HDF_MachineRowID" runat="server" Value='<%# Eval("MachineRowID") %>' />
+                                                        <asp:HiddenField ID="HDF_Islocked" runat="server" Value='<%# Eval("IsLocked") %>' />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                                 <asp:BoundField DataField="MasterDivisionName" HeaderText="MasterDiv" ItemStyle-Width="50px" ApplyFormatInEditMode="false"
