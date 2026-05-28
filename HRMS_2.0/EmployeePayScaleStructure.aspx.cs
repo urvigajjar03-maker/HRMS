@@ -1250,7 +1250,8 @@ namespace HRMS_2._0
                         double basicvalue = (Convert.ToDouble(TxtCheckOn.Text) * Convert.ToDouble(txtCurrentbasicToBasic.Text)) / 100;
                         txtCurrentbasicTotal.Text = (Math.Round(basicvalue / 10, 0) * 10).ToString();
 
-                        if (Convert.ToDouble(txtCurrentbasicTotal.Text) < (Math.Ceiling(MinWages / 100.0) * 100)) //MinWages)
+                        //if (Convert.ToDouble(txtCurrentbasicTotal.Text) < MinWages) //old condition : 03/05/2026 
+                        if (Convert.ToDouble(txtCurrentbasicTotal.Text) < (Math.Ceiling(MinWages / 100.0) * 100)) //MinWages) //samir sir changes codition 28/05/2026
                         {
                             txtCurrentbasicTotal.Text = (Math.Ceiling(MinWages / 100.0) * 100).ToString();
                         }
@@ -1427,7 +1428,7 @@ namespace HRMS_2._0
                         if ((_basicSubTotal) >= EPFBasicLimit)
                         {
                             CurrentEPFSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); 
+                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0");
                         }
                         else
                         {
@@ -1440,12 +1441,12 @@ namespace HRMS_2._0
                         if (_basicSubTotal >= EPFBasicLimit)
                         {
                             CurrentEPFSubTotal = (decimal)Math.Round(((EPFBasicLimit * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); 
+                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0");
                         }
                         else
                         {
                             CurrentEPFSubTotal = (decimal)Math.Round(((((double)_basicSubTotal * epfCompanyPer) * (double)epfCompanyPer) / 100), 0, MidpointRounding.AwayFromZero);
-                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0"); 
+                            txtCurrentEPFSubTotal.Text = CurrentEPFSubTotal.ToString("0");
                         }
                     }
 
@@ -1454,7 +1455,7 @@ namespace HRMS_2._0
                     txtCurrentESICCoContributionSubTotal.Text = CurrentESICCoContributionSubTotal.ToString("0");
                 }
 
-    
+
                 CurrentAnnualEarningsTotal = Math.Round((CurrentEPFSubTotal), 0, MidpointRounding.AwayFromZero);
                 txtCurrentAnnualEarningsTotal.Text = CurrentAnnualEarningsTotal.ToString("0");
 
@@ -1478,14 +1479,14 @@ namespace HRMS_2._0
 
                     double basicTotal = Convert.ToDouble(txtCurrentbasicTotal.Text);
                     double allowancesTotal = Convert.ToDouble(txtCurrentAllowancesTotal.Text);
-                    
+
                 }
 
                 decimal subTotalbasicLTA = 0;
                 decimal.TryParse(txtSubTotal_BasicLTA.Text, out subTotalbasicLTA);
 
                 CurrentLeaveSubTotal = Math.Round((subTotalbasicLTA * CurrentLeaveTobasic / 100), 0, MidpointRounding.AwayFromZero);
-                txtCurrentLeaveSubTotal.Text = CurrentLeaveSubTotal.ToString("0"); 
+                txtCurrentLeaveSubTotal.Text = CurrentLeaveSubTotal.ToString("0");
 
                 CurrentGratuitySubTotal = Math.Round((subTotalbasicLTA * CurrentGratuityTobasic / 100), 0, MidpointRounding.AwayFromZero);
                 txtCurrentGratuitySubTotal.Text = CurrentGratuitySubTotal.ToString("0");
@@ -1497,15 +1498,15 @@ namespace HRMS_2._0
                 txtCurrentOthersAmountPA.Text = CurrentOthersAmountPA.ToString("0");
 
                 CurrentCTCTotal = Math.Round((CurrentGROSSEARNINGSTotal + CurrentOthersTotal), 0, MidpointRounding.AwayFromZero);
-                txtCurrentCTCTotal.Text = CurrentCTCTotal.ToString("0"); 
+                txtCurrentCTCTotal.Text = CurrentCTCTotal.ToString("0");
 
                 CurrentCTCAmountPA = Math.Round((CurrentCTCTotal * 12), 0, MidpointRounding.AwayFromZero);
-                txtCurrentCTCAmountPA.Text = CurrentCTCAmountPA.ToString("0"); 
+                txtCurrentCTCAmountPA.Text = CurrentCTCAmountPA.ToString("0");
 
                 //--------------------------------------------- End Otehrs --------------------------------------------------------
 
                 CurrentVARIABLEAmountPA = Math.Round((CurrentVARIABLESALARYTotal * 12), 0, MidpointRounding.AwayFromZero);
-                txtCurrentVARIABLEAmountPA.Text = CurrentVARIABLEAmountPA.ToString("0"); 
+                txtCurrentVARIABLEAmountPA.Text = CurrentVARIABLEAmountPA.ToString("0");
 
                 if (!string.IsNullOrEmpty(txtEffectiveDate.Text))
                 {
@@ -4249,7 +4250,7 @@ namespace HRMS_2._0
                 if (drpESICDetails.SelectedItem.Text == "ESIC")
                 {
                     SetParameter();
-                    
+
                     //if (Convert.ToDecimal(txtCurrentGROSSTAKEHOMETotal.Text) > Convert.ToDecimal(ESICGrossLimit))
                     if (Convert.ToDecimal(txtSubTotal_BasicLTA.Text) < Convert.ToDecimal(MinWages))
                     {
