@@ -1250,7 +1250,7 @@ namespace HRMS_2._0
                         double basicvalue = (Convert.ToDouble(TxtCheckOn.Text) * Convert.ToDouble(txtCurrentbasicToBasic.Text)) / 100;
                         txtCurrentbasicTotal.Text = (Math.Round(basicvalue / 10, 0) * 10).ToString();
 
-                        if (Convert.ToDouble(txtCurrentbasicTotal.Text) < MinWages)
+                        if (Convert.ToDouble(txtCurrentbasicTotal.Text) < (Math.Ceiling(MinWages / 100.0) * 100)) //MinWages)
                         {
                             txtCurrentbasicTotal.Text = (Math.Ceiling(MinWages / 100.0) * 100).ToString();
                         }
@@ -4922,8 +4922,8 @@ namespace HRMS_2._0
 
                     txtPreviousMonthlyBonusExGratiaTotal.Text = (Convert.ToDecimal(DT.Rows[0]["MonthlyBonusExGratiaAmt"]) + Convert.ToDecimal(DT.Rows[0]["BonusAmt"]) + Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"])).ToString();
 
-                    txtPreviousGROSSTAKEHOMETotal.Text = (Convert.ToDecimal(DT.Rows[0]["GrossTakeHomeAmt_PMTotal"]) + Convert.ToDecimal(DT.Rows[0]["LTAAmt"]) + Convert.ToDecimal(DT.Rows[0]["BonusAmt"]) + Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"])).ToString();
-
+                    //txtPreviousGROSSTAKEHOMETotal.Text = (Convert.ToDecimal(DT.Rows[0]["GrossTakeHomeAmt_PMTotal"]) + Convert.ToDecimal(DT.Rows[0]["LTAAmt"]) + Convert.ToDecimal(DT.Rows[0]["BonusAmt"]) + Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"])).ToString();
+                    txtPreviousGROSSTAKEHOMETotal.Text = (Convert.ToDecimal(DT.Rows[0]["GrossTakeHomeAmt_PMTotal"]) + Convert.ToDecimal(DT.Rows[0]["BonusAmt"]) + Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"])).ToString();
                     //txtPreviousOtherSubTotal.Text = DT.Rows[0]["OthersAllowancAmt"].ToString();
                     //txtPreviousGROSSTAKEHOMETotal.Text = (Math.Round(Convert.ToDouble(DT.Rows[0]["BasicAmt_PMTotal"])) + Math.Round(Convert.ToDouble(txtPreviousAllowancesTotal.Text)) + Math.Round(Convert.ToDouble(DT.Rows[0]["HRAAmt"])) + Math.Round(Convert.ToDouble(DT.Rows[0]["MonthlyBonusExGratiaAmt"]))).ToString("0");
                     //DT.Rows[0]["BasicAmt_PMTotal"] + txtPreviousAllowancesTotal.Text + DT.Rows[0]["HRAAmt"] + DT.Rows[0]["MonthlyBonusExGratiaAmt"];
@@ -4940,7 +4940,7 @@ namespace HRMS_2._0
                     //txtPreviousNETTAKEHOMETotal.Text = DT.Rows[0]["NetTakeHomeAmt_PMTotal"].ToString();
                     //txtPreviousAnnualEarningsTotal.Text = DT.Rows[0]["AnnualAmt_PMTotal"].ToString();
 
-                    txtPreviousAnnualEarningsTotal.Text = (Convert.ToDecimal(DT.Rows[0]["AnnualAmt_PMTotal"]) - Convert.ToDecimal(DT.Rows[0]["LTAAmt"]) - Convert.ToDecimal(DT.Rows[0]["BonusAmt"]) - Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"])).ToString();
+                    txtPreviousAnnualEarningsTotal.Text = (Convert.ToDecimal(DT.Rows[0]["AnnualAmt_PMTotal"]) - Convert.ToDecimal(DT.Rows[0]["BonusAmt"]) - Convert.ToDecimal(DT.Rows[0]["ExGratiaAmt"])).ToString();
 
                     txtPreviousEPFSubTotal.Text = DT.Rows[0]["EPFCompanyAmt"].ToString();
                     //txtPreviousAnnualBonusExGratiaSubTotal.Text = DT.Rows[0]["BonusAmt"].ToString();
