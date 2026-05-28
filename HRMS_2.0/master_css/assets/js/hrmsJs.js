@@ -37,6 +37,36 @@ function initializeDatePicker(clientId) {
     }
 }
 
+function initializeDatePickerSelected(clientId, hiddenFieldId) {
+    var element = $("#" + clientId);
+    if (element.length) {
+        var disabledDates = $("#" + hiddenFieldId).val();
+        disabledDates = disabledDates ? disabledDates.split(',') : [];
+        element.datepicker({
+
+            dateFormat: 'dd/mm/y',
+            changeMonth: true,
+            changeYear: true,
+            yearRange: "1900:+10",
+
+            beforeShowDay: function (date) {
+
+                var dd = String(date.getDate()).padStart(2, '0');
+                var mm = String(date.getMonth() + 1).padStart(2, '0');
+                var yy = String(date.getFullYear()).slice(-2);
+
+                var formattedDate = dd + '/' + mm + '/' + yy;
+
+                if (disabledDates.includes(formattedDate)) {
+
+                    return [false, "locked-date", "Attendance Locked"];
+                }
+
+                return [true, "", ""];
+            }
+        });
+    }
+}
 
 // ======================
 // Common Loader Handling
