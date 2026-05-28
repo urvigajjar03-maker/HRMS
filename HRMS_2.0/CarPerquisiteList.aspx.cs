@@ -1,5 +1,6 @@
 ﻿using DocumentFormat.OpenXml.Bibliography;
 using DocumentFormat.OpenXml.Drawing.Spreadsheet;
+using DocumentFormat.OpenXml.Vml;
 using HRMS_2._0.Models;
 using System;
 using System.Collections.Generic;
@@ -212,6 +213,10 @@ namespace HRMS_2._0
                         GetDelete(Rowid);
                     }
                 }
+
+                string CCVal = drpownCC.SelectedItem.Text.Contains("--Select--") ? "0" : drpownCC.SelectedItem.Text.ToString();
+                int empRowId = Convert.ToInt32(drpOwnEmplist.SelectedValue);
+                SetGridOwn(empRowId, CCVal);
             }
             catch (Exception ex)
             {
