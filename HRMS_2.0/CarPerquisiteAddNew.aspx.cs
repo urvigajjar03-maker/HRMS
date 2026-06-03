@@ -44,7 +44,7 @@ namespace HRMS_2._0
                         }
                     }
                 }
-               
+
             }
             else
             {
@@ -208,7 +208,8 @@ namespace HRMS_2._0
                                 }
 
                                 carSelfPerquisiteAmount = string.IsNullOrWhiteSpace(txtCarSelfPerqCost.Text) ? 0 : Convert.ToDecimal(txtCarSelfPerqCost.Text);
-                                carFinalAmount = carSelfPerquisiteAmount - carFinalChauffeurAmount;
+                                carFinalAmount = carSelfPerquisiteAmount > carFinalChauffeurAmount ? carSelfPerquisiteAmount - carFinalChauffeurAmount : 0;
+                                //carFinalAmount = carSelfPerquisiteAmount - carFinalChauffeurAmount;
                             }
 
                             SqlParameter[] InsertLogMasterparameters =
@@ -348,15 +349,18 @@ namespace HRMS_2._0
                         decimal editCarPerquisiteAmount = 0;
                         decimal editCarFinalChauffeurAmount = 0;
 
-                        decimal selfCarPerqDB = Convert.ToDecimal(DTData.Rows[0]["Self_CarPerquisiteAmount"]);
+                        //decimal selfCarPerqDB = Convert.ToDecimal(DTData.Rows[0]["Self_CarPerquisiteAmount"]);
                         decimal selfCarPerqText = string.IsNullOrWhiteSpace(txtCarSelfPerqCost.Text) ? 0 : Convert.ToDecimal(txtCarSelfPerqCost.Text);
 
-                        editCarPerquisiteAmount = selfCarPerqDB + selfCarPerqText;
+                        //editCarPerquisiteAmount = selfCarPerqDB + selfCarPerqText;
+                        editCarPerquisiteAmount = selfCarPerqText;
                         decimal carPerqAmount = Convert.ToDecimal(DTData.Rows[0]["CarPerquisiteAmount"]);
                         decimal carChauffeurAmount = Convert.ToDecimal(DTData.Rows[0]["CarChauffeur_Amount"]);
 
                         editCarFinalChauffeurAmount = carPerqAmount + carChauffeurAmount;
-                        editCarFinalAmount = editCarPerquisiteAmount - editCarFinalChauffeurAmount;
+                        //editCarFinalAmount = editCarPerquisiteAmount - editCarFinalChauffeurAmount;
+
+                        editCarFinalAmount = editCarPerquisiteAmount > editCarFinalChauffeurAmount ? editCarPerquisiteAmount - editCarFinalChauffeurAmount : 0;
 
                         SqlParameter[] InsertLogMasterparameters =
                         {
@@ -395,8 +399,8 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                if (!btnEdit.Visible)
-                {
+                //if (!btnEdit.Visible)
+                //{
                     if (drpCC.SelectedValue != "--Select--")
                     {
                         DataTable dtAmountValue = dataService.GetDataTable("SELECT Car_PerquisiteAmount, CarChauffeur_Amount FROM Master_CarPerquisiteMaster WHERE RowID = " + drpCC.SelectedValue);
@@ -418,11 +422,11 @@ namespace HRMS_2._0
                                 finalCalculatedAmount = carPerquisiteAmount;
                             }
 
-                            lblCalAmount.Text = (carSelfPerquisite - finalCalculatedAmount).ToString("0.00");
+                            lblCalAmount.Text = (carSelfPerquisite > finalCalculatedAmount ? carSelfPerquisite - finalCalculatedAmount : 0).ToString("0.00");
+                            //lblCalAmount.Text = (carSelfPerquisite - finalCalculatedAmount).ToString("0.00");
 
                             divSelfOwnerDetails.Style["display"] = "block";
                             lblamount.Style.Add("display", "block");
-
                         }
                     }
                     else
@@ -431,7 +435,7 @@ namespace HRMS_2._0
                         litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Car CC..!");
                         return;
                     }
-                }
+                //}
             }
             catch (Exception ex)
             {
@@ -439,6 +443,6 @@ namespace HRMS_2._0
                 litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
             }
         }
-      
+
     }
 }

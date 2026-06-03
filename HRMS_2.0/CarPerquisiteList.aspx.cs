@@ -284,7 +284,7 @@ namespace HRMS_2._0
                     if (Rowid > 0)
                     {
                         GetDelete(Rowid);
-                        //SetGridSelf();
+                        SetGridSelf(0, "0");
                     }
                 }
                 else if (e.CommandName == "EditData")
@@ -292,7 +292,7 @@ namespace HRMS_2._0
                     int Rowid = Convert.ToInt32(e.CommandArgument);
                     if (Rowid > 0)
                     {
-                        Response.Redirect("CarPerquisiteAddNew.aspx?ComID=" + Rowid, false);
+                        Response.Redirect("CarPerquisiteAddNew.aspx?CarID=" + Rowid, false);
                     }
                 }
             }
