@@ -878,13 +878,13 @@ namespace HRMS_2._0
 
             if (drpDivision.SelectedValue == "3")
             {
-                if (CboZone.SelectedValue == "3")
+                if (CboZone.SelectedIndex <= 0)
                 {
                     errorMessages.Add("Zone Should Not Be Blank...!");
                     drpDivision.Focus();
                 }
 
-                if (CboRegion.SelectedValue == "3")
+                if (CboRegion.SelectedIndex <= 0)
                 {
                     errorMessages.Add("Region Should Not Be Blank...!");
                     drpDivision.Focus();
