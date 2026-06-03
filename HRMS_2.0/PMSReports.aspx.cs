@@ -7921,7 +7921,7 @@ namespace HRMS_2._0
                     {
                         int row = 1;
                         int col = 1;
-                        int lastCol = 9;
+                        int lastCol = 10;
 
                         var worksheet = wb.Worksheets.Add("PFRegister");
                         string ReportTitle = TBTemp.Rows[0]["CompanyName"].ToString();
@@ -7978,6 +7978,12 @@ namespace HRMS_2._0
                                     worksheet.Column(col).Width = 30;
                                     col++;
 
+                                    worksheet.Cell(row, col).Value = "Department";
+                                    worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                                        .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                                    worksheet.Column(col).Width = 18;
+                                    col++;
+
                                     worksheet.Cell(row, col).Value = "Master Division";
                                     worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
@@ -8007,7 +8013,7 @@ namespace HRMS_2._0
                                     row++;
 
                                     //----------------------- New Row  Header 02 -----------------------
-                                    col = 7;
+                                    col = 8;
                                     worksheet.Cell(row, col).Value = "12%";
                                     worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
@@ -8046,6 +8052,11 @@ namespace HRMS_2._0
                                         col++;
 
                                         worksheet.Cell(row, col).Value = dr["EmpName"].ToString();
+                                        worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                                        .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                                        col++;
+
+                                        worksheet.Cell(row, col).Value = dr["DepartmentName"].ToString();
                                         worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
                                         col++;
@@ -8098,16 +8109,16 @@ namespace HRMS_2._0
 
                                     for (int r = SCol; r <= ECol; r++)
                                     {
-                                        p1 += worksheet.Cell(r, 6).GetValue<decimal>();
-                                        p2 += worksheet.Cell(r, 7).GetValue<decimal>();
-                                        p3 += worksheet.Cell(r, 8).GetValue<decimal>();
-                                        p4 += worksheet.Cell(r, 9).GetValue<decimal>();
+                                        p1 += worksheet.Cell(r, 7).GetValue<decimal>();
+                                        p2 += worksheet.Cell(r, 8).GetValue<decimal>();
+                                        p3 += worksheet.Cell(r, 9).GetValue<decimal>();
+                                        p4 += worksheet.Cell(r, 10).GetValue<decimal>();
                                     }
 
-                                    worksheet.Cell(row, 6).FormulaA1 = $"=SUM(F{SCol}:F{ECol})";
-                                    worksheet.Cell(row, 7).FormulaA1 = $"=SUM(G{SCol}:G{ECol})";
-                                    worksheet.Cell(row, 8).FormulaA1 = $"=SUM(H{SCol}:H{ECol})";
-                                    worksheet.Cell(row, 9).FormulaA1 = $"=SUM(I{SCol}:I{ECol})";
+                                    worksheet.Cell(row, 7).FormulaA1 = $"=SUM(F{SCol}:F{ECol})";
+                                    worksheet.Cell(row, 8).FormulaA1 = $"=SUM(G{SCol}:G{ECol})";
+                                    worksheet.Cell(row, 9).FormulaA1 = $"=SUM(H{SCol}:H{ECol})";
+                                    worksheet.Cell(row, 10).FormulaA1 = $"=SUM(I{SCol}:I{ECol})";
                                     row++;
                                 }
                             }
@@ -8124,10 +8135,10 @@ namespace HRMS_2._0
                         worksheet.Range(row, 4, row, lastCol).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).NumberFormat.SetFormat("#,##0.00").Alignment.SetWrapText();
 
-                        worksheet.Cell(row, 6).Value = p1;
-                        worksheet.Cell(row, 7).Value = p2;
-                        worksheet.Cell(row, 8).Value = p3;
-                        worksheet.Cell(row, 9).Value = p4;
+                        worksheet.Cell(row, 7).Value = p1;
+                        worksheet.Cell(row, 8).Value = p2;
+                        worksheet.Cell(row, 9).Value = p3;
+                        worksheet.Cell(row, 10).Value = p4;
 
                         //Download ExcelSheets
                         dataService.DownloadExcels(wb, "PFRegister");
@@ -8170,10 +8181,10 @@ namespace HRMS_2._0
                     {
                         int row = 1;
                         int col = 1;
-                        int lastCol = 13;
+                        int lastCol = 14;
 
                         var worksheet = wb.Worksheets.Add("PF11Columns");
-                        worksheet.SheetView.Freeze(4, 4);
+                        worksheet.SheetView.Freeze(4,5);
                         string ReportTitle = TBTemp.Rows[0]["CompanyName"].ToString();
                         string ReportTitle1 = "PF-Challan for : " + TBTemp.Rows[0]["MonthName"].ToString() + " - " + TBTemp.Rows[0]["PYear"].ToString();
 
@@ -8212,6 +8223,12 @@ namespace HRMS_2._0
                         col++;
 
                         worksheet.Cell(row, col).Value = "Master Division";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 15;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Department";
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         worksheet.Column(col).Width = 15;
@@ -8294,6 +8311,11 @@ namespace HRMS_2._0
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[C]["MasterDivisionName"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[C]["DepartmentName"].ToString();
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
                             col++;
@@ -9679,7 +9701,7 @@ namespace HRMS_2._0
                         //--------------------------------------- Create Excel ---------------------------------------
                         int row = 1;
                         int col = 1;
-                        int lastCol = 12;
+                        int lastCol = 13;
 
                         var worksheet = wb.Worksheets.Add("ESICReport");
                         string ReportTitle = TBTemp.Rows[0]["CompanyName"].ToString();
@@ -9728,6 +9750,12 @@ namespace HRMS_2._0
                         worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         worksheet.Column(col).Width = 25;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Department";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 14;
                         col++;
 
                         worksheet.Cell(row, col).Value = "Master Division";
@@ -9783,7 +9811,7 @@ namespace HRMS_2._0
                         row++;
 
                         //---------------------------------------------- New Row  Header 02 ----------------------------------------------
-                        col = 10;
+                        col = 11;
                         worksheet.Cell(row, col).Value = ESICPer + "%";
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
@@ -9827,6 +9855,12 @@ namespace HRMS_2._0
                             worksheet.Cell(row, col).Value = TBTemp.Rows[C]["EmpName"].ToString();
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[C]["DepartmentName"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 18;
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[C]["MasterDivisionName"].ToString();
@@ -9888,10 +9922,10 @@ namespace HRMS_2._0
                         worksheet.Range(row, 3, row, lastCol).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).NumberFormat.SetFormat("#,##0").Alignment.SetWrapText();
 
-                        worksheet.Cell(row, 9).FormulaA1 = $"=SUM(I{SCol}:I{ECol})";
-                        worksheet.Cell(row, 10).FormulaA1 = $"=SUM(J{SCol}:J{ECol})";
-                        worksheet.Cell(row, 11).FormulaA1 = $"=ROUND(I{row}*{ESICCompPer}%, 0)";
-                        worksheet.Cell(row, 12).Value = worksheet.Cell(row, 10).GetDouble() + worksheet.Cell(row, 11).GetDouble();
+                        worksheet.Cell(row, 10).FormulaA1 = $"=SUM(I{SCol}:I{ECol})";
+                        worksheet.Cell(row, 11).FormulaA1 = $"=SUM(J{SCol}:J{ECol})";
+                        worksheet.Cell(row, 12).FormulaA1 = $"=ROUND(I{row}*{ESICCompPer}%, 0)";
+                        worksheet.Cell(row, 13).Value = worksheet.Cell(row, 10).GetDouble() + worksheet.Cell(row, 11).GetDouble();
                         row++;
 
                         //------------------------------------------------------- New Row ------------------------------------------------------------------------
@@ -9907,9 +9941,8 @@ namespace HRMS_2._0
                         col++;
 
                         worksheet.Cell(row, col).Value = "Present days = Total days of the month less: LOP days.";
-                        worksheet.Range(row, col, row, col + 10).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                        worksheet.Range(row, col, row, col + 11).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
-                        col = col + 10;
 
                         //Download ExcelSheets
                         dataService.DownloadExcels(wb, "ESIC Report");
@@ -11631,9 +11664,9 @@ namespace HRMS_2._0
                         int IntR = TBTemp.Rows.Count;
                         int row = 1;
                         int col = 1;
-                        int lastCol = 12;
-                        int rowCnt = 6;
-                        int colcnt = 7;
+                        int lastCol = 13;
+                        int rowCnt = 7;
+                        int colcnt = 8;
 
                         decimal grandTotalGross = 0;
                         decimal grandTotalPT = 0;
@@ -11681,6 +11714,12 @@ namespace HRMS_2._0
                         worksheet.Column(col).Width = 30;
                         col++;
 
+                        worksheet.Cell(row, col).Value = "Department";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 15;
+                        col++;
+
                         worksheet.Cell(row, col).Value = "Master Division";
                         worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
@@ -11726,7 +11765,7 @@ namespace HRMS_2._0
                                 //New Row blank Row
                                 col = 1;
                                 worksheet.Row(row).Height = 15;
-                                worksheet.Range(row, col, row, 6).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                                worksheet.Range(row, col, row,7).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                                 .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
                                 row++; //4
 
@@ -11792,6 +11831,11 @@ namespace HRMS_2._0
                                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
                                         col++;
 
+                                        worksheet.Cell(row, col).Value = dr["DepartmentName"].ToString();
+                                        worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                                        .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
+                                        col++;
+
                                         worksheet.Cell(row, col).Value = dr["MasterDivisionName"].ToString();
                                         worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
@@ -11832,11 +11876,11 @@ namespace HRMS_2._0
                                     int ECol = row - 1;
                                     worksheet.Row(row).Height = 15;
                                     worksheet.Cell(row, 2).Value = "Total";
-                                    worksheet.Range(row, 1, row, 6).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Medium).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                                    worksheet.Range(row, 1, row, 7).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Medium).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                                     .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).NumberFormat.SetFormat("#,##0").Alignment.SetWrapText();
 
-                                    worksheet.Cell(row, 5).FormulaA1 = $"=SUM(E{SCol}:E{ECol})";
-                                    worksheet.Cell(row, 6).FormulaA1 = $"=SUM(F{SCol}:F{ECol})";
+                                    worksheet.Cell(row, 6).FormulaA1 = $"=SUM(E{SCol}:E{ECol})";
+                                    worksheet.Cell(row, 7).FormulaA1 = $"=SUM(F{SCol}:F{ECol})";
 
                                     grandTotalGross = grandTotalGross + divTotalGross;
                                     grandTotalPT = grandTotalPT + divTotalPT;
@@ -11865,12 +11909,8 @@ namespace HRMS_2._0
 
                                 for (int r = 1; r <= 3; r++)
                                 {
-                                    worksheet.Range(rowCnt + r, colcnt + m, rowCnt + r, colcnt + m).Style
-                                        .Border.SetOutsideBorder(XLBorderStyleValues.Medium)
-                                        .Border.SetInsideBorder(XLBorderStyleValues.Thin)
-                                        .Alignment.SetVertical(XLAlignmentVerticalValues.Center)
-                                        .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center)
-                                        .Alignment.SetWrapText();
+                                    worksheet.Range(rowCnt + r, colcnt + m, rowCnt + r, colcnt + m).Style.Border.SetOutsideBorder(XLBorderStyleValues.Medium).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                                        .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
                                 }
                             }
                         }
@@ -11878,16 +11918,16 @@ namespace HRMS_2._0
                         //---------------------------------------------------------- Total DATA ROWS ----------------------------------------------------------
                         col = 1;
                         worksheet.Row(row).Height = 15;
-                        worksheet.Range(row, col, row, 6).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                        worksheet.Range(row, col, row,7).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
                         row++;
 
                         //---------------------------------------------------------- New Row for Total ----------------------------------------------------------
                         worksheet.Row(row).Height = 15;
-                        worksheet.Cell(row, 2).Value = "Grand Total";
-                        worksheet.Cell(row, 5).Value = grandTotalGross;
-                        worksheet.Cell(row, 6).Value = grandTotalPT;
-                        worksheet.Range(row, 1, row, 6).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Medium).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                        worksheet.Cell(row, 3).Value = "Grand Total";
+                        worksheet.Cell(row, 6).Value = grandTotalGross;
+                        worksheet.Cell(row, 7).Value = grandTotalPT;
+                        worksheet.Range(row, 1, row, 7).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Medium).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).NumberFormat.SetFormat("#,##0").Alignment.SetWrapText();
                         row++;
 
@@ -27942,7 +27982,11 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText().NumberFormat.SetFormat("#,##0");
                             col++;
 
-                            worksheet.Cell(row, col).Value = TBTemp.Rows[C]["NetTakeHomeAmt_PMTotal"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["NetTakeHomeAmt_PMTotal"]) : 0;
+                            //worksheet.Cell(row, col).Value = TBTemp.Rows[C]["NetTakeHomeAmt_PMTotal"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["NetTakeHomeAmt_PMTotal"]) : 0;
+                            decimal totalEarning = TBTemp.Rows[C]["TotalEarnings"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["TotalEarnings"]) : 0;
+                            decimal LessAmt_PMTotal = TBTemp.Rows[C]["LessAmt_PMTotal"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["LessAmt_PMTotal"]) : 0;
+
+                            worksheet.Cell(row, col).Value = totalEarning - LessAmt_PMTotal; //TBTemp.Rows[C]["NetTakeHomeAmt_PMTotal"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[C]["NetTakeHomeAmt_PMTotal"]) : 0;
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText().NumberFormat.SetFormat("#,##0");
                             col++;
@@ -28499,7 +28543,7 @@ namespace HRMS_2._0
                         int IntR = TBTemp.Rows.Count;
                         int row = 1;
                         int col = 1;
-                        int lastCol = 7;
+                        int lastCol = 10;
 
                         var worksheet = wb.Worksheets.Add("Arrears PF Report");
                         string ReportTitle = TBTemp.Rows[0]["CompanyName"].ToString();
@@ -28531,10 +28575,25 @@ namespace HRMS_2._0
                         worksheet.Column(col).Width = 5;
                         col++;
 
+                        worksheet.Cell(row, col).Value = "Master Division";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Division";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        col++;
+
                         worksheet.Cell(row, col).Value = "EMPLOYEE NAME";
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         worksheet.Column(col).Width = 30;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Department";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         col++;
 
                         worksheet.Cell(row, col).Value = "Grade";
@@ -28575,9 +28634,28 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
                             col++;
 
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["MasterDivision"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 15;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["Division"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 20;
+                            col++;
+
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["EmpName"].ToString();
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 25;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["Department"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 20;
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["GradeName"].ToString();
@@ -28615,7 +28693,7 @@ namespace HRMS_2._0
                         worksheet.Row(row).Height = 19.5;
 
                         worksheet.Cell(row, 2).Value = "Total";
-                        for (int colT = 4; colT <= lastCol; colT++)
+                        for (int colT = 7; colT <= lastCol; colT++)
                         {
                             string colLetter = XLHelper.GetColumnLetterFromNumber(colT);
                             worksheet.Cell(row, colT).FormulaA1 = $"=SUM({colLetter}{SCol}:{colLetter}{ECol})";
@@ -28841,7 +28919,7 @@ namespace HRMS_2._0
                         int IntR = TBTemp.Rows.Count;
                         int row = 1;
                         int col = 1;
-                        int lastCol = 5;
+                        int lastCol = 8;
 
                         var worksheet = wb.Worksheets.Add("Arrears PT Report");
                         string ReportTitle = TBTemp.Rows[0]["CompanyName"].ToString();
@@ -28874,10 +28952,24 @@ namespace HRMS_2._0
                         worksheet.Column(col).Width = 5;
                         col++;
 
+                        worksheet.Cell(row, col).Value = "Master Division";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Division";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        col++;
+
                         worksheet.Cell(row, col).Value = "Employee";
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
-                        worksheet.Column(col).Width = 30;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Department";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         col++;
 
                         worksheet.Cell(row, col).Value = "P.TAX New";
@@ -28908,9 +29000,28 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
                             col++;
 
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["MasterDivision"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 15;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["Division"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 20;
+                            col++;
+
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["EmployeeName"].ToString();
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 40;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["DepartmentName"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 20;
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["PTAmt"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["PTAmt"]) : 0;
@@ -28937,7 +29048,10 @@ namespace HRMS_2._0
                         int ECol = row - 1;
                         //worksheet.Row(row).Height = 20;
 
-                        worksheet.Cell(row, lastCol - 1).Value = "Total";
+                        worksheet.Range(row, 1, row, lastCol - 1).Merge();
+                        worksheet.Cell(row, 1).Value = "Total";
+
+                        // Total Amount
                         worksheet.Cell(row, lastCol).FormulaA1 = $"=SUM(E{SCol}:E{ECol})";
 
                         var rangeTotal = worksheet.Range(row, 1, row, lastCol);
@@ -29023,6 +29137,11 @@ namespace HRMS_2._0
                         worksheet.Column(col).Width = 5;
                         col++;
 
+                        worksheet.Cell(row, col).Value = "Master Division";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        col++;
+
                         worksheet.Cell(row, col).Value = "Division";
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
@@ -29044,6 +29163,11 @@ namespace HRMS_2._0
                         worksheet.Column(col).Width = 30;
                         col++;
 
+                        worksheet.Cell(row, col).Value = "Department";
+                        worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        col++;
+
                         worksheet.Cell(row, col).Value = "GradeName";
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
@@ -29054,12 +29178,12 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         col++;
 
-                        worksheet.Cell(row, col).Value = "BankAcNo";
+                        worksheet.Cell(row, col).Value = "Bank Ac.No";
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         col++;
 
-                        worksheet.Cell(row, col).Value = "NameInBank";
+                        worksheet.Cell(row, col).Value = "Name In Bank";
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         col++;
@@ -29079,7 +29203,7 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         col++;
 
-                        //worksheet.Row(row).Height = 22;
+                        worksheet.Row(row).Height = 19;
                         row++;
 
                         //------------------------------------------------------------- Data Loop -------------------------------------------------------------
@@ -29089,6 +29213,12 @@ namespace HRMS_2._0
                             worksheet.Cell(row, col).Value = i + 1;
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["MasterDivision"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 15;
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["Division"].ToString();
@@ -29111,9 +29241,16 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
                             col++;
 
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["DepartmentName"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 20;
+                            col++;
+
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["GradeName"].ToString();
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 15;
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["Bank"].ToString();
@@ -29124,16 +29261,19 @@ namespace HRMS_2._0
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["BankAcNo"].ToString();
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 20;
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["NameInBank"].ToString();
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 40;
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["ArrearsAmount"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["ArrearsAmount"]) : 0;
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText();
+                            worksheet.Column(col).Width = 15;
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["ESICAmt"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["ESICAmt"]) : 0;
@@ -29141,12 +29281,12 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText();
                             col++;
 
-                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["PTEPFAmtDiff"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["EPFAmt"]) : 0;
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["EPFAmt"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["EPFAmt"]) : 0;
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Alignment.SetWrapText();
                             col++;
 
-                            if (TBTemp.Rows[i]["Left"].ToString() == "Y")
+                            if (TBTemp.Rows[i]["IsLeft"].ToString() == "Y")
                             {
                                 worksheet.Range(row, 1, row, lastCol).Style.Font.FontColor = XLColor.Red;
                             }
