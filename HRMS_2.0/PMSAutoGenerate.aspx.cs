@@ -437,10 +437,17 @@ namespace HRMS_2._0
             try
             {
                 string htmlContent = "";
-                SqlParameter[] _DTStrQry = {
-                                new SqlParameter("@PayRollRiwID", SqlDbType.VarChar) { Value = _PayrollRowID },
-                                new SqlParameter("@IsArrear", SqlDbType.VarChar) { Value = "0" }
-                            };
+                string isArrear = "0";
+                if (rdoWithoutArrears.Checked)
+                {
+                    isArrear = "1";
+                }
+                else if (rdoOnlyArrears.Checked)
+                {
+                    isArrear = "2";
+                }
+
+                SqlParameter[] _DTStrQry = { new SqlParameter("@PayRollRiwID", SqlDbType.VarChar) { Value = _PayrollRowID }, new SqlParameter("@IsArrear", SqlDbType.VarChar) { Value = isArrear } };
                 DataTable DTPayroll = dataService.CallStoredProcedureDataTable("PMS_PaySlip", _DTStrQry);
                 if (DTPayroll.Rows.Count > 0)
                 {
