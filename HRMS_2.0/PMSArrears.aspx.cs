@@ -390,8 +390,9 @@ namespace HRMS_2._0
                                     new SqlParameter("@Quarterly_SalesPerformanceforEMP", SqlDbType.Float) { Value =  SafeToDouble(DT.Rows[0]["SalesPerformanceforEMP"]) },
                                     new SqlParameter("@QuarterlyPLVP", SqlDbType.Float) { Value = SafeToDouble(DT.Rows[0]["QuarterlyPLVP"]) },
                                     new SqlParameter("@PLVP", SqlDbType.Float) { Value = SafeToDouble(DT.Rows[0]["PLVP"]) },
-                                    new SqlParameter("@WorkingforAllComp", SqlDbType.Float) { Value = SafeToInt(DT.Rows[0]["WorkingforAllComp"]) },
-                                    new SqlParameter("@Is50Per", SqlDbType.Int) { Value = SafeToInt(DT.Rows[0]["Is50Per"]) }
+                                    new SqlParameter("@WorkingforAllComp", SqlDbType.Float) { Value = SafeToDouble(DT.Rows[0]["WorkingforAllComp"]) },
+                                    new SqlParameter("@Is50Per", SqlDbType.Int) { Value = SafeToInt(DT.Rows[0]["Is50Per"]) },
+                                    new SqlParameter("@OTAmount", SqlDbType.Float) { Value = SafeToDouble(DT.Rows[0]["OTAmount"]) }
                                 };
                                 dataService.CallStoredProcedure("HRMS2_PMSArrearsInsertUpdate", Dataparameters);
                             }
