@@ -1093,6 +1093,7 @@
     <Content Include="PDFTemplates\PMS_CoveringLatterMultiStructure.html" />
     <Content Include="PDFTemplates\PMS_PayScaleStructureMultiple.html" />
     <Content Include="PDFTemplates\PMS_PaySlip.html" />
+    <Content Include="PDFTemplates\PMS_PaySlip_Old.html" />
     <Content Include="PDFTemplates\TMS_AttendanceReportDepartmentGroup.html" />
     <Content Include="PDFTemplates\TMS_SummaryReport_Companywise.html" />
     <Content Include="PDFTemplates\TMS_SummaryReport_Departmentwise.html" />
