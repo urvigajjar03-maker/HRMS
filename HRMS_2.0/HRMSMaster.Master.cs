@@ -468,6 +468,15 @@ namespace HRMS_2._0
                                     SUbSubmenuFoldername = SUbSubmenuFoldername.Replace("Master Forms", "");
                                 }
 
+                                //if (aMain.InnerText.Contains("Reports"))
+                                //{
+                                //    aSubToSub.Attributes["href"] = SUbSubmenuFoldername + "/" + PageName;
+                                //}
+                                //else
+                                //{
+                                //    aSubToSub.Attributes["href"] = SUbSubmenuFoldername + "/" + _WebsiteName + PageName;
+                                //}
+
                                 aSubToSub.Attributes["href"] = SUbSubmenuFoldername + "/" + _WebsiteName + PageName;
                                 aSubToSub.InnerHtml = $"<i class='bi bi-circle'></i> {DisplayName}";
 
