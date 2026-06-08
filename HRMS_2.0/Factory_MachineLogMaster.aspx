@@ -22,6 +22,7 @@
             // Datepicker initialization
             initializeDatePicker("<%= txtMultiPle_FDate.ClientID %>");
             initializeDatePicker("<%= txtMultiPle_TDate.ClientID %>");
+            //initializeDatePicker("<%= txtMPDate.ClientID %>");
             initializeDatePickerSelected("<%= txtMPDate.ClientID %>", "<%= hdnDisabledDates.ClientID %>");
         });
 

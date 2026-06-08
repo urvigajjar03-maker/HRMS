@@ -580,13 +580,28 @@ namespace HRMS_2._0
             try
             {
                 DateTime EffectiveDate = new DateTime(2026, 5, 1);
-                DateTime selectedDate = Convert.ToDateTime(txtDate.Text);
+                DateTime selectedDate;
+
+                if (!DateTime.TryParseExact(txtDate.Text.Trim(), "dd-MM-yy", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out selectedDate))
+                {
+                    throw new Exception("Invalid Date : " + txtDate.Text);
+                }
+
                 if (selectedDate > EffectiveDate)
                 {
                     DateTime previousDate = selectedDate.AddDays(-1);
 
-                    string query = @"SELECT m.RowID, m.MainDivisionName FROM Master_MainDivisionMaster m WHERE m.RowID IN (1, 2) AND NOT EXISTS
-                                    (SELECT 1 FROM HRMS2_Factory_AttendanceDateLock l WHERE l.MasterDivisionRowID = m.RowID AND CAST(l.LockDate AS DATE) = '" + previousDate.ToString("yyyy-MM-dd") + "' AND l.IsLocked = 1)";
+                    string query = "";
+                    if (rdoMasterDivisionList.SelectedValue == "0")
+                    {
+                        query = @"SELECT m.RowID, m.MainDivisionName FROM Master_MainDivisionMaster m WHERE m.RowID IN (1,2) AND NOT EXISTS (SELECT 1 FROM HRMS2_Factory_AttendanceDateLock l 
+                             WHERE l.MasterDivisionRowID = m.RowID AND CAST(l.LockDate AS DATE) = '" + previousDate.ToString("yyyy-MM-dd") + @"' AND l.IsLocked = 1)";
+                    }
+                    else
+                    {
+                        query = @"SELECT m.RowID, m.MainDivisionName FROM Master_MainDivisionMaster m WHERE m.RowID = " + rdoMasterDivisionList.SelectedValue + @" AND NOT EXISTS (SELECT 1
+                             FROM HRMS2_Factory_AttendanceDateLock l WHERE l.MasterDivisionRowID = m.RowID AND CAST(l.LockDate AS DATE) = '" + previousDate.ToString("yyyy-MM-dd") + @"' AND l.IsLocked = 1)";
+                    }
                     DataTable dt = dataService.GetDataTable(query);
 
                     if (dt.Rows.Count > 0)
@@ -594,18 +609,9 @@ namespace HRMS_2._0
                         List<string> pendingDivisions = dt.AsEnumerable().Select(r => r["MainDivisionName"].ToString()).ToList();
                         string divisionNames = string.Join(", ", pendingDivisions);
 
-                        //if (rdoMasterDivisionList.SelectedValue == "0")
-                        //{
                         litMessage.Visible = true;
                         UIMessage.ShowMessage(this, litMessage, "Please lock previous date attendance for " + divisionNames + " first.", UIHelper.MessageType.Error);
                         return;
-                        //}
-                        //else
-                        //{
-                        //    litMessage.Visible = true;
-                        //    UIMessage.ShowMessage(this, litMessage, "Please lock the previous date attendance first...!", UIHelper.MessageType.Error);
-                        //    return;
-                        //}
                     }
                 }
 
@@ -627,17 +633,26 @@ namespace HRMS_2._0
                         continue;
 
                     string punchNo = row.Cells[2].Text.Trim(); //PUNCH NO
+                    if (punchNo == "1010")
+                        punchNo = "8";
+
+
                     string inTime = row.Cells[7].Text.Trim().Replace("&nbsp;", ""); //IN TIME
                     string outTime = row.Cells[8].Text.Trim().Replace("&nbsp;", ""); //OUT TIME
 
                     DateTime? inDateTime = null;
                     DateTime? outDateTime = null;
 
-                    DateTime attenDate = Convert.ToDateTime(hfLogDate.Value);
+                    // DateTime attenDate = Convert.ToDateTime(hfLogDate.Value);
+                    DateTime attenDate;
+                    if (!DateTime.TryParseExact(hfLogDate.Value.Trim(), "dd-MM-yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out attenDate))
+                    {
+                        throw new Exception("Invalid LogDate : " + hfLogDate.Value);
+                    }
 
                     if (!string.IsNullOrWhiteSpace(inTime) && inTime != "&nbsp;")
                     {
-                        inDateTime = DateTime.ParseExact(attenDate.ToString("dd/MM/yyyy") + " " + inTime, "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                        inDateTime = DateTime.ParseExact(attenDate.ToString("dd-MM-yyyy") + " " + inTime, "dd-MM-yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
                     }
 
                     if (!string.IsNullOrWhiteSpace(outTime) && outTime != "&nbsp;")
@@ -648,7 +663,7 @@ namespace HRMS_2._0
                         {
                             outDate = attenDate.AddDays(1);
                         }
-                        outDateTime = DateTime.ParseExact(outDate.ToString("dd/MM/yyyy") + " " + outTime, "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                        outDateTime = DateTime.ParseExact(outDate.ToString("dd-MM-yyyy") + " " + outTime, "dd-MM-yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
                     }
                     dtLock.Rows.Add(Convert.ToInt32(hdfMasterDivisionID.Value), Convert.ToInt32(punchNo), attenDate, inDateTime, outDateTime);
                 }
@@ -712,7 +727,7 @@ namespace HRMS_2._0
                         DataTable isLocked = dataService.IsAttendanceLocked_PunchNoWOMDiv(Convert.ToDateTime(date), EmpPunchNo);
                         if (isLocked.Rows.Count > 0)
                         {
-                            disabledDates.Add(date.ToString("dd/MM/yy"));
+                            disabledDates.Add(date.ToString("dd-MM-yy"));
                         }
                     }
                     hdnDisabledDates.Value = string.Join(",", disabledDates);
@@ -743,16 +758,22 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                DateTime selectedDate = Convert.ToDateTime(txtDate.Text);
+                //DateTime selectedDate = Convert.ToDateTime(txtDate.Text);
+                DateTime selectedDate;
+                if (!DateTime.TryParseExact(txtDate.Text.Trim(), "dd-MM-yy", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out selectedDate))
+                {
+                    throw new Exception("Invalid Date : " + txtDate.Text);
+                }
                 DataTable DT = dataService.GetDataTable("Select * from HRMS2_Factory_AttendanceDateLock Where CAST(LockDate AS DATE) = '" + selectedDate.ToString("yyyy-MM-dd") + "' AND IsLocked = 1 ");
 
                 int divisionID = Convert.ToInt32(dataService.GetDataTable("SELECT RowId FROM Master_DivisionMaster WHERE DivisionName = 'Factory'").Rows[0][0]);
 
                 DataTable dtUnlock = new DataTable();
-
                 dtUnlock.Columns.Add("EMPMasterDiv", typeof(int));
                 dtUnlock.Columns.Add("EMPPunchNo", typeof(int));
                 dtUnlock.Columns.Add("LockDate", typeof(DateTime));
+                dtUnlock.Columns.Add("LockInTime", typeof(DateTime));
+                dtUnlock.Columns.Add("LockOutTime", typeof(DateTime));
 
                 foreach (GridViewRow row in GdMachineLog.Rows)
                 {
@@ -762,9 +783,40 @@ namespace HRMS_2._0
                     if (hdfMasterDivisionID == null || hfLogDate == null)
                         continue;
 
-                    string punchNo = row.Cells[2].Text.Trim();
-                    DateTime attenDate = Convert.ToDateTime(hfLogDate.Value);
-                    dtUnlock.Rows.Add(Convert.ToInt32(hdfMasterDivisionID.Value), Convert.ToInt32(punchNo), attenDate);
+                    string punchNo = row.Cells[2].Text.Trim(); //PUNCH NO
+                    if (punchNo == "1010")
+                    {
+                        punchNo = "8";
+                    }
+                    string inTime = row.Cells[7].Text.Trim().Replace("&nbsp;", ""); //IN TIME
+                    string outTime = row.Cells[8].Text.Trim().Replace("&nbsp;", ""); //OUT TIME
+
+                    DateTime? inDateTime = null;
+                    DateTime? outDateTime = null;
+
+                    DateTime attenDate;
+                    if (!DateTime.TryParseExact(hfLogDate.Value.Trim(), "dd-MM-yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out attenDate))
+                    {
+                        throw new Exception("Invalid LogDate : " + hfLogDate.Value);
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(inTime) && inTime != "&nbsp;")
+                    {
+                        inDateTime = DateTime.ParseExact(attenDate.ToString("dd-MM-yyyy") + " " + inTime, "dd-MM-yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(outTime) && outTime != "&nbsp;")
+                    {
+                        DateTime outDate = attenDate;
+                        // Night Shift Logic
+                        if (inDateTime != null && Convert.ToDateTime(outTime) < Convert.ToDateTime(inTime))
+                        {
+                            outDate = attenDate.AddDays(1);
+                        }
+                        outDateTime = DateTime.ParseExact(outDate.ToString("dd-MM-yyyy") + " " + outTime, "dd-MM-yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                    }
+
+                    dtUnlock.Rows.Add(Convert.ToInt32(hdfMasterDivisionID.Value), Convert.ToInt32(punchNo), attenDate, inDateTime, outDateTime);
                 }
 
                 if (dtUnlock.Rows.Count > 0)
@@ -777,7 +829,8 @@ namespace HRMS_2._0
                     dataService.CallStoredProcedure("HRMS2_Factory_AttendanceDateUnlockSP", _List);
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, "Attendance Unlocked Successfully...!", UIHelper.MessageType.Success);
-                    EnabledList();
+                    DisabledList();
+                    BindGrid(txtDate.Text);
                 }
                 else
                 {

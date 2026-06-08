@@ -20,6 +20,7 @@
     <script type="text/javascript">
         $(document).ready(function () {
             initializeDatePicker("<%= txtDate.ClientID %>");
+            //initializeDatePicker("<%= txtMPDate.ClientID %>");
             initializeDatePickerSelected("<%= txtMPDate.ClientID %>", "<%= hdnDisabledDates.ClientID %>");
         });
         function openModal() {
@@ -117,7 +118,7 @@
                                     <asp:HiddenField ID="hdnDisabledDates" runat="server" />
                                     <asp:Button ID="btnManualPunch" runat="server" Text="Add Manual Punch" CssClass="btn btn-outline-primary" OnClick="btnManualPunch_Click" />
                                     <asp:Button ID="btnExportToExcel" runat="server" Text="Export to Excel" CssClass="btn btn-outline-primary" OnClick="btnExportToExcel_Click" />
-                                    <asp:Button ID="btnLockAttendance" runat="server" Text="Lock Attendance" CssClass="btn btn-outline-danger" OnClick="btnLockAttendance_Click" Visible="false" />
+                                    <asp:Button ID="btnLockAttendance" runat="server" Text="Lock Attendance" CssClass="btn btn-outline-danger" OnClick="btnLockAttendance_Click" />
                                     <asp:Button ID="btnUNLockAttendance" runat="server" Text="UnLock Attendance" CssClass="btn btn-outline-success" OnClick="btnUNLockAttendance_Click" Visible="false" />
                                 </div>
                             </div>

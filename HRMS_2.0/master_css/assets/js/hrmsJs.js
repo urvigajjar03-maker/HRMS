@@ -37,6 +37,35 @@ function initializeDatePicker(clientId) {
     }
 }
 
+//function initializeDatePicker(clientId) {
+//    var element = $("#" + clientId);
+//    if (element.length) {
+//        element.datepicker({
+//            dateFormat: 'dd/mm/yy',
+//            changeMonth: true,
+//            changeYear: true,
+//            yearRange: "1900:+10",
+//            onSelect: function (dateText, inst) {
+//                // Display selected date in textbox
+//                $(this).val(dateText);
+//                // Trigger TextChanged event if needed
+//                $(this).change();
+//            }
+//        });
+
+//        // If textbox already has a date value, set it in datepicker
+//        var currentDate = element.val();
+//        if (currentDate) {
+//            try {
+//                var date = $.datepicker.parseDate('dd/mm/yy', currentDate);
+//                element.datepicker("setDate", date);
+//            } catch (e) {
+//                console.log("Invalid date format");
+//            }
+//        }
+//    }
+//}
+
 function initializeDatePickerSelected(clientId, hiddenFieldId) {
     var element = $("#" + clientId);
     if (element.length) {
@@ -55,7 +84,8 @@ function initializeDatePickerSelected(clientId, hiddenFieldId) {
                 var mm = String(date.getMonth() + 1).padStart(2, '0');
                 var yy = String(date.getFullYear()).slice(-2);
 
-                var formattedDate = dd + '/' + mm + '/' + yy;
+                //var formattedDate = dd + '/' + mm + '/' + yy;
+                var formattedDate = dd + '-' + mm + '-' + yy;
 
                 if (disabledDates.includes(formattedDate)) {
 

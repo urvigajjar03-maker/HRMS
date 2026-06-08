@@ -104,14 +104,14 @@ namespace HRMS_2._0
                         int IntR = TBTemp.Rows.Count;
                         int row = 1;
                         int col = 1;
-                        int lastCol = 50;
+                        int lastCol = 51;
 
                         int month = Convert.ToInt32(drpReport_Month.SelectedValue);
                         int year = Convert.ToInt32(drpReport_Year.SelectedItem.Text);
                         int totalDays = DateTime.DaysInMonth(year, month);
 
                         var worksheet = wb.Worksheets.Add("Factory - Monthly Attendance");
-                        string ReportTitle1 = "ATTENDENCE SHEET FOR THE MONTH OF ";
+                        string ReportTitle1 = "ATTENDENCE  SHEET  FOR  THE  MONTH OF ";
 
                         worksheet.Style.Font.FontName = "Calibri";
                         worksheet.Style.Font.FontSize = 9;
@@ -157,6 +157,12 @@ namespace HRMS_2._0
                         worksheet.Column(col).Width = 38;
                         col++;
 
+                        worksheet.Cell(row, col).Value = "Grade";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 15;
+                        col++;
+
                         worksheet.Cell(row, col).Value = "Department";
                         worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
@@ -169,7 +175,7 @@ namespace HRMS_2._0
                         worksheet.Column(col).Width = 11;
                         col++;
 
-                        col = col + totalDays; //+ totalDays;
+                        col = col + totalDays + totalDays;
 
                         worksheet.Cell(row, col).Value = "Present\nDays";
                         worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
@@ -202,55 +208,41 @@ namespace HRMS_2._0
                         //-------------------------------------------------------------- New Row Header 02 ---------------------------------------------------------------------------------------------------
                         int headerRow1 = 4;
                         int headerRow2 = 5;
-                        col = 7;
+                        col = 8;
 
-                        for (int i = 10; i < TBTemp.Columns.Count; i++)
+                        // Attendance Days
+                        for (int day = 1; day <= totalDays; day++)
                         {
-                            DataColumn dc = TBTemp.Columns[i];
-                            if (int.TryParse(dc.ColumnName, out int day))
-                            {
-                                DateTime dt = new DateTime(year, month, day);
-                                worksheet.Cell(headerRow1, col).Value = dt.ToString("ddd");
-                                worksheet.Cell(headerRow2, col).Value = day;
-                                worksheet.Cell(headerRow1, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
-                                    .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
-                                worksheet.Cell(headerRow2, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
-                                    .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
-                                worksheet.Column(col).Width = 5;
-                                col++;
-                            }
+                            DateTime dt = new DateTime(year, month, day);
+                            worksheet.Cell(headerRow1, col).Value = dt.ToString("ddd");
+                            worksheet.Cell(headerRow2, col).Value = day;
+                            worksheet.Cell(headerRow1, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                              .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
+                            worksheet.Cell(headerRow2, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                             .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
+                            col++;
                         }
 
-                        //int SecCol = 10 + totalDays;
+                        // OT Days
+                        for (int day = 1; day <= totalDays; day++)
+                        {
+                            worksheet.Cell(headerRow1, col).Value = "OT";
+                            worksheet.Cell(headerRow2, col).Value = day;
+                            worksheet.Cell(headerRow1, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                              .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
+                            worksheet.Cell(headerRow2, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                             .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
+                            col++;
+                        }
 
-                        //for (int i = SecCol; i < TBTemp.Columns.Count; i++)
-                        //{
-                        //    string colName = TBTemp.Columns[i].ColumnName;
-                        //    colName = colName.Replace("OT", "");
-                        //    if (int.TryParse(colName, out int day1))
-                        //    {
-                        //        DateTime dt = new DateTime(year, month, day1);
-                        //        worksheet.Cell(headerRow1, col).Value = dt.ToString("ddd");
-                        //        worksheet.Cell(headerRow2, col).Value = day1;
-                        //        worksheet.Cell(headerRow1, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
-                        //            .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
-                        //        worksheet.Cell(headerRow2, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
-                        //            .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
-                        //        worksheet.Column(col).Width = 5;
-                        //        col++;
-                        //    }
-                        //}
-
-                        col = col + 1;
-                        col++;
-
-                        worksheet.Cell(row, col).Value = "LWP";
+                        col = col + 2;
+                        worksheet.Cell(row, col).Value = "LWP"; //78
                         worksheet.Range(headerRow2, col, headerRow2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         worksheet.Column(col).Width = 5;
                         col++;
 
-                        worksheet.Cell(row, col).Value = "LOP";
+                        worksheet.Cell(row, col).Value = "LOP"; //79
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         worksheet.Column(col).Width = 5;
@@ -264,45 +256,47 @@ namespace HRMS_2._0
                         {
                             col = 1;
                             worksheet.Cell(row, col).Value = i + 1;
-                            //worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
-                            //    Border.SetBottomBorder(XLBorderStyleValues.Thick).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
-                            worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
-                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["MasterDivisionName"].ToString();
-                            worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
-                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
                             col++;
 
                             worksheet.Cell(row, col).Value = Convert.ToInt32(TBTemp.Rows[i]["EmpCode"]);
-                            worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
-                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["EmpName"].ToString();
-                            worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["GradeName"].ToString();
+                            worksheet.Range(row, col, row, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
                                 Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["DeptName"].ToString();
-                            worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
-                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["WeekOffDayName"].ToString();
-                            worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
-                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
                             col++;
 
-                            //for (int j = 10; j < 10 + TBTemp.Rows.count; j++)
-
-                            // 10 + totalDays --------- Means In Database table getting Value Month Attendance into 11 Column Count
-                            for (int j = 10; j < 10 + totalDays; j++)
+                            for (int j = 12; j < TBTemp.Columns.Count; j++)
                             {
                                 var cellValue = TBTemp.Rows[i][j]?.ToString();
+
                                 var cell = worksheet.Cell(row, col);
                                 cell.Value = cellValue;
+
                                 cell.Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin).
                                     Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
 
@@ -311,43 +305,23 @@ namespace HRMS_2._0
                                     cell.Style.Fill.SetBackgroundColor(XLColor.LightGray);
                                     cell.Style.Font.Bold = true;
                                 }
+
                                 if (cellValue == "AB")
                                 {
                                     cell.Style.Fill.SetBackgroundColor(XLColor.LightSalmon);
                                     cell.Style.Font.Bold = true;
                                 }
+
                                 if (cellValue == "L")
-                                { 
+                                {
                                     cell.Style.Fill.SetBackgroundColor(XLColor.LightGreen);
                                     cell.Style.Font.Bold = true;
                                 }
+
                                 col++;
                             }
 
-                            int lstCol = col + totalDays;
-
-                            for (int j = lstCol + 3; j < TBTemp.Columns.Count; j++)
-                            {
-                                worksheet.Cell(row, col).Value = TBTemp.Rows[i][j]?.ToString();
-                                worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin)
-                                    .Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
-                                col++;
-                            }
-
-                            worksheet.Row(row).Height = 17;
-                            // ------------------------------------------ 🔹 OT ROW (NEXT ROW) -------------------------------------------------------
-                            row++;
-                            col = 7; //--------------Take Manually Data from Table in Excel Sheet that count
-                            int otStartCol = 10 + totalDays;
-                            for (int j = otStartCol; j < otStartCol + totalDays; j++)
-                            {
-                                var cellValue = TBTemp.Rows[i][j]?.ToString(); 
-                                worksheet.Cell(row, col).Value = string.IsNullOrEmpty(cellValue) ? "" : cellValue;
-                                worksheet.Range(row, col, row, col).Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
-                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
-                                col++;
-                            }
-                            worksheet.Row(row).Height = 17;
+                            worksheet.Row(row).Height = 15;
                             row++;
                         }
 
@@ -362,5 +336,272 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+
+        ///// OT hours comes Next Row 
+        //protected void btnPDFDownload_Click(object sender, EventArgs e)
+        //{
+        //    try
+        //    {
+        //        litMessage.Visible = false;
+
+        //        DataTable TBTemp = new DataTable();
+        //        SqlParameter[] _DTEmpList = {
+        //            new SqlParameter("@Month", SqlDbType.Int) { Value = Convert.ToInt32(drpReport_Month.SelectedValue) },
+        //            new SqlParameter("@Year", SqlDbType.Int) { Value = Convert.ToInt32(drpReport_Year.SelectedValue) },
+        //            new SqlParameter("@MasterDivision", SqlDbType.Int) { Value = Convert.ToInt32(rdoMasterDivisionList.SelectedValue)}
+        //        };
+        //        TBTemp = dataService.CallStoredProcedureDataTable("HRMS2_FactoryMonthlyAttendanceSummary", _DTEmpList);
+        //        if (TBTemp.Rows.Count > 0)
+        //        {
+        //            using (XLWorkbook wb = new XLWorkbook())
+        //            {
+        //                int IntR = TBTemp.Rows.Count;
+        //                int row = 1;
+        //                int col = 1;
+        //                int lastCol = 51;
+
+        //                int month = Convert.ToInt32(drpReport_Month.SelectedValue);
+        //                int year = Convert.ToInt32(drpReport_Year.SelectedItem.Text);
+        //                int totalDays = DateTime.DaysInMonth(year, month);
+
+        //                var worksheet = wb.Worksheets.Add("Factory - Monthly Attendance");
+        //                string ReportTitle1 = "ATTENDENCE SHEET FOR THE MONTH OF ";
+
+        //                worksheet.Style.Font.FontName = "Calibri";
+        //                worksheet.Style.Font.FontSize = 9;
+
+        //                worksheet.Row(row).Height = 15;
+        //                row++; //1
+
+        //                //New Row  Title Row
+        //                worksheet.Cell(row, col).Value = TBTemp.Rows[0]["CompanyName"].ToString() + " - " + rdoMasterDivisionList.SelectedItem.Text.Trim();
+        //                worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Font.SetFontSize(11).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
+        //                worksheet.Row(row).Height = 15;
+        //                row++; //2
+
+        //                //New Row  Sub-Title Row 2
+        //                worksheet.Cell(row, col).Value = ReportTitle1 + drpReport_Month.SelectedItem.Text.ToString() + " - " + drpReport_Year.SelectedItem.Text.ToString();
+        //                worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Font.SetFontSize(11).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
+        //                worksheet.Row(row).Height = 15;
+        //                row++; //3
+
+        //                //-------------------------------------------------------- Download ExcelSheets --------------------------------------------------------------------------------------------------------------
+        //                col = 1;
+        //                worksheet.Cell(row, col).Value = "Sr. No.";
+        //                worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+        //                worksheet.Column(col).Width = 5;
+        //                col++;
+
+        //                worksheet.Cell(row, col).Value = "Master\nDivision";
+        //                worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
+        //                worksheet.Column(col).Width = 6;
+        //                col++;
+
+        //                worksheet.Cell(row, col).Value = "EmpCode";
+        //                worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+        //                worksheet.Column(col).Width = 8;
+        //                col++;
+
+        //                worksheet.Cell(row, col).Value = "EMPLOYEE NAME";
+        //                worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+        //                worksheet.Column(col).Width = 38;
+        //                col++;
+
+        //                worksheet.Cell(row, col).Value = "Grade";
+        //                worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+        //                worksheet.Column(col).Width = 15;
+        //                col++;
+
+        //                worksheet.Cell(row, col).Value = "Department";
+        //                worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+        //                worksheet.Column(col).Width = 20;
+        //                col++;
+
+        //                worksheet.Cell(row, col).Value = "Weekoff";
+        //                worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+        //                worksheet.Column(col).Width = 11;
+        //                col++;
+
+        //                col = col + totalDays; //+ totalDays;
+
+        //                worksheet.Cell(row, col).Value = "Present\nDays";
+        //                worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
+        //                worksheet.Column(col).Width = 7;
+        //                col++;
+
+        //                worksheet.Cell(row, col).Value = "Rest\nDays";
+        //                worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
+        //                worksheet.Column(col).Width = 7;
+        //                col++;
+
+        //                worksheet.Cell(row, col).Value = "TOTAL LEAVE";
+        //                worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+        //                worksheet.Column(col).Width = 10;
+        //                col = col + 1;
+        //                col++;
+
+        //                worksheet.Cell(row, col).Value = "Total\nDays";
+        //                worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
+        //                worksheet.Column(col).Width = 7;
+        //                col++;
+
+        //                worksheet.Row(row).Height = 15;
+        //                row++;
+
+        //                //-------------------------------------------------------------- New Row Header 02 ---------------------------------------------------------------------------------------------------
+        //                int headerRow1 = 4;
+        //                int headerRow2 = 5;
+        //                col = 8;
+
+        //                for (int i = 10; i < TBTemp.Columns.Count; i++)
+        //                {
+        //                    DataColumn dc = TBTemp.Columns[i];
+        //                    if (int.TryParse(dc.ColumnName, out int day))
+        //                    {
+        //                        DateTime dt = new DateTime(year, month, day);
+        //                        worksheet.Cell(headerRow1, col).Value = dt.ToString("ddd");
+        //                        worksheet.Cell(headerRow2, col).Value = day;
+        //                        worksheet.Cell(headerRow1, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                            .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
+        //                        worksheet.Cell(headerRow2, col).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                            .Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetVertical(XLAlignmentVerticalValues.Center);
+        //                        worksheet.Column(col).Width = 5;
+        //                        col++;
+        //                    }
+        //                }
+
+        //                col = col + 1;
+        //                col++;
+
+        //                worksheet.Cell(row, col).Value = "LWP";
+        //                worksheet.Range(headerRow2, col, headerRow2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+        //                worksheet.Column(col).Width = 5;
+        //                col++;
+
+        //                worksheet.Cell(row, col).Value = "LOP";
+        //                worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+        //                    .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+        //                worksheet.Column(col).Width = 5;
+
+        //                worksheet.Row(row).Height = 15;
+        //                row++;
+
+        //                //------------------------------------------------------------- Data Loop ---------------------------------------------------------------------------------------------------------------
+        //                int dataStartRow = row;
+        //                for (int i = 0; i < TBTemp.Rows.Count; i++)
+        //                {
+        //                    col = 1;
+        //                    worksheet.Cell(row, col).Value = i + 1;
+        //                    worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+        //                        Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+        //                    col++;
+
+        //                    worksheet.Cell(row, col).Value = TBTemp.Rows[i]["MasterDivisionName"].ToString();
+        //                    worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+        //                        Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+        //                    col++;
+
+        //                    worksheet.Cell(row, col).Value = Convert.ToInt32(TBTemp.Rows[i]["EmpCode"]);
+        //                    worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+        //                        Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+        //                    col++;
+
+        //                    worksheet.Cell(row, col).Value = TBTemp.Rows[i]["EmpName"].ToString();
+        //                    worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+        //                        Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+        //                    col++;
+
+        //                    worksheet.Cell(row, col).Value = TBTemp.Rows[i]["GradeName"].ToString();
+        //                    worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+        //                        Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+        //                    col++;
+
+        //                    worksheet.Cell(row, col).Value = TBTemp.Rows[i]["DeptName"].ToString();
+        //                    worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+        //                        Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+        //                    col++;
+
+        //                    worksheet.Cell(row, col).Value = TBTemp.Rows[i]["WeekOffDayName"].ToString();
+        //                    worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+        //                        Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+        //                    col++;
+
+        //                    // 10 + totalDays --------- Means In Database table getting Value Month Attendance into 11 Column Count
+        //                    for (int j = 12; j < 12 + totalDays; j++)
+        //                    {
+        //                        var cellValue = TBTemp.Rows[i][j]?.ToString();
+        //                        var cell = worksheet.Cell(row, col);
+        //                        cell.Value = cellValue;
+        //                        cell.Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin).
+        //                            Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+
+        //                        if (cellValue == "WO")
+        //                        {
+        //                            cell.Style.Fill.SetBackgroundColor(XLColor.LightGray);
+        //                            cell.Style.Font.Bold = true;
+        //                        }
+        //                        if (cellValue == "AB")
+        //                        {
+        //                            cell.Style.Fill.SetBackgroundColor(XLColor.LightSalmon);
+        //                            cell.Style.Font.Bold = true;
+        //                        }
+        //                        if (cellValue == "L")
+        //                        {
+        //                            cell.Style.Fill.SetBackgroundColor(XLColor.LightGreen);
+        //                            cell.Style.Font.Bold = true;
+        //                        }
+        //                        col++;
+        //                    }
+
+        //                    int lstCol = col + totalDays;
+
+        //                    for (int j = lstCol + 4; j < TBTemp.Columns.Count; j++)
+        //                    {
+        //                        worksheet.Cell(row, col).Value = TBTemp.Rows[i][j]?.ToString();
+        //                        worksheet.Range(row, col, row + 1, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin)
+        //                            .Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+        //                        col++;
+        //                    }
+
+        //                    worksheet.Row(row).Height = 17;
+        //                    // ------------------------------------------ 🔹 OT ROW (NEXT ROW) -------------------------------------------------------
+        //                    row++;
+        //                    col = 8; //--------------Take Manually Data from Table in Excel Sheet that count
+        //                    int otStartCol = 12 + totalDays;
+        //                    for (int j = otStartCol; j < otStartCol + totalDays; j++)
+        //                    {
+        //                        var cellValue = TBTemp.Rows[i][j]?.ToString();
+        //                        worksheet.Cell(row, col).Value = string.IsNullOrEmpty(cellValue) ? "" : cellValue;
+        //                        worksheet.Range(row, col, row, col).Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+        //                        Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+        //                        col++;
+        //                    }
+        //                    worksheet.Row(row).Height = 17;
+        //                    row++;
+        //                }
+
+        //                //-------------------------------------------------------- Download ExcelSheets --------------------------------------------------------------------------------------------------------------
+        //                string ReportName = "FactoryMonthlyAttendance_" + drpReport_Month.SelectedItem.Text + "_" + drpReport_Year.SelectedItem.Text;
+        //                dataService.DownloadExcels(wb, ReportName);
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+        //    }
+        //}
     }
 }
