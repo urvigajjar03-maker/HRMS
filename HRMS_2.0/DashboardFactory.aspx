@@ -123,16 +123,70 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mt-3 mb-1">
+                        <%--<div class="row mt-3 mb-1">
                             <div class="col-lg-2 col-md-4 label mt-2 fw-bold">Select Employee</div>
                             <div class="col-lg-4 col-md-8">
                                 <asp:DropDownList ID="drpEmpList" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="drpEmpList_SelectedIndexChanged"></asp:DropDownList>
                             </div>
+                              <div class="col-lg-3"></div>
+                            <div class="col-lg-6">
+                                <div class="p-3 rounded border bg-light text-center">
+                                    <div class="fw-bold text-secondary">
+                                        Leave Balance Upto
+           
+                                        <asp:Label ID="lblmonth" runat="server" CssClass="text-primary"></asp:Label>
+                                    </div>
+
+                                    <div class="display-6 fw-bold text-success">
+                                        <asp:Label ID="lblLeaveDays" runat="server"></asp:Label>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                         <div class="row mt-3 mb-3">
                             <div class="col-lg-2 col-md-4 label mt-2 fw-bold">Month</div>
                             <div class="col-lg-2 col-md-8">
                                 <asp:DropDownList ID="drpMonth" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="drpMonth_SelectedIndexChanged"></asp:DropDownList>
+                            </div>
+                        </div>--%>
+
+                        <div class="row mt-3">
+                            <!-- Employee + Month -->
+                            <div class="col-lg-7">
+                               <div class="card border-0 shadow-none">
+                                    <div class="card-body">
+                                        <div class="row mb-3">
+                                            <div class="col-lg-3 fw-bold">
+                                                Select Employee
+                                            </div>
+                                            <div class="col-lg-9">
+                                                <asp:DropDownList ID="drpEmpList" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="drpEmpList_SelectedIndexChanged">
+                                                </asp:DropDownList>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-3 fw-bold">Month</div>
+                                            <div class="col-lg-4">
+                                                <asp:DropDownList ID="drpMonth" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="drpMonth_SelectedIndexChanged">
+                                                </asp:DropDownList>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="col-lg-2"></div>
+                            <!-- Leave Balance -->
+                            <div class="col-lg-3">
+                                <div class="p-3 rounded border bg-light text-center">
+                                    <div class="fw-bold text-secondary">
+                                        Leave Balance Upto
+                                        <asp:Label ID="lblmonth" runat="server" CssClass="text-primary"></asp:Label>
+                                    </div>
+                                    <div class="display-6 fw-bold text-success">
+                                        <asp:Label ID="lblLeaveDays" runat="server"></asp:Label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="row mx-2" id="divWeekOffNote" runat="server">

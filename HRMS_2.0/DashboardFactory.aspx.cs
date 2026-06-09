@@ -1,6 +1,7 @@
 ﻿using DocumentFormat.OpenXml.Bibliography;
 using DocumentFormat.OpenXml.Wordprocessing;
 using HRMS_2._0.Models;
+using iText.StyledXmlParser.Jsoup.Parser;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -15,6 +16,7 @@ namespace HRMS_2._0
 {
     public partial class DashboardFactory : System.Web.UI.Page
     {
+        UIHelper UIMessage = new UIHelper();
         Common dataService = new Common();
         public int EmpRowID;
         public int Session_RoleID;
@@ -64,11 +66,6 @@ namespace HRMS_2._0
             {
                 divWeekOffNote.Visible = false;
             }
-        }
-        private void ShowError(string message)
-        {
-            litMessage.Visible = true;
-            litMessage.Text = dataService.DisplayMessageTextdanger(message);
         }
         public void BindDropdown()
         {
@@ -135,11 +132,13 @@ namespace HRMS_2._0
                 //Month
                 dataService.FillComboDT(BindDropDowns.Tables[1], drpMonth);
                 drpMonth.SelectedValue = DateTime.Now.Month.ToString();
+
+                LeaveSummary(Convert.ToInt32(drpEmpList.SelectedValue));
             }
             catch (Exception ex)
             {
                 litMessage.Visible = true;
-                ShowError(ex.Message);
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         protected void rdoMasterDivisionList_SelectedIndexChanged(object sender, EventArgs e)
@@ -156,7 +155,7 @@ namespace HRMS_2._0
             catch (Exception ex)
             {
                 litMessage.Visible = true;
-                ShowError(ex.Message);
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         private void LoadAttendance(int CMonth, int CYear, int EmpRowID)
@@ -176,7 +175,7 @@ namespace HRMS_2._0
             catch (Exception ex)
             {
                 litMessage.Visible = true;
-                ShowError(ex.Message);
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         protected void CalAttendance_DayRender(object sender, DayRenderEventArgs e)
@@ -484,11 +483,33 @@ namespace HRMS_2._0
 
                 CalAttendance.VisibleDate = new DateTime(year, selectedMonth, 1);
                 CalAttendance.DataBind();
+
+                //Leave Binding
+                LeaveSummary(Convert.ToInt32(drpEmpList.SelectedValue));
             }
             catch (Exception ex)
             {
                 litMessage.Visible = true;
-                ShowError(ex.Message);
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        public void LeaveSummary(int Selected_EmpID)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = Selected_EmpID } };
+                DataTable DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
+                if (DTLeaveSummary.Rows.Count > 0)
+                {
+                    lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
+                    lblLeaveDays.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
         protected void drpMonth_SelectedIndexChanged(object sender, EventArgs e)
@@ -508,7 +529,7 @@ namespace HRMS_2._0
             catch (Exception ex)
             {
                 litMessage.Visible = true;
-                ShowError(ex.Message);
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
     }
