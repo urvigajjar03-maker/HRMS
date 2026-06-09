@@ -270,6 +270,16 @@ namespace HRMS_2._0
                     return;
                 }
 
+                //islocked
+                int isLocked = Convert.ToInt32(dataService.IsAttendanceLocked_PunchNoWOMDiv(requestDate, EmpPunchNo).Rows.Count);
+                if (isLocked > 0)
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, $"Attendance for this date {requestDate:dd/MM/yyyy} is already locked. Manual punch entry is not allowed...!", UIHelper.MessageType.Error);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
+                    return;
+                }
+
                 btnSavePunch.Enabled = false;
                 btnSavePunch.Text = "Saving...";
 
