@@ -169,7 +169,7 @@ namespace HRMS_2._0
                         SqlParameter[] OWnparameters = {
                             new SqlParameter("@EmployeeRowID", SqlDbType.BigInt) { Value = ParaStr }
                         };
-                        DataSet DSOwnAttendenceApplication = dataService.CallStoredProcedureDataSet(SPname, OWnparameters);
+                        DataSet DSOwnAttendenceApplication = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //DashBoard_TMS_GetAttendancePendingStatusNew_Min
                         DTOwnAttendenceApplication = DSOwnAttendenceApplication.Tables[1];
 
                         gdOwnAttendenceApplication.DataSource = DTOwnAttendenceApplication;
@@ -184,7 +184,7 @@ namespace HRMS_2._0
                         new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = ParaStr }
                     };
 
-                        DataSet DSSubordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters);
+                        DataSet DSSubordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //Dashboard_TMS_GetNoPunchLeaveListForHOD_Self
                         DTSubordinates_DecisionAwaited = DSSubordinates_DecisionAwaited.Tables[1];
 
                         if (DTSubordinates_DecisionAwaited.Rows.Count <= 0)
@@ -206,7 +206,7 @@ namespace HRMS_2._0
                             new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = ParaStr }
                         };
 
-                        DataSet DSSubordinates_ApplicationAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters);
+                        DataSet DSSubordinates_ApplicationAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //DashBoard_TMS_GetAttendancePendingStatusNew_PendingAPP_ForSubordinates
                         DTSubordinates_ApplicationAwaited = DSSubordinates_ApplicationAwaited.Tables[1];
 
                         if (DTSubordinates_ApplicationAwaited.Rows.Count <= 0)
@@ -229,7 +229,7 @@ namespace HRMS_2._0
                                 new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = ParaStr }
                             };
 
-                        DataSet DSSub_Subordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters);
+                        DataSet DSSub_Subordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //Dashboard_TMS_GetNoPunchLeaveListForHOD_Subordinates
                         DTSub_Subordinates_DecisionAwaited = DSSub_Subordinates_DecisionAwaited.Tables[1];
                         DTSub_Subordinates_DecisionAwaited.DefaultView.Sort = "SrNo ASC";
 
@@ -256,7 +256,7 @@ namespace HRMS_2._0
                         new SqlParameter("@IsOnlyForSave", SqlDbType.VarChar) { Value = "" }
                     };
 
-                        DTPersonalWorkMinutesSummary = dataService.CallStoredProcedureDataTable("Dashboard_AttendanceMinutesSymmary_New", OWnparameters);
+                        DTPersonalWorkMinutesSummary = dataService.CallStoredProcedureDataTable("Dashboard_AttendanceMinutesSymmary_New", OWnparameters); //Dashboard_AttendanceMinutesSummary
                         gdPersonalWorkMinutesSummary.DataSource = DTPersonalWorkMinutesSummary;
                         gdPersonalWorkMinutesSummary.DataBind();
                     }
@@ -267,7 +267,7 @@ namespace HRMS_2._0
                         new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = ParaStr }
                         };
 
-                        DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
+                        DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters); //DeshBoard_LMS_Balance
                         if (DTLeaveSummary.Rows.Count > 0)
                         {
                             lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
@@ -284,7 +284,7 @@ namespace HRMS_2._0
                         new SqlParameter("@FromType", SqlDbType.VarChar) { Value = "DASHBOARD" }
                     };
 
-                        DTAttendanceSummary = dataService.CallStoredProcedureDataTable(SPname, OWnparameters);
+                        DTAttendanceSummary = dataService.CallStoredProcedureDataTable(SPname, OWnparameters); //Dashboard_AttendanceMonthlySummary 
                         gdAttendanceSummary.DataSource = DTAttendanceSummary;
                         gdAttendanceSummary.DataBind();
                     }
@@ -298,7 +298,7 @@ namespace HRMS_2._0
                         new SqlParameter("@FromType", SqlDbType.VarChar) { Value = "DASHBOARD" }
                     };
 
-                        DTAttendanceAnalysis = dataService.CallStoredProcedureDataTable(SPname, OWnparameters);
+                        DTAttendanceAnalysis = dataService.CallStoredProcedureDataTable(SPname, OWnparameters); //Dashboard_MonthlyAttendanceAnalysis
                         gdAttendanceAnalysis.DataSource = DTAttendanceAnalysis;
                         gdAttendanceAnalysis.DataBind();
                     }

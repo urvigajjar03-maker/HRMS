@@ -160,7 +160,7 @@
                                             <div class="col-lg-3 fw-bold">
                                                 Select Employee
                                             </div>
-                                            <div class="col-lg-9">
+                                            <div class="col-lg-7">
                                                 <asp:DropDownList ID="drpEmpList" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="drpEmpList_SelectedIndexChanged">
                                                 </asp:DropDownList>
                                             </div>

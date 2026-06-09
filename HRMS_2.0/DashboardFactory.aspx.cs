@@ -505,6 +505,10 @@ namespace HRMS_2._0
                     lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
                     lblLeaveDays.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
                 }
+                else
+                {
+                    lblLeaveDays.Text = "0";
+                }
             }
             catch (Exception ex)
             {
