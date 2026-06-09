@@ -943,17 +943,17 @@ namespace HRMS_2._0
             }
             if (drpShift.SelectedIndex <= 0)
             {
-                ShowError("Please select Shift Name...!");
+                errorMessages.Add("Please select Shift Name...!");
                 drpShift.Focus();
             }
             if (drpWeekOff.SelectedIndex <= 0)
             {
-                ShowError("Please Select Weekoff data...!");
+                errorMessages.Add("Please Select Weekoff data...!");
                 drpWeekOff.Focus();
             }
             if (drpMachine.SelectedIndex <= 0)
             {
-                ShowError("Please Select atleast machine data...!");
+                errorMessages.Add("Please Select atleast machine data...!");
                 drpMachine.Focus();
             }
             if (drpBankName.SelectedItem.Text != "--Select--" && Convert.ToInt32(Session["EmpRowid"]) == 0)
