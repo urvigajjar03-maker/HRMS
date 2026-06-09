@@ -202,7 +202,7 @@ namespace HRMS_2._0
                     <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:8%; text-align:right; background-color:{backgroundColour}; padding: 5px;'>{row["DisplayOutVar"].ToString().TrimStart().TrimEnd()}</td>
 
 
-                    <td style='font-size: 9px; border-bottom: 1px solid #000000; width:15%; padding: 5px;'>{row["Remark"].ToString().TrimStart().TrimEnd()}</td>
+                    <td style='font-size: 9px; border-bottom: 1px solid #000000; width:15%; padding: 5px;'>{row["Factory_Manual_Remarks"].ToString().TrimStart().TrimEnd()}</td>
                 </tr>";
             }
             return tableHtml;
