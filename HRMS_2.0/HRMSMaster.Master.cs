@@ -28,6 +28,11 @@ namespace HRMS_2._0
         public string Session_DivisionRowIDStr = "";
         public string Session_MasterDivisionRowIDStr = "";
         public string IPAddress = "";
+
+        public HtmlGenericControl BodyTag
+        {
+            get { return bodyMain; }
+        }
         protected void Page_Load(object sender, EventArgs e)
         {
             if (HttpContext.Current.Session["Session_EmployeeRowID"] != null)

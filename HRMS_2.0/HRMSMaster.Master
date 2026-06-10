@@ -93,7 +93,7 @@
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
-<body>
+<body id="bodyMain" runat="server">
     <form id="form1" runat="server">
         <!-- ======= Header ======= -->
         <header id="header" class="header fixed-top d-flex align-items-center">
