@@ -4497,7 +4497,9 @@ namespace HRMS_2._0
                     htmlContent = htmlContent.Replace("[Current_AnnualAmt_PMTotal]",
                         (Convert.ToDecimal(DTList.Rows[0]["AnnualAmt_PMTotal"]) - Convert.ToDecimal(DTList.Rows[0]["BonusAmt"]) - Convert.ToDecimal(DTList.Rows[0]["ExGratiaAmt"])).ToString());
 
-                    htmlContent = htmlContent.Replace("[Current_AnnualAmt_PATotal]", DTList.Rows[0]["AnnualAmt_PATotal"].ToString());
+                    decimal annualAmt = Convert.ToDecimal(DTList.Rows[0]["AnnualAmt_PMTotal"]);
+                    htmlContent = htmlContent.Replace("[Current_AnnualAmt_PATotal]", (annualAmt * 12).ToString());
+
                     htmlContent = htmlContent.Replace("[Current_EPFCompanyPer]", Math.Round(Convert.ToDecimal(DTList.Rows[0]["EPFCompanyPer"]), 2).ToString("0.00"));
                     htmlContent = htmlContent.Replace("[Current_EPFCompanyAmt]", DTList.Rows[0]["EPFCompanyAmt"].ToString());
                     //htmlContent = htmlContent.Replace("[Current_BonusPer]", DTList.Rows[0]["BonusPer"].ToString());
@@ -4562,7 +4564,11 @@ namespace HRMS_2._0
                       (Convert.ToDecimal(DTList.Rows[0]["Prev_AnnualAmt_PMTotal"]) - Convert.ToDecimal(DTList.Rows[0]["Prev_BonusAmt"]) - Convert.ToDecimal(DTList.Rows[0]["Prev_ExGratiaAmt"])).ToString());
 
 
-                    htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PATotal]", DTList.Rows[0]["Prev_AnnualAmt_PATotal"].ToString());
+                    //htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PATotal]", DTList.Rows[0]["Prev_AnnualAmt_PATotal"].ToString());
+
+                    decimal Prev_annualAmt = Convert.ToDecimal(DTList.Rows[0]["Prev_AnnualAmt_PMTotal"]);
+                    htmlContent = htmlContent.Replace("[Pervious_Prev_AnnualAmt_PATotal]", (Prev_annualAmt * 12).ToString());
+
                     htmlContent = htmlContent.Replace("[Pervious_Prev_EPFCompanyAmt]", DTList.Rows[0]["Prev_EPFCompanyAmt"].ToString());
                     //htmlContent = htmlContent.Replace("[Pervious_Prev_BonusAmt]", DTList.Rows[0]["Prev_BonusAmt"].ToString());
                     //htmlContent = htmlContent.Replace("[Pervious_Prev_ExGratiaAmt]", DTList.Rows[0]["Prev_ExGratiaAmt"].ToString());
