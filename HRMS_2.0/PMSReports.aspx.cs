@@ -8115,10 +8115,10 @@ namespace HRMS_2._0
                                         p4 += worksheet.Cell(r, 10).GetValue<decimal>();
                                     }
 
-                                    worksheet.Cell(row, 7).FormulaA1 = $"=SUM(F{SCol}:F{ECol})";
-                                    worksheet.Cell(row, 8).FormulaA1 = $"=SUM(G{SCol}:G{ECol})";
-                                    worksheet.Cell(row, 9).FormulaA1 = $"=SUM(H{SCol}:H{ECol})";
-                                    worksheet.Cell(row, 10).FormulaA1 = $"=SUM(I{SCol}:I{ECol})";
+                                    worksheet.Cell(row, 7).FormulaA1 = $"=SUM(G{SCol}:G{ECol})";
+                                    worksheet.Cell(row, 8).FormulaA1 = $"=SUM(H{SCol}:H{ECol})";
+                                    worksheet.Cell(row, 9).FormulaA1 = $"=SUM(I{SCol}:I{ECol})";
+                                    worksheet.Cell(row, 10).FormulaA1 = $"=SUM(J{SCol}:J{ECol})";
                                     row++;
                                 }
                             }
