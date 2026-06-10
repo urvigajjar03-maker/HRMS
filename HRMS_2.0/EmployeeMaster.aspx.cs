@@ -941,21 +941,37 @@ namespace HRMS_2._0
                 errorMessages.Add("Enter at least one address details...");
                 txtDateofJoining.Focus();
             }
-            if (drpShift.SelectedIndex <= 0)
-            {
-                errorMessages.Add("Please select Shift Name...!");
-                drpShift.Focus();
-            }
             if (drpWeekOff.SelectedIndex <= 0)
             {
                 errorMessages.Add("Please Select Weekoff data...!");
                 drpWeekOff.Focus();
             }
-            if (drpMachine.SelectedIndex <= 0)
+
+            // Shift
+            if (GridShiftDetail.Rows.Count == 0)
+            {
+                errorMessages.Add("Please select Shift Name...!");
+                drpShift.Focus();
+            }
+
+            //MAchine
+            if (GridPunchDetail.Rows.Count == 0)
             {
                 errorMessages.Add("Please Select atleast machine data...!");
-                drpMachine.Focus();
+                drpShift.Focus();
             }
+
+            //if (drpShift.SelectedIndex <= 0)
+            //{
+            //    errorMessages.Add("Please select Shift Name...!");
+            //    drpShift.Focus();
+            //}
+
+            //if (drpMachine.SelectedIndex <= 0)
+            //{
+            //    errorMessages.Add("Please Select atleast machine data...!");
+            //    drpMachine.Focus();
+            //}
             if (drpBankName.SelectedItem.Text != "--Select--" && Convert.ToInt32(Session["EmpRowid"]) == 0)
             {
                 if (string.IsNullOrEmpty(txtNameInBank.Text))

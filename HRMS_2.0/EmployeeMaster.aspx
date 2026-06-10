@@ -574,13 +574,13 @@
                                                             <asp:GridView ID="GridShiftDetail" runat="server" CssClass="table table-bordered p-md-0 fs-09" AutoGenerateColumns="false" EmptyDataText="No Record Found"
                                                                 EmptyDataRowStyle-HorizontalAlign="Center" EmptyDataRowStyle-VerticalAlign="Middle" OnRowCommand="GridShiftDetail_RowCommand">
                                                                 <Columns>
-                                                                    <asp:TemplateField HeaderText="" ItemStyle-Width="50px" HeaderStyle-CssClass="align-middle text-center p-0" ItemStyle-CssClass="align-middle text-center p-0">
+                                                                    <asp:TemplateField HeaderText="" ItemStyle-Width="100px" HeaderStyle-CssClass="align-middle text-center p-0" ItemStyle-CssClass="align-middle text-center p-0">
                                                                         <ItemTemplate>
                                                                             <asp:LinkButton ID="btnSelect" runat="server" Text="Select" CommandName="_LinkSelect" CommandArgument='<%# Eval("RowID") %>'
                                                                                 CssClass="link-underline-secondary" />
                                                                         </ItemTemplate>
                                                                     </asp:TemplateField>
-                                                                    <asp:TemplateField HeaderText="" ItemStyle-Width="30px" HeaderStyle-CssClass="align-middle text-center p-0" ItemStyle-CssClass="align-middle text-center p-0">
+                                                                    <asp:TemplateField HeaderText="" ItemStyle-Width="50px" HeaderStyle-CssClass="align-middle text-center p-0" ItemStyle-CssClass="align-middle text-center p-0">
                                                                         <HeaderTemplate>
                                                                             <asp:CheckBox ID="chkHeader" runat="server" onclick="SelectAll(this)" />
                                                                         </HeaderTemplate>
@@ -589,15 +589,15 @@
                                                                             <asp:CheckBox ID="myCheckBox" runat="server" />
                                                                         </ItemTemplate>
                                                                     </asp:TemplateField>
-                                                                    <asp:TemplateField HeaderText="Sr.No." ItemStyle-Width="20px">
+                                                                    <asp:TemplateField HeaderText="Sr.No" ItemStyle-Width="50px">
                                                                         <ItemTemplate>
                                                                             <asp:HiddenField ID="HDFSrNo" runat="server" Value='<%# Container.DataItemIndex + 1 %>' />
                                                                             <%# Container.DataItemIndex + 1 %>
                                                                         </ItemTemplate>
                                                                     </asp:TemplateField>
-                                                                    <asp:BoundField DataField="DayName" HeaderText="Day" ItemStyle-Width="50px" ApplyFormatInEditMode="false" />
-                                                                    <asp:BoundField DataField="ShiftName" HeaderText="Shift Name" ItemStyle-Width="150px" ApplyFormatInEditMode="false" />
-                                                                    <asp:BoundField DataField="ShortName" HeaderText="Shift Timing" ItemStyle-Width="150px" ApplyFormatInEditMode="false" />
+                                                                    <asp:BoundField DataField="DayName" HeaderText="Day" ItemStyle-Width="100px" ApplyFormatInEditMode="false" />
+                                                                    <asp:BoundField DataField="ShiftName" HeaderText="Shift Name" ItemStyle-Width="300px" ApplyFormatInEditMode="false" />
+                                                                    <asp:BoundField DataField="ShortName" HeaderText="Shift Timing" ItemStyle-Width="400px" ApplyFormatInEditMode="false" />
                                                                 </Columns>
                                                             </asp:GridView>
                                                         </div>
