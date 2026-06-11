@@ -1,4 +1,6 @@
 ﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Office2016.Drawing.Charts;
+using DocumentFormat.OpenXml.Presentation;
 using HRMS_2._0.Models;
 using System;
 using System.Collections.Generic;
@@ -139,51 +141,64 @@ namespace HRMS_2._0
             {
                 if (e.Row.RowType == DataControlRowType.DataRow)
                 {
+                    string query = "";
                     var inTime = DataBinder.Eval(e.Row.DataItem, "InTime");
                     var outTime = DataBinder.Eval(e.Row.DataItem, "OutTime");
-                    RadioButtonList rbl = (RadioButtonList)e.Row.FindControl("rblAction");
                     var remarks = DataBinder.Eval(e.Row.DataItem, "Factory_Manual_Remarks");
                     var isWeekOff = DataBinder.Eval(e.Row.DataItem, "IsWeekOff");
                     var EmpPunchNo = DataBinder.Eval(e.Row.DataItem, "EmpCode");
                     HiddenField hdnMDiv = (HiddenField)e.Row.FindControl("HDF_MasterDivisionID");
                     int MasterDivisionID = Convert.ToInt32(hdnMDiv.Value);
+                    string workingHours = Convert.ToString(DataBinder.Eval(e.Row.DataItem, "WorkingHours"));
+                    string remarkValue = Convert.ToString(remarks).Trim().ToUpper();
+
+                    //--------------------------------------- Binding DropDown as par grid data 
+                    DropDownList drpAction = (DropDownList)e.Row.FindControl("drp_Action");
+                    bool isInOutBlank = (inTime == DBNull.Value || string.IsNullOrEmpty(inTime.ToString())) && (outTime == DBNull.Value || string.IsNullOrEmpty(outTime.ToString()));
+                    string attendanceCodes = "";
 
                     if (Convert.ToInt32(isWeekOff) == 1)
                     {
-                        rbl.Visible = false;
-                    }
-                    else if ((inTime == DBNull.Value || string.IsNullOrEmpty(inTime.ToString())) && (outTime == DBNull.Value || string.IsNullOrEmpty(outTime.ToString())))
-                    {
-                        rbl.Visible = true;
+                        drpAction.Visible = false;
                     }
                     else
                     {
-                        rbl.Visible = false;
-                    }
+                        if (isInOutBlank || workingHours.StartsWith("00:"))
+                            attendanceCodes = "'LWP','LOP'";
+                        else if (workingHours.CompareTo("04:30") >= 0 && workingHours.CompareTo("07:00") < 0)
+                            attendanceCodes = "'HALF','OD'";
 
-                    if (rbl.Visible)
-                    {
-                        if (remarks != DBNull.Value && !string.IsNullOrEmpty(remarks.ToString()))
+                        if (!string.IsNullOrEmpty(attendanceCodes))
                         {
-                            string val = remarks.ToString().Trim().ToUpper();
-
-                            if (val == "LWP")
-                            {
-                                rbl.SelectedValue = "LWP";
-                            }
-                            else if (val == "LOP")
-                            {
-                                rbl.SelectedValue = "LOP";
-                            }
-                            else
-                            {
-                                rbl.ClearSelection();
-                            }
+                            query = $@"SELECT AttendanceCode, AttendanceStatus FROM HRMS2_FactoryAttendanceActionMaster WHERE IsActive = 1 AND AttendanceCode IN ({attendanceCodes}) ORDER BY RowID";
+                            dataService.FillCombo(query, drpAction);
+                            drpAction.Visible = true;
                         }
                         else
                         {
-                            rbl.ClearSelection();
+                            drpAction.Visible = false;
                         }
+                    }
+
+                    //Dropdown value bind je selectd hoy ae
+                    if (!string.IsNullOrEmpty(attendanceCodes))
+                    {
+                        if (!string.IsNullOrEmpty(remarkValue) && drpAction.Items.FindByValue(remarkValue) == null)
+                        {
+                            drpAction.Items.Add(new ListItem(remarkValue, remarkValue));
+                        }
+
+                        if (!string.IsNullOrEmpty(remarkValue) && drpAction.Items.FindByValue(remarkValue) != null)
+                        {
+                            drpAction.ClearSelection();
+                            drpAction.SelectedValue = remarkValue;
+                        }
+
+                        drpAction.Visible = true;
+                    }
+                    else
+                    {
+                        drpAction.Visible = false;
                     }
 
                     DateTime selectedDate = DateTime.Parse(txtDate.Text);
@@ -198,12 +213,12 @@ namespace HRMS_2._0
                     DataTable isLocked = dataService.IsAttendanceLockedPunchNo(selectedDate, Convert.ToInt32(MasterDivisionID), Convert.ToInt32(EmpPunchNo));
                     if (isLocked.Rows.Count > 0)
                     {
-                        rbl.Enabled = false;
-                        rbl.ToolTip = "Attendance Locked";
+                        drpAction.Enabled = false;
+                        drpAction.ToolTip = "Attendance Locked";
                     }
                     else
                     {
-                        rbl.Enabled = true;
+                        drpAction.Enabled = true;
                     }
                 }
             }
@@ -258,8 +273,16 @@ namespace HRMS_2._0
                         HiddenField _DailyAtten_RowID = (HiddenField)gvr.FindControl("HDF_RowID");
                         HiddenField _EmpRowID = (HiddenField)gvr.FindControl("HDF_EmpRowID");
                         HiddenField hfLogDate = (HiddenField)gvr.FindControl("hfLogDate");
-                        RadioButtonList rbl = (RadioButtonList)gvr.FindControl("rblAction");
-                        string action = rbl.SelectedValue;
+                        DropDownList ddlAction = (DropDownList)gvr.FindControl("drp_Action");
+                        string empCode = gvr.Cells[2].Text;
+
+                        if (ddlAction == null)
+                            continue;
+
+                        if (ddlAction.SelectedIndex <= 0)
+                            continue;
+
+                        string action = ddlAction.SelectedValue.Trim();
 
                         if (!string.IsNullOrEmpty(action))
                         {
@@ -274,8 +297,33 @@ namespace HRMS_2._0
                                 UIMessage.ShowMessage(this, litMessage, $"Payroll for {requestDate.Month:D2}/{requestDate.Year} is already closed...!", UIHelper.MessageType.Error);
                                 return;
                             }
-                            string query = "UPDATE TMS_DailyAttendance SET Factory_Manual_Remarks = '" + action.ToString() + "',OnLeave = 1 WHERE RowID = " + DailyAtten_RowID;
+
+                            string query = "";
+                            if (action == "LWP" || action == "LOP")
+                            {
+                                query = "UPDATE TMS_DailyAttendance SET Factory_Manual_Remarks = '" + action.ToString() + "',OnLeave = 1, DayClose = 0 ,LeaveAppPending = 1 ,DayCloseBy = " + SessionEmpRowID + " WHERE RowID = " + DailyAtten_RowID;
+                            }
+                            else if (action == "OD")
+                            {
+                                query = @"UPDATE TMS_DailyAttendance SET DayCount = 1, FinalDayCount = 1, FinalDayCount_Min = 1 ,Factory_Manual_Remarks = '" + action + "'," +
+                                    "DayCloseBy = " + SessionEmpRowID + " WHERE RowID = " + DailyAtten_RowID;
+                            }
+                            else if (action == "HALF")
+                            {
+                                query = @"UPDATE TMS_DailyAttendance SET DayCount = 0.5,FinalDayCount = 0.5,FinalDayCount_Min = 0.5,PaidStatus = 'Half Leave',HodDayCount = 0.5,HodPaidStatus = 'Half Leave',
+                                        HRDDayCount = 0.5,HRDPaidStatus = 'Half Leave',Factory_Manual_Remarks = '" + action + "',DayCloseBy = " + SessionEmpRowID + " WHERE RowID = " + DailyAtten_RowID;
+                            }
+
                             dataService.GetQueryWithoutDT(query);
+                            BindGrid(txtDate.Text);
+
+                            //string formattedDate = Convert.ToDateTime(AttenDate).ToString("ddMMMyyyy");
+                            //SqlParameter[] _List = {
+                            //    new SqlParameter("@empRowID", SqlDbType.Int) { Value = EmpRowID },
+                            //    new SqlParameter("@TransferDate", SqlDbType.DateTime) { Value = formattedDate },
+                            //    new SqlParameter("@TransferType", SqlDbType.VarChar) { Value = "Transfer" }
+                            //};
+                            //dataService.CallStoredProcedure("TMS_GetDailyAttendance", _List);
                         }
                     }
                 }
@@ -379,6 +427,16 @@ namespace HRMS_2._0
                 {
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, $"Payroll for {requestDate.Month:D2}/{requestDate.Year} is already closed...!", UIHelper.MessageType.Error);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
+                    return;
+                }
+
+                //islocked
+                int isLocked = Convert.ToInt32(dataService.IsAttendanceLocked_PunchNoWOMDiv(requestDate, EmpPunchNo).Rows.Count);
+                if (isLocked > 0)
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, $"Attendance for this date {requestDate:dd/MM/yyyy} is already locked. Manual punch entry is not allowed...!", UIHelper.MessageType.Error);
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "Popup", "openModal();", true);
                     return;
                 }
@@ -491,7 +549,8 @@ namespace HRMS_2._0
                 {
                     GridViewRow row = GdMachineLog.Rows[i];
                     string leaveAssignment = "";
-                    RadioButtonList rbl = (RadioButtonList)row.FindControl("rblAction");
+                    //RadioButtonList rbl = (RadioButtonList)row.FindControl("rblAction");
+                    DropDownList rbl = (DropDownList)row.FindControl("drp_Action");
 
                     if (rbl != null && rbl.SelectedItem != null)
                     {
@@ -579,10 +638,10 @@ namespace HRMS_2._0
         {
             try
             {
-                DateTime EffectiveDate = new DateTime(2026, 5, 1);
+                DateTime EffectiveDate = new DateTime(2026, 6, 1);
                 DateTime selectedDate;
-
-                if (!DateTime.TryParseExact(txtDate.Text.Trim(), "dd-MM-yy", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out selectedDate))
+                string[] dateFormats = { "dd/MM/yy", "dd-MM-yy", "dd-MM-yy HH:mm:ss", "dd/MM/yy HH:mm:ss" };
+                if (!DateTime.TryParseExact(txtDate.Text.Trim(), dateFormats, new System.Globalization.CultureInfo("en-IN"), System.Globalization.DateTimeStyles.None, out selectedDate))
                 {
                     throw new Exception("Invalid Date : " + txtDate.Text);
                 }
@@ -628,24 +687,25 @@ namespace HRMS_2._0
                 {
                     HiddenField hdfMasterDivisionID = (HiddenField)row.FindControl("HDF_MasterDivisionID");
                     HiddenField hfLogDate = (HiddenField)row.FindControl("hfLogDate");
+                    Label lblEmpCode = (Label)row.FindControl("lblEmpCode");
+                    Label lblinTime = (Label)row.FindControl("lblInTime");
+                    Label lbloutTime = (Label)row.FindControl("lblOutTime");
+
+                    string inTime = lblinTime.Text;
+                    string outTime = lbloutTime.Text;
 
                     if (hdfMasterDivisionID == null || hfLogDate == null)
                         continue;
 
-                    string punchNo = row.Cells[2].Text.Trim(); //PUNCH NO
+                    string punchNo = lblEmpCode.Text.Trim(); //PUNCH NO
                     if (punchNo == "1010")
                         punchNo = "8";
-
-
-                    string inTime = row.Cells[7].Text.Trim().Replace("&nbsp;", ""); //IN TIME
-                    string outTime = row.Cells[8].Text.Trim().Replace("&nbsp;", ""); //OUT TIME
 
                     DateTime? inDateTime = null;
                     DateTime? outDateTime = null;
 
-                    // DateTime attenDate = Convert.ToDateTime(hfLogDate.Value);
                     DateTime attenDate;
-                    if (!DateTime.TryParseExact(hfLogDate.Value.Trim(), "dd-MM-yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out attenDate))
+                    if (!DateTime.TryParseExact(hfLogDate.Value.Trim(), dateFormats, new System.Globalization.CultureInfo("en-IN"), System.Globalization.DateTimeStyles.None, out attenDate))
                     {
                         throw new Exception("Invalid LogDate : " + hfLogDate.Value);
                     }
@@ -675,10 +735,11 @@ namespace HRMS_2._0
                         new SqlParameter("@EmpID", SqlDbType.Int) { Value = SessionEmpRowID },
                         new SqlParameter("@LockTable", SqlDbType.Structured) { TypeName = "dbo.HRMS2_FactoryAttendanceLockType", Value = dtLock }
                     };
-                    dataService.CallStoredProcedure("HRMS2_Factory_AttendanceDateLockSP", _List);
+                    dataService.CallStoredProcedure("HRMS2_Factory_AttendanceDateLockSP", _List);    
+                    EnabledList();
+                    BindGrid(txtDate.Text);
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, "Attendance Locked Successfully...!", UIHelper.MessageType.Success);
-                    EnabledList();
                 }
                 else
                 {
@@ -759,8 +820,9 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = false;
                 //DateTime selectedDate = Convert.ToDateTime(txtDate.Text);
+                string[] dateFormats = { "dd/MM/yy", "dd-MM-yy", "dd-MM-yy HH:mm:ss", "dd/MM/yy HH:mm:ss" };
                 DateTime selectedDate;
-                if (!DateTime.TryParseExact(txtDate.Text.Trim(), "dd-MM-yy", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out selectedDate))
+                if (!DateTime.TryParseExact(txtDate.Text.Trim(), dateFormats, new System.Globalization.CultureInfo("en-IN"), System.Globalization.DateTimeStyles.None, out selectedDate))
                 {
                     throw new Exception("Invalid Date : " + txtDate.Text);
                 }
@@ -779,30 +841,34 @@ namespace HRMS_2._0
                 {
                     HiddenField hdfMasterDivisionID = (HiddenField)row.FindControl("HDF_MasterDivisionID");
                     HiddenField hfLogDate = (HiddenField)row.FindControl("hfLogDate");
+                    Label lblEmpCode = (Label)row.FindControl("lblEmpCode");
+                    Label lblinTime = (Label)row.FindControl("lblInTime");
+                    Label lbloutTime = (Label)row.FindControl("lblOutTime");
+
+                    string inTime = lblinTime.Text;
+                    string outTime = lbloutTime.Text;
 
                     if (hdfMasterDivisionID == null || hfLogDate == null)
                         continue;
 
-                    string punchNo = row.Cells[2].Text.Trim(); //PUNCH NO
+                    string punchNo = lblEmpCode.Text.Trim(); //PUNCH NO
                     if (punchNo == "1010")
                     {
                         punchNo = "8";
                     }
-                    string inTime = row.Cells[7].Text.Trim().Replace("&nbsp;", ""); //IN TIME
-                    string outTime = row.Cells[8].Text.Trim().Replace("&nbsp;", ""); //OUT TIME
 
                     DateTime? inDateTime = null;
                     DateTime? outDateTime = null;
 
                     DateTime attenDate;
-                    if (!DateTime.TryParseExact(hfLogDate.Value.Trim(), "dd-MM-yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out attenDate))
+                    if (!DateTime.TryParseExact(hfLogDate.Value.Trim(), dateFormats, new System.Globalization.CultureInfo("en-IN"), System.Globalization.DateTimeStyles.None, out attenDate))
                     {
                         throw new Exception("Invalid LogDate : " + hfLogDate.Value);
                     }
 
                     if (!string.IsNullOrWhiteSpace(inTime) && inTime != "&nbsp;")
                     {
-                        inDateTime = DateTime.ParseExact(attenDate.ToString("dd-MM-yyyy") + " " + inTime, "dd-MM-yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                        inDateTime = DateTime.ParseExact(attenDate.ToString("dd/MM/yyyy") + " " + inTime, "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
                     }
 
                     if (!string.IsNullOrWhiteSpace(outTime) && outTime != "&nbsp;")
@@ -813,7 +879,7 @@ namespace HRMS_2._0
                         {
                             outDate = attenDate.AddDays(1);
                         }
-                        outDateTime = DateTime.ParseExact(outDate.ToString("dd-MM-yyyy") + " " + outTime, "dd-MM-yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                        outDateTime = DateTime.ParseExact(outDate.ToString("dd/MM/yyyy") + " " + outTime, "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
                     }
 
                     dtUnlock.Rows.Add(Convert.ToInt32(hdfMasterDivisionID.Value), Convert.ToInt32(punchNo), attenDate, inDateTime, outDateTime);
@@ -827,10 +893,11 @@ namespace HRMS_2._0
                         new SqlParameter("@UnlockTable", SqlDbType.Structured){TypeName = "dbo.HRMS2_FactoryAttendanceLockType",Value = dtUnlock}
                     };
                     dataService.CallStoredProcedure("HRMS2_Factory_AttendanceDateUnlockSP", _List);
+                   
+                    BindGrid(txtDate.Text);
+                    DisabledList();
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, "Attendance Unlocked Successfully...!", UIHelper.MessageType.Success);
-                    DisabledList();
-                    BindGrid(txtDate.Text);
                 }
                 else
                 {

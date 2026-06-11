@@ -28,6 +28,11 @@
             myModal.show();
         }
     </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.body.classList.add("toggle-sidebar");
+        });
+    </script>
     <style>
         .ui-datepicker {
             z-index: 9999 !important;
@@ -50,6 +55,7 @@
             cursor: not-allowed;
         }
     </style>
+
     <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
         <div class="d-flex justify-content-center align-items-center h-100">
             <div class="spinner-border text-light" style="width: 3rem; height: 3rem;"></div>
@@ -119,7 +125,7 @@
                                     <asp:Button ID="btnManualPunch" runat="server" Text="Add Manual Punch" CssClass="btn btn-outline-primary" OnClick="btnManualPunch_Click" />
                                     <asp:Button ID="btnExportToExcel" runat="server" Text="Export to Excel" CssClass="btn btn-outline-primary" OnClick="btnExportToExcel_Click" />
                                     <asp:Button ID="btnLockAttendance" runat="server" Text="Lock Attendance" CssClass="btn btn-outline-danger" OnClick="btnLockAttendance_Click" />
-                                    <asp:Button ID="btnUNLockAttendance" runat="server" Text="UnLock Attendance" CssClass="btn btn-outline-success" OnClick="btnUNLockAttendance_Click" Visible="false" />
+                                    <asp:Button ID="btnUNLockAttendance" runat="server" Text="UnLock Attendance" CssClass="btn btn-outline-success" OnClick="btnUNLockAttendance_Click" />
                                 </div>
                             </div>
                             <div class="row mb-1">
@@ -152,8 +158,13 @@
                                                 </asp:TemplateField>
                                                 <asp:BoundField DataField="MasterDivisionName" HeaderText="Master Div" ItemStyle-Width="30px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                <asp:BoundField DataField="EmpCode" HeaderText="Employee Code" ItemStyle-Width="70px" ApplyFormatInEditMode="false" SortExpression="EmpCode"
-                                                    ItemStyle-CssClass="align-middle" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+
+                                                <asp:TemplateField HeaderText="Employee Code" ItemStyle-Width="70px" SortExpression="EmpCode"
+                                                    ItemStyle-CssClass="align-middle" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblEmpCode" runat="server" Text='<%# Eval("EmpCode") %>' />
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
                                                 <asp:BoundField DataField="WeekOffDaysName" HeaderText="WeekOff" ItemStyle-Width="50px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
                                                 <asp:BoundField DataField="EmpName" HeaderText="Employee Name" ItemStyle-Width="300px" ApplyFormatInEditMode="false"
@@ -162,20 +173,35 @@
                                                     ItemStyle-CssClass="align-middle" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" SortExpression="DeptName" />
                                                 <asp:BoundField DataField="AttenDate" HeaderText="Atten Date" DataFormatString="{0:dd/MM/yy}" ItemStyle-Width="90px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                <asp:BoundField DataField="InTime" HeaderText="In Time" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
+                                                <asp:BoundField DataField="Standard_IN" HeaderText="Std. In Time" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                <asp:BoundField DataField="OutTime" HeaderText="Out Time" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
+                                                <asp:BoundField DataField="Standard_Out" HeaderText="Std. Out Time" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                <asp:BoundField DataField="WorkingHours" HeaderText="Working Hours" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
+
+                                                <asp:TemplateField HeaderText="Actual In Time" ItemStyle-Width="80px"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblInTime" runat="server" Text='<%# Eval("InTime") %>' />
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="Actual Out Time" ItemStyle-Width="80px"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblOutTime" runat="server" Text='<%# Eval("OutTime") %>' />
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+
+                                                <asp:BoundField DataField="Standard_Hours" HeaderText="Std. Shift Hours" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="WorkingHours" HeaderText="Actual Shift Hours" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" ItemStyle-BackColor="#EAEAEA" />
+                                                <asp:BoundField DataField="VitualLeaveBalance" HeaderText="Virtual Leave Bal." ItemStyle-Width="50px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
                                                 <asp:TemplateField HeaderText="Leave Assignment" ItemStyle-Width="150px" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center"
                                                     HeaderStyle-BackColor="LightGray">
                                                     <ItemTemplate>
                                                         <asp:HiddenField ID="hfLogDate" runat="server" Value='<%# Eval("AttenDate") %>' />
-                                                        <asp:RadioButtonList ID="rblAction" runat="server" RepeatDirection="Horizontal" CssClass="custom-radio  d-flex gap-3 justify-content-center" OnClientClick="showLoader()">
-                                                            <asp:ListItem Text="LWP" Value="LWP"></asp:ListItem>
-                                                            <asp:ListItem Text="LOP" Value="LOP"></asp:ListItem>
-                                                        </asp:RadioButtonList>
+                                                        <asp:DropDownList ID="drp_Action" runat="server" CssClass="form-select form-select-sm"></asp:DropDownList>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                             </Columns>
