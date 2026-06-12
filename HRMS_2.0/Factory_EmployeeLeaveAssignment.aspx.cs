@@ -57,15 +57,7 @@ namespace HRMS_2._0
 
                         DiabledDates();
 
-                        DataTable isLocked = dataService.IsAttendanceLocked(dt, Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
-                        if (isLocked.Rows.Count != 0)
-                        {
-                            EnabledList();
-                        }
-                        else
-                        {
-                            DisabledList();
-                        }
+                        SetAttendanceLockStatus();
                         BindGrid(txtDate.Text);
                     }
                 }
@@ -86,7 +78,7 @@ namespace HRMS_2._0
                 BindGrid(txtDate.Text);
                 DiabledDates();
 
-                CheckData();
+                SetAttendanceLockStatus(true);
             }
             catch (Exception ex)
             {
@@ -94,27 +86,7 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
-        public void CheckData()
-        {
-            try
-            {
-                litMessage.Visible = false;
-                bool Islocked = dataService.IsAttendanceLocked_ForMDiv(Convert.ToDateTime(txtDate.Text), Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
-                if (Islocked)
-                {
-                    EnabledList();
-                }
-                else
-                {
-                    DisabledList();
-                }
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-            }
-        }
+
         public void BindGrid(string SDate)
         {
             try
@@ -149,7 +121,10 @@ namespace HRMS_2._0
                     var EmpPunchNo = DataBinder.Eval(e.Row.DataItem, "EmpCode");
                     HiddenField hdnMDiv = (HiddenField)e.Row.FindControl("HDF_MasterDivisionID");
                     int MasterDivisionID = Convert.ToInt32(hdnMDiv.Value);
-                    string workingHours = Convert.ToString(DataBinder.Eval(e.Row.DataItem, "WorkingHours"));
+                    string StandardHours = Convert.ToString(DataBinder.Eval(e.Row.DataItem, "Standard_Hours")).Trim();
+                    Label lblWorkingHours = (Label)e.Row.FindControl("lblWorkingHours");
+                    string workingHours = lblWorkingHours.Text;
+
                     string remarkValue = Convert.ToString(remarks).Trim().ToUpper();
 
                     //--------------------------------------- Binding DropDown as par grid data 
@@ -166,7 +141,8 @@ namespace HRMS_2._0
                         if (isInOutBlank || workingHours.StartsWith("00:"))
                             attendanceCodes = "'LWP','LOP'";
                         else if (workingHours.CompareTo("04:30") >= 0 && workingHours.CompareTo("07:00") < 0)
-                            attendanceCodes = "'HALF','OD'";
+                            attendanceCodes = "'HALF','OD','Full'";
+                            //attendanceCodes = "'HALF','OD','Full'";
 
                         if (!string.IsNullOrEmpty(attendanceCodes))
                         {
@@ -220,6 +196,22 @@ namespace HRMS_2._0
                     {
                         drpAction.Enabled = true;
                     }
+
+                    //============================ WorkingHours < Standard_Hours GridView WorkingHours cell Yellow color =====================================
+
+                    StandardHours = StandardHours.Replace('.', ':');
+                    workingHours = workingHours.Replace('.', ':');
+
+                    TimeSpan stdHours;
+                    TimeSpan actHours;
+
+                    if (TimeSpan.TryParse(StandardHours, out stdHours) && TimeSpan.TryParse(workingHours, out actHours))
+                    {
+                        if (actHours < stdHours)
+                        {
+                            lblWorkingHours.CssClass += " working-hours-warning";
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -237,15 +229,7 @@ namespace HRMS_2._0
                 txtDate.Text = dt.ToString("dd/MM/yy");
                 lblWeekName.Text = dt.ToString("dddd");
 
-                DataTable isLocked = dataService.IsAttendanceLocked(dt, Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
-                if (isLocked.Rows.Count != 0)
-                {
-                    EnabledList();
-                }
-                else
-                {
-                    DisabledList();
-                }
+                SetAttendanceLockStatus();
                 DiabledDates();
                 BindGrid(txtDate.Text);
             }
@@ -735,8 +719,8 @@ namespace HRMS_2._0
                         new SqlParameter("@EmpID", SqlDbType.Int) { Value = SessionEmpRowID },
                         new SqlParameter("@LockTable", SqlDbType.Structured) { TypeName = "dbo.HRMS2_FactoryAttendanceLockType", Value = dtLock }
                     };
-                    dataService.CallStoredProcedure("HRMS2_Factory_AttendanceDateLockSP", _List);    
-                    EnabledList();
+                    dataService.CallStoredProcedure("HRMS2_Factory_AttendanceDateLockSP", _List);
+                    DisabledList();
                     BindGrid(txtDate.Text);
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, "Attendance Locked Successfully...!", UIHelper.MessageType.Success);
@@ -753,21 +737,41 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+        //public void EnabledList()
+        //{
+        //    btnSaveAll.Enabled = false;
+        //    btnManualPunch.Enabled = false;
+        //    GdMachineLog.Enabled = false;
+        //    btnLockAttendance.Enabled = false;
+        //    btnUNLockAttendance.Enabled = true;
+        //}
         public void EnabledList()
         {
-            btnSaveAll.Enabled = false;
-            btnManualPunch.Enabled = false;
-            GdMachineLog.Enabled = false;
-            btnLockAttendance.Enabled = false;
-            btnUNLockAttendance.Enabled = true;
+            btnLockAttendance.CssClass = btnLockAttendance.CssClass.Replace(" disabled", "");
+            btnLockAttendance.OnClientClick = "";
+
+            btnSaveAll.CssClass = btnSaveAll.CssClass.Replace(" disabled", "");
+            btnSaveAll.OnClientClick = "";
+
+            btnManualPunch.CssClass = btnManualPunch.CssClass.Replace(" disabled", "");
+            btnManualPunch.OnClientClick = "";
+
+            btnUNLockAttendance.CssClass += " disabled";
+            btnUNLockAttendance.OnClientClick = "return false;";
         }
         public void DisabledList()
         {
-            btnSaveAll.Enabled = true;
-            btnManualPunch.Enabled = true;
-            GdMachineLog.Enabled = true;
-            btnLockAttendance.Enabled = true;
-            btnUNLockAttendance.Enabled = false;
+            btnLockAttendance.CssClass += " disabled";
+            btnLockAttendance.OnClientClick = "return false;";
+
+            btnSaveAll.CssClass += " disabled";
+            btnSaveAll.OnClientClick = "return false;";
+
+            btnManualPunch.CssClass += " disabled";
+            btnManualPunch.OnClientClick = "return false;";
+
+            btnUNLockAttendance.CssClass = btnUNLockAttendance.CssClass.Replace(" disabled", "");
+            btnUNLockAttendance.OnClientClick = "";
         }
         public void DiabledDates()
         {
@@ -893,9 +897,9 @@ namespace HRMS_2._0
                         new SqlParameter("@UnlockTable", SqlDbType.Structured){TypeName = "dbo.HRMS2_FactoryAttendanceLockType",Value = dtUnlock}
                     };
                     dataService.CallStoredProcedure("HRMS2_Factory_AttendanceDateUnlockSP", _List);
-                   
+
                     BindGrid(txtDate.Text);
-                    DisabledList();
+                    EnabledList();
                     litMessage.Visible = true;
                     UIMessage.ShowMessage(this, litMessage, "Attendance Unlocked Successfully...!", UIHelper.MessageType.Success);
                 }
@@ -911,6 +915,70 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+        private void SetAttendanceLockStatus(bool isMasterDivision = false)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                bool isLocked = false;
+                if (isMasterDivision)
+                {
+                    isLocked = dataService.IsAttendanceLocked_ForMDiv(Convert.ToDateTime(txtDate.Text),Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
+                }
+                else
+                {
+                    DateTime dt = DateTime.ParseExact(txtDate.Text.Trim(),"dd/MM/yy",System.Globalization.CultureInfo.InvariantCulture);
+                    DataTable dtLocked = dataService.IsAttendanceLocked(dt,Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
+                    isLocked = dtLocked.Rows.Count > 0;
+                }
+
+                if (isLocked)
+                    DisabledList();  // Attendance Locked
+                else
+                    EnabledList(); // Attendance Unlocked
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+
+        //private void SetAttendanceLockStatus()
+        //{
+        //    DateTime dt = DateTime.ParseExact(txtDate.Text.Trim(),"dd/MM/yy",System.Globalization.CultureInfo.InvariantCulture);
+        //    DataTable isLocked = dataService.IsAttendanceLocked(dt,Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
+        //    if (isLocked.Rows.Count > 0)
+        //    {
+        //        DisabledList(); // Attendance Locked
+        //    }
+        //    else
+        //    {
+        //        EnabledList(); // Attendance Unlocked
+        //    }
+        //}
+        //public void SetAttendanceLockStatus_MD()
+        //{
+        //    try
+        //    {
+        //        litMessage.Visible = false;
+        //        bool Islocked = dataService.IsAttendanceLocked_ForMDiv(Convert.ToDateTime(txtDate.Text), Convert.ToInt32(rdoMasterDivisionList.SelectedValue));
+        //        if (Islocked)
+        //        {
+        //            DisabledList(); // Attendance Locked
+
+        //        }
+        //        else
+        //        {
+        //            EnabledList(); // Attendance Unlocked
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        litMessage.Visible = true;
+        //        UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+        //    }
+        //}
 
         //public void DiabledDates()
         //{

@@ -54,6 +54,24 @@
             background-color: #e2e3e5 !important;
             cursor: not-allowed;
         }
+
+        .btn-disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .working-hours-warning {
+            background-color: yellow;
+            font-weight: bold;
+        }
+
+        .btn.disabled,
+        .btn.disabled:hover {
+            cursor: not-allowed !important;
+            opacity: 0.65;
+            pointer-events: auto !important;
+        }
     </style>
 
     <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
@@ -193,8 +211,16 @@
 
                                                 <asp:BoundField DataField="Standard_Hours" HeaderText="Std. Shift Hours" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                <asp:BoundField DataField="WorkingHours" HeaderText="Actual Shift Hours" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
-                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" ItemStyle-BackColor="#EAEAEA" />
+
+                                                <asp:TemplateField HeaderText="Actual Shift Hours" ItemStyle-Width="80px"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" ItemStyle-BackColor="#EAEAEA">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblWorkingHours" runat="server" Text='<%# Eval("WorkingHours") %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+
+                                                <%--  <asp:BoundField DataField="WorkingHours" HeaderText="Actual Shift Hours" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
+                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" ItemStyle-BackColor="#EAEAEA" />--%>
                                                 <asp:BoundField DataField="VitualLeaveBalance" HeaderText="Virtual Leave Bal." ItemStyle-Width="50px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
                                                 <asp:TemplateField HeaderText="Leave Assignment" ItemStyle-Width="150px" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center"
@@ -206,6 +232,21 @@
                                                 </asp:TemplateField>
                                             </Columns>
                                         </asp:GridView>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-3 mt-4 mb-2 small">
+                                        <strong>Legend:</strong>
+                                        <div class="d-flex align-items-center">
+                                            <span class="border me-2" style="width: 18px; height: 18px; background-color: yellow; display: inline-block;"></span>
+                                            Actual Working Hours are below standard shift hours
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <span class="border me-2" style="width: 18px; height: 18px; background-color: #fff3cd; display: inline-block;"></span>
+                                            Week Off Day
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <span class="border me-2" style="width: 18px; height: 18px; background-color: #EAEAEA; display: inline-block;"></span>
+                                            Actual Shift Hours Column
+                                        </div>
                                     </div>
                                 </div>
                             </div>
