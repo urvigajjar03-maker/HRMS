@@ -7320,7 +7320,7 @@ namespace HRMS_2._0
                         }
 
                         //New Row for Total
-                        int startRow = 8;
+                        int startRow = 7;
                         int endRow = row - 1;
                         int DivValue = NoOfGroup <= 1 ? 1 : 2;
 
