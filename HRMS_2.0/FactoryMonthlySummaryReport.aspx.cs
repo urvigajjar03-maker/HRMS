@@ -325,6 +325,16 @@ namespace HRMS_2._0
 
                                 switch (cellValue)
                                 {
+                                    case "FULL_LWP":
+                                    case "FULL_LOP":
+                                        cell.Value = "1";
+                                        break;
+
+                                    case "HALF_LWP":
+                                    case "HALF_LOP":
+                                        cell.Value = "0.5";
+                                        break;
+
                                     case "OFF":
                                         cell.Style.Fill.BackgroundColor = XLColor.LightGray;
                                         cell.Style.Font.Bold = true;
