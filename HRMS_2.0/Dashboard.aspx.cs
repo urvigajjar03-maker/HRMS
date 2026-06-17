@@ -57,6 +57,7 @@ namespace HRMS_2._0
         public string domain = ConfigurationManager.AppSettings["WebsiteDomain"];
         public string WhatsAppAPI_URL = ConfigurationManager.AppSettings["WhatsAppAPIURL"];
         public string WhatsAppAPI_key = ConfigurationManager.AppSettings["WhatsAppAPIkey"];
+
         protected void Page_PreRender(object sender, EventArgs e)
         {
             if (HttpContext.Current.Session["Session_AdminUser"] != null)
@@ -76,6 +77,7 @@ namespace HRMS_2._0
                 Response.Redirect("Default.aspx", false);
             }
         }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (HttpContext.Current.Session["Session_EmployeeRowID"] != null)
@@ -221,30 +223,33 @@ namespace HRMS_2._0
                         }
                     }
 
-                    //Sub-Subordinates Application - Decision Awaited
-                    if (DisplayNo == 4)
-                    {
-                        SqlParameter[] OWnparameters = {
-                                new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
-                                new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = ParaStr }
-                            };
+                    //if (AdminOrLoginUser == "Admin")
+                    //{
+                    //    //Sub-Subordinates Application - Decision Awaited
+                    //    if (DisplayNo == 4)
+                    //    {
+                    //        SqlParameter[] OWnparameters = {
+                    //            new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
+                    //            new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = ParaStr }
+                    //        };
 
-                        DataSet DSSub_Subordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //Dashboard_TMS_GetNoPunchLeaveListForHOD_Subordinates
-                        DTSub_Subordinates_DecisionAwaited = DSSub_Subordinates_DecisionAwaited.Tables[1];
-                        DTSub_Subordinates_DecisionAwaited.DefaultView.Sort = "SrNo ASC";
+                    //        DataSet DSSub_Subordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //Dashboard_TMS_GetNoPunchLeaveListForHOD_Subordinates
+                    //        DTSub_Subordinates_DecisionAwaited = DSSub_Subordinates_DecisionAwaited.Tables[1];
+                    //        DTSub_Subordinates_DecisionAwaited.DefaultView.Sort = "SrNo ASC";
 
-                        if (DTSub_Subordinates_DecisionAwaited.Rows.Count <= 0)
-                        {
-                            divSub_SubordinatesApplicationAwaited.Visible = false;
-                        }
-                        else
-                        {
-                            divSub_SubordinatesApplicationAwaited.Visible = true;
+                    //        if (DTSub_Subordinates_DecisionAwaited.Rows.Count <= 0)
+                    //        {
+                    //            divSub_SubordinatesApplicationAwaited.Visible = false;
+                    //        }
+                    //        else
+                    //        {
+                    //            divSub_SubordinatesApplicationAwaited.Visible = true;
 
-                            gdSub_Subordinates_DecisionAwaited.DataSource = DTSub_Subordinates_DecisionAwaited;
-                            gdSub_Subordinates_DecisionAwaited.DataBind();
-                        }
-                    }
+                    //            gdSub_Subordinates_DecisionAwaited.DataSource = DTSub_Subordinates_DecisionAwaited;
+                    //            gdSub_Subordinates_DecisionAwaited.DataBind();
+                    //        }
+                    //    }
+                    //}
 
                     //Personal Work Minutes Summary
                     if (DisplayNo == 5)
