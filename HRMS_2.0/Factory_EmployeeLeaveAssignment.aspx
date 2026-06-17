@@ -237,7 +237,7 @@
                                         <strong>Legend:</strong>
                                         <div class="d-flex align-items-center">
                                             <span class="border me-2" style="width: 18px; height: 18px; background-color: yellow; display: inline-block;"></span>
-                                            Actual Working Hours are below standard shift hours
+                                            Actual Shift Hours are below standard shift hours
                                         </div>
                                         <div class="d-flex align-items-center">
                                             <span class="border me-2" style="width: 18px; height: 18px; background-color: #fff3cd; display: inline-block;"></span>
