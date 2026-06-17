@@ -947,31 +947,6 @@ namespace HRMS_2._0
                 drpWeekOff.Focus();
             }
 
-            // Shift
-            if (GridShiftDetail.Rows.Count == 0)
-            {
-                errorMessages.Add("Please select Shift Name...!");
-                drpShift.Focus();
-            }
-
-            //MAchine
-            if (GridPunchDetail.Rows.Count == 0)
-            {
-                errorMessages.Add("Please Select atleast machine data...!");
-                drpShift.Focus();
-            }
-
-            //if (drpShift.SelectedIndex <= 0)
-            //{
-            //    errorMessages.Add("Please select Shift Name...!");
-            //    drpShift.Focus();
-            //}
-
-            //if (drpMachine.SelectedIndex <= 0)
-            //{
-            //    errorMessages.Add("Please Select atleast machine data...!");
-            //    drpMachine.Focus();
-            //}
             if (drpBankName.SelectedItem.Text != "--Select--" && Convert.ToInt32(Session["EmpRowid"]) == 0)
             {
                 if (string.IsNullOrEmpty(txtNameInBank.Text))
@@ -1112,6 +1087,27 @@ namespace HRMS_2._0
                     if (SelectedempRowId != 0)
                     {
                         DataTable DTEmployee = dataService.GetDataTable("Select * From Master_EmployeeMaster Where RowID = " + SelectedempRowId);
+
+                        //Machine and Shift 
+                        if (drpDivision.SelectedValue != "3") // Skip validation for Field Only
+                        {
+                            //---------------- Shift
+                            int ShiftCount = dataService.GetDataTable("Select * from Master_EmployeeMasterShiftShedule where EmpRowId = " + SelectedempRowId).Rows.Count;
+                            if (ShiftCount == 0)
+                            {
+                                ShowError("Shift Details not found. Please add Shift Details first...!");
+                                return;
+                            }
+
+                            //---------------- Machine
+                            int MachineCount = dataService.GetDataTable("Select * from Master_EmployeePunchNo where EmployeeRowID = " + SelectedempRowId).Rows.Count;
+                            if (MachineCount == 0)
+                            {
+                                ShowError("Machine Details not found. Please add Machine Details first....!");
+                                return;
+                            }
+                        }
+
                         if (Convert.ToInt32(DTEmployee.Rows[0]["NewID"].ToString()) == 0)
                         {
                             DTEmployee.Rows[0]["NewID"] = dataService.GetMaxNumber("Master_EmployeeMaster", "NewID", " Where DivisionRowID=" + drpDivision.SelectedValue);
@@ -1265,7 +1261,7 @@ namespace HRMS_2._0
                         DTIDentity = dataService.GetDataTable("Select @@Identity");
                         if (DTIDentity.Rows.Count > 0)
                         {
-                            SelectedempRowId = Convert.ToInt32(Convert.ToString(DTIDentity.Rows[0][0]));
+                            int.TryParse(Convert.ToString(DTIDentity.Rows[0][0]), out SelectedempRowId);
                         }
                         else
                         {
@@ -1274,9 +1270,13 @@ namespace HRMS_2._0
                     }
                     if (DTIDentity != null)
                     {
-                        if (SelectedempRowId == Convert.ToInt32(DTIDentity.Rows[0][0]))
+                        int identityId;
+                        if (int.TryParse(Convert.ToString(DTIDentity.Rows[0][0]), out identityId))
                         {
-                            SendMailEmp(Convert.ToInt32(NewId), EmpName, Department, "", txtMailid_Office.Text, drpCompanyList.SelectedItem.Text, Convert.ToDateTime(txtDateofJoining.Text), "New");
+                            if (SelectedempRowId == identityId)
+                            {
+                                SendMailEmp(Convert.ToInt32(NewId), EmpName, Department, "", txtMailid_Office.Text, drpCompanyList.SelectedItem.Text, Convert.ToDateTime(txtDateofJoining.Text), "New");
+                            }
                         }
                     }
 
