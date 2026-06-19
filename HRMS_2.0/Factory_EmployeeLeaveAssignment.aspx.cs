@@ -197,6 +197,8 @@ namespace HRMS_2._0
                     }
 
                     //============================ Locked Attendance =====================================
+                    if (EmpPunchNo.ToString() == "1010")
+                        EmpPunchNo = "8";
                     DataTable isLocked = dataService.IsAttendanceLockedPunchNo(selectedDate, Convert.ToInt32(MasterDivisionID), Convert.ToInt32(EmpPunchNo));
                     if (isLocked.Rows.Count > 0)
                     {
