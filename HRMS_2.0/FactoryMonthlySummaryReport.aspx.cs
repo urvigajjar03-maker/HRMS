@@ -422,7 +422,7 @@ namespace HRMS_2._0
                             .Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
                             col++;
 
-                            attendanceEndIndex = col - 1;
+                            attendanceEndIndex = col - 2;
                             int OTEndIndex = attendanceEndIndex + totalDays;
 
                             //-------------------------------------------------------------------- OT Months
