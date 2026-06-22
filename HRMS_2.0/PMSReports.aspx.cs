@@ -22874,7 +22874,7 @@ namespace HRMS_2._0
 
                             //-----------------------------------------Row 55 ----------------------------------------------------------------------------
                             col = 1;
-                            worksheet.Cell(row, col).Value = "          Rebate u/s 87A";
+                            worksheet.Cell(row, col).Value = "        Rebate u/s 87A";
                             worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                               Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
                                 Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
@@ -22899,7 +22899,7 @@ namespace HRMS_2._0
 
                             //-----------------------------------------Row 56 ----------------------------------------------------------------------------
                             col = 1;
-                            worksheet.Cell(row, col).Value = "10.     Education cess @ 4% (on tax computed at S. No. 12)";
+                            worksheet.Cell(row, col).Value = "10.   Education cess @ 4% (on tax computed at S. No. 12)";
                             worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                               Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
                                 Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
@@ -22924,7 +22924,7 @@ namespace HRMS_2._0
 
                             //-----------------------------------------Row 57 ----------------------------------------------------------------------------
                             col = 1;
-                            worksheet.Cell(row, col).Value = "11.     Tax Payable (10+11)";
+                            worksheet.Cell(row, col).Value = "11.   Tax Payable (10+11)";
                             worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                               Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
                                 Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
@@ -22949,7 +22949,7 @@ namespace HRMS_2._0
 
                             //-----------------------------------------Row 58 ----------------------------------------------------------------------------
                             col = 1;
-                            worksheet.Cell(row, col).Value = "12.     Less : Tax Paid";
+                            worksheet.Cell(row, col).Value = "12.   Less : Tax Paid";
                             worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                               Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
                                 Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
@@ -22974,7 +22974,7 @@ namespace HRMS_2._0
 
                             //-----------------------------------------Row 59 ----------------------------------------------------------------------------
                             col = 1;
-                            worksheet.Cell(row, col).Value = "13.     Tax payable / Refund";
+                            worksheet.Cell(row, col).Value = "13.   Tax payable / Refund";
                             worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                               Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
                                 Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
