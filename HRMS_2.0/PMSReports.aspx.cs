@@ -5,6 +5,7 @@ using DocumentFormat.OpenXml.Math;
 using DocumentFormat.OpenXml.Spreadsheet;
 using HRMS_2._0.Models;
 using iText.StyledXmlParser.Jsoup.Select;
+using iTextSharp.text;
 using Microsoft.AspNetCore.Mvc.Filters;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
+using ListItem = System.Web.UI.WebControls.ListItem;
 
 namespace HRMS_2._0
 {
@@ -8184,7 +8186,7 @@ namespace HRMS_2._0
                         int lastCol = 14;
 
                         var worksheet = wb.Worksheets.Add("PF11Columns");
-                        worksheet.SheetView.Freeze(4,5);
+                        worksheet.SheetView.Freeze(4, 5);
                         string ReportTitle = TBTemp.Rows[0]["CompanyName"].ToString();
                         string ReportTitle1 = "PF-Challan for : " + TBTemp.Rows[0]["MonthName"].ToString() + " - " + TBTemp.Rows[0]["PYear"].ToString();
 
@@ -8936,7 +8938,7 @@ namespace HRMS_2._0
                                 worksheet.Cell(row, col).FormulaA1 = $"=ROUNDUP({d},0)";
                             }
                         }
-                       
+
                         worksheet.Range(row, col, row, col + 1).Merge().Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).NumberFormat.SetFormat("#,##0").Alignment.SetWrapText();
                         col = col + 1;
@@ -11765,7 +11767,7 @@ namespace HRMS_2._0
                                 //New Row blank Row
                                 col = 1;
                                 worksheet.Row(row).Height = 15;
-                                worksheet.Range(row, col, row,7).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                                worksheet.Range(row, col, row, 7).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                                 .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
                                 row++; //4
 
@@ -11918,7 +11920,7 @@ namespace HRMS_2._0
                         //---------------------------------------------------------- Total DATA ROWS ----------------------------------------------------------
                         col = 1;
                         worksheet.Row(row).Height = 15;
-                        worksheet.Range(row, col, row,7).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                        worksheet.Range(row, col, row, 7).Style.Font.SetBold().Font.SetFontSize(10).Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
                         row++;
 
@@ -18841,6 +18843,33 @@ namespace HRMS_2._0
                 DivTDS();
                 Div_TDSSALARYCERTIFICATE();
 
+                DataTable DT = dataService.GetDataTable("Select * from Fyear where Rowid = " + drpTDS_salCertiFyear.SelectedValue);
+                if (DT.Rows.Count > 0)
+                {
+                    string fyText = DT.Rows[0]["Fyear"].ToString(); // e.g. "2026-2027"
+                    int startYear = Convert.ToInt32(fyText.Split('-')[0]); // 2026
+
+                    if (startYear >= 2025)
+                    {
+                        TDSSALARYCERTIFICATE_2026();
+                    }
+                    else
+                    {
+                        TDSSALARYCERTIFICATE();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                DivDefaultClose_TDSSALARYCERTIFICATE();
+                ShowError(ex.Message);
+            }
+        }
+        public void TDSSALARYCERTIFICATE()
+        {
+            try
+            {
+
                 string Errror = ValidateTDS_SalCertificate();
                 if (Errror == "")
                 {
@@ -21330,6 +21359,1764 @@ namespace HRMS_2._0
                             //Download ExcelSheets
                             dataService.DownloadExcels(wb, $"SALARYCERTIFICATE_{SelectedEmpRowID}");
 
+                        }
+                    }
+                    else
+                    {
+                        DivDefaultClose_TDSSALARYCERTIFICATE();
+                        ShowError("Record not found..!");
+                    }
+                }
+                else
+                {
+                    DivDefaultClose_TDSSALARYCERTIFICATE();
+                    litMessage.Visible = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                DivDefaultClose_TDSSALARYCERTIFICATE();
+                ShowError(ex.Message);
+            }
+        }
+        public void TDSSALARYCERTIFICATE_2026()
+        {
+            try
+            {
+
+                string Errror = ValidateTDS_SalCertificate();
+                if (Errror == "")
+                {
+                    decimal txtamount = 0;
+                    int SelectedEmpRowID = 0;
+
+                    //if (rdo_TDSSalSelectedEmp.Checked)
+                    //{
+                    SelectedEmpRowID = Convert.ToInt32(drpTDS_salCertiEmployeeList.SelectedValue);
+                    //}
+
+                    //PMS_AdvanceReport
+                    SqlParameter[] _DTEmpList = {
+                       new SqlParameter("@EmpRowID", SqlDbType.VarChar) { Value = SelectedEmpRowID },
+                       new SqlParameter("@FyearID", SqlDbType.VarChar) { Value = drpTDS_salCertiFyear.SelectedValue }
+                       //new SqlParameter("@Divid", SqlDbType.VarChar) { Value = Session_DivisionRowIDStr },
+                       //new SqlParameter("@MasterdivID", SqlDbType.VarChar) { Value = Session_MasterDivisionRowIDSelected }
+                    };
+                    DataSet DS_TBTemp = dataService.CallStoredProcedureDataSet("HRMS2_TDSSalaryCertificateCalculation", _DTEmpList);
+                    DataTable TBTemp = DS_TBTemp.Tables[0];
+                    DataTable TBTempNotes = DS_TBTemp.Tables[1];
+                    DataTable TBTempFixEdAmount = DS_TBTemp.Tables[2];
+                    if (TBTemp.Rows.Count > 0)
+                    {
+                        using (XLWorkbook wb = new XLWorkbook())
+                        {
+                            int row = 1;
+                            int col = 1;
+                            int lastCol = 14;
+
+                            var worksheet = wb.Worksheets.Add("SalaryCertificate");
+                            string ReportTitle = "SALARY CERTIFICATE";
+                            string ReportTitle1 = "[See rule 31(1)(a)]";
+                            string ReportTitle2 = "PART A";
+
+                            worksheet.Style.Font.FontName = "arial";
+                            worksheet.Style.Font.FontSize = 8;
+
+                            worksheet.Columns(1, 7).Width = 5.5;
+                            worksheet.Column(8).Width = 3;
+                            worksheet.Columns(9, lastCol).Width = 6;
+
+                            string Gm_empName = TBTemp.Rows[0]["GM_EmpName"].ToString();
+                            string Gm_designation = TBTemp.Rows[0]["GM_DesignationName"].ToString();
+
+                            string Gm_SurName = TBTemp.Rows[0]["GM_SurName"].ToString();
+                            string Gm_FatherName = TBTemp.Rows[0]["GM_FatherName"].ToString();
+
+                            string certText = $"I, {Gm_empName} son of SHRI {Gm_FatherName} {Gm_SurName} working in the capacity of {Gm_designation} (designation) do hereby certify that a sum of Rs. NIL [Rupees NIL (in words)] has been deducted and deposited to the credit of the Central Government. I further certify that the information given above is true, complete and correct and is based on the books of account, documents, TDS statements, TDS deposited and other available records.";
+                            //string certText = $"I, {empName} son of {empName} working in the capacity of {designation} (designation) do hereby certify that a sum of Rs. NIL [Rupees NIL (in words)] has been deducted and deposited to the credit of the Central Government. I further certify that the information given above is true, complete and correct and is based on the books of account, documents, TDS statements, TDS deposited and other available records.";
+
+                            //New Row  Title Row
+                            worksheet.Cell(row, col).Value = ReportTitle;
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Font.SetFontSize(13).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetOutsideBorder(XLBorderStyleValues.None).Border.SetInsideBorder(XLBorderStyleValues.None);
+                            worksheet.Row(row).Height = 21;
+                            row++; //21
+
+                            //New Row  Sub-Title Row 2
+                            worksheet.Cell(row, col).Value = ReportTitle1;
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetOutsideBorder(XLBorderStyleValues.None).Border.SetInsideBorder(XLBorderStyleValues.None);
+                            row++; //2
+
+                            //New Row  Sub-Title Row 3
+                            worksheet.Cell(row, col).Value = ReportTitle2;
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetOutsideBorder(XLBorderStyleValues.None).Border.SetInsideBorder(XLBorderStyleValues.None);
+                            row++; //3
+
+                            //------------------------------------ row 4 ------------------------------------------
+                            worksheet.Cell(row, col).Value = "Certificate under section 203 of the Income - tax Act, 1961 for tax deducted at source on Salary";
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin);
+                            worksheet.Row(row).Height = 18;
+                            row++; //4
+
+                            //------------------------------------ row 5 ------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Certificate No.";
+                            worksheet.Range(row, col, row, col + 5).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin);
+                            col = col + 5;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Last updated on";
+                            worksheet.Range(row, col, row, col + 7).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin);
+                            col = col + 7;
+                            col++;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //5
+
+                            //------------------------------------ row 6 ------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Name and Address of the Employer";
+                            worksheet.Range(row, col, row, col + 5).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 5;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Name and address of the Employee";
+                            worksheet.Range(row, col, row, col + 7).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 7;
+                            col++;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //6
+
+                            //------------------------------------ row 7 ------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[0]["CompanyName"].ToString();
+                            worksheet.Range(row, col, row, col + 5).Merge().Style.Font.SetBold().Font.SetFontSize(11).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 5;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[0]["EmpName"].ToString();
+                            worksheet.Range(row, col, row, col + 7).Merge().Style.Font.SetBold().Font.SetFontSize(13).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 7;
+                            col++;
+
+                            //worksheet.Row(row).Height = 18;
+                            row++; //7
+
+                            //--------------------------------------------------------- row 8 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = TBTempNotes.Rows[0]["Com_address1"].ToString() + "\n" + TBTempNotes.Rows[0]["Com_address2"].ToString() + "\n" + TBTempNotes.Rows[0]["Com_address3"].ToString();
+                            worksheet.Range(row, col, row, col + 5).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 5;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 7).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 7;
+                            col++;
+
+                            worksheet.Row(row).Height = 55;
+                            row++; //8
+
+                            //--------------------------------------------------------- row 9 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "PAN of the Deductor";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "TAN of the Deductor";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "PAN of the Employee";
+                            worksheet.Range(row, col, row, col + 3).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 3;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Employee Reference No. provided\nby the Employer (If available)";
+                            worksheet.Range(row, col, row, col + 3).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 3;
+                            col++;
+
+                            worksheet.Row(row).Height = 35;
+                            row++; //9
+
+                            //--------------------------------------------------------- row 10 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = TBTempNotes.Rows[0]["Company_PanNo"].ToString();
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTempNotes.Rows[0]["Company_TANDeductor"].ToString();
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[0]["PANNo"].ToString();
+                            worksheet.Range(row, col, row, col + 3).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 3;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 3).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 3;
+                            col++;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //10
+
+                            //--------------------------------------------------------- row 11 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "CIT(TDS)";
+                            worksheet.Range(row, col, row + 1, col + 5).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 5;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Assessment year";
+                            worksheet.Range(row, col, row + 1, col + 3).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 3;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Period with the Employer";
+                            worksheet.Range(row, col, row, col + 3).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 3;
+                            col++;
+
+                            row++; //11
+
+                            //--------------------------------------------------------- row 12 ---------------------------------------------------------------
+                            col = 11;
+                            worksheet.Cell(row, col).Value = "From";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "To";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+                            row++; //12
+
+                            //--------------------------------------------------------- row 13 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "The Commisioner of Income Tax (TDS)\nRoom No.201, 2nd Floor, Navjivan Trust Building,\nAshram Road, Ahmedabad - 380014";
+                            worksheet.Range(row, col, row, col + 5).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 5;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = GetNextFyear(Convert.ToInt32(drpTDS_salCertiFyear.SelectedValue));    //TBTemp.Rows[0]["FYear"].ToString();
+                            worksheet.Range(row, col, row, col + 3).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 3;
+                            col++;
+
+                            DateTime JoinDATE;
+                            bool Sdateval = IsWithinFinancialYear(Convert.ToDateTime(TBTemp.Rows[0]["DateOfJoining"]), Convert.ToDateTime(TBTemp.Rows[0]["SDate"]), Convert.ToDateTime(TBTemp.Rows[0]["EDate"]));
+                            if (Sdateval)
+                            {
+                                JoinDATE = Convert.ToDateTime(TBTemp.Rows[0]["DateOfJoining"]);
+                            }
+                            else
+                            {
+                                JoinDATE = Convert.ToDateTime(TBTemp.Rows[0]["SDate"]);
+                            }
+
+                            worksheet.Cell(row, col).Value = JoinDATE.ToString("dd/MM/yyyy");
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            DateTime EndDATE;
+                            if (string.IsNullOrWhiteSpace(TBTemp.Rows[0]["DateOfLeft"].ToString()))
+                            {
+                                EndDATE = Convert.ToDateTime(TBTemp.Rows[0]["EDate"]);
+                            }
+                            else
+                            {
+                                bool Edateval = IsWithinFinancialYear(Convert.ToDateTime(TBTemp.Rows[0]["DateOfLeft"]), Convert.ToDateTime(TBTemp.Rows[0]["SDate"]), Convert.ToDateTime(TBTemp.Rows[0]["EDate"]));
+                                if (Edateval)
+                                {
+                                    EndDATE = Convert.ToDateTime(TBTemp.Rows[0]["DateOfLeft"]);
+                                }
+                                else
+                                {
+                                    EndDATE = Convert.ToDateTime(TBTemp.Rows[0]["EDate"]);
+                                }
+                            }
+
+                            worksheet.Cell(row, col).Value = EndDATE.ToString("dd/MM/yyyy");
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Row(row).Height = 43;
+                            row++; //13
+
+                            //--------------------------------------------------------- row 14 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Summary of amount paid/credited and tax deducted at source thereon in respect of the employee";
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+
+                            worksheet.Row(row).Height = 20;
+                            row++; //14
+
+                            //--------------------------------------------------------- row 15 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Quarter(s)";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Receipt Numbers of original quarterly\nstatements of TDS under sub-section (3) of\nsection 200";
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Amount\npaid/credited";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Amount of tax\ndeducted (Rs.)";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Amount of taxdeposited /\nremitted(rs.)";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Row(row).Height = 35;
+                            row++; //15
+
+                            //--------------------------------------------------------- row 16 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Quarter 1";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            row++; //16
+
+                            //--------------------------------------------------------- row 17 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Quarter 2";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "NIL";
+                            worksheet.Range(row, col, row + 1, col + 3).Merge().Style.Font.SetBold().Font.SetFontSize(11).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 3;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+                            row++; //17
+
+                            //--------------------------------------------------------- row 18 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Quarter 3";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+
+                            col = col + 3;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+                            row++; //18
+
+                            //--------------------------------------------------------- row 19 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Quarter 4";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+                            row++; //19
+
+                            //--------------------------------------------------------- row 20 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Total";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+                            row++; //20
+
+                            //--------------------------------------------------------- row 21 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            row++; //21
+
+                            //--------------------------------------------------------- row 22 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "ANNEXURE-B\nDETAILS OF TAX DEDUCTED AND DEPOSITED IN THE CENTRAL GOVERNMENT ACCOUNT THROUGH CHALLAN";
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Bottom).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+
+                            worksheet.Row(row).Height = 25;
+                            row++; //22
+
+                            //--------------------------------------------------------- row 23 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "(The Employer to provide payment wise details of tax deducted and deposited with respect to the deductee)";
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+
+                            worksheet.Row(row).Height = 20;
+                            row++; //23
+
+                            //--------------------------------------------------------- row 24 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Sr. No.";
+                            worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Tax Deposited in respect of the employee(Rs.)";
+                            worksheet.Range(row, col, row + 1, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Challan Identification number(CIN)";
+                            worksheet.Range(row, col, row, col + 9).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 9;
+                            col++;
+
+                            //worksheet.Row(row).Height = 15;
+                            row++; //24
+
+                            //--------------------------------------------------------- row 25 ---------------------------------------------------------------
+                            col = 5;
+                            worksheet.Cell(row, col).Value = "BSR Code of\nthe Bank Branch";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Date on which tax\ndeposited(dd/mm/yyyy)";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Challan Serial\nNumber";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Status of matching\nWith OLTAS";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Row(row).Height = 43;
+                            row++; //25
+
+                            //--------------------------------------------------------- row 26 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = 1;
+                            worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 2;
+                            worksheet.Row(row).Height = 12;
+                            row++; //26
+
+                            //--------------------------------------------------------- row 27 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = 2;
+                            worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "NIL";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            //worksheet.Cell(row, col).Value = "NIL";
+                            //worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Font.SetFontSize(9).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            //  Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                            //    Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            //col = col + 4;
+                            //col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 2;
+                            worksheet.Row(row).Height = 12;
+                            row++; //27
+
+                            //--------------------------------------------------------- row 28 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = 3;
+                            worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 2;
+                            worksheet.Row(row).Height = 12;
+                            row++; //28
+
+                            //--------------------------------------------------------- row 29 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Total";
+                            worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            worksheet.Row(row).Height = 15;
+                            row++; //29
+
+                            //--------------------------------------------------------- row 30 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Verification";
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Font.SetFontSize(11).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+
+                            worksheet.Row(row).Height = 13;
+                            row++; //30
+
+                            //--------------------------------------------------------- row 31 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = certText.ToString();
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetFontSize(8.5).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+
+                            worksheet.Row(row).Height = 65;
+                            row++; //31
+
+                            //--------------------------------------------------------- row 32 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Place";
+                            worksheet.Range(row, col, row, col).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "AHMEDABAD";
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Font.SetUnderline().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+
+
+                            worksheet.Cell(row, col).Value = "             Signature of person responsible for deduction of tax";
+                            worksheet.Range(row, col, row, col + 7).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 7;
+                            col++;
+
+                            worksheet.Row(row).Height = 15;
+                            row++; //32
+
+                            //--------------------------------------------------------- row 33 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Date";
+                            worksheet.Range(row, col, row, col).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = DateTime.Now.ToString("dd/MM/yyyy");
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Font.SetUnderline().Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 7).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 7;
+                            col++;
+
+                            worksheet.Row(row).Height = 25;
+                            row++; //33
+
+
+                            //--------------------------------------------------------- row 33 ---------------------------------------------------------------
+                            col = 8;
+                            worksheet.Range(row, 1, row, 1).Style.Border.SetLeftBorder(XLBorderStyleValues.Thin);
+
+                            worksheet.Cell(row, col).Value = "FullName";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Gm_empName;  //TBTemp.Rows[0]["EmpName"].ToString();
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Font.SetUnderline().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+                            //worksheet.Row(row).Height = 18;
+                            row++; //33
+
+                            //--------------------------------------------------------- row 34 ---------------------------------------------------------------
+                            col = 8;
+                            worksheet.Range(row, 1, row, 1).Style.Border.SetLeftBorder(XLBorderStyleValues.Thin);
+
+                            worksheet.Cell(row, col).Value = "Designation";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Gm_designation; //TBTemp.Rows[0]["DesignationName"].ToString();
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Font.SetUnderline().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+                            //worksheet.Row(row).Height = 35;
+                            row++; //34
+
+                            //--------------------------------------------------------- row 35 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            worksheet.Row(row).Height = 25;
+                            row++; //35
+                            //worksheet.Row(row).Height = 5;
+                            //row = row + 1;
+
+                            //-----------------------------------------part- B ----------------------------------------------------------------------------
+
+                            //-----------------------------------------Row 36 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "PART B (Annexure)";
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Bottom).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetOutsideBorder(XLBorderStyleValues.None).Border.SetInsideBorder(XLBorderStyleValues.None);
+                            worksheet.Row(row).Height = 35;
+                            row++; //36
+
+                            //-----------------------------------------Row 37 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Details of Salary paid and any other income and tax deducted";
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetOutsideBorder(XLBorderStyleValues.None).Border.SetInsideBorder(XLBorderStyleValues.None);
+                            worksheet.Row(row).Height = 20;
+                            row++; //37
+
+                            //-----------------------------------------Row 38 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "1.    Gross Salary";
+                            worksheet.Range(row, col, row, col + 6).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 6;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            //worksheet.Row(row).Height = 18;
+                            row++; //38
+
+                            //-----------------------------------------Row 39 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "     (a) Salary as per provisions contained in Sec. 17(1)";
+                            worksheet.Range(row, col, row, col + 6).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 6;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Rs";
+                            worksheet.Range(row, col, row, col).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Convert.ToDecimal(Convert.ToDecimal(TBTemp.Rows[0]["FinalTotalSalary"]) - Convert.ToDecimal(TBTemp.Rows[0]["Perquisite_UForm_12BA"]));
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText().NumberFormat.SetFormat("0");
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            //worksheet.Row(row).Height = 18;
+                            row++; //39
+
+                            //-----------------------------------------Row 40 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "     (b) Value of Perquisites u/s 17(2) ";
+                            worksheet.Range(row, col, row, col + 6).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 6;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Rs";
+                            worksheet.Range(row, col, row, col).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Convert.ToDecimal(TBTemp.Rows[0]["Perquisite_UForm_12BA"]);
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText().NumberFormat.SetFormat("0");
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Row(row).Height = 20;
+                            row++; //40
+
+                            //-----------------------------------------Row 41 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "     (c) Total";
+                            worksheet.Range(row, col, row, col + 6).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 6;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Convert.ToDecimal(TBTemp.Rows[0]["FinalTotalSalary"]);
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText().NumberFormat.SetFormat("0");
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //41
+
+                            //-----------------------------------------Row 42 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "2.    Less: Allowance to the extent exempt U/S 10";
+                            worksheet.Range(row, col, row, col + 6).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 6;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+
+                            //worksheet.Row(row).Height = 18;
+                            row++; //42
+
+                            //New added-----------------------------------------Row 43 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "        Leave salary encashment (10(10AA))";
+                            worksheet.Range(row, col, row, col + 6).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 6;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Rs";
+                            worksheet.Range(row, col, row, col).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            decimal LeaveEncashmentAmt = 0; //  //Convert.ToDecimal(TBTemp.Rows[0]["EXEMPT_Gratuity"]); 
+                            if (TBTemp.Rows[0]["Left"].ToString() == "Y")
+                            {
+                                LeaveEncashmentAmt = Convert.ToDecimal(TBTemp.Rows[0]["EXEMPT_EncashAmount"]);
+                            }
+
+                            worksheet.Cell(row, col).Value = LeaveEncashmentAmt;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Row(row).Height = 15;
+                            row++; //43
+
+                            //-----------------------------------------Row 44 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "        Gratuity (10(10))";
+                            worksheet.Range(row, col, row, col + 6).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 6;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Rs";
+                            worksheet.Range(row, col, row, col).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            decimal GratuityAmt = 0;
+                            if (TBTemp.Rows[0]["Left"].ToString() == "Y")
+                            {
+                                GratuityAmt = Convert.ToDecimal(TBTemp.Rows[0]["EXEMPT_Gratuity"]);
+                            }
+
+                            worksheet.Cell(row, col).Value = GratuityAmt;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Row(row).Height = 15;
+                            row++; //44
+
+                            //-----------------------------------------Row 45 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "       Total";
+                            worksheet.Range(row, col, row, col + 6).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 6;
+                            col++;
+
+                            worksheet.Range(row, col, row, col).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = 0;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Row(row).Height = 20;
+                            row++; //45
+
+                            //-----------------------------------------Row 46 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "3.    Balance (1 - 2)";
+                            worksheet.Range(row, col, row, col + 6).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 6;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            decimal FinalVal = (Convert.ToDecimal(TBTemp.Rows[0]["FinalTotalSalary"]) - LeaveEncashmentAmt - GratuityAmt);
+                            worksheet.Cell(row, col).Value = FinalVal;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText().NumberFormat.SetFormat("0");
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Row(row).Height = 20;
+                            row++; //46
+
+                            //-----------------------------------------Row 47 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "4.    Standard Deduction";
+                            worksheet.Range(row, col, row, col + 6).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                                Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 6;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Rs";
+                            worksheet.Range(row, col, row, col).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                                Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Convert.ToDecimal(TBTempFixEdAmount.Rows[0]["Standard_deduction"]);
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                                Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText().NumberFormat.SetFormat("0");
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Convert.ToDecimal(TBTempFixEdAmount.Rows[0]["Standard_deduction"]);
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                                Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText().NumberFormat.SetFormat("0");
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                                Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //47
+
+                            //-----------------------------------------Row 48 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "5.    Income Chargeable under the head 'salaries' (3-4)";
+                            worksheet.Range(row, col, row, col + 6).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 6;
+                            col++;
+
+                            worksheet.Range(row, col, row, col + 2).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 2;
+                            col++;
+
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            if (FinalVal > Convert.ToDecimal(TBTempFixEdAmount.Rows[0]["Standard_deduction"]))
+                            {
+                                txtamount = Convert.ToDecimal(FinalVal) - Convert.ToDecimal(TBTempFixEdAmount.Rows[0]["Standard_deduction"]);
+                            }
+                            else
+                            {
+                                txtamount = Convert.ToDecimal(TBTempFixEdAmount.Rows[0]["Standard_deduction"]);
+                            }
+                            worksheet.Cell(row, col).Value = txtamount;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText().NumberFormat.SetFormat("0");
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Row(row).Height = 20;
+                            row++; //48
+
+                            //-----------------------------------------Row 49 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "6.    Gross Total Income ";
+                            worksheet.Range(row, col, row, col + 11).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 11;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = txtamount;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).NumberFormat.SetFormat("0")
+                                .Alignment.SetWrapText().Fill.BackgroundColor = XLColor.LightGray;
+                            col = col + 1;
+
+                            worksheet.Row(row).Height = 20;
+                            row++; //49
+
+                            //-----------------------------------------Row 51 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 9;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Gross Amount";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "Qualifying Amount";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).NumberFormat.SetFormat("0").Alignment.SetWrapText();
+                            col = col + 1;
+
+                            worksheet.Row(row).Height = 30;
+                            row++; //51
+
+                            //-----------------------------------------Row 52 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "7.    Deductions under Chapter VIA";
+                            worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 9;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = 0;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = 0;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).NumberFormat.SetFormat("0").Alignment.SetWrapText();
+                            col = col + 1;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //52
+
+                            //-----------------------------------------Row 53 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "8.     Total Taxable Income (6 - 7)";
+                            worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 9;
+                            col++;
+
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = txtamount;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).NumberFormat.SetFormat("0")
+                                .Alignment.SetWrapText().Fill.BackgroundColor = XLColor.LightGray;
+                            col = col + 1;
+
+                             worksheet.Row(row).Height = 18;
+                            row++; //53
+
+                            //-----------------------------------------Row 54 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "9.     Tax on total income";
+                            worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 9;
+                            col++;
+
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Convert.ToDecimal(TBTemp.Rows[0]["NETTAXPAYABLE_amt"]);
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).NumberFormat.SetFormat("0")
+                                .Alignment.SetWrapText();
+                            col = col + 1;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //54
+
+                            //-----------------------------------------Row 55 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "          Rebate u/s 87A";
+                            worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 9;
+                            col++;
+
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Convert.ToDecimal(TBTemp.Rows[0]["Rebate_87A_amt"]);
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).NumberFormat.SetFormat("0")
+                                .Alignment.SetWrapText();
+                            col = col + 1;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //55
+
+                            //-----------------------------------------Row 56 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "10.     Education cess @ 4% (on tax computed at S. No. 12)";
+                            worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 9;
+                            col++;
+
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = 0;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).NumberFormat.SetFormat("0")
+                                .Alignment.SetWrapText();
+                            col = col + 1;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //56
+
+                            //-----------------------------------------Row 57 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "11.     Tax Payable (10+11)";
+                            worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 9;
+                            col++;
+
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = 0;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).NumberFormat.SetFormat("0")
+                                .Alignment.SetWrapText();
+                            col = col + 1;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //57
+
+                            //-----------------------------------------Row 58 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "12.     Less : Tax Paid";
+                            worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 9;
+                            col++;
+
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = 0;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).NumberFormat.SetFormat("0")
+                                .Alignment.SetWrapText();
+                            col = col + 1;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //58
+
+                            //-----------------------------------------Row 59 ----------------------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "13.     Tax payable / Refund";
+                            worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 9;
+                            col++;
+
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = 0;
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).NumberFormat.SetFormat("0").Alignment.SetWrapText();
+                            col = col + 1;
+
+                            worksheet.Row(row).Height = 18;
+                            row++; //59
+
+                            //--------------------------------------------------------- row 60 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Verification";
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetBold().Font.SetFontSize(11).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+
+                            worksheet.Row(row).Height = 20;
+                            row++; //60
+
+                            //--------------------------------------------------------- row 61 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = certText.ToString();
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Font.SetFontSize(8.5).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
+
+                            worksheet.Row(row).Height = 70;
+                            row++; //61
+
+                            //--------------------------------------------------------- row 62 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Place";
+                            worksheet.Range(row, col, row, col).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "AHMEDABAD";
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Font.SetUnderline().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+
+
+                            worksheet.Cell(row, col).Value = "             Signature of person responsible for deduction of tax";
+                            worksheet.Range(row, col, row, col + 7).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 7;
+
+                            //worksheet.Row(row).Height = 15;
+                            row++; //62
+
+                            //--------------------------------------------------------- row 63 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Cell(row, col).Value = "Date";
+                            worksheet.Range(row, col, row, col).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = DateTime.Now.ToString("dd/MM/yyyy");
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Font.SetUnderline().Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 4;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = "";
+                            worksheet.Range(row, col, row, col + 7).Merge().Style.Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 7;
+
+                            worksheet.Row(row).Height = 50;
+                            row++; //63
+
+                            //--------------------------------------------------------- row 64 ---------------------------------------------------------------
+                            col = 8;
+                            worksheet.Range(row, 1, row, 1).Style.Border.SetLeftBorder(XLBorderStyleValues.Thin);
+
+                            worksheet.Cell(row, col).Value = "FullName";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Gm_empName;//TBTemp.Rows[0]["EmpName"].ToString();
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Font.SetUnderline().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 4;
+
+                            //worksheet.Row(row).Height = 18;
+                            row++; //64
+
+                            //--------------------------------------------------------- row 65 ---------------------------------------------------------------
+                            col = 8;
+                            worksheet.Range(row, 1, row, 1).Style.Border.SetLeftBorder(XLBorderStyleValues.Thin);
+
+                            worksheet.Cell(row, col).Value = "Designation";
+                            worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.None).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 1;
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Gm_designation; //TBTemp.Rows[0]["DesignationName"].ToString();
+                            worksheet.Range(row, col, row, col + 4).Merge().Style.Font.SetBold().Font.SetUnderline().Alignment.SetVertical(XLAlignmentVerticalValues.Top).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            col = col + 4;
+
+                            worksheet.Row(row).Height = 20;
+                            row++; //65
+
+                            //--------------------------------------------------------- row 66 ---------------------------------------------------------------
+                            col = 1;
+                            worksheet.Range(row, col, row, lastCol).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                              Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
+                                Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                            worksheet.Row(row).Height = 25;
+                            row++; //66
+
+                            worksheet.ShowGridLines = false;
+
+                            //Download ExcelSheets
+                            dataService.DownloadExcels(wb, $"SALARYCERTIFICATE_{SelectedEmpRowID}");
                         }
                     }
                     else
@@ -27500,12 +29287,12 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
                         col++;
 
-                        worksheet.Cell(row, col).Value = "Master Division"; 
+                        worksheet.Cell(row, col).Value = "Master Division";
                         worksheet.Range(row, col, row + 3, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
                         col++;
 
-                        worksheet.Cell(row, col).Value = "Department"; 
+                        worksheet.Cell(row, col).Value = "Department";
                         worksheet.Range(row, col, row + 3, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
                         col++;
