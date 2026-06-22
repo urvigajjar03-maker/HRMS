@@ -22827,20 +22827,20 @@ namespace HRMS_2._0
                             worksheet.Cell(row, col).Value = "8.     Total Taxable Income (6 - 7)";
                             worksheet.Range(row, col, row, col + 9).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                               Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.None).
-                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
                             col = col + 9;
                             col++;
 
                             worksheet.Range(row, col, row, col + 1).Merge().Style.Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                               Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
-                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).Alignment.SetWrapText();
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).Alignment.SetWrapText();
                             col = col + 1;
                             col++;
 
                             worksheet.Cell(row, col).Value = txtamount;
                             worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetFontSize(10).Font.SetBold().Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                               Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border.SetLeftBorder(XLBorderStyleValues.None).Border.SetRightBorder(XLBorderStyleValues.Thin).
-                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.None).NumberFormat.SetFormat("0")
+                                Border.SetBottomBorder(XLBorderStyleValues.None).Border.SetTopBorder(XLBorderStyleValues.Thin).NumberFormat.SetFormat("0")
                                 .Alignment.SetWrapText().Fill.BackgroundColor = XLColor.LightGray;
                             col = col + 1;
 
