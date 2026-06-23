@@ -89,7 +89,8 @@
                             </div>
                             <div class="col-lg-5 d-flex justify-content-end align-items-end">
                                 <div class="alert alert-info py-1 px-2 mb-0" role="alert" style="font-size: 13px;">
-                                    <strong>Note:</strong> Only OT-eligible employees are displayed in the report.
+                                    <strong>Note:</strong> Only OT-eligible employees are displayed in the report.<br />
+                                    <strong>Note:</strong> Only approved OT hours are considered in the Monthly Summary Report.
                                 </div>
                             </div>
                         </div>

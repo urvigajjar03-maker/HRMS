@@ -90,7 +90,7 @@ namespace HRMS_2._0
                 txtDate.Text = dt.ToString("dd/MM/yy");
                 //lblWeekName.Text = dt.ToString("dddd");
 
-                //SetAttendanceLockStatus();
+                SetAttendanceLockStatus();
                 //DiabledDates();
                 BindGrid(txtDate.Text);
             }
