@@ -173,7 +173,7 @@ namespace HRMS_2._0
                         otRange.Style.Border.RightBorder = XLBorderStyleValues.Thick;  // End of OT
                         col = colOTEnd;
                         col++;
-                        colOTEnd = colOTEnd + 2;
+                        colOTEnd = colOTEnd + 3;
 
                         //OT Summary
                         var OTSummaryRange = worksheet.Range(row, col, row, colOTEnd);
@@ -261,14 +261,14 @@ namespace HRMS_2._0
                         worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetBottomBorder(XLBorderStyleValues.Thick).Border.SetTopBorder(XLBorderStyleValues.Thin).
                             Border.SetRightBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                             Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
-                        worksheet.Column(col).Width = 7;
+                        worksheet.Column(col).Width = 6;
                         col++;
 
                         worksheet.Cell(row, col).Value = "Rest\nDays [WO]";
                         worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetBottomBorder(XLBorderStyleValues.Thick).Border.SetTopBorder(XLBorderStyleValues.Thin).
                             Border.SetRightBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                             Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
-                        worksheet.Column(col).Width = 7;
+                        worksheet.Column(col).Width = 5;
                         col++;
 
                         worksheet.Cell(row, col).Value = "TOTAL LEAVE";
@@ -282,32 +282,39 @@ namespace HRMS_2._0
                         worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetBottomBorder(XLBorderStyleValues.Thick).Border.SetTopBorder(XLBorderStyleValues.Thin).
                             Border.SetRightBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                             Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
-                        worksheet.Column(col).Width = 7;
+                        worksheet.Column(col).Width = 5;
                         col++;
 
                         worksheet.Cell(row, col).Value = "OD Hours\nCount";
                         worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetBottomBorder(XLBorderStyleValues.Thick).Border.SetTopBorder(XLBorderStyleValues.Thin).
                             Border.SetRightBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                             Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
-                        worksheet.Column(col).Width = 8;
+                        worksheet.Column(col).Width = 6;
                         col++;
 
                         //OT Monthly Count
-                        col = col + totalDays; 
+                        col = col + totalDays;
 
                         //OT Summary
                         worksheet.Cell(row, col).Value = "Std. Shift\nHours";
                         worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetBottomBorder(XLBorderStyleValues.Thick).Border.SetTopBorder(XLBorderStyleValues.Thin).
                             Border.SetRightBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                             Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
-                        worksheet.Column(col).Width = 8;
+                        worksheet.Column(col).Width = 7;
                         col++;
 
-                        worksheet.Cell(row, col).Value = "Avg. OT\nHours/Day";
+                        worksheet.Cell(row, col).Value = "Total. OT\nHours";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetBottomBorder(XLBorderStyleValues.Thick).Border.SetTopBorder(XLBorderStyleValues.Thin).
+                            Border.SetRightBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
+                        worksheet.Column(col).Width = 7;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Cal. OT\nDay";
                         worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetBottomBorder(XLBorderStyleValues.Thick).Border.SetTopBorder(XLBorderStyleValues.Thin).
                             Border.SetRightBorder(XLBorderStyleValues.Thick).Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
                             Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
-                        worksheet.Column(col).Width = 8;
+                        worksheet.Column(col).Width = 7;
                         col++;
 
                         worksheet.Row(row).Height = 19.5;
@@ -417,27 +424,27 @@ namespace HRMS_2._0
                                 switch (cellValue)
                                 {
                                     case "FULL_LWP":
-                                        cell.Value = "1";
+                                        cell.Value = Convert.ToInt16(1);
                                         cell.Style.Fill.BackgroundColor = XLColor.LightGreen;
                                         break;
 
                                     case "FULL_LOP":
-                                        cell.Value = "1";
+                                        cell.Value = Convert.ToInt16(1);
                                         cell.Style.Fill.BackgroundColor = XLColor.LightYellow;
                                         break;
 
                                     case "HALF_LWP":
-                                        cell.Value = "0.5";
+                                        cell.Value = Convert.ToInt16(0.5);
                                         cell.Style.Fill.BackgroundColor = XLColor.LightGreen;
                                         break;
 
                                     case "HALF_LOP":
-                                        cell.Value = "0.5";
+                                        cell.Value = Convert.ToInt16(0.5);
                                         cell.Style.Fill.BackgroundColor = XLColor.LightYellow;
                                         break;
 
                                     case "OD":
-                                        cell.Value = "1";
+                                        cell.Value = Convert.ToInt16(1);
                                         break;
 
                                     case "W/O":
@@ -471,6 +478,7 @@ namespace HRMS_2._0
                                         }
                                         break;
                                 }
+                                worksheet.Column(col).Width = 5;
                                 col++;
                             }
 
@@ -526,6 +534,7 @@ namespace HRMS_2._0
                                     cell.Style.Border.RightBorder = XLBorderStyleValues.Thick;
                                 }
 
+                                worksheet.Column(col).Width = 5;
                                 col++;
                             }
 
@@ -535,9 +544,15 @@ namespace HRMS_2._0
                             NumberFormat.Format = "0.00";
                             col++;
 
-                            worksheet.Cell(row, col).Value = 0;
-                            worksheet.Range(row, col, row, col).Style.Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thick)
+                            worksheet.Cell(row, col).Value = Convert.ToString(TBTemp.Rows[i]["TotalOTHours"]);
+                            worksheet.Range(row, col, row, col).Style.Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin)
                             .Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+                            col++;
+
+                            worksheet.Cell(row, col).Value = Convert.ToString(TBTemp.Rows[i]["OTDays"]);
+                            worksheet.Range(row, col, row, col).Style.Border.SetBottomBorder(XLBorderStyleValues.Thin).Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thick)
+                            .Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText().
+                            NumberFormat.Format = "0.00";
                             col++;
 
                             worksheet.Row(row).Height = 19.5;
