@@ -20,7 +20,6 @@
     <script type="text/javascript">
         $(document).ready(function () {
             initializeDatePicker("<%= txtDate.ClientID %>");
-            //initializeDatePicker("<%= txtMPDate.ClientID %>");
             initializeDatePickerSelected("<%= txtMPDate.ClientID %>", "<%= hdnDisabledDates.ClientID %>");
         });
         function openModal() {
@@ -71,6 +70,14 @@
             cursor: not-allowed !important;
             opacity: 0.65;
             pointer-events: auto !important;
+        }
+
+        .card-body {
+            padding: 0 0 20px 20px !important;
+        }
+
+        .fs-10pt {
+            font-size: 10pt;
         }
     </style>
 
@@ -131,20 +138,24 @@
                     <div class="card-body">
                         <div class="row align-items-center">
                             <div class="row mb-3 mt-2">
-                                <div class="col-lg-4">
+                                <div class="col-lg-4 position-relative">
                                     <label class="form-label fw-bold">Master Division</label>
                                     <div class="border rounded p-2 bg-white">
                                         <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1 loader-control"
                                             AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" onclick="showLoader()" />
                                     </div>
                                 </div>
-                                <div class="col-lg-2 d-flex d-flex gap-2 align-items-end">
+                                <div class="col-lg-5 d-flex d-flex gap-2 align-items-end">
                                     <asp:HiddenField ID="hdnDisabledDates" runat="server" />
                                     <asp:Button ID="btnManualPunch" runat="server" Text="Add Manual Punch" CssClass="btn btn-outline-primary" OnClick="btnManualPunch_Click" />
                                     <asp:Button ID="btnExportToExcel" runat="server" Text="Export to Excel" CssClass="btn btn-outline-primary" OnClick="btnExportToExcel_Click" />
-                                    <asp:Button ID="btnLockAttendance" runat="server" Text="Lock Attendance" CssClass="btn btn-outline-danger" OnClick="btnLockAttendance_Click" /> 
-                                    <asp:Button ID="btnUNLockAttendance" runat="server" Text="UnLock Attendance" CssClass="btn btn-outline-success" OnClick="btnUNLockAttendance_Click" visible="false" />
+                                    <asp:Button ID="btnLockAttendance" runat="server" Text="Lock Attendance" CssClass="btn btn-outline-danger" OnClick="btnLockAttendance_Click" />
+                                    <asp:Button ID="btnUNLockAttendance" runat="server" Text="UnLock Attendance" CssClass="btn btn-outline-success" OnClick="btnUNLockAttendance_Click" Visible="false" />
                                 </div>
+                                <%--<div class="col-lg-3 text-end">
+                                    <a href="https://docs.google.com/document/d/1RfUC_ZPdeJ8M7ZkuIYbGGkW6yEkp-rJ3_XfGbwvc2uc/edit?tab=t.zh6ksm7so6vt" target="_blank" rel="noopener noreferrer"
+                                        class="text-decoration-none fw-semibold text-primary fs-10pt">📚 Lock Attendance Documentation</a>
+                                </div>--%>
                             </div>
                             <div class="row mb-1">
                                 <div class="col-lg-1 col-md-4">
@@ -196,8 +207,8 @@
                                                 <asp:BoundField DataField="Standard_Out" HeaderText="Std. Out Time" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
 
-                                                <asp:TemplateField HeaderText="Actual In Time" ItemStyle-Width="80px"
-                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
+                                                <asp:TemplateField HeaderText="Actual In Time" ItemStyle-Width="80px" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" 
+                                                    HeaderStyle-BackColor="LightGray">
                                                     <ItemTemplate>
                                                         <asp:Label ID="lblInTime" runat="server" Text='<%# Eval("InTime") %>' />
                                                     </ItemTemplate>
@@ -219,8 +230,6 @@
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
 
-                                                <%--  <asp:BoundField DataField="WorkingHours" HeaderText="Actual Shift Hours" ItemStyle-Width="80px" ApplyFormatInEditMode="false"
-                                                    ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" ItemStyle-BackColor="#EAEAEA" />--%>
                                                 <asp:BoundField DataField="VitualLeaveBalance" HeaderText="Virtual Leave Bal." ItemStyle-Width="50px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
                                                 <asp:TemplateField HeaderText="Leave Assignment" ItemStyle-Width="150px" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center"
@@ -262,5 +271,6 @@
         </section>
     </main>
 </asp:Content>
+
 <%--  <asp:BoundField DataField="Designation" HeaderText="Designation" ItemStyle-Width="100px" ApplyFormatInEditMode="false"
 ItemStyle-CssClass="align-middle" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />--%>

@@ -37,6 +37,10 @@
         .row-rejected td {
             background-color: #f8d7da !important; /* light red */
         }
+
+        .fs-10pt {
+            font-size: 10pt;
+        }
     </style>
     <main id="main" class="main">
         <div class="pagetitle">
@@ -64,6 +68,11 @@
                                         AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" onclick="showLoader()" />
                                 </div>
                             </div>
+                            <div class="col-lg-5"></div>
+                            <%-- <div class="col-lg-3 text-end">
+                                <a href="https://docs.google.com/document/d/1RfUC_ZPdeJ8M7ZkuIYbGGkW6yEkp-rJ3_XfGbwvc2uc/edit?tab=t.hckbaxrs61kh" target="_blank" rel="noopener noreferrer"
+                                    class="text-decoration-none fw-semibold text-primary fs-10pt">📚 OT Approval Documentation</a>
+                            </div>--%>
                         </div>
                         <div class="row mb-3">
                             <div class="col-md-2">
