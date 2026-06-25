@@ -116,6 +116,8 @@ namespace HRMS_2._0
                         drpEmpList.SelectedValue = "0";
                     }
                 }
+
+                LeaveSummary(Convert.ToInt32(drpEmpList.SelectedValue));
             }
             catch (Exception ex)
             {
@@ -884,6 +886,43 @@ namespace HRMS_2._0
                         litMessage.Visible = true;
                         litMessage.Text = dataService.DisplayMessageTextdanger("No record found with the specified RowID.");
                     }
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+
+        protected void drpEmpList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                LeaveSummary(Convert.ToInt32(drpEmpList.SelectedValue));
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+
+        public void LeaveSummary(int Selected_EmpID)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = Selected_EmpID } };
+                DataTable DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
+                if (DTLeaveSummary.Rows.Count > 0)
+                {
+                    lblLeaveBalance.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+                }
+                else
+                {
+                    lblLeaveBalance.Text = "0";
                 }
             }
             catch (Exception ex)

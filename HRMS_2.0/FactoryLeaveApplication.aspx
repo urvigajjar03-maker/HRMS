@@ -75,9 +75,12 @@
                                 <br />
                                 <div class="col-md-7">
                                     <label for="inputName5" class="form-label">Employee List</label>
-                                    <asp:DropDownList CssClass="form-select" ID="drpEmpList" runat="server"></asp:DropDownList>
+                                    <asp:DropDownList CssClass="form-select" ID="drpEmpList" runat="server" AutoPostBack="true" OnSelectedIndexChanged="drpEmpList_SelectedIndexChanged"></asp:DropDownList>
                                 </div>
-                                <div class="col-md-5"></div>
+                                <div class="col-md-5">
+                                    <label class="form-label">Leave Balance</label>
+                                     <asp:Label ID="lblLeaveBalance" runat="server" CssClass="d-block mt-1 fw-bold"></asp:Label>
+                                </div>
                                 <div class="col-md-4">
                                     <label for="inputName5" class="form-label">Application Number</label>
                                     <asp:TextBox CssClass="form-control" ID="txtAppNumber" runat="server" Enabled="false"></asp:TextBox>
