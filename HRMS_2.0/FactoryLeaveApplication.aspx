@@ -36,6 +36,10 @@
         .border-dotted {
             border-style: dashed !important;
         }
+
+        .card {
+            margin-bottom: 0px !important;
+        }
     </style>
     <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
         <div class="d-flex justify-content-center align-items-center h-100">
@@ -78,8 +82,15 @@
                                     <asp:DropDownList CssClass="form-select" ID="drpEmpList" runat="server" AutoPostBack="true" OnSelectedIndexChanged="drpEmpList_SelectedIndexChanged"></asp:DropDownList>
                                 </div>
                                 <div class="col-md-5">
-                                    <label class="form-label">Leave Balance</label>
-                                     <asp:Label ID="lblLeaveBalance" runat="server" CssClass="d-block mt-1 fw-bold"></asp:Label>
+                                    <div class="card shadow-sm border-0 bg-light">
+                                        <div class="card-body py-2">
+                                            <small class="text-muted">Leave Balance</small>
+                                            <div class="text-success fw-bold" style="font-size: 28px;">
+                                                <asp:Label ID="lblLeaveBalance" runat="server"></asp:Label>
+                                                <span class="fs-6 text-muted">Days</span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="col-md-4">
                                     <label for="inputName5" class="form-label">Application Number</label>
