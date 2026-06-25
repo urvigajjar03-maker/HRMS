@@ -57,6 +57,7 @@ namespace HRMS_2._0
                         else
                         {
                             GetMaxAppNumber();
+                            LeaveSummary(EmpRowID);
                             txtAppDate.Text = DateTime.Now.ToString("dd/MM/yy");
                             CboLeaveType.SelectedIndex = 2;
 
@@ -799,6 +800,28 @@ namespace HRMS_2._0
                         litMessage.Visible = true;
                         litMessage.Text = dataService.DisplayMessageTextdanger("No record found with the specified RowID.");
                     }
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+            }
+        }
+        public void LeaveSummary(int Selected_EmpID)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = Selected_EmpID } };
+                DataTable DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
+                if (DTLeaveSummary.Rows.Count > 0)
+                {
+                    lblLeaveBalance.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+                }
+                else
+                {
+                    lblLeaveBalance.Text = "0";
                 }
             }
             catch (Exception ex)

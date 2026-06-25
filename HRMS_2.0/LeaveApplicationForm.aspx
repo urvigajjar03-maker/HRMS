@@ -2,7 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <script src="NewCss/vendor/jquery/jquery-3.2.1.min.js"></script>
-<script src="master_css/assets/js/hrmsJs.js"></script>
+    <script src="master_css/assets/js/hrmsJs.js"></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <script type="text/javascript">
@@ -19,6 +19,10 @@
 
         .ui-datepicker {
             z-index: 9999 !important;
+        }
+
+        .leave-balance-card {
+            margin: 15px 0 !important;
         }
     </style>
     <main id="main" class="main">
@@ -39,9 +43,39 @@
                     <div class="card">
                         <div class="card-body">
                             <%--<form class="row g-3" id="form1" runat="server">--%>
-                            <div class="row g-3 pt-5">
+                            <div class="row g-3 pt-3">
                                 <asp:Literal ID="litMessage" runat="server" Visible="false"></asp:Literal>
                                 <br />
+                                <%-- <div class="col-md-12">
+                                    <div class="alert alert-success d-flex justify-content-between align-items-center shadow-sm">
+                                        <div>
+                                            <strong>🏖️ Leave Balance</strong>
+                                        </div>
+                                        <div>
+                                            <span id="ContentPlaceHolder1_lblLeaveBalance" class="fs-3 fw-bold">
+                                                <asp:Label ID="lblLeaveBalance" runat="server" CssClass="form-label fw-bold"></asp:Label>
+                                            </span>
+                                            <small>Days</small>
+                                        </div>
+                                    </div>
+                                </div>--%>
+                                <div class="col-md-12">
+                                    <div class="card shadow-sm border-start border-5 border-success leave-balance-card">
+                                        <div class="card-body">
+                                            <div class="row align-items-center">
+                                                <div class="col-8">
+                                                    <h6 class="text-muted">Available Leave Balance</h6>
+                                                    <h3 class="text-success fw-bold mb-0">
+                                                        <asp:Label ID="lblLeaveBalance" runat="server"></asp:Label>Days</h3>
+                                                </div>
+                                                <div class="col-4 text-end">
+                                                    <i class="bi bi-calendar-check"
+                                                        style="font-size: 40px; color: #198754;"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="col-md-4">
                                     <label for="inputName5" class="form-label">Application Number</label>
                                     <asp:TextBox CssClass="form-control" ID="txtAppNumber" runat="server" Enabled="false"></asp:TextBox>
