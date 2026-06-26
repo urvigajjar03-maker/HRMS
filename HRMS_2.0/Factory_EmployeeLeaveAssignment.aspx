@@ -150,7 +150,7 @@
                                     <asp:Button ID="btnManualPunch" runat="server" Text="Add Manual Punch" CssClass="btn btn-outline-primary" OnClick="btnManualPunch_Click" />
                                     <asp:Button ID="btnExportToExcel" runat="server" Text="Export to Excel" CssClass="btn btn-outline-primary" OnClick="btnExportToExcel_Click" />
                                     <asp:Button ID="btnLockAttendance" runat="server" Text="Lock Attendance" CssClass="btn btn-outline-danger" OnClick="btnLockAttendance_Click" />
-                                    <asp:Button ID="btnUNLockAttendance" runat="server" Text="UnLock Attendance" CssClass="btn btn-outline-success" OnClick="btnUNLockAttendance_Click" Visible="false" />
+                                    <asp:Button ID="btnUNLockAttendance" runat="server" Text="UnLock Attendance" CssClass="btn btn-outline-success" OnClick="btnUNLockAttendance_Click" />
                                 </div>
                                 <%--<div class="col-lg-3 text-end">
                                     <a href="https://docs.google.com/document/d/1RfUC_ZPdeJ8M7ZkuIYbGGkW6yEkp-rJ3_XfGbwvc2uc/edit?tab=t.zh6ksm7so6vt" target="_blank" rel="noopener noreferrer"
@@ -175,7 +175,7 @@
                                         <asp:GridView ID="GdMachineLog" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false" OnSorting="GdMachineLog_Sorting"
                                             AllowSorting="true" EmptyDataText="No Record Found" EmptyDataRowStyle-HorizontalAlign="Center" EmptyDataRowStyle-VerticalAlign="Middle" OnRowDataBound="GdMachineLog_RowDataBound">
                                             <Columns>
-                                                <asp:TemplateField HeaderText="Sr.No." ItemStyle-Width="50px" ItemStyle-CssClass="align-middle text-center"
+                                                <asp:TemplateField HeaderText="Sr.No." ItemStyle-Width="30px" ItemStyle-CssClass="align-middle text-center"
                                                     HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
                                                     <ItemTemplate>
                                                         <%# Container.DataItemIndex + 1 %>
@@ -185,10 +185,10 @@
                                                         <asp:HiddenField ID="HDF_Factory_Manual_Remarks" runat="server" Value='<%# Eval("Factory_Manual_Remarks") %>' />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:BoundField DataField="MasterDivisionName" HeaderText="Master Div" ItemStyle-Width="30px" ApplyFormatInEditMode="false"
+                                                <asp:BoundField DataField="MasterDivisionName" HeaderText="Mst. Div" ItemStyle-Width="20px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
 
-                                                <asp:TemplateField HeaderText="Employee Code" ItemStyle-Width="70px" SortExpression="EmpCode"
+                                                <asp:TemplateField HeaderText="Emp. Code" ItemStyle-Width="50px" SortExpression="EmpCode"
                                                     ItemStyle-CssClass="align-middle" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
                                                     <ItemTemplate>
                                                         <asp:Label ID="lblEmpCode" runat="server" Text='<%# Eval("EmpCode") %>' />
@@ -232,7 +232,7 @@
 
                                                 <asp:BoundField DataField="VitualLeaveBalance" HeaderText="Virtual Leave Bal." ItemStyle-Width="50px" ApplyFormatInEditMode="false"
                                                     ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
-                                                <asp:TemplateField HeaderText="Leave Assignment" ItemStyle-Width="150px" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center"
+                                                <asp:TemplateField HeaderText="Leave Assignment" ItemStyle-Width="250px" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center"
                                                     HeaderStyle-BackColor="LightGray">
                                                     <ItemTemplate>
                                                         <asp:HiddenField ID="hfLogDate" runat="server" Value='<%# Eval("AttenDate") %>' />

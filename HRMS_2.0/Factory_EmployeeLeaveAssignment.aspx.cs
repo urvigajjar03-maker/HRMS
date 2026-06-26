@@ -724,7 +724,7 @@ namespace HRMS_2._0
                         }
                     }
 
-                    //Dropdown value bind je selectd hoy ae
+                    //==========================================================  Dropdown value bind je selectd hoy ae
                     if (!string.IsNullOrEmpty(attendanceCodes))
                     {
                         if (!string.IsNullOrEmpty(remarkValue) && drpAction.Items.FindByValue(remarkValue) == null)
