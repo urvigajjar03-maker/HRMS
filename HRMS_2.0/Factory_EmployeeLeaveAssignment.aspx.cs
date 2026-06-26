@@ -14,6 +14,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using static HRMS_2._0.Models.Enum;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace HRMS_2._0
 {
@@ -162,23 +163,7 @@ namespace HRMS_2._0
                                 return;
                             }
 
-                            string query = "";
-                            if (action == "FULL_LOP" || action == "FULL_LWP")
-                            {
-                                query = "UPDATE TMS_DailyAttendance SET Factory_Manual_Remarks = '" + action.ToString() + "',OnLeave = 1, DayClose = 0 ,LeaveAppPending = 1 ,DayCloseBy = " + SessionEmpRowID + " WHERE RowID = " + DailyAtten_RowID;
-                            }
-                            else if (action == "OD")
-                            {
-                                query = @"UPDATE TMS_DailyAttendance SET DayCount = 1, FinalDayCount = 1, FinalDayCount_Min = 1 ,Factory_Manual_Remarks = '" + action + "'," +
-                                    "DayCloseBy = " + SessionEmpRowID + " WHERE RowID = " + DailyAtten_RowID;
-                            }
-                            else if (action == "HALF_LOP" || action == "HALF_LWP")
-                            {
-                                query = @"UPDATE TMS_DailyAttendance SET DayCount = 0.5,FinalDayCount = 0.5,FinalDayCount_Min = 0.5,PaidStatus = 'Half Leave',HodDayCount = 0.5,HodPaidStatus = 'Half Leave',
-                                        HRDDayCount = 0.5,HRDPaidStatus = 'Half Leave',Factory_Manual_Remarks = '" + action + "',DayCloseBy = " + SessionEmpRowID + " WHERE RowID = " + DailyAtten_RowID;
-                            }
-
-                            dataService.GetQueryWithoutDT(query);
+                            dataService.UpdateAttendanceStatus(DailyAtten_RowID, action, SessionEmpRowID);
                             BindGrid(txtDate.Text);
 
                             //string formattedDate = Convert.ToDateTime(AttenDate).ToString("ddMMMyyyy");

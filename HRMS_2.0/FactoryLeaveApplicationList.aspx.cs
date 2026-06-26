@@ -52,13 +52,10 @@ namespace HRMS_2._0
             {
                 //Main SP for getting aa Table
                 SqlParameter[] parameters = {
-                    new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
-                    new SqlParameter("@SearchBy", SqlDbType.VarChar) { Value = "" },
-                    new SqlParameter("@SearchValue", SqlDbType.VarChar) { Value = "" },
                     new SqlParameter("@Month", SqlDbType.VarChar) { Value = MonthID },
                     new SqlParameter("@Fyear", SqlDbType.VarChar) { Value = Fyear }
                 };
-                DataTable DTbdayList = dataService.CallStoredProcedureDataTable("HRMS_TMS_GetLeaveDetails", parameters);
+                DataTable DTbdayList = dataService.CallStoredProcedureDataTable("Factory2_HRMS_TMS_GetLeaveDetails", parameters);
                 gdleaveApplication.DataSource = DTbdayList;
                 gdleaveApplication.DataBind();
             }

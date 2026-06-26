@@ -332,7 +332,7 @@ namespace HRMS_2._0
                         worksheet.Cell(row, col).Value = "LWP"; //78
                         worksheet.Range(headerRow2, col, headerRow2, col).Merge().Style.Font.SetBold().Border.SetBottomBorder(XLBorderStyleValues.Thick).Border.SetTopBorder(XLBorderStyleValues.Thin).
                             Border.SetRightBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
-                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Fill.SetBackgroundColor(XLColor.PeachPuff);
                         worksheet.Column(col).Width = 5;
                         col++;
 
@@ -424,23 +424,21 @@ namespace HRMS_2._0
                                 switch (cellValue)
                                 {
                                     case "FULL_LWP":
-                                        cell.Value = Convert.ToInt16(1);
-                                        cell.Style.Fill.BackgroundColor = XLColor.LightGreen;
+                                        cell.Value = Convert.ToInt16(0);
+                                        cell.Style.Fill.BackgroundColor = XLColor.PeachPuff;
                                         break;
 
                                     case "FULL_LOP":
-                                        cell.Value = Convert.ToInt16(1);
-                                        cell.Style.Fill.BackgroundColor = XLColor.LightYellow;
+                                        cell.Value = Convert.ToInt16(0);
                                         break;
 
                                     case "HALF_LWP":
                                         cell.Value = Convert.ToInt16(0.5);
-                                        cell.Style.Fill.BackgroundColor = XLColor.LightGreen;
+                                        cell.Style.Fill.BackgroundColor = XLColor.PeachPuff;
                                         break;
 
                                     case "HALF_LOP":
                                         cell.Value = Convert.ToInt16(0.5);
-                                        cell.Style.Fill.BackgroundColor = XLColor.LightYellow;
                                         break;
 
                                     case "OD":

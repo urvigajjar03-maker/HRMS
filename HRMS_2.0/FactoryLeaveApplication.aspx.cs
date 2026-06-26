@@ -80,6 +80,8 @@ namespace HRMS_2._0
                 Response.Redirect("Default.aspx", false);
             }
         }
+
+        #region Common Function
         public void BindDropDown()
         {
             try
@@ -126,40 +128,12 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
-        protected void rdoMasterDivisionList_SelectedIndexChanged(object sender, EventArgs e)
+        protected void ClearData()
         {
-            try
-            {
-                litMessage.Visible = false;
-                HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"] = rdoMasterDivisionList.SelectedValue;
-                Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
-                rdoMasterDivisionList.SelectedValue = Session_MasterDivisionRowIDSelected.ToString();
-
-                DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
-                DataTable dtEmp = BindDropDowns.Tables[36];
-
-                string selected = rdoMasterDivisionList.SelectedValue;
-                if (selected != "0")
-                {
-                    int MDId = Convert.ToInt32(selected);
-                    var filteredRows = dtEmp.AsEnumerable().Where(r => r.Field<int>("MasterDivisionID") == MDId);
-
-                    if (filteredRows.Any())
-                    {
-                        dtEmp = filteredRows.CopyToDataTable();
-                    }
-                    else
-                    {
-                        dtEmp = dtEmp.Clone();
-                    }
-                }
-                dataService.FillComboDT(dtEmp, drpEmpList);
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-            }
+            txtReason.Text = "";
+            txtLeavedays.Text = "1";
+            txtTotalDays.Text = "1";
+            txtadduringLeave.Text = "";
         }
         private void GetMaxAppNumber()
         {
@@ -242,12 +216,21 @@ namespace HRMS_2._0
             }
             return dtTemp;
         }
-        protected void rdoFullDay_CheckedChanged(object sender, EventArgs e)
+        public void LeaveSummary(int Selected_EmpID)
         {
             try
             {
                 litMessage.Visible = false;
-                SetLeaveDays();
+                SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = Selected_EmpID } };
+                DataTable DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
+                if (DTLeaveSummary.Rows.Count > 0)
+                {
+                    lblLeaveBalance.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+                }
+                else
+                {
+                    lblLeaveBalance.Text = "0";
+                }
             }
             catch (Exception ex)
             {
@@ -255,12 +238,45 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
-        protected void rdoHalfDay_CheckedChanged(object sender, EventArgs e)
+        public DataTable GetDuplicate(string AppNumber, int Status)
+        {
+            SqlParameter[] parameters = {
+                new SqlParameter("@AppNumber", SqlDbType.VarChar, 50) { Value = AppNumber.Trim() },
+                new SqlParameter("@Status", SqlDbType.Int, 50) { Value = Convert.ToInt32(Status) }
+            };
+            DataTable DTData = dataService.CallStoredProcedureDataTable("HRMS2_GetLeaveMailLogApprovalByAppNumber", parameters);
+            return DTData;
+        }
+        public void DeleteData(string AppNumber)
         {
             try
             {
-                litMessage.Visible = false;
-                SetLeaveDays();
+                SqlParameter[] parameters = {
+                    new SqlParameter("@AppNumber", SqlDbType.VarChar) { Value = AppNumber }
+                };
+                DataTable DTLeaveData = dataService.GetDataTable("select * from TMS_LeaveLogMaster where AppNumber = " + AppNumber);
+                if (DTLeaveData.Rows.Count > 0)
+                {
+                    litMessage.Visible = false;
+                    int rowID = Convert.ToInt32(DTLeaveData.Rows[0]["RowID"]);
+
+                    string StrQueryLog = "Delete From TMS_LeaveLogDetails Where LeaveLogRowID=" + rowID;
+                    string StrQuery = "Delete From TMS_LeaveLogMaster Where RowID=" + rowID;
+
+                    int DeleteRowIDLog_ = dataService.GetQueryWithoutDT(StrQueryLog);
+                    int DeleteRowID_ = dataService.GetQueryWithoutDT(StrQuery);
+
+                    if (DeleteRowID_ > 0)
+                    {
+                        litMessage.Visible = true;
+                        litMessage.Text = dataService.DisplayMessageTextSuccess("Record deleted successfully.");
+                    }
+                    else
+                    {
+                        litMessage.Visible = true;
+                        litMessage.Text = dataService.DisplayMessageTextdanger("No record found with the specified RowID.");
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -268,6 +284,99 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+        protected string ValidateLeaveApplication()
+        {
+            var errorMessages = new List<string>();
+            if (string.IsNullOrWhiteSpace(txtAppNumber.Text))
+            {
+                errorMessages.Add("Employee Name Should Not Be Blank.");
+            }
+            if (string.IsNullOrWhiteSpace(txtLeaveFrom.Text) || string.IsNullOrWhiteSpace(txtLeaveTo.Text))
+            {
+                errorMessages.Add("Leave From or To Date Should Not Be Blank.");
+            }
+            else
+            {
+                if (DateTime.TryParseExact(txtLeaveFrom.Text, "dd/MMM/yyyy", null, System.Globalization.DateTimeStyles.None, out DateTime leaveFrom) &&
+                    DateTime.TryParseExact(txtLeaveTo.Text, "dd/MMM/yyyy", null, System.Globalization.DateTimeStyles.None, out DateTime leaveTo))
+                {
+                    if (leaveFrom > leaveTo)
+                    {
+                        errorMessages.Add("Invalid Duration between From and To Date.");
+                    }
+                }
+            }
+            if (rdoHalfDay.Checked && int.TryParse(txtTotalDays.Text, out int totalDays) && totalDays > 1)
+            {
+                errorMessages.Add("Invalid Duration between From and To Date In HalfDay.");
+            }
+            if (string.IsNullOrWhiteSpace(txtReason.Text))
+            {
+                errorMessages.Add("Leave Reason Should Not Be Blank.");
+            }
+            if (CboLWPLOP.SelectedValue == "LWP" && Convert.ToDecimal(lblLeaveBalance.Text) <= 0)
+            {
+                errorMessages.Add("LWP Leave cannot be applied because Leave Balance is 0.");
+            }
+            if (errorMessages.Any())
+            {
+                litMessage.Visible = true;
+                return litMessage.Text = dataService.DisplayMessageTextdanger(string.Join("<br/>", errorMessages));
+            }
+            else
+            {
+                litMessage.Visible = true;
+                return litMessage.Text = "";
+            }
+        }
+        public void FetchWiseAppNumberData(string AppNumber)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                DataTable DTLeaveData = dataService.GetDataTable("select * from TMS_LeaveLogMaster where AppNumber=" + AppNumber);
+                if (DTLeaveData.Rows.Count > 0)
+                {
+                    litMessage.Visible = false;
+                    int LeaveRowID = Convert.ToInt32(DTLeaveData.Rows[0]["RowID"].ToString());
+                    txtAppNumber.Text = DTLeaveData.Rows[0]["AppNumber"].ToString();
+                    txtAppDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["LeaveApplicationDate"]).ToString("dd/MM/yy");
+                    CboLeaveType.SelectedValue = DTLeaveData.Rows[0]["LeaveRowID"].ToString();
+                    txtLeaveFrom.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["LeaveFrom"]).ToString("dd/MM/yy");
+                    txtLeaveTo.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["LeaveTO"]).ToString("dd/MM/yy");
+                    CboLWPLOP.SelectedValue = DTLeaveData.Rows[0]["LWPLOP"].ToString();
+                    drpEmpList.SelectedValue = DTLeaveData.Rows[0]["EmployeeRowID"].ToString();
+                    drpEmpList.Enabled = false;
+
+                    if (Convert.ToInt32(DTLeaveData.Rows[0]["LeaveOption"].ToString()) == 1)
+                    {
+                        rdoFullDay.Checked = true;
+                    }
+                    else
+                    {
+                        rdoHalfDay.Checked = false;
+                    }
+
+                    txtTotalDays.Text = DTLeaveData.Rows[0]["TotalDays"].ToString();
+                    txtLeavedays.Text = DTLeaveData.Rows[0]["TotalLeaveDays"].ToString();
+                    txtReason.Text = DTLeaveData.Rows[0]["ReasonDetails"].ToString();
+                    txtadduringLeave.Text = DTLeaveData.Rows[0]["AddressDuringLeave"].ToString();
+                    btnSave.Visible = false;
+                    btnReset.Visible = false;
+                    btnEdit.Visible = true;
+                    Session["LeaveLogMasterID"] = LeaveRowID;
+                    LeaveSummary(Convert.ToInt32(drpEmpList.SelectedValue));
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        #endregion
+
+        #region Text
         protected void txtLeaveFrom_TextChanged(object sender, EventArgs e)
         {
             try
@@ -308,6 +417,22 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+        protected void drpEmpList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                LeaveSummary(Convert.ToInt32(drpEmpList.SelectedValue));
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        #endregion
+
+        #region Button
         protected void btnSave_Click(object sender, EventArgs e)
         {
             try
@@ -315,7 +440,6 @@ namespace HRMS_2._0
                 litMessage.Visible = false;
                 int RdoSelectedValue = 0;
                 string DayLeaveType = "";
-                int EmpRowID_DirectApproval = 0;
 
                 if (drpEmpList.SelectedValue == "0")
                 {
@@ -386,53 +510,67 @@ namespace HRMS_2._0
                         }
                     }
 
-                    //DirectApproval
-                    SqlParameter[] _ReportinggNoSendMail = { new SqlParameter("@EmpRowID", SqlDbType.VarChar) { Value = EmpRowID } };
-                    DataTable DTReportinggNoSendMail = dataService.CallStoredProcedureDataTable("HRMS2_SPDirectApprovalByEmpIDList", _ReportinggNoSendMail);
-                    int DTCount = DTReportinggNoSendMail.Rows.Count;
-                    if (DTCount >= 1)
+                    DataTable DTData = GetDuplicate(txtAppNumber.Text.Trim(), 5);
+                    if (DTData.Rows.Count == 0)
                     {
-                        EmpRowID_DirectApproval = Convert.ToInt32(DTReportinggNoSendMail.Rows[0]["EmpRowID"]);
-                        if (EmpRowID == EmpRowID_DirectApproval)
+                        //Approval
+                        DataTable TempDT = dataService.GetDataTable($"SELECT * FROM TMS_LeaveLogMaster AS A, TMS_LeaveLogDetails AS B WHERE A.RowID = B.LeaveLogRowID AND A.RowID = {Convert.ToInt32(LogMasterLogID)}");
+                        if (TempDT.Rows.Count > 0)
                         {
-                            SqlParameter[] _DirectApprovalpara = { new SqlParameter("@LeaveRowid", SqlDbType.VarChar) { Value = LogMasterLogID },
-                                new SqlParameter("@ApprovalEmpID", SqlDbType.VarChar) { Value = ReportingToEmpID },
-                                new SqlParameter("@leavetype", SqlDbType.VarChar) { Value = 5 }
-                            };
-                            dataService.CallStoredProcedureDataTable("HRMS2_SPDirectLeaveApproval", _DirectApprovalpara);
+                            int AvailableLeave = Convert.ToInt32(lblLeaveBalance.Text);
+                            int LWPCount = 0;
 
-                            //Approval
-                            DataTable TempDT;
-                            DataTable TestDT;
-                            TempDT = dataService.GetDataTable($"SELECT * FROM TMS_LeaveLogMaster AS A, TMS_LeaveLogDetails AS B WHERE A.RowID = B.LeaveLogRowID AND A.RowID = {Convert.ToInt32(LogMasterLogID)}");
-                            if (TempDT.Rows.Count > 0)
+                            for (int i = 0; i < TempDT.Rows.Count; i++)
                             {
-                                for (int i = 0; i < TempDT.Rows.Count; i++)
+                                int SelectedEmpRowID = Convert.ToInt32(TempDT.Rows[i]["EmployeeRowID"]);
+                                string AttenDate = Convert.ToDateTime(TempDT.Rows[i]["LeaveDate"]).ToString("yyyy-MM-dd");
+
+                                DataTable dtAttendance = dataService.GetDataTable($@"SELECT RowID, IsWeekOff FROM TMS_DailyAttendance WHERE AttenDate = '{AttenDate}' AND EmpRowID = {SelectedEmpRowID}");
+
+                                if (dtAttendance.Rows.Count == 0)
+                                    continue;
+
+                                if (Convert.ToInt32(dtAttendance.Rows[0]["IsWeekOff"]) == 1)
+                                    continue;
+
+                                string Remark = "";
+
+                                if (CboLWPLOP.SelectedValue == "LWP")
                                 {
-                                    TestDT = dataService.GetDataTable($"TMS_GetDailyAttendance {Convert.ToInt32(TempDT.Rows[i]["EmployeeRowID"])}, '{Convert.ToDateTime(TempDT.Rows[i]["LeaveDate"]).ToString("dd/MMM/yyyy")}', 'Transfer'");
+                                    if (LWPCount < AvailableLeave)
+                                    {
+                                        Remark = rdoFullDay.Checked ? "FULL_LWP" : "HALF_LWP";
+                                        LWPCount++;
+                                    }
+                                    else
+                                    {
+                                        Remark = rdoFullDay.Checked ? "FULL_LOP" : "HALF_LOP";
+                                    }
                                 }
+                                else
+                                {
+                                    Remark = rdoFullDay.Checked ? "FULL_LOP" : "HALF_LOP";
+                                }
+
+                                int DailyAttenRowID = Convert.ToInt32(dtAttendance.Rows[0]["RowID"]);
+                                dataService.UpdateAttendanceStatus(DailyAttenRowID, Remark, SessionEmpRowID);
                             }
                         }
+
+                        MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);  //Mail Sent                       
+
+                        string LeaveFrom = Convert.ToDateTime(txtLeaveFrom.Text).ToString("dd'/'MM'/'yy");
+                        string LeaveTO = Convert.ToDateTime(txtLeaveTo.Text).ToString("dd'/'MM'/'yy");
+
+                        SendMsgWhatsAPP(txtAppNumber.Text, txtLeavedays.Text, LeaveFrom, LeaveTO, txtReason.Text, EmpRowID);  //Whats App
+                        ClearData();
                     }
                     else
                     {
-                        DataTable DTData = GetDuplicate(txtAppNumber.Text.Trim(), 5);
-                        if (DTData.Rows.Count == 0)
-                        {
-                            MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);  //Mail Sent                       
-
-                            string LeaveFrom = Convert.ToDateTime(txtLeaveFrom.Text).ToString("dd'/'MM'/'yy");
-                            string LeaveTO = Convert.ToDateTime(txtLeaveTo.Text).ToString("dd'/'MM'/'yy");
-
-                            SendMsgWhatsAPP(txtAppNumber.Text, txtLeavedays.Text, LeaveFrom, LeaveTO, txtReason.Text, EmpRowID);  //Whats App
-                            ClearData();
-                        }
-                        else
-                        {
-                            litMessage.Visible = true;
-                            litMessage.Text = dataService.DisplayMessageTextSuccess("Mail/Message already sent for this Application Number...!");
-                        }
+                        litMessage.Visible = true;
+                        litMessage.Text = dataService.DisplayMessageTextSuccess("Mail/Message already sent for this Application Number...!");
                     }
+
                     litMessage.Visible = true;
                     litMessage.Text = dataService.DisplayMessageTextSuccess("Leave Application added Successfully..!");
                     Response.Redirect("FactoryLeaveApplicationList.aspx", false);
@@ -444,102 +582,12 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
-        protected void ClearData()
-        {
-            txtReason.Text = "";
-            txtLeavedays.Text = "1";
-            txtTotalDays.Text = "1";
-            txtadduringLeave.Text = "";
-        }
-        protected string ValidateLeaveApplication()
-        {
-            var errorMessages = new List<string>();
-            if (string.IsNullOrWhiteSpace(txtAppNumber.Text))
-            {
-                errorMessages.Add("Employee Name Should Not Be Blank.");
-            }
-            if (string.IsNullOrWhiteSpace(txtLeaveFrom.Text) || string.IsNullOrWhiteSpace(txtLeaveTo.Text))
-            {
-                errorMessages.Add("Leave From or To Date Should Not Be Blank.");
-            }
-            else
-            {
-                if (DateTime.TryParseExact(txtLeaveFrom.Text, "dd/MMM/yyyy", null, System.Globalization.DateTimeStyles.None, out DateTime leaveFrom) &&
-                    DateTime.TryParseExact(txtLeaveTo.Text, "dd/MMM/yyyy", null, System.Globalization.DateTimeStyles.None, out DateTime leaveTo))
-                {
-                    if (leaveFrom > leaveTo)
-                    {
-                        errorMessages.Add("Invalid Duration between From and To Date.");
-                    }
-                }
-            }
-            if (rdoHalfDay.Checked && int.TryParse(txtTotalDays.Text, out int totalDays) && totalDays > 1)
-            {
-                errorMessages.Add("Invalid Duration between From and To Date In HalfDay.");
-            }
-            if (string.IsNullOrWhiteSpace(txtReason.Text))
-            {
-                errorMessages.Add("Leave Reason Should Not Be Blank.");
-            }
-            if (errorMessages.Any())
-            {
-                litMessage.Visible = true;
-                return litMessage.Text = dataService.DisplayMessageTextdanger(string.Join("<br/>", errorMessages));
-            }
-            else
-            {
-                litMessage.Visible = true;
-                return litMessage.Text = "";
-            }
-        }
         protected void btnReset_Click(object sender, EventArgs e)
         {
             try
             {
                 litMessage.Visible = false;
                 Response.Redirect("LeaveApplicationForm.aspx?Status=Leaves", false);
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-            }
-        }
-        public void FetchWiseAppNumberData(string AppNumber)
-        {
-            try
-            {
-                litMessage.Visible = false;
-                DataTable DTLeaveData = dataService.GetDataTable("select * from TMS_LeaveLogMaster where AppNumber=" + AppNumber);
-                if (DTLeaveData.Rows.Count > 0)
-                {
-                    litMessage.Visible = false;
-                    int LeaveRowID = Convert.ToInt32(DTLeaveData.Rows[0]["RowID"].ToString());
-                    txtAppNumber.Text = DTLeaveData.Rows[0]["AppNumber"].ToString();
-                    txtAppDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["LeaveApplicationDate"]).ToString("dd/MM/yy");
-                    CboLeaveType.SelectedValue = DTLeaveData.Rows[0]["LeaveRowID"].ToString();
-                    txtLeaveFrom.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["LeaveFrom"]).ToString("dd/MM/yy");
-                    txtLeaveTo.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["LeaveTO"]).ToString("dd/MM/yy");
-                    CboLWPLOP.SelectedValue = DTLeaveData.Rows[0]["LWPLOP"].ToString();
-
-                    if (Convert.ToInt32(DTLeaveData.Rows[0]["LeaveOption"].ToString()) == 1)
-                    {
-                        rdoFullDay.Checked = true;
-                    }
-                    else
-                    {
-                        rdoHalfDay.Checked = false;
-                    }
-
-                    txtTotalDays.Text = DTLeaveData.Rows[0]["TotalDays"].ToString();
-                    txtLeavedays.Text = DTLeaveData.Rows[0]["TotalLeaveDays"].ToString();
-                    txtReason.Text = DTLeaveData.Rows[0]["ReasonDetails"].ToString();
-                    txtadduringLeave.Text = DTLeaveData.Rows[0]["AddressDuringLeave"].ToString();
-                    btnSave.Visible = false;
-                    btnReset.Visible = false;
-                    btnEdit.Visible = true;
-                    Session["LeaveLogMasterID"] = LeaveRowID;
-                }
             }
             catch (Exception ex)
             {
@@ -641,6 +689,92 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+        protected void btnDelete_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(Request.QueryString["AppNumber"]))
+                {
+                    string appNumber = Request.QueryString["AppNumber"];
+                    DeleteData(appNumber);
+                    ClearData();
+                    litMessage.Visible = true;
+                    litMessage.Text = dataService.DisplayMessageTextSuccess("Deleted Successfully...!");
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        #endregion
+
+        #region RadioButton
+        protected void rdoMasterDivisionList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"] = rdoMasterDivisionList.SelectedValue;
+                Session_MasterDivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_MasterDivisionRowIDSelected"]);
+                rdoMasterDivisionList.SelectedValue = Session_MasterDivisionRowIDSelected.ToString();
+
+                DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
+                DataTable dtEmp = BindDropDowns.Tables[36];
+
+                string selected = rdoMasterDivisionList.SelectedValue;
+                if (selected != "0")
+                {
+                    int MDId = Convert.ToInt32(selected);
+                    var filteredRows = dtEmp.AsEnumerable().Where(r => r.Field<int>("MasterDivisionID") == MDId);
+
+                    if (filteredRows.Any())
+                    {
+                        dtEmp = filteredRows.CopyToDataTable();
+                    }
+                    else
+                    {
+                        dtEmp = dtEmp.Clone();
+                    }
+                }
+                dataService.FillComboDT(dtEmp, drpEmpList);
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        protected void rdoFullDay_CheckedChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                SetLeaveDays();
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        protected void rdoHalfDay_CheckedChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                SetLeaveDays();
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        #endregion
+
+        #region Mail-WhatsAPP
         public void MailSentForApproval(int EmpRowID, string AppNumber, string DayLeaveType)
         {
             litMessage.Visible = false;
@@ -829,107 +963,54 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
-        public DataTable GetDuplicate(string AppNumber, int Status)
-        {
-            SqlParameter[] parameters = {
-                new SqlParameter("@AppNumber", SqlDbType.VarChar, 50) { Value = AppNumber.Trim() },
-                new SqlParameter("@Status", SqlDbType.Int, 50) { Value = Convert.ToInt32(Status) }
-            };
-            DataTable DTData = dataService.CallStoredProcedureDataTable("HRMS2_GetLeaveMailLogApprovalByAppNumber", parameters);
-            return DTData;
-        }
-        protected void btnDelete_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (!string.IsNullOrEmpty(Request.QueryString["AppNumber"]))
-                {
-                    string appNumber = Request.QueryString["AppNumber"];
-                    DeleteData(appNumber);
-                    ClearData();
-                    litMessage.Visible = true;
-                    litMessage.Text = dataService.DisplayMessageTextSuccess("Deleted Successfully...!");
-                }
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-            }
-        }
-        public void DeleteData(string AppNumber)
-        {
-            try
-            {
-                SqlParameter[] parameters = {
-                    new SqlParameter("@AppNumber", SqlDbType.VarChar) { Value = AppNumber }
-                };
-                DataTable DTLeaveData = dataService.GetDataTable("select * from TMS_LeaveLogMaster where AppNumber = " + AppNumber);
-                if (DTLeaveData.Rows.Count > 0)
-                {
-                    litMessage.Visible = false;
-                    int rowID = Convert.ToInt32(DTLeaveData.Rows[0]["RowID"]);
-
-                    string StrQueryLog = "Delete From TMS_LeaveLogDetails Where LeaveLogRowID=" + rowID;
-                    string StrQuery = "Delete From TMS_LeaveLogMaster Where RowID=" + rowID;
-
-                    int DeleteRowIDLog_ = dataService.GetQueryWithoutDT(StrQueryLog);
-                    int DeleteRowID_ = dataService.GetQueryWithoutDT(StrQuery);
-
-                    if (DeleteRowID_ > 0)
-                    {
-                        litMessage.Visible = true;
-                        litMessage.Text = dataService.DisplayMessageTextSuccess("Record deleted successfully.");
-                    }
-                    else
-                    {
-                        litMessage.Visible = true;
-                        litMessage.Text = dataService.DisplayMessageTextdanger("No record found with the specified RowID.");
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-            }
-        }
-
-        protected void drpEmpList_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            try
-            {
-                litMessage.Visible = false;
-                LeaveSummary(Convert.ToInt32(drpEmpList.SelectedValue));
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-            }
-        }
-
-        public void LeaveSummary(int Selected_EmpID)
-        {
-            try
-            {
-                litMessage.Visible = false;
-                SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = Selected_EmpID } };
-                DataTable DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
-                if (DTLeaveSummary.Rows.Count > 0)
-                {
-                    lblLeaveBalance.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
-                }
-                else
-                {
-                    lblLeaveBalance.Text = "0";
-                }
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-            }
-        }
+        #endregion
     }
 }
+
+////DirectApproval
+//SqlParameter[] _ReportinggNoSendMail = { new SqlParameter("@EmpRowID", SqlDbType.VarChar) { Value = EmpRowID } };
+//DataTable DTReportinggNoSendMail = dataService.CallStoredProcedureDataTable("HRMS2_SPDirectApprovalByEmpIDList", _ReportinggNoSendMail);
+//int DTCount = DTReportinggNoSendMail.Rows.Count;
+//if (DTCount >= 1)
+//{
+//    EmpRowID_DirectApproval = Convert.ToInt32(DTReportinggNoSendMail.Rows[0]["EmpRowID"]);
+//    if (EmpRowID == EmpRowID_DirectApproval)
+//    {
+//        SqlParameter[] _DirectApprovalpara = { new SqlParameter("@LeaveRowid", SqlDbType.VarChar) { Value = LogMasterLogID },
+//            new SqlParameter("@ApprovalEmpID", SqlDbType.VarChar) { Value = ReportingToEmpID },
+//            new SqlParameter("@leavetype", SqlDbType.VarChar) { Value = 5 }
+//        };
+//        dataService.CallStoredProcedureDataTable("HRMS2_SPDirectLeaveApproval", _DirectApprovalpara);
+
+//        //Approval
+//        DataTable TempDT;
+//        DataTable TestDT;
+//        TempDT = dataService.GetDataTable($"SELECT * FROM TMS_LeaveLogMaster AS A, TMS_LeaveLogDetails AS B WHERE A.RowID = B.LeaveLogRowID AND A.RowID = {Convert.ToInt32(LogMasterLogID)}");
+//        if (TempDT.Rows.Count > 0)
+//        {
+//            for (int i = 0; i < TempDT.Rows.Count; i++)
+//            {
+//                TestDT = dataService.GetDataTable($"TMS_GetDailyAttendance {Convert.ToInt32(TempDT.Rows[i]["EmployeeRowID"])}, '{Convert.ToDateTime(TempDT.Rows[i]["LeaveDate"]).ToString("dd/MMM/yyyy")}', 'Transfer'");
+//            }
+//        }
+//    }
+//}
+//else
+//{
+//    DataTable DTData = GetDuplicate(txtAppNumber.Text.Trim(), 5);
+//    if (DTData.Rows.Count == 0)
+//    {
+//        MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);  //Mail Sent                       
+
+//        string LeaveFrom = Convert.ToDateTime(txtLeaveFrom.Text).ToString("dd'/'MM'/'yy");
+//        string LeaveTO = Convert.ToDateTime(txtLeaveTo.Text).ToString("dd'/'MM'/'yy");
+
+//        SendMsgWhatsAPP(txtAppNumber.Text, txtLeavedays.Text, LeaveFrom, LeaveTO, txtReason.Text, EmpRowID);  //Whats App
+//        ClearData();
+//    }
+//    else
+//    {
+//        litMessage.Visible = true;
+//        litMessage.Text = dataService.DisplayMessageTextSuccess("Mail/Message already sent for this Application Number...!");
+//    }
+//}
