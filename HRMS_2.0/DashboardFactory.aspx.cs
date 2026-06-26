@@ -192,6 +192,7 @@ namespace HRMS_2._0
             DataRow dr = rows[0];
 
             string statusCode = dr["Status"].ToString();
+            string FactorystatusCode = dr["Factory_Manual_Remarks"].ToString();
             string IgnoredStaus = dr["IgnoredStatus"].ToString();
             int _IsWeekOff = dr["IsWeekOff"] != DBNull.Value ? Convert.ToInt32(dr["IsWeekOff"]) : 0;
 
@@ -243,13 +244,20 @@ namespace HRMS_2._0
                         break;
                     }
 
-                case "LWP":
-                case "LOP":
-                case "LV":
+                case "FULL_LWP":
+                case "FULL_LOP":
+                case "HALF_LWP":
+                case "HALF_LOP":
 
                     DateTime selectedDateL = e.Day.Date;
 
+                    string _LeaveAppNumber = dr["AppNumber"].ToString();
                     statusText = "Leave(Adv.)";
+                    if (!string.IsNullOrWhiteSpace(_LeaveAppNumber))
+                    {
+                        statusText = $"Leave(Adv.) [{_LeaveAppNumber}]";
+                    }
+
                     e.Cell.BackColor = System.Drawing.Color.Yellow;
                     string ApprovedByHead = Convert.ToString(dr["ApprovedByHead"]);
                     if (ApprovedByHead == "A")
@@ -271,45 +279,56 @@ namespace HRMS_2._0
                         break;
                     }
 
-                    string _LeaveAppNumber = dr["AppNumber"].ToString();
-                    string Leaveurl = $"FactoryLeaveApplication.aspx?AppNumber={_LeaveAppNumber}";
-                    e.Cell.Attributes["onclick"] = $"window.location.href='{Leaveurl}'";
-                    e.Cell.ToolTip = "Check On-Duty Application";
+                    if (!string.IsNullOrWhiteSpace(_LeaveAppNumber))
+                    {
+                        string Leaveurl = $"FactoryLeaveApplication.aspx?AppNumber={_LeaveAppNumber}";
+                        e.Cell.Attributes["onclick"] = $"window.location.href='{Leaveurl}'";
+                        e.Cell.ToolTip = $"Check Leave Application (App No: {_LeaveAppNumber})";
+                    }
+                    else
+                    {
+                        e.Cell.ToolTip = "Check Leave Application";
+                    }
                     break;
 
-                case "OD":
+                //case "OD":
 
-                    DateTime selectedDateOD = e.Day.Date;
-                    bool isClosedOD = IsMonthClosed(selectedDateOD.Month, selectedDateOD.Year);
+                //    statusText = "OD";
+                //    e.Cell.BackColor = System.Drawing.Color.LightGray;
+                //    e.Cell.Style["cursor"] = "default";
+                //    break;
 
-                    if (isClosedOD)
-                    {
-                        e.Cell.BackColor = System.Drawing.Color.LightGray;
-                        e.Cell.Style["cursor"] = "not-allowed";
-                        e.Cell.ToolTip = "Month is closed. Editing not allowed.";
-                        break;
-                    }
+                //DateTime selectedDateOD = e.Day.Date;
+                //bool isClosedOD = IsMonthClosed(selectedDateOD.Month, selectedDateOD.Year);
 
-                    statusText = "On-Duty";
-                    e.Cell.BackColor = System.Drawing.Color.Yellow;
+                //if (isClosedOD)
+                //{
+                //    e.Cell.BackColor = System.Drawing.Color.LightGray;
+                //    e.Cell.Style["cursor"] = "not-allowed";
+                //    e.Cell.ToolTip = "Month is closed. Editing not allowed.";
+                //    break;
+                //}
 
-                    string ODApprovedByHead = Convert.ToString(dr["OnDutyHODApplicationApproval"]);
-                    if (ODApprovedByHead == "A")
-                    {
-                        e.Cell.BackColor = System.Drawing.Color.GreenYellow;
-                        e.Cell.Style["cursor"] = "default";
-                    }
-                    else if (ODApprovedByHead == "R")
-                    {
-                        e.Cell.BackColor = System.Drawing.Color.MediumPurple;
-                        e.Cell.Style["cursor"] = "default";
-                    }
+                //statusText = "On-Duty";
+                //e.Cell.BackColor = System.Drawing.Color.Yellow;
 
-                    string _AppNumber = dr["OnDutyAppNumber"].ToString();
-                    string ODurl = $"FactoryOnDutyApplication.aspx?AppNumber={_AppNumber}";
-                    e.Cell.Attributes["onclick"] = $"window.location.href='{ODurl}'";
-                    e.Cell.ToolTip = "Check On-Duty Application";
-                    break;
+                //string ODApprovedByHead = Convert.ToString(dr["OnDutyHODApplicationApproval"]);
+                //if (ODApprovedByHead == "A")
+                //{
+                //    e.Cell.BackColor = System.Drawing.Color.GreenYellow;
+                //    e.Cell.Style["cursor"] = "default";
+                //}
+                //else if (ODApprovedByHead == "R")
+                //{
+                //    e.Cell.BackColor = System.Drawing.Color.MediumPurple;
+                //    e.Cell.Style["cursor"] = "default";
+                //}
+
+                //string _AppNumber = dr["OnDutyAppNumber"].ToString();
+                //string ODurl = $"FactoryOnDutyApplication.aspx?AppNumber={_AppNumber}";
+                //e.Cell.Attributes["onclick"] = $"window.location.href='{ODurl}'";
+                //e.Cell.ToolTip = "Check On-Duty Application";
+                //break;
 
                 case "AB":
                     statusText = "Absent";
@@ -401,6 +420,11 @@ namespace HRMS_2._0
 
             //IG + WO combine logic
             string displayText = "";
+            if (FactorystatusCode == "OD")
+            {
+                displayText = "OD";
+            }
+
             if (IgnoredStaus == "Ignored")
             {
                 displayText = "IG";
@@ -427,7 +451,7 @@ namespace HRMS_2._0
                 lbl.Style["right"] = "4px";
                 lbl.Style["font-size"] = "12px";
 
-                lbl.ToolTip = displayText == "IG" ? "Ignored Punch" : displayText == "WO" ? "WeekOff" : "WeekOff & Ignored Punch";
+                lbl.ToolTip = displayText == "IG" ? "Ignored Punch" : displayText == "WO" ? "WeekOff" : displayText == "OD" ? "On Duty" : displayText == "IG | WO" ? "WeekOff & Ignored Punch" : displayText;
                 e.Cell.Controls.Add(lbl);
             }
 
