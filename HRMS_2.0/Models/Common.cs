@@ -1212,7 +1212,7 @@ namespace HRMS_2._0.Models
             {
                 string query = @"SELECT * FROM HRMS2_Factory_AttendanceDateLock WHERE CAST(LockDate AS DATE) = CAST('" + dt.ToString("yyyy-MM-dd") + @"' AS DATE)
                          AND IsLocked = 1 AND EmpPunchNo = " + PunchNO;
-               
+
                 return GetDataTable(query);
             }
             catch (Exception)
@@ -1243,6 +1243,25 @@ namespace HRMS_2._0.Models
             {
                 return false;
             }
+        }
+        public void UpdateAttendanceStatus(int DailyAttenRowID, string action, int SessionEmpRowID)
+        {
+            string query = "";
+            if (action == "FULL_LOP" || action == "FULL_LWP")
+            {
+                query = $@"UPDATE TMS_DailyAttendance SET Factory_Manual_Remarks = '{action}',OnLeave = 1,DayClose = 0,LeaveAppPending = 1,DayCloseBy = {SessionEmpRowID} WHERE RowID = {DailyAttenRowID}";
+            }
+            else if (action == "OD")
+            {
+                query = $@"UPDATE TMS_DailyAttendance SET DayCount = 1,FinalDayCount = 1,FinalDayCount_Min = 1,Factory_Manual_Remarks = '{action}',DayCloseBy = {SessionEmpRowID} WHERE RowID = {DailyAttenRowID}";
+            }
+            else if (action == "HALF_LOP" || action == "HALF_LWP")
+            {
+                query = $@"UPDATE TMS_DailyAttendance SET DayCount = 0.5,FinalDayCount = 0.5,FinalDayCount_Min = 0.5,PaidStatus = 'Half Leave',HodDayCount = 0.5,HodPaidStatus = 'Half Leave',HRDDayCount = 0.5,
+                       HRDPaidStatus = 'Half Leave',Factory_Manual_Remarks = '{action}',DayCloseBy = {SessionEmpRowID} WHERE RowID = {DailyAttenRowID}";
+            }
+
+            GetQueryWithoutDT(query);
         }
         #endregion
 
