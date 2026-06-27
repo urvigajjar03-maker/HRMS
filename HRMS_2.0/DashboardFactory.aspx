@@ -98,6 +98,10 @@
                 background-color: #f9f9f9;
                 font-style: italic;
             }
+
+        .card {
+            margin-bottom: 0px !important;
+        }
     </style>
     <main id="main" class="main">
         <div class="pagetitle">
@@ -123,38 +127,10 @@
                                 </div>
                             </div>
                         </div>
-                        <%--<div class="row mt-3 mb-1">
-                            <div class="col-lg-2 col-md-4 label mt-2 fw-bold">Select Employee</div>
-                            <div class="col-lg-4 col-md-8">
-                                <asp:DropDownList ID="drpEmpList" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="drpEmpList_SelectedIndexChanged"></asp:DropDownList>
-                            </div>
-                              <div class="col-lg-3"></div>
-                            <div class="col-lg-6">
-                                <div class="p-3 rounded border bg-light text-center">
-                                    <div class="fw-bold text-secondary">
-                                        Leave Balance Upto
-           
-                                        <asp:Label ID="lblmonth" runat="server" CssClass="text-primary"></asp:Label>
-                                    </div>
-
-                                    <div class="display-6 fw-bold text-success">
-                                        <asp:Label ID="lblLeaveDays" runat="server"></asp:Label>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="row mt-3 mb-3">
-                            <div class="col-lg-2 col-md-4 label mt-2 fw-bold">Month</div>
-                            <div class="col-lg-2 col-md-8">
-                                <asp:DropDownList ID="drpMonth" runat="server" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="drpMonth_SelectedIndexChanged"></asp:DropDownList>
-                            </div>
-                        </div>--%>
-
                         <div class="row mt-3">
                             <!-- Employee + Month -->
                             <div class="col-lg-7">
-                               <div class="card border-0 shadow-none">
+                                <div class="card border-0 shadow-none">
                                     <div class="card-body">
                                         <div class="row mb-3">
                                             <div class="col-lg-3 fw-bold">
@@ -175,7 +151,7 @@
                                     </div>
                                 </div>
                             </div>
-                             <div class="col-lg-2"></div>
+                            <div class="col-lg-2"></div>
                             <!-- Leave Balance -->
                             <div class="col-lg-3">
                                 <div class="p-3 rounded border bg-light text-center">
@@ -189,6 +165,7 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="row mx-2" id="divWeekOffNote" runat="server">
                             <div class="col-lg-12 col-md-4 label mt-2 fw-bold">
                                 <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">Weekoff data before <b style="color: red;">20th February 2026</b> may have been displayed incorrectly,
@@ -205,6 +182,20 @@
                                 <SelectedDayStyle CssClass="aspNetCalendarSelected" />
                                 <OtherMonthDayStyle CssClass="other-month-day" ForeColor="Gray" />
                             </asp:Calendar>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-12 text-start">
+                                <div class="d-inline-block px-3 py-2 rounded border" style="background-color: #fff8e1; border-color: #ffe082;">
+                                    <small>
+                                        <b>Notes:</b>
+                                        <span style="color: red; font-weight: bold;">OD</span> = Out Duty |
+                                         <span style="color: blue; font-weight: bold;">OT</span> = Over Time |
+                                         <span style="color: #c39bd3; font-weight: bold;">MP</span> = Manual Punch |
+                                         <span style="color: #f1c40f; font-weight: bold;">Yellow</span> = Leave / OD Pending Approval |
+                                         <span style="color: #28a745; font-weight: bold;">Green</span> = Leave / OD Approved
+                                    </small>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
