@@ -11,6 +11,20 @@
         .spandisabled {
             background: #e9ecef;
         }
+
+        .refresh-icon {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
     </style>
     <%--  <script src="master_css/assets/vendor/bootstrap/js/bootstrap.min.js"></script>--%>
     <script>
@@ -18,6 +32,7 @@
             var myModal = new bootstrap.Modal(document.getElementById('MyLeaveApplication'));
             myModal.show();
         }
+
     </script>
 
     <%--    <form id="form1" runat="server">--%>
@@ -295,6 +310,74 @@
         <!-- End Page Title -->
         <section class="section dashboard">
             <div class="row">
+                <div class="col-lg-12">
+                    <div class="col-xxl-12 col-md-12">
+                        <div class="card info-card sales-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Today's Attendance <span class="text-muted">|
+                                    <asp:Label ID="lblDate" runat="server"></asp:Label>
+                                    (<asp:Label ID="lblWeekName" runat="server"></asp:Label>)</span></h5>
+                                <div class="row text-center g-3">
+                                    <div class="col-6 col-md-2">
+                                        <div class="border rounded text-center p-2 h-100">
+                                            <small class="text-muted d-block">Status</small>
+                                            <strong class="text-success">
+                                                <asp:Label ID="lblStatus" runat="server"></asp:Label>
+                                            </strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-2">
+                                        <div class="border rounded text-center p-2 h-100">
+                                            <small class="text-muted d-block">Standard In Time</small>
+                                            <strong class="text-success">
+                                                <asp:Label ID="lblCheckIn" runat="server"></asp:Label>
+                                            </strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6 col-md-2">
+                                        <div class="border rounded text-center p-2 h-100">
+                                            <small class="text-muted d-block">Actual IN Time</small>
+                                            <strong>
+                                                <asp:Label ID="lblActualIn" runat="server"></asp:Label>
+                                            </strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6 col-md-2">
+                                        <div class="border rounded text-center p-2 h-100">
+                                            <small class="text-muted d-block">Standard Out Time</small>
+                                            <strong class="text-danger">
+                                                <asp:Label ID="lblCheckOut" runat="server"></asp:Label>
+                                            </strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6 col-md-2">
+                                        <div class="border rounded text-center p-2 h-100">
+                                            <small class="text-muted d-block">Actual Out Time</small>
+                                            <strong>
+                                                <asp:Label ID="lblActualOut" runat="server"></asp:Label>
+                                            </strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-2">
+                                        <div class="border rounded text-center p-2 h-100">
+                                            <small class="text-muted d-block">Standard Work Hrs</small>
+                                            <h5 class="mb-0 text-primary fw-bold">
+                                                <asp:Label ID="lblWorkHours" runat="server"></asp:Label>
+                                                <asp:LinkButton ID="btnRefreshWorkHours" runat="server" CssClass="ms-2 text-decoration-none" OnClick="btnRefreshWorkHours_Click">
+                                                    <i class="bi bi-arrow-repeat"></i>
+                                                </asp:LinkButton>
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="col-lg-10">
                     <div class="card">
                         <div class="card-body table-responsive">
@@ -328,7 +411,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="col-lg-2">
                     <div class="card">
                         <div class="card-body">
@@ -557,5 +639,4 @@
             </div>
         </section>
     </main>
-    <%--</form>--%>
 </asp:Content>

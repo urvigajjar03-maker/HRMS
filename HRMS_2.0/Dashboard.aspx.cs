@@ -1,9 +1,12 @@
 ﻿using AjaxControlToolkit.HtmlEditor.ToolbarButtons;
+using DocumentFormat.OpenXml.Office2016.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
 using HRMS_2._0.Models;
 using iText.StyledXmlParser.Jsoup.Parser;
 using Microsoft.Office.Interop.Excel;
 using Newtonsoft.Json;
+using Org.BouncyCastle.Asn1.Cmp;
+using Org.BouncyCastle.Asn1.Ocsp;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -21,6 +24,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Windows.Forms;
 using static HRMS_2._0.Models.Enum;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using DataTable = System.Data.DataTable;
 using Label = System.Web.UI.WebControls.Label;
 using Table = System.Web.UI.WebControls.Table;
@@ -77,7 +81,6 @@ namespace HRMS_2._0
                 Response.Redirect("Default.aspx", false);
             }
         }
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (HttpContext.Current.Session["Session_EmployeeRowID"] != null)
@@ -98,6 +101,8 @@ namespace HRMS_2._0
                     DepartmentRowID = (int)HttpContext.Current.Session["Session_DepartmentRowID"];
                     ReportingToEmpID = (int)HttpContext.Current.Session["Session_ReportingTo"];
                     ClearMessageBox();
+                    GetTodaysAttendance();
+
                     if (!IsPostBack)
                     {
                         gdAttendanceAnalysis.ShowHeader = false;
@@ -444,6 +449,88 @@ namespace HRMS_2._0
         {
             litMessage.Visible = true;
             litMessage.Text = dataService.DisplayMessageTextdanger(message);
+        }
+        public void GetTodaysAttendance()
+        {
+            try
+            {
+                litMessage.Visible = false;
+                DateTime currentTime = DateTime.Now;
+                var parameters = new[]
+                {
+                    new SqlParameter("@EmployeeRowIDStr", SqlDbType.Int) { Value = EmpRowID },
+                    new SqlParameter("@Month", SqlDbType.Int) { Value = currentTime.Month },
+                    new SqlParameter("@Year", SqlDbType.Int) { Value = currentTime.Year },
+                    new SqlParameter("@CDate", SqlDbType.Date) { Value = currentTime.ToString("yyyy-MM-dd") }
+                };
+                DataTable dt = dataService.CallStoredProcedureDataTable("HRMSAPI_TMS_AttendanceReport_ForEmployee", parameters);
+
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow dr = dt.Rows[0];
+                    DateTime? actIn = dr["InAct"] != DBNull.Value ? Convert.ToDateTime(dr["InAct"]) : (DateTime?)null;
+                    DateTime attendanceDate = Convert.ToDateTime(dr["AttenDate"]);
+
+                    lblDate.Text = attendanceDate.ToString("dd-MMM-yyyy");
+                    lblWeekName.Text = attendanceDate.ToString("dddd");
+                    string status = Convert.ToString(dr["Status"]);
+                    switch (status)
+                    {
+                        case "PR":
+                            lblStatus.Text = "Present";
+                            lblStatus.ForeColor = System.Drawing.Color.Green;
+                            break;
+
+                        case "AB":
+                            lblStatus.Text = "Absent";
+                            lblStatus.ForeColor = System.Drawing.Color.Red;
+                            break;
+
+                        case "LV":
+                            lblStatus.Text = "Leave";
+                            break;
+
+                        case "OD":
+                            lblStatus.Text = "On Duty";
+                            break;
+
+                        case "WO":
+                            lblStatus.Text = "Week Off";
+                            break;
+
+                        case "HO":
+                            lblStatus.Text = "Holiday";
+                            break;
+
+                        default:
+                            lblStatus.Text = status;
+                            lblStatus.ForeColor = System.Drawing.Color.White;
+                            break;
+                    }
+                    lblCheckIn.Text = dr["InStd"] != DBNull.Value ? Convert.ToDateTime(dr["InStd"]).ToString("hh:mm tt") : "-";
+                    lblActualIn.Text = dr["InAct"] != DBNull.Value ? Convert.ToDateTime(dr["InAct"]).ToString("hh:mm tt") : "-";
+                    lblCheckOut.Text = dr["OutStd"] != DBNull.Value ? Convert.ToDateTime(dr["OutStd"]).ToString("hh:mm tt") : "-";
+                    lblActualOut.Text = dr["OutAct"] != DBNull.Value ? Convert.ToDateTime(dr["OutAct"]).ToString("hh:mm tt") : "-";
+
+                    if (actIn.HasValue)
+                    {
+                        TimeSpan ts = DateTime.Now - actIn.Value;
+                        lblWorkHours.Text = ts.ToString(@"hh\:mm");
+                    }
+                    else
+                    {
+                        lblWorkHours.Text = "-";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex.Message);
+            }
+        }
+        protected void btnRefreshWorkHours_Click(object sender, EventArgs e)
+        {
+            GetTodaysAttendance();
         }
 
         #region "Row Databound"
