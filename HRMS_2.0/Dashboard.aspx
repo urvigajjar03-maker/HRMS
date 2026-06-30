@@ -26,16 +26,23 @@
             }
         }
     </style>
-    <%--  <script src="master_css/assets/vendor/bootstrap/js/bootstrap.min.js"></script>--%>
+
     <script>
         function openModal() {
             var myModal = new bootstrap.Modal(document.getElementById('MyLeaveApplication'));
             myModal.show();
         }
-
     </script>
 
-    <%--    <form id="form1" runat="server">--%>
+    <script>
+        setInterval(function () {
+            var btn = document.getElementById('<%= btnRefreshWorkHours.ClientID %>');
+        if (btn) {
+            btn.click();
+        }
+    }, 60000); // 60 seconds
+    </script>
+
     <!-- Modal Bday Structure -->
     <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl" role="document">
@@ -334,7 +341,6 @@
                                             </strong>
                                         </div>
                                     </div>
-
                                     <div class="col-6 col-md-2">
                                         <div class="border rounded text-center p-2 h-100">
                                             <small class="text-muted d-block">Actual IN Time</small>
@@ -343,7 +349,6 @@
                                             </strong>
                                         </div>
                                     </div>
-
                                     <div class="col-6 col-md-2">
                                         <div class="border rounded text-center p-2 h-100">
                                             <small class="text-muted d-block">Standard Out Time</small>
@@ -352,7 +357,6 @@
                                             </strong>
                                         </div>
                                     </div>
-
                                     <div class="col-6 col-md-2">
                                         <div class="border rounded text-center p-2 h-100">
                                             <small class="text-muted d-block">Actual Out Time</small>
@@ -361,7 +365,6 @@
                                             </strong>
                                         </div>
                                     </div>
-
                                     <div class="col-12 col-md-2">
                                         <div class="border rounded text-center p-2 h-100">
                                             <small class="text-muted d-block">Standard Work Hrs</small>
