@@ -959,7 +959,7 @@ namespace HRMS_2._0
             {
                 if (drpReligion.SelectedItem.Text == "--Select--")
                 {
-                    errorMessages.Add("Enter Employee Region...");
+                    errorMessages.Add("Enter Employee Religion...");
                     drpReligion.Focus();
                 }
             }
