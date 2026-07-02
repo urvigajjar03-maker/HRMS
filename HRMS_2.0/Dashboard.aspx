@@ -35,12 +35,18 @@
     </script>
 
     <script>
-        setInterval(function () {
-            var btn = document.getElementById('<%= btnRefreshWorkHours.ClientID %>');
-        if (btn) {
-            btn.click();
+        function updateTime() {
+            var now = new Date();
+            var hours = String(now.getHours()).padStart(2, '0');
+            var minutes = String(now.getMinutes()).padStart(2, '0');
+            var seconds = String(now.getSeconds()).padStart(2, '0');
+            var lbl = document.getElementById('<%= lblWorkHours.ClientID %>');
+            if (lbl) {
+                lbl.innerHTML = hours + ":" + minutes + ":" + seconds;
+            }
         }
-    }, 60000); // 60 seconds
+        updateTime();
+        setInterval(updateTime, 1000);
     </script>
 
     <!-- Modal Bday Structure -->
@@ -369,10 +375,7 @@
                                         <div class="border rounded text-center p-2 h-100">
                                             <small class="text-muted d-block">Standard Work Hrs</small>
                                             <h5 class="mb-0 text-primary fw-bold">
-                                                <asp:Label ID="lblWorkHours" runat="server"></asp:Label>
-                                                <asp:LinkButton ID="btnRefreshWorkHours" runat="server" CssClass="ms-2 text-decoration-none" OnClick="btnRefreshWorkHours_Click">
-                                                    <i class="bi bi-arrow-repeat"></i>
-                                                </asp:LinkButton>
+                                                <asp:Label ID="lblWorkHours" runat="server" ClientIDMode="Static"></asp:Label>
                                             </h5>
                                         </div>
                                     </div>
