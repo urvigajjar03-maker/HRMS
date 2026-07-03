@@ -34,19 +34,37 @@
         }
     </script>
 
-    <script>
-        function updateTime() {
-            var now = new Date();
-            var hours = String(now.getHours()).padStart(2, '0');
-            var minutes = String(now.getMinutes()).padStart(2, '0');
-            var seconds = String(now.getSeconds()).padStart(2, '0');
-            var lbl = document.getElementById('<%= lblWorkHours.ClientID %>');
-            if (lbl) {
-                lbl.innerHTML = hours + ":" + minutes + ":" + seconds;
+    <script type="text/javascript">
+        window.onload = function () {
+            function updateWorkHours() {
+                debugger
+                var inEl = document.getElementById('<%= lblActualIn.ClientID %>');
+                var outEl = document.getElementById('<%= lblWorkHours.ClientID %>');
+
+                if (!inEl || !outEl) return;
+
+                var inTimeText = inEl.innerText.trim();
+
+                var parts = inTimeText.split(':');
+                if (parts.length < 2) return;
+
+                // ✅ CHECKIN TIME (today)
+                var inTime = new Date();
+                inTime.setHours(parseInt(parts[0]), parseInt(parts[1]), parseInt(parts[2] || 0), 0);
+
+                var now = new Date();
+                var diff = now.getTime() - inTime.getTime();
+
+                if (diff < 0) diff = 0;
+                var hours = Math.floor(diff / (1000 * 60 * 60));
+                var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+                outEl.innerHTML = String(hours).padStart(2, '0') + ":" + String(minutes).padStart(2, '0');
             }
-        }
-        updateTime();
-        setInterval(updateTime, 1000);
+
+            updateWorkHours();
+            setInterval(updateWorkHours, 1000);
+        };
     </script>
 
     <!-- Modal Bday Structure -->
