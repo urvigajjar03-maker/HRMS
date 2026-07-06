@@ -46,7 +46,6 @@
                                                         <%# Container.DataItemIndex + 1 %>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:BoundField DataField="LeaveStatus" HeaderText="Status" ItemStyle-Width="50px" ApplyFormatInEditMode="false" />
                                                 <asp:TemplateField HeaderText="Application Number" ItemStyle-Width="50px">
                                                     <ItemTemplate>
                                                         <asp:LinkButton ID="lnkAppNumber" runat="server" CommandName="ViewData" CommandArgument='<%# Eval("AppNumber") + "|" + Eval("LeaveApplicationDate") %>' CssClass="link-primary">

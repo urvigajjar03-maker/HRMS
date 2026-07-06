@@ -95,20 +95,26 @@ namespace HRMS_2._0
                 int cellCount = e.Row.Cells.Count;
                 if (e.Row.RowType == DataControlRowType.DataRow)
                 {
-                    string LeaveStatus_ = rowView["LeaveStatus"].ToString();
-                    if (LeaveStatus_ == "Approved")
+                    LinkButton btnEdit = (LinkButton)e.Row.FindControl("lnkAppNumber");
+                    if (btnEdit != null)
                     {
-                        foreach (TableCell cell in e.Row.Cells)
-                        {
-                            cell.Style.Add("background-color", "#D1FFBD");
-                        }
-
-                        LinkButton btnEdit = (LinkButton)e.Row.FindControl("lnkAppNumber");
-                        if (btnEdit != null)
-                        {
-                            btnEdit.Enabled = false;
-                        }
+                        btnEdit.Enabled = false;
                     }
+
+                    //string LeaveStatus_ = rowView["LeaveStatus"].ToString();
+                    //if (LeaveStatus_ == "Approved")
+                    //{
+                    //    //foreach (TableCell cell in e.Row.Cells)
+                    //    //{
+                    //    //    cell.Style.Add("background-color", "#D1FFBD");
+                    //    //}
+
+                    //    LinkButton btnEdit = (LinkButton)e.Row.FindControl("lnkAppNumber");
+                    //    if (btnEdit != null)
+                    //    {
+                    //        btnEdit.Enabled = false;
+                    //    }
+                    //}
                 }
             }
             catch (Exception ex)

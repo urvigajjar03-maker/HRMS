@@ -46,6 +46,22 @@
             <div class="spinner-border text-light" style="width: 3rem; height: 3rem;"></div>
         </div>
     </div>
+    <div class="modal fade" id="imgModal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <img id="popupImage" style="max-width: 100%; max-height: 700px;" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showImage(src) {
+            document.getElementById("popupImage").src = src;
+            $('#imgModal').modal('show');
+        }
+</script>
     <main id="main" class="main">
         <div class="pagetitle">
             <h1>Leave Application</h1>
@@ -58,25 +74,23 @@
                 </ol>
             </nav>
         </div>
+        <asp:Literal ID="litMessage" runat="server" Visible="false"></asp:Literal>
         <section class="section">
             <div class="row">
+                <div id="divMasterDivision" runat="server" class="row align-items-center mt-3 mb-2">
+                    <div class="col-lg-5">
+                        <label class="form-label fw-bold">Master Division</label>
+                        <div class="border rounded p-2 bg-white">
+                            <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1 loader-control"
+                                AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" />
+                        </div>
+                    </div>
+                    <hr class="border border-dark border-1 opacity-75 border-dotted mt-3">
+                </div>
                 <div class="col-lg-7">
                     <div class="card">
                         <div class="card-body">
-                            <div id="divMasterDivision" runat="server" class="row align-items-center mt-3 mb-2">
-                                <div class="col-lg-7">
-                                    <label class="form-label fw-bold">Master Division</label>
-                                    <div class="border rounded p-2 bg-white">
-                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1 loader-control"
-                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" />
-                                    </div>
-                                </div>
-                                <hr class="border border-dark border-1 opacity-75 border-dotted mt-3">
-                            </div>
-
-                            <div class="row g-3 pt-2">
-                                <asp:Literal ID="litMessage" runat="server" Visible="false"></asp:Literal>
-                                <br />
+                            <div class="row g-3 pt-2 mt-1">
                                 <div class="col-md-7">
                                     <label for="inputName5" class="form-label">Employee List</label>
                                     <asp:DropDownList CssClass="form-select" ID="drpEmpList" runat="server" AutoPostBack="true" OnSelectedIndexChanged="drpEmpList_SelectedIndexChanged"></asp:DropDownList>
@@ -160,7 +174,44 @@
                                     </a>
                                 </div>
                             </div>
-                            <%--  </form>--%>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            Attachments
+                        </div>
+                        <div class="card-body">
+                            <!-- Upload Section -->
+                            <div class="my-3">
+                                <label class="form-label fw-bold">Upload Attachment</label>
+                                <asp:FileUpload ID="fuAttachment" runat="server" CssClass="form-control" />
+                            </div>
+                            <div class="my-3">
+                                <asp:Button ID="btnUpload" runat="server" Text="Upload" CssClass="btn btn-outline-success text-end" OnClick="btnUpload_Click" />
+                            </div>
+                            <hr />
+                            <!-- Attachment List -->
+                            <label class="form-label fw-bold">Uploaded Files</label>
+                            <asp:GridView ID="gvAttachment" runat="server" AutoGenerateColumns="False" CssClass="table table-bordered table-striped" EmptyDataText="No Record Found" DataKeyNames="RowID"
+                                EmptyDataRowStyle-HorizontalAlign="Center" EmptyDataRowStyle-VerticalAlign="Middle" OnRowDataBound="gvAttachment_RowDataBound">
+                                <Columns>
+                                    <asp:BoundField DataField="FileName" HeaderText="File Name" />
+                                    <asp:BoundField DataField="UploadDate" HeaderText="Upload Date" DataFormatString="{0:dd/MM/yyyy}" />
+                                    <asp:TemplateField HeaderText="Attachment" ItemStyle-VerticalAlign="Middle" ItemStyle-HorizontalAlign="Center">
+                                        <ItemTemplate>
+                                            <asp:Image ID="imgAttachment" runat="server" Width="60" Height="60" Style="cursor: pointer" onclick="showImage(this.src);" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="Delete">
+                                        <ItemTemplate>
+                                            <asp:LinkButton ID="lnkDelete" runat="server" CssClass="btn btn-danger btn-sm" CommandArgument='<%# Eval("RowID") %>' OnClick="lnkDelete_Click"
+                                                OnClientClick="return confirm('Are you sure you want to delete this attachment?'); "> Delete </asp:LinkButton>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                </Columns>
+                            </asp:GridView>
                         </div>
                     </div>
                 </div>

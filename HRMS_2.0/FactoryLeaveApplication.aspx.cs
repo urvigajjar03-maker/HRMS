@@ -1,14 +1,17 @@
-﻿using HRMS_2._0.Models;
+﻿using DocumentFormat.OpenXml.Drawing.Spreadsheet;
+using HRMS_2._0.Models;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.IO;
 using System.Linq;
 using System.Net.Mail;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace HRMS_2._0
 {
@@ -54,6 +57,7 @@ namespace HRMS_2._0
                         else
                         {
                             GetMaxAppNumber();
+                            BindAttachment();
                             txtAppDate.Text = DateTime.Now.ToString("dd/MM/yy");
                             CboLeaveType.SelectedIndex = 2;
 
@@ -260,6 +264,23 @@ namespace HRMS_2._0
                     litMessage.Visible = false;
                     int rowID = Convert.ToInt32(DTLeaveData.Rows[0]["RowID"]);
 
+                    DataTable TempDT = dataService.GetDataTable($"SELECT * FROM TMS_LeaveLogMaster AS A, TMS_LeaveLogDetails AS B WHERE A.RowID = B.LeaveLogRowID AND A.RowID = {Convert.ToInt32(rowID)}");
+                    if (TempDT.Rows.Count > 0)
+                    {
+                        for (int i = 0; i < TempDT.Rows.Count; i++)
+                        {
+                            int SelectedEmpRowID = Convert.ToInt32(TempDT.Rows[i]["EmployeeRowID"]);
+                            string AttenDate = Convert.ToDateTime(TempDT.Rows[i]["LeaveDate"]).ToString("yyyy-MM-dd");
+                            DataTable dtAttendance = dataService.GetDataTable($@"SELECT RowID, IsWeekOff FROM TMS_DailyAttendance WHERE AttenDate = '{AttenDate}' AND EmpRowID = {SelectedEmpRowID}");
+
+                            if (dtAttendance.Rows.Count == 0)
+                                continue;
+
+                            int DailyAttenRowID = Convert.ToInt32(dtAttendance.Rows[0]["RowID"]);
+                            dataService.DeleteAttendanceStatus(DailyAttenRowID, SessionEmpRowID);
+                        }
+                    }
+
                     string StrQueryLog = "Delete From TMS_LeaveLogDetails Where LeaveLogRowID=" + rowID;
                     string StrQuery = "Delete From TMS_LeaveLogMaster Where RowID=" + rowID;
 
@@ -318,6 +339,14 @@ namespace HRMS_2._0
             {
                 errorMessages.Add("LWP Leave cannot be applied because Leave Balance is 0.");
             }
+
+            //Upload attchment
+            DataTable dt = dataService.GetDataTable("SELECT COUNT(*) AS Total FROM HRMS2_FactoryLeaveApplicationAttachment WHERE LeaveAppNumber = '" + txtAppNumber.Text.Trim() + "'");
+            if (Convert.ToInt32(dt.Rows[0]["Total"]) == 0)
+            {
+                errorMessages.Add("Please upload at least one attachment...!");
+            }
+
             if (errorMessages.Any())
             {
                 litMessage.Visible = true;
@@ -366,6 +395,7 @@ namespace HRMS_2._0
                     btnEdit.Visible = true;
                     Session["LeaveLogMasterID"] = LeaveRowID;
                     LeaveSummary(Convert.ToInt32(drpEmpList.SelectedValue));
+                    BindAttachment();
                 }
             }
             catch (Exception ex)
@@ -449,6 +479,8 @@ namespace HRMS_2._0
                 }
 
                 int EmpRowID = Convert.ToInt32(drpEmpList.SelectedValue);
+                int empCode = Convert.ToInt32(dataService.GetDataTable("Select [NEWID] from Master_EmployeeMaster where Rowid = " + EmpRowID).Rows[0][0]);
+
                 int RowCount = Convert.ToInt32(dataService.GetDataTable("SELECT COUNT(*) FROM TMS_LeaveLogMaster WHERE AppNumber = '" + txtAppNumber.Text.Trim() + "' AND EmployeeRowId = " + EmpRowID).Rows[0][0]);
                 if (RowCount > 0)
                 {
@@ -514,6 +546,7 @@ namespace HRMS_2._0
                     if (DTData.Rows.Count == 0)
                     {
                         //Approval
+                        DataTable TestDT;
                         DataTable TempDT = dataService.GetDataTable($"SELECT * FROM TMS_LeaveLogMaster AS A, TMS_LeaveLogDetails AS B WHERE A.RowID = B.LeaveLogRowID AND A.RowID = {Convert.ToInt32(LogMasterLogID)}");
                         if (TempDT.Rows.Count > 0)
                         {
@@ -524,6 +557,8 @@ namespace HRMS_2._0
                             {
                                 int SelectedEmpRowID = Convert.ToInt32(TempDT.Rows[i]["EmployeeRowID"]);
                                 string AttenDate = Convert.ToDateTime(TempDT.Rows[i]["LeaveDate"]).ToString("yyyy-MM-dd");
+
+                                TestDT = dataService.GetDataTable($"EXEC TMS_GetDailyAttendance {SelectedEmpRowID}, '{AttenDate}', 'Transfer'");
 
                                 DataTable dtAttendance = dataService.GetDataTable($@"SELECT RowID, IsWeekOff FROM TMS_DailyAttendance WHERE AttenDate = '{AttenDate}' AND EmpRowID = {SelectedEmpRowID}");
 
@@ -559,10 +594,10 @@ namespace HRMS_2._0
 
                         MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);  //Mail Sent                       
 
-                        string LeaveFrom = Convert.ToDateTime(txtLeaveFrom.Text).ToString("dd'/'MM'/'yy");
-                        string LeaveTO = Convert.ToDateTime(txtLeaveTo.Text).ToString("dd'/'MM'/'yy");
+                        //string LeaveFrom = Convert.ToDateTime(txtLeaveFrom.Text).ToString("dd'/'MM'/'yy");
+                        //string LeaveTO = Convert.ToDateTime(txtLeaveTo.Text).ToString("dd'/'MM'/'yy");
+                        //SendMsgWhatsAPP(txtAppNumber.Text, txtLeavedays.Text, LeaveFrom, LeaveTO, txtReason.Text, EmpRowID);  //Whats App
 
-                        SendMsgWhatsAPP(txtAppNumber.Text, txtLeavedays.Text, LeaveFrom, LeaveTO, txtReason.Text, EmpRowID);  //Whats App
                         ClearData();
                     }
                     else
@@ -697,9 +732,11 @@ namespace HRMS_2._0
                 {
                     string appNumber = Request.QueryString["AppNumber"];
                     DeleteData(appNumber);
+                    dataService.GetQueryWithoutDT("Update HRMS2_FactoryLeaveApplicationAttachment SET IsActive = 0 WHERE LeaveAppNumber= '" + appNumber + "'");
                     ClearData();
                     litMessage.Visible = true;
                     litMessage.Text = dataService.DisplayMessageTextSuccess("Deleted Successfully...!");
+                    Response.Redirect("FactoryLeaveApplicationList.aspx", false);
                 }
             }
             catch (Exception ex)
@@ -801,68 +838,74 @@ namespace HRMS_2._0
 
                     DataTable DTEmployeeData = dataService.GetDataTable("Select * from Master_EmployeeMaster where RowID = " + EmpRowID);
                     MailFrom = dataService.GlobalMailFrom;
-                    //MailTo = "Urvi.Gajjar@italiagroup.in";
-                    MailTo = dataService.GetDataTable("Select MailID_Office from Master_EmployeeMaster where RowID =" + ReportingToEmpID).Rows[0][0].ToString();
+                    MailTo = dataService.GetDataTable("Select MailID_Office from Master_EmployeeMaster where DepartmentRowID = 29 and [Left] = 'N' and DivisionRowID = 2 and MailID_Office <> '' and " +
+                          "MasterDivisionID = 1 ").Rows[0][0].ToString();
+                    //MailTo = dataService.GetDataTable("Select MailID_Office from Master_EmployeeMaster where DepartmentRowID = 29 and [Left] = 'N' and DivisionRowID = 2 and MailID_Office <> '' and " +
+                    //      "MasterDivisionID = " + rdoMasterDivisionList.SelectedValue).Rows[0][0].ToString();
 
                     if (MailFrom != "")
                     {
-                        //DTReportinggNoSendMail
-                        SqlParameter[] _ReportinggNoSendMail = { new SqlParameter("@EmpRowID", SqlDbType.VarChar) { Value = ReportingToEmpID } };
-                        DataTable DTReportinggNoSendMail = dataService.CallStoredProcedureDataTable("HRMS2_SPMailandWhatsAppNotSendEmpList", _ReportinggNoSendMail);
-                        int nOTsENDcOUNT = DTReportinggNoSendMail.Rows.Count;
-                        if (nOTsENDcOUNT != 0)
+                        if (MailTo != "")
                         {
-                            EmpRowID_NottosendMail = Convert.ToInt32(DTReportinggNoSendMail.Rows[0]["EmpRowID"]);
+                            //DTReportinggNoSendMail
+                            SqlParameter[] _ReportinggNoSendMail = { new SqlParameter("@EmpRowID", SqlDbType.VarChar) { Value = ReportingToEmpID } };
+                            DataTable DTReportinggNoSendMail = dataService.CallStoredProcedureDataTable("HRMS2_SPMailandWhatsAppNotSendEmpList", _ReportinggNoSendMail);
+                            int nOTsENDcOUNT = DTReportinggNoSendMail.Rows.Count;
+                            if (nOTsENDcOUNT != 0)
+                            {
+                                EmpRowID_NottosendMail = Convert.ToInt32(DTReportinggNoSendMail.Rows[0]["EmpRowID"]);
+                            }
+
+                            if (ReportingToEmpID != EmpRowID_NottosendMail)
+                            {
+                                int leaveAPPEmpROWID = Convert.ToInt16(DTMAILTO_Details.Rows[0]["RowId"]);
+                                DataTable DT_ReportingToDetails = dataService.GetDataTable("select * from Master_EmployeeMaster where RowID = " + ReportingToEmpID);
+                                string ReportingToName = DT_ReportingToDetails.Rows[0]["EmpFirstName"].ToString() + " " + DT_ReportingToDetails.Rows[0]["EmpSurname"].ToString();
+
+                                mail.From = new MailAddress(MailFrom);
+                                mail.To.Add(MailTo);
+
+                                mail.Subject = "Leave Application Request of " + DTMAILTO_Details.Rows[0]["EmpName"];
+
+                                Body = "<p>Respected Sir/Ma'am, </p>";
+                                Body += "<p>I kindly request Leave Approval for the following details:</p>";
+                                Body += "<ul>";
+
+                                Body += "<h3>Employee Details</h3>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Employee Name: </b>" + DTMAILTO_Details.Rows[0]["EmpName"] + "</li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Department Name: </b>" + DTMAILTO_Details.Rows[0]["DeptName"] + "</li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Designation Name: </b>" + DTMAILTO_Details.Rows[0]["Designation"] + "</li>";
+
+                                Body += "<h3>Leave Details</h3>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Application Number: </b>" + AppNumber + "</li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Leave Type: </b> " + DTMAILTO_Details.Rows[0]["LeaveCode"] + "</li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Leave Consider as: </b> " + DTMAILTO_Details.Rows[0]["LWPLOP"] + "</li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Day Leave Type(Half/Full): </b> " + DayLeaveType + "</li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Start Date: </b>" + LeaveFrom + "</li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>End Date: </b>" + LeaveTO + " </li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Total Days: </b>" + DTMAILTO_Details.Rows[0]["TotalDays"] + " </li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Leave Days: </b>" + DTMAILTO_Details.Rows[0]["TotalLeaveDays"] + " </li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Reason: </b> " + DTMAILTO_Details.Rows[0]["ReasonDetails"] + "</li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Address During Leave: </b> " + DTMAILTO_Details.Rows[0]["AddressDuringLeave"] + "</li>";
+                                Body += "</ul>";
+
+                                Body += "<p>Thank you for your attention and support.</p>";
+
+                                mail.Body = Body;
+                                mail.IsBodyHtml = true;
+
+                                dataService.SendEmail(mail);
+                                MailLog(EmpRowID, MailFrom, MailTo, MailCC, MailBCC, "Mail Sent Successfully.", "Success", AppNumber, LeaveFrom, LeaveTO.ToString());
+                                litMessage.Visible = true;
+                                litMessage.Text = dataService.DisplayMessageTextSuccess("Mail Sent Successfully.");
+                            }
                         }
-
-                        if (ReportingToEmpID != EmpRowID_NottosendMail)
+                        else
                         {
-                            int leaveAPPEmpROWID = Convert.ToInt16(DTMAILTO_Details.Rows[0]["RowId"]);
-                            DataTable DT_ReportingToDetails = dataService.GetDataTable("select * from Master_EmployeeMaster where RowID = " + ReportingToEmpID);
-                            string ReportingToName = DT_ReportingToDetails.Rows[0]["EmpFirstName"].ToString() + " " + DT_ReportingToDetails.Rows[0]["EmpSurname"].ToString();
-
-                            string approveUrl = domain + $"ApprovalPage.aspx?Status=approve&applicationNumber={AppNumber}&ReportingID={ReportingToEmpID}&LeaveEmployeeID={leaveAPPEmpROWID}&LeaveType=1";
-                            string rejectUrl = domain + $"ApprovalPage.aspx?Status=reject&applicationNumber={AppNumber}&ReportingID={ReportingToEmpID}&LeaveEmployeeID={leaveAPPEmpROWID}&LeaveType=1";
-
-                            mail.From = new MailAddress(MailFrom);
-                            mail.To.Add(MailTo);
-
-                            mail.Subject = "Leave Application Request of " + DTMAILTO_Details.Rows[0]["EmpName"];
-
-                            Body = "<p>Respected Sir/Ma'am, </p>";
-                            Body += "<p>I kindly request Leave Approval for the following details:</p>";
-                            Body += "<ul>";
-
-                            Body += "<h3>Employee Details</h3>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Employee Name: </b>" + DTMAILTO_Details.Rows[0]["EmpName"] + "</li>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Department Name: </b>" + DTMAILTO_Details.Rows[0]["DeptName"] + "</li>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Designation Name: </b>" + DTMAILTO_Details.Rows[0]["Designation"] + "</li>";
-
-                            Body += "<h3>Leave Details</h3>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Application Number: </b>" + AppNumber + "</li>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Leave Type: </b> " + DTMAILTO_Details.Rows[0]["LeaveCode"] + "</li>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Leave Consider as: </b> " + DTMAILTO_Details.Rows[0]["LWPLOP"] + "</li>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Day Leave Type(Half/Full): </b> " + DayLeaveType + "</li>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Start Date: </b>" + LeaveFrom + "</li>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>End Date: </b>" + LeaveTO + " </li>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Total Days: </b>" + DTMAILTO_Details.Rows[0]["TotalDays"] + " </li>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Leave Days: </b>" + DTMAILTO_Details.Rows[0]["TotalLeaveDays"] + " </li>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Reason: </b> " + DTMAILTO_Details.Rows[0]["ReasonDetails"] + "</li>";
-                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Address During Leave: </b> " + DTMAILTO_Details.Rows[0]["AddressDuringLeave"] + "</li>";
-                            Body += "</ul>";
-
-                            Body += "<a href='" + approveUrl + "' style='margin-right:10px;color:#fff;border-color:#28a745;background-color:#28a745;font-weight:400;text-align:center;border:1px solid transparent;padding:.375rem .75rem;line-height:3.5;border-radius:.25rem;text-transform: uppercase;'>Approve Leave</a>";
-                            Body += "<a href='" + rejectUrl + "' style='color:#fff;border-color:#dc3545;background-color:#dc3545;font-weight:400;text-align:center;border:1px solid transparent;padding:.375rem .75rem;line-height:3.5;border-radius:.25rem;text-transform: uppercase;'>Reject Leave</a>";
-
-                            Body += "<p>Thank you for your attention and support.</p>";
-
-                            mail.Body = Body;
-                            mail.IsBodyHtml = true;
-
-                            dataService.SendEmail(mail);
-                            MailLog(EmpRowID, MailFrom, MailTo, MailCC, MailBCC, "Mail Sent Successfully.", "Success", AppNumber, LeaveFrom, LeaveTO.ToString());
+                            MailLog(EmpRowID, MailFrom, MailTo, MailCC, MailBCC, "Mail To not Getting. Please Re-login and try.!", "Fail", AppNumber, LeaveFrom, LeaveTO.ToString());
                             litMessage.Visible = true;
-                            litMessage.Text = dataService.DisplayMessageTextSuccess("Mail Sent Successfully.");
+                            litMessage.Text = dataService.DisplayMessageTextdanger("Mail To not Getting. Please Re-login and try.!");
+                            return;
                         }
                     }
                     else
@@ -964,6 +1007,105 @@ namespace HRMS_2._0
             }
         }
         #endregion
+
+        #region Attchment
+        private void BindAttachment()
+        {
+            try
+            {
+                litMessage.Visible = false;
+                DataTable dt = dataService.GetDataTable("SELECT * FROM HRMS2_FactoryLeaveApplicationAttachment WHERE IsActive = 1 AND LeaveAppNumber = '" + txtAppNumber.Text + "'");
+                gvAttachment.DataSource = dt;
+                gvAttachment.DataBind();
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        protected void btnUpload_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+                if (fuAttachment.HasFile)
+                {
+                    if (drpEmpList.SelectedValue == "0")
+                    {
+                        litMessage.Visible = true;
+                        UIMessage.ShowMessage(this, litMessage, "Please Select Employee First...!", UIHelper.MessageType.Error);
+                        return;
+                    }
+
+                    byte[] fileBytes = fuAttachment.FileBytes;
+                    int EmpRowID = Convert.ToInt32(drpEmpList.SelectedValue);
+                    int empCode = Convert.ToInt32(dataService.GetDataTable("Select [NEWID] from Master_EmployeeMaster where Rowid = " + EmpRowID).Rows[0][0]);
+
+                    SqlParameter[] parameters =
+                    {
+                        new SqlParameter("@EmpRowId", SqlDbType.Int) { Value = EmpRowID },
+                        new SqlParameter("@EmpCode", SqlDbType.Int) { Value = empCode },
+                        new SqlParameter("@LeaveAppNumber", SqlDbType.VarChar) { Value = txtAppNumber.Text.Trim() },
+                        new SqlParameter("@FileName", SqlDbType.VarChar) { Value = Path.GetFileName(fuAttachment.FileName) },
+                        new SqlParameter("@FileData", SqlDbType.VarBinary) { Value = fileBytes },
+                        new SqlParameter("@IsActive", SqlDbType.Bit) { Value = true },
+                        new SqlParameter("@WhoUploadedID", SqlDbType.Int) { Value = SessionEmpRowID }
+                    };
+
+                    dataService.CallStoredProcedureDataTableReturnID("HRMS2_FactoryLeaveApplicationAttachment_Insert", parameters);
+                    BindAttachment();
+                }
+                else
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage, "Please select at least one file to upload...!", UIHelper.MessageType.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        protected void gvAttachment_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                Image img = (Image)e.Row.FindControl("imgAttachment");
+                DataRowView drv = (DataRowView)e.Row.DataItem;
+
+                if (drv["FileData"] != DBNull.Value)
+                {
+                    byte[] bytes = (byte[])drv["FileData"];
+                    string base64 = Convert.ToBase64String(bytes);
+                    string imageUrl = "data:image/jpeg;base64," + base64;
+                    img.ImageUrl = imageUrl;
+                }
+            }
+        }
+        protected void lnkDelete_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = false;
+
+                LinkButton btn = (LinkButton)sender;
+                int rowId = Convert.ToInt32(btn.CommandArgument);
+                dataService.GetQueryWithoutDT("Update HRMS2_FactoryLeaveApplicationAttachment SET IsActive = 0 WHERE RowID=" + rowId);
+                BindAttachment();
+
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, "Attachment deleted successfully.", UIHelper.MessageType.Success);
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        #endregion
+
     }
 }
 

@@ -1038,6 +1038,7 @@ namespace HRMS_2._0.Models
                     string EmpName = DTMAILTO_Details.Rows[0]["EmpFirstName"].ToString() + " " + DTMAILTO_Details.Rows[0]["EmpSurname"].ToString();
                     int ReportingToEmpID = Convert.ToInt32(DTMAILTO_Details.Rows[0]["ReportingTo"]);
                     string ReportingToContactNumber = GetDataTable("select ContactNumber from Master_EmployeeContactPhoneDtl where ContactNoTypeRowID = 3 and EmployeeRowID = " + ReportingToEmpID).Rows[0][0].ToString();
+                    //string ReportingToContactNumber = GetDataTable("select ContactNumber from Master_EmployeeContactPhoneDtl where ContactNoTypeRowID = 3 and EmployeeRowID = " + ReportingToEmpID).Rows[0][0].ToString();
                     //string ReportingToContactNumber = "9724980846";
 
                     using (var wb = new WebClient())
@@ -1261,6 +1262,14 @@ namespace HRMS_2._0.Models
                        HRDPaidStatus = 'Half Leave',Factory_Manual_Remarks = '{action}',DayCloseBy = {SessionEmpRowID} WHERE RowID = {DailyAttenRowID}";
             }
 
+            GetQueryWithoutDT(query);
+        }
+        public void DeleteAttendanceStatus(int DailyAttenRowID, int SessionEmpRowID)
+        {
+            string query = "";
+
+
+                query = $@"UPDATE TMS_DailyAttendance SET Factory_Manual_Remarks = '',OnLeave = 0,DayClose = 0,LeaveAppPending = 1,DayCloseBy = {SessionEmpRowID} WHERE RowID = {DailyAttenRowID}";
             GetQueryWithoutDT(query);
         }
         #endregion
