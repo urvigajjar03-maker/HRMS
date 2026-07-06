@@ -763,6 +763,7 @@ namespace HRMS_2._0
                     ClearData();
                     litMessage.Visible = true;
                     litMessage.Text = dataService.DisplayMessageTextSuccess("Deleted Successfully...!");
+                    Response.Redirect("LeaveApplicationList.aspx", false);
                 }
             }
             catch (Exception ex)
