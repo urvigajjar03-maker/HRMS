@@ -38,8 +38,7 @@
                             <div class="row">
                                 <div class="card-body table-responsive">
                                     <div class="col-md-12 p-0" style="height: 400px; overflow-y: auto;">
-                                        <asp:GridView ID="gdleaveApplication" runat="server" CssClass="table table-bordered p-md-0 fs-09" AutoGenerateColumns="false" OnRowDataBound="gdleaveApplication_RowDataBound"
-                                            OnRowCommand="gdleaveApplication_RowCommand">
+                                        <asp:GridView ID="gdleaveApplication" runat="server" CssClass="table table-bordered p-md-0 fs-09" AutoGenerateColumns="false" OnRowCommand="gdleaveApplication_RowCommand"><%--OnRowDataBound="gdleaveApplication_RowDataBound"--%>
                                             <Columns>
                                                 <asp:TemplateField HeaderText="Sr. No." ItemStyle-Width="50px">
                                                     <ItemTemplate>

@@ -87,41 +87,42 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
-        protected void gdleaveApplication_RowDataBound(object sender, GridViewRowEventArgs e)
-        {
-            try
-            {
-                DataRowView rowView = (DataRowView)e.Row.DataItem;
-                int cellCount = e.Row.Cells.Count;
-                if (e.Row.RowType == DataControlRowType.DataRow)
-                {
-                    LinkButton btnEdit = (LinkButton)e.Row.FindControl("lnkAppNumber");
-                    if (btnEdit != null)
-                    {
-                        btnEdit.Enabled = false;
-                    }
 
-                    //string LeaveStatus_ = rowView["LeaveStatus"].ToString();
-                    //if (LeaveStatus_ == "Approved")
-                    //{
-                    //    //foreach (TableCell cell in e.Row.Cells)
-                    //    //{
-                    //    //    cell.Style.Add("background-color", "#D1FFBD");
-                    //    //}
+        //protected void gdleaveApplication_RowDataBound(object sender, GridViewRowEventArgs e)
+        //{
+        //    try
+        //    {
+        //        DataRowView rowView = (DataRowView)e.Row.DataItem;
+        //        int cellCount = e.Row.Cells.Count;
+        //        if (e.Row.RowType == DataControlRowType.DataRow)
+        //        {
+        //            //LinkButton btnEdit = (LinkButton)e.Row.FindControl("lnkAppNumber");
+        //            //if (btnEdit != null)
+        //            //{
+        //            //    btnEdit.Enabled = false;
+        //            //}
 
-                    //    LinkButton btnEdit = (LinkButton)e.Row.FindControl("lnkAppNumber");
-                    //    if (btnEdit != null)
-                    //    {
-                    //        btnEdit.Enabled = false;
-                    //    }
-                    //}
-                }
-            }
-            catch (Exception ex)
-            {
-                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-            }
-        }
+        //            //string LeaveStatus_ = rowView["LeaveStatus"].ToString();
+        //            //if (LeaveStatus_ == "Approved")
+        //            //{
+        //            //    //foreach (TableCell cell in e.Row.Cells)
+        //            //    //{
+        //            //    //    cell.Style.Add("background-color", "#D1FFBD");
+        //            //    //}
+
+        //            //    LinkButton btnEdit = (LinkButton)e.Row.FindControl("lnkAppNumber");
+        //            //    if (btnEdit != null)
+        //            //    {
+        //            //        btnEdit.Enabled = false;
+        //            //    }
+        //            //}
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+        //    }
+        //}
 
         protected void drpFYear_SelectedIndexChanged(object sender, EventArgs e)
         {
