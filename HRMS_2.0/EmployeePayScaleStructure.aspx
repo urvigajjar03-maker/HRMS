@@ -15,11 +15,11 @@
     </script>
     <script type="text/javascript">
         document.addEventListener("DOMContentLoaded", function () {
-            const container = document.getElementById("ContentPlaceHolder1_ChkDivisionOptions");
+            const container = document.getElementById("ContentPlaceHolder1_rdoDivisionOptions");
             if (container) {
-                const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+                const checkboxes = container.querySelectorAll('input[type="radio"]');
                 checkboxes.forEach(cb => cb.classList.add('me-1'));
-                const labels = container.querySelectorAll("label[for^='ContentPlaceHolder1_ChkDivisionOptions']");
+                const labels = container.querySelectorAll("label[for^='ContentPlaceHolder1_rdoDivisionOptions']");
                 labels.forEach(label => label.classList.add('me-2'));
             }
 
