@@ -61,7 +61,7 @@
             document.getElementById("popupImage").src = src;
             $('#imgModal').modal('show');
         }
-</script>
+    </script>
     <main id="main" class="main">
         <div class="pagetitle">
             <h1>Leave Application</h1>
@@ -85,7 +85,7 @@
                                 AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" />
                         </div>
                     </div>
-                    <hr class="border border-dark border-1 opacity-75 border-dotted mt-3">
+                    <%--<hr class="border border-dark border-1 opacity-75 border-dotted mt-3">--%>
                 </div>
                 <div class="col-lg-7">
                     <div class="card">
@@ -166,11 +166,11 @@
                                     <asp:TextBox CssClass="form-control" ID="txtadduringLeave" runat="server" TextMode="MultiLine"></asp:TextBox>
                                 </div>
                                 <div class="text-left">
-                                    <asp:Button ID="btnSave" runat="server" Text="Save" class="btn btn-success show-loader" OnClick="btnSave_Click"></asp:Button>
-                                    <asp:Button ID="btnEdit" runat="server" Text="Edit" class="btn btn-success show-loader" OnClick="btnEdit_Click" Visible="false"></asp:Button>
-                                    <asp:Button ID="btnDelete" runat="server" Text="Delete" class="btn btn-danger show-loader" OnClick="btnDelete_Click"></asp:Button>
-                                    <asp:Button ID="btnReset" runat="server" Text="Reset" class="btn btn-secondary show-loader" OnClick="btnReset_Click"></asp:Button>
-                                    <a href="FactoryLeaveApplicationList.aspx" class="btn btn-secondary show-loader">Back to List
+                                    <asp:Button ID="btnSave" runat="server" Text="Save" class="btn btn-outline-success  show-loader" OnClick="btnSave_Click"></asp:Button>
+                                    <asp:Button ID="btnEdit" runat="server" Text="Edit" class="btn btn-outline-success show-loader" OnClick="btnEdit_Click" Visible="false"></asp:Button>
+                                    <asp:Button ID="btnDelete" runat="server" Text="Delete" class="btn btn-outline-danger show-loader" OnClick="btnDelete_Click"></asp:Button>
+                                    <asp:Button ID="btnReset" runat="server" Text="Reset" class="btn btn-outline-secondary show-loader" OnClick="btnReset_Click"></asp:Button>
+                                    <a href="FactoryLeaveApplicationList.aspx" class="btn btn-outline-secondary show-loader">Back to List
                                     </a>
                                 </div>
                             </div>
@@ -189,7 +189,7 @@
                                 <asp:FileUpload ID="fuAttachment" runat="server" CssClass="form-control" />
                             </div>
                             <div class="my-3">
-                                <asp:Button ID="btnUpload" runat="server" Text="Upload" CssClass="btn btn-outline-success text-end" OnClick="btnUpload_Click" />
+                                <asp:Button ID="btnUpload" runat="server" Text="Upload" CssClass="btn btn-outline-primary text-end" OnClick="btnUpload_Click" />
                             </div>
                             <hr />
                             <!-- Attachment List -->
