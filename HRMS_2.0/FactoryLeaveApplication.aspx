@@ -91,16 +91,28 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="row g-3 pt-2 mt-1">
-                                <div class="col-md-7">
+                                <div class="col-md-6">
                                     <label for="inputName5" class="form-label">Employee List</label>
                                     <asp:DropDownList CssClass="form-select" ID="drpEmpList" runat="server" AutoPostBack="true" OnSelectedIndexChanged="drpEmpList_SelectedIndexChanged"></asp:DropDownList>
                                 </div>
-                                <div class="col-md-5">
+                                <div class="col-md-3">
                                     <div class="card shadow-sm border-0 bg-light">
                                         <div class="card-body py-2">
-                                            <small class="text-muted">Leave Balance</small>
+                                            <small class="text-muted">Leave Balance Upto
+                                                <asp:Label ID="lblmonth" runat="server" CssClass="text-primary"></asp:Label></small>
                                             <div class="text-success fw-bold" style="font-size: 28px;">
                                                 <asp:Label ID="lblLeaveBalance" runat="server"></asp:Label>
+                                                <span class="fs-6 text-muted">Days</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card shadow-sm border-0 bg-light">
+                                        <div class="card-body py-2">
+                                            <small class="text-muted">Virtual Leave Bal.</small>
+                                            <div class="text-success fw-bold" style="font-size: 28px;">
+                                                <asp:Label ID="lblLeaveBalanceVirtual" runat="server"></asp:Label>
                                                 <span class="fs-6 text-muted">Days</span>
                                             </div>
                                         </div>

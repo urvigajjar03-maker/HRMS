@@ -1,4 +1,6 @@
-﻿using DocumentFormat.OpenXml.Drawing.Spreadsheet;
+﻿using DocumentFormat.OpenXml.Bibliography;
+using DocumentFormat.OpenXml.Drawing.Spreadsheet;
+using DocumentFormat.OpenXml.VariantTypes;
 using HRMS_2._0.Models;
 using System;
 using System.Collections.Generic;
@@ -11,6 +13,7 @@ using System.Net.Mail;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace HRMS_2._0
@@ -230,10 +233,24 @@ namespace HRMS_2._0
                 if (DTLeaveSummary.Rows.Count > 0)
                 {
                     lblLeaveBalance.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+                    DateTime LeaveDate = Convert.ToDateTime(txtAppDate.Text);
+                    DataTable dtVirtualLeave = dataService.GetDataTable("SELECT TOP 1 VirtualLeaveBalance FROM HRMS2_FactoryVirtualLeave WHERE EmpRowID = " + Selected_EmpID +
+                        " AND LMonth = " + LeaveDate.Month + " AND LYear = " + LeaveDate.Year);
+                    if (dtVirtualLeave.Rows.Count > 0)
+                    {
+                        lblLeaveBalanceVirtual.Text = dtVirtualLeave.Rows[0]["VirtualLeaveBalance"].ToString();
+                    }
+                    else
+                    {
+                        lblLeaveBalanceVirtual.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+                    }
+                    lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
                 }
                 else
                 {
                     lblLeaveBalance.Text = "0";
+                    lblLeaveBalanceVirtual.Text = "0";
+                    lblmonth.Text = DateTime.Now.ToString("MMMM");
                 }
             }
             catch (Exception ex)
@@ -286,6 +303,31 @@ namespace HRMS_2._0
 
                     int DeleteRowIDLog_ = dataService.GetQueryWithoutDT(StrQueryLog);
                     int DeleteRowID_ = dataService.GetQueryWithoutDT(StrQuery);
+
+                    //HRMS2_FactoryVirtualLeave
+                    double OpeningBalance = Convert.ToDouble(lblLeaveBalance.Text);
+                    double DeletedLeaveDays = Convert.ToDouble(txtLeavedays.Text);
+                    DateTime LeaveDate = Convert.ToDateTime(txtAppDate.Text);
+                    double ExistingLeaveTaken = GetVirtualLeaveValue(Convert.ToInt32(drpEmpList.SelectedValue), LeaveDate.Month, LeaveDate.Year, "LeaveTaken");
+                    double LeaveTaken = ExistingLeaveTaken - DeletedLeaveDays;
+                    if (LeaveTaken < 0)
+                    {
+                        LeaveTaken = 0;
+                    }
+                    double VirtualLeaveBalance = Math.Max(0, OpeningBalance - LeaveTaken);
+                    int empCode = Convert.ToInt32(dataService.GetDataTable("Select [NEWID] from Master_EmployeeMaster where Rowid = " + Convert.ToInt32(drpEmpList.SelectedValue)).Rows[0][0]);
+
+                    SqlParameter[] VirtualLeaveParameters =
+                    {
+                        new SqlParameter("@EmpRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpEmpList.SelectedValue) },
+                        new SqlParameter("@EmpCode", SqlDbType.Int) { Value = empCode },
+                        new SqlParameter("@LMonth", SqlDbType.Int) { Value = LeaveDate.Month },
+                        new SqlParameter("@LYear", SqlDbType.Int) { Value = LeaveDate.Year },
+                        new SqlParameter("@OpeningBalance", SqlDbType.Float) { Value = OpeningBalance },
+                        new SqlParameter("@LeaveTaken", SqlDbType.Float) { Value = LeaveTaken },
+                        new SqlParameter("@VirtualLeaveBalance", SqlDbType.Float) { Value = VirtualLeaveBalance }
+                    };
+                    dataService.CallStoredProcedure("HRMS2_FactoryVirtualLeaveInsertUpdate",VirtualLeaveParameters);
 
                     if (DeleteRowID_ > 0)
                     {
@@ -403,6 +445,15 @@ namespace HRMS_2._0
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
+        }
+        private double GetVirtualLeaveValue(int empRowID, int month, int year, string columnName)
+        {
+            DataTable dt = dataService.GetDataTable("SELECT TOP 1 " + columnName + " FROM HRMS2_FactoryVirtualLeave" + " WHERE EmpRowID = " + empRowID + " AND LMonth = " + month + " AND LYear = " + year);
+            if (dt.Rows.Count > 0 && dt.Rows[0][columnName] != DBNull.Value)
+            {
+                return Convert.ToDouble(dt.Rows[0][columnName]);
+            }
+            return 0;
         }
         #endregion
 
@@ -542,73 +593,98 @@ namespace HRMS_2._0
                         }
                     }
 
-                    DataTable DTData = GetDuplicate(txtAppNumber.Text.Trim(), 5);
-                    if (DTData.Rows.Count == 0)
+                    //-------------------------------------------- Approval ---------------------------------------------------------
+                    DataTable TestDT;
+                    DataTable TempDT = dataService.GetDataTable($"SELECT * FROM TMS_LeaveLogMaster AS A, TMS_LeaveLogDetails AS B WHERE A.RowID = B.LeaveLogRowID AND A.RowID = {Convert.ToInt32(LogMasterLogID)}");
+                    if (TempDT.Rows.Count > 0)
                     {
-                        //Approval
-                        DataTable TestDT;
-                        DataTable TempDT = dataService.GetDataTable($"SELECT * FROM TMS_LeaveLogMaster AS A, TMS_LeaveLogDetails AS B WHERE A.RowID = B.LeaveLogRowID AND A.RowID = {Convert.ToInt32(LogMasterLogID)}");
-                        if (TempDT.Rows.Count > 0)
+                        int AvailableLeave = Convert.ToInt32(lblLeaveBalance.Text);
+                        int LWPCount = 0;
+
+                        for (int i = 0; i < TempDT.Rows.Count; i++)
                         {
-                            int AvailableLeave = Convert.ToInt32(lblLeaveBalance.Text);
-                            int LWPCount = 0;
+                            int SelectedEmpRowID = Convert.ToInt32(TempDT.Rows[i]["EmployeeRowID"]);
+                            string AttenDate = Convert.ToDateTime(TempDT.Rows[i]["LeaveDate"]).ToString("yyyy-MM-dd");
 
-                            for (int i = 0; i < TempDT.Rows.Count; i++)
+                            TestDT = dataService.GetDataTable($"EXEC TMS_GetDailyAttendance {SelectedEmpRowID}, '{AttenDate}', 'Transfer'");
+
+                            DataTable dtAttendance = dataService.GetDataTable($@"SELECT RowID, IsWeekOff FROM TMS_DailyAttendance WHERE AttenDate = '{AttenDate}' AND EmpRowID = {SelectedEmpRowID}");
+
+                            if (dtAttendance.Rows.Count == 0)
+                                continue;
+
+                            if (Convert.ToInt32(dtAttendance.Rows[0]["IsWeekOff"]) == 1)
+                                continue;
+
+                            string Remark = "";
+
+                            if (CboLWPLOP.SelectedValue == "LWP")
                             {
-                                int SelectedEmpRowID = Convert.ToInt32(TempDT.Rows[i]["EmployeeRowID"]);
-                                string AttenDate = Convert.ToDateTime(TempDT.Rows[i]["LeaveDate"]).ToString("yyyy-MM-dd");
-
-                                TestDT = dataService.GetDataTable($"EXEC TMS_GetDailyAttendance {SelectedEmpRowID}, '{AttenDate}', 'Transfer'");
-
-                                DataTable dtAttendance = dataService.GetDataTable($@"SELECT RowID, IsWeekOff FROM TMS_DailyAttendance WHERE AttenDate = '{AttenDate}' AND EmpRowID = {SelectedEmpRowID}");
-
-                                if (dtAttendance.Rows.Count == 0)
-                                    continue;
-
-                                if (Convert.ToInt32(dtAttendance.Rows[0]["IsWeekOff"]) == 1)
-                                    continue;
-
-                                string Remark = "";
-
-                                if (CboLWPLOP.SelectedValue == "LWP")
+                                if (LWPCount < AvailableLeave)
                                 {
-                                    if (LWPCount < AvailableLeave)
-                                    {
-                                        Remark = rdoFullDay.Checked ? "FULL_LWP" : "HALF_LWP";
-                                        LWPCount++;
-                                    }
-                                    else
-                                    {
-                                        Remark = rdoFullDay.Checked ? "FULL_LOP" : "HALF_LOP";
-                                    }
+                                    Remark = rdoFullDay.Checked ? "FULL_LWP" : "HALF_LWP";
+                                    LWPCount++;
                                 }
                                 else
                                 {
                                     Remark = rdoFullDay.Checked ? "FULL_LOP" : "HALF_LOP";
                                 }
-
-                                int DailyAttenRowID = Convert.ToInt32(dtAttendance.Rows[0]["RowID"]);
-                                dataService.UpdateAttendanceStatus(DailyAttenRowID, Remark, SessionEmpRowID);
                             }
-                        }
+                            else
+                            {
+                                Remark = rdoFullDay.Checked ? "FULL_LOP" : "HALF_LOP";
+                            }
 
-                        MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);  //Mail Sent                       
+                            int DailyAttenRowID = Convert.ToInt32(dtAttendance.Rows[0]["RowID"]);
+                            dataService.UpdateAttendanceStatus(DailyAttenRowID, Remark, SessionEmpRowID);
+                        }
+                    }
+
+                    //------------------------------------------- Leave Monthly Details ---------------------------------------------------------
+
+                    DateTime LeaveDate = Convert.ToDateTime(txtAppDate.Text);
+
+                    double LeaveTaken = 0;
+                    double OpeningBalance = Convert.ToDouble(lblLeaveBalance.Text);
+
+                    double ExistingLeaveTaken = GetVirtualLeaveValue(EmpRowID, LeaveDate.Month, LeaveDate.Year, "LeaveTaken");
+                    LeaveTaken = ExistingLeaveTaken + Convert.ToDouble(txtLeavedays.Text);
+
+                    double VirtualLeaveBalance = Math.Max(0, OpeningBalance - LeaveTaken);
+
+                    SqlParameter[] VirtualLeaveParameters =
+                    {
+                        new SqlParameter("@EmpRowID", SqlDbType.Int) { Value = EmpRowID },
+                        new SqlParameter("@EmpCode", SqlDbType.Int) { Value = empCode },
+                        new SqlParameter("@LMonth", SqlDbType.Int) { Value = LeaveDate.Month },
+                        new SqlParameter("@LYear", SqlDbType.Int) { Value = LeaveDate.Year },
+                        new SqlParameter("@OpeningBalance", SqlDbType.Float) { Value = OpeningBalance },
+                        new SqlParameter("@LeaveTaken", SqlDbType.Float) { Value = LeaveTaken },
+                        new SqlParameter("@VirtualLeaveBalance", SqlDbType.Float) { Value = VirtualLeaveBalance }
+                    };
+                    dataService.CallStoredProcedure("HRMS2_FactoryVirtualLeaveInsertUpdate", VirtualLeaveParameters);
+
+                    //---------------------------------------------- MAIL
+                    DataTable DTData = GetDuplicate(txtAppNumber.Text.Trim(), 5);
+                    if (DTData.Rows.Count == 0)
+                    {
+                        MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);  //Mail Sent
 
                         //string LeaveFrom = Convert.ToDateTime(txtLeaveFrom.Text).ToString("dd'/'MM'/'yy");
                         //string LeaveTO = Convert.ToDateTime(txtLeaveTo.Text).ToString("dd'/'MM'/'yy");
                         //SendMsgWhatsAPP(txtAppNumber.Text, txtLeavedays.Text, LeaveFrom, LeaveTO, txtReason.Text, EmpRowID);  //Whats App
 
                         ClearData();
+
+                        litMessage.Visible = true;
+                        litMessage.Text = dataService.DisplayMessageTextSuccess("Leave Application added Successfully..!");
+                        Response.Redirect("FactoryLeaveApplicationList.aspx", false);
                     }
                     else
                     {
                         litMessage.Visible = true;
                         litMessage.Text = dataService.DisplayMessageTextSuccess("Mail/Message already sent for this Application Number...!");
                     }
-
-                    litMessage.Visible = true;
-                    litMessage.Text = dataService.DisplayMessageTextSuccess("Leave Application added Successfully..!");
-                    Response.Redirect("FactoryLeaveApplicationList.aspx", false);
                 }
             }
             catch (Exception ex)
@@ -622,7 +698,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
-                Response.Redirect("LeaveApplicationForm.aspx?Status=Leaves", false);
+                Response.Redirect("FactoryLeaveApplicationList.aspx?Status=Leaves", false);
             }
             catch (Exception ex)
             {
