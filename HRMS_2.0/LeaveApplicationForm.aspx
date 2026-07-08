@@ -42,23 +42,9 @@
                 <div class="col-lg-7">
                     <div class="card">
                         <div class="card-body">
-                            <%--<form class="row g-3" id="form1" runat="server">--%>
                             <div class="row g-3 pt-3">
                                 <asp:Literal ID="litMessage" runat="server" Visible="false"></asp:Literal>
                                 <br />
-                                <%-- <div class="col-md-12">
-                                    <div class="alert alert-success d-flex justify-content-between align-items-center shadow-sm">
-                                        <div>
-                                            <strong>🏖️ Leave Balance</strong>
-                                        </div>
-                                        <div>
-                                            <span id="ContentPlaceHolder1_lblLeaveBalance" class="fs-3 fw-bold">
-                                                <asp:Label ID="lblLeaveBalance" runat="server" CssClass="form-label fw-bold"></asp:Label>
-                                            </span>
-                                            <small>Days</small>
-                                        </div>
-                                    </div>
-                                </div>--%>
                                 <div class="col-md-12">
                                     <div class="card shadow-sm border-start border-5 border-success leave-balance-card">
                                         <div class="card-body">
@@ -66,7 +52,7 @@
                                                 <div class="col-8">
                                                     <h6 class="text-muted">Available Leave Balance</h6>
                                                     <h3 class="text-success fw-bold mb-0">
-                                                        <asp:Label ID="lblLeaveBalance" runat="server"></asp:Label>Days</h3>
+                                                        <asp:Label ID="lblLeaveBalance" runat="server"></asp:Label> Days</h3>
                                                 </div>
                                                 <div class="col-4 text-end">
                                                     <i class="bi bi-calendar-check"
@@ -143,7 +129,6 @@
                                     <asp:Button ID="brnbacktolist" runat="server" Text="Back to List" class="btn btn-secondary" OnClick="brnbacktolist_Click"></asp:Button>
                                 </div>
                             </div>
-                            <%--  </form>--%>
                         </div>
                     </div>
                 </div>

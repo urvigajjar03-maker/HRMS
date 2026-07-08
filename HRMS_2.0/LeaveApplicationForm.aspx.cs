@@ -49,6 +49,7 @@ namespace HRMS_2._0
                         if (!string.IsNullOrEmpty(appNumber) && !string.IsNullOrEmpty(dateValue))
                         {
                             FetchWiseAppNumberData(appNumber);
+                            LeaveSummary(EmpRowID);
                         }
                         //else if (!string.IsNullOrEmpty(appNumber))
                         //{
