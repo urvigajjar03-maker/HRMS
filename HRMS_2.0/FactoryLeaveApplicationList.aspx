@@ -52,7 +52,6 @@
                                                         </asp:LinkButton>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:BoundField DataField="AppNumber" HeaderText="AppNumber" ItemStyle-Width="50px" ApplyFormatInEditMode="false" />
                                                 <asp:BoundField DataField="EmployeeName" HeaderText="Employee Name" ItemStyle-Width="150px" ApplyFormatInEditMode="false" />
                                                 <asp:BoundField DataField="LeaveApplicationDate" HeaderText="Leave Application Date" ItemStyle-Width="150px" ApplyFormatInEditMode="false" DataFormatString="{0:dd/MM/yy}" />
                                                 <asp:BoundField DataField="LeaveDetails" HeaderText="Leave Details" ItemStyle-Width="80px" ApplyFormatInEditMode="false" />
