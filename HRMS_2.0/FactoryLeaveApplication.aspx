@@ -24,6 +24,33 @@
             initializeDatePicker("<%= txtLeaveTo.ClientID %>");
         });
     </script>
+    <script type="text/javascript">
+        function CheckAttachment() {
+
+            var attachmentCount =
+                parseInt(document.getElementById('<%= hdnAttachmentCount.ClientID %>').value) || 0;
+
+            // Existing attachment already available
+            if (attachmentCount > 0) {
+                document.getElementById('<%= hdnAttachmentResponse.ClientID %>').value = "YES";
+                return true;
+            }
+
+            // New file selected
+            var fileUpload = document.getElementById('<%= fuAttachment.ClientID %>');
+            if (fileUpload && fileUpload.value !== '') {
+                document.getElementById('<%= hdnAttachmentResponse.ClientID %>').value = "YES";
+                return true;
+            }
+
+            var result = confirm("Have you uploaded the attachment?\n\nOK = Yes\nCancel = No");
+
+            document.getElementById('<%= hdnAttachmentResponse.ClientID %>').value =
+                result ? "YES" : "NO";
+
+            return true;
+        }
+    </script>
     <style>
         .mandatory {
             color: red;
@@ -91,16 +118,28 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="row g-3 pt-2 mt-1">
-                                <div class="col-md-7">
+                                <div class="col-md-6">
                                     <label for="inputName5" class="form-label">Employee List</label>
                                     <asp:DropDownList CssClass="form-select" ID="drpEmpList" runat="server" AutoPostBack="true" OnSelectedIndexChanged="drpEmpList_SelectedIndexChanged"></asp:DropDownList>
                                 </div>
-                                <div class="col-md-5">
+                                <div class="col-md-3">
                                     <div class="card shadow-sm border-0 bg-light">
                                         <div class="card-body py-2">
-                                            <small class="text-muted">Leave Balance</small>
+                                            <small class="text-muted">Leave Bal. Upto
+                                                <asp:Label ID="lblmonth" runat="server" CssClass="text-primary"></asp:Label></small>
                                             <div class="text-success fw-bold" style="font-size: 28px;">
                                                 <asp:Label ID="lblLeaveBalance" runat="server"></asp:Label>
+                                                <span class="fs-6 text-muted">Days</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card shadow-sm border-0 bg-light">
+                                        <div class="card-body py-2">
+                                            <small class="text-muted">Virtual Leave Bal.</small>
+                                            <div class="text-success fw-bold" style="font-size: 28px;">
+                                                <asp:Label ID="lblLeaveBalanceVirtual" runat="server"></asp:Label>
                                                 <span class="fs-6 text-muted">Days</span>
                                             </div>
                                         </div>
@@ -166,12 +205,11 @@
                                     <asp:TextBox CssClass="form-control" ID="txtadduringLeave" runat="server" TextMode="MultiLine"></asp:TextBox>
                                 </div>
                                 <div class="text-left">
-                                    <asp:Button ID="btnSave" runat="server" Text="Save" class="btn btn-outline-success  show-loader" OnClick="btnSave_Click"></asp:Button>
+                                    <asp:Button ID="btnSave" runat="server" Text="Save" class="btn btn-outline-success  show-loader" OnClick="btnSave_Click" OnClientClick="return CheckAttachment();"></asp:Button>
                                     <asp:Button ID="btnEdit" runat="server" Text="Edit" class="btn btn-outline-success show-loader" OnClick="btnEdit_Click" Visible="false"></asp:Button>
                                     <asp:Button ID="btnDelete" runat="server" Text="Delete" class="btn btn-outline-danger show-loader" OnClick="btnDelete_Click"></asp:Button>
                                     <asp:Button ID="btnReset" runat="server" Text="Reset" class="btn btn-outline-secondary show-loader" OnClick="btnReset_Click"></asp:Button>
-                                    <a href="FactoryLeaveApplicationList.aspx" class="btn btn-outline-secondary show-loader">Back to List
-                                    </a>
+                                    <a href="FactoryLeaveApplicationList.aspx" class="btn btn-outline-secondary show-loader">Back to List</a>
                                 </div>
                             </div>
                         </div>
@@ -187,6 +225,8 @@
                             <div class="my-3">
                                 <label class="form-label fw-bold">Upload Attachment</label>
                                 <asp:FileUpload ID="fuAttachment" runat="server" CssClass="form-control" />
+                                <asp:HiddenField ID="hdnAttachmentResponse" runat="server" />
+                                <asp:HiddenField ID="hdnAttachmentCount" runat="server" Value="0" />
                             </div>
                             <div class="my-3">
                                 <asp:Button ID="btnUpload" runat="server" Text="Upload" CssClass="btn btn-outline-primary text-end" OnClick="btnUpload_Click" />

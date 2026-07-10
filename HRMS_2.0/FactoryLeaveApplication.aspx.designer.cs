@@ -51,6 +51,15 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.DropDownList drpEmpList;
 
         /// <summary>
+        /// lblmonth control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblmonth;
+
+        /// <summary>
         /// lblLeaveBalance control.
         /// </summary>
         /// <remarks>
@@ -58,6 +67,15 @@ namespace HRMS_2._0
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblLeaveBalance;
+
+        /// <summary>
+        /// lblLeaveBalanceVirtual control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblLeaveBalanceVirtual;
 
         /// <summary>
         /// txtAppNumber control.
@@ -220,6 +238,24 @@ namespace HRMS_2._0
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload fuAttachment;
+
+        /// <summary>
+        /// hdnAttachmentResponse control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnAttachmentResponse;
+
+        /// <summary>
+        /// hdnAttachmentCount control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnAttachmentCount;
 
         /// <summary>
         /// btnUpload control.

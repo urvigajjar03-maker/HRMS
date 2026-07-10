@@ -751,6 +751,20 @@ namespace HRMS_2._0
                     {
                         drpAction.Enabled = true;
                     }
+
+                    //============================ Leave Attendance =====================================
+                    DataTable dtLeave = dataService.GetDataTable(@"SELECT 1 FROM TMS_LeaveLogDetails D
+                                        INNER JOIN TMS_LeaveLogMaster M ON M.RowID = D.LeaveLogRowID
+                                        INNER JOIN Master_EmployeeMaster EM ON EM.RowID = M.EmployeeRowID WHERE EM.NewID = " + Convert.ToInt32(EmpPunchNo) + @"
+                                        AND CAST(D.LeaveDate AS DATE) = '" + Convert.ToDateTime(txtDate.Text).ToString("yyyy-MM-dd") + "'");
+                    if (dtLeave.Rows.Count > 0)
+                    {
+                        drpAction.Enabled = false;
+                    }
+                    else
+                    {
+                        drpAction.Enabled = true;
+                    }
                 }
             }
             catch (Exception ex)
