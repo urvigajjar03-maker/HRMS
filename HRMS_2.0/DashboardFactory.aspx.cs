@@ -517,6 +517,29 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+        //public void LeaveSummary(int Selected_EmpID)
+        //{
+        //    try
+        //    {
+        //        litMessage.Visible = false;
+        //        SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = Selected_EmpID } };
+        //        DataTable DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
+        //        if (DTLeaveSummary.Rows.Count > 0)
+        //        {
+        //            lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
+        //            lblLeaveDays.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+        //        }
+        //        else
+        //        {
+        //            lblLeaveDays.Text = "0";
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        litMessage.Visible = true;
+        //        UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+        //    }
+        //}
         public void LeaveSummary(int Selected_EmpID)
         {
             try
@@ -526,12 +549,29 @@ namespace HRMS_2._0
                 DataTable DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
                 if (DTLeaveSummary.Rows.Count > 0)
                 {
-                    lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
                     lblLeaveDays.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+                    int selectedMonth = Convert.ToInt32(drpMonth.SelectedValue);
+                    int year = DateTime.Now.Year;
+                    DateTime monthStart = new DateTime(year, selectedMonth, 1);
+                    DateTime monthEnd = monthStart.AddMonths(1).AddDays(-1);
+
+                    DataTable dtVirtualLeave = dataService.GetDataTable(@"SELECT TOP 1 VirtualLeaveBalance FROM HRMS2_FactoryVirtualLeave WHERE EmpRowID = " + Selected_EmpID + @"
+                                               AND LMonth = " + selectedMonth + @" AND LYear = " + year + @" ORDER BY LogDate DESC");
+                    if (dtVirtualLeave.Rows.Count > 0)
+                    {
+                        lblLeaveBalanceVirtual.Text = dtVirtualLeave.Rows[0]["VirtualLeaveBalance"].ToString();
+                    }
+                    else
+                    {
+                        lblLeaveBalanceVirtual.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+                    }
+                    lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
                 }
                 else
                 {
                     lblLeaveDays.Text = "0";
+                    lblLeaveBalanceVirtual.Text = "0";
+                    lblmonth.Text = DateTime.Now.ToString("MMMM");
                 }
             }
             catch (Exception ex)

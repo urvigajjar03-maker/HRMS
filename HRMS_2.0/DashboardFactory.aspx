@@ -151,7 +151,6 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-2"></div>
                             <!-- Leave Balance -->
                             <div class="col-lg-3">
                                 <div class="p-3 rounded border bg-light text-center">
@@ -161,6 +160,14 @@
                                     </div>
                                     <div class="display-6 fw-bold text-success">
                                         <asp:Label ID="lblLeaveDays" runat="server"></asp:Label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-2">
+                                <div class="p-3 rounded border bg-light text-center">
+                                    <div class="fw-bold text-secondary">Virtual Leave Bal </div>
+                                    <div class="display-6 fw-bold text-success">
+                                        <asp:Label ID="lblLeaveBalanceVirtual" runat="server"></asp:Label>
                                     </div>
                                 </div>
                             </div>
