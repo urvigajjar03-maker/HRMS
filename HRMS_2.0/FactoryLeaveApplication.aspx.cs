@@ -652,7 +652,7 @@ namespace HRMS_2._0
                     DataTable TempDT = dataService.GetDataTable($"SELECT * FROM TMS_LeaveLogMaster AS A, TMS_LeaveLogDetails AS B WHERE A.RowID = B.LeaveLogRowID AND A.RowID = {Convert.ToInt32(LogMasterLogID)}");
                     if (TempDT.Rows.Count > 0)
                     {
-                        int AvailableLeave = Convert.ToInt32(lblLeaveBalance.Text);
+                        double AvailableLeave = Convert.ToDouble(lblLeaveBalance.Text);
                         int LWPCount = 0;
 
                         for (int i = 0; i < TempDT.Rows.Count; i++)
@@ -703,7 +703,6 @@ namespace HRMS_2._0
                     double actualLeaveDays = Convert.ToDouble(txtLeavedays.Text);
                     double LeaveTaken = 0;
                     double OpeningBalance = Convert.ToDouble(lblLeaveBalance.Text);
-
                     //for (DateTime dt = fromDate; dt <= toDate; dt = dt.AddDays(1))
                     //{
                     //    DataTable dtWO = dataService.GetDataTable(@"SELECT 1 FROM TMS_LeaveLogDetails D INNER JOIN TMS_LeaveLogMaster M ON M.RowID = D.LeaveLogRowID WHERE M.EmployeeRowID = " + EmpRowID + @"
@@ -719,7 +718,6 @@ namespace HRMS_2._0
                     //        actualLeaveDays += 1;
                     //    }
                     //}
-
                     double ExistingLeaveTaken = GetVirtualLeaveValue(EmpRowID, LeaveDate.Month, LeaveDate.Year, "LeaveTaken");
                     LeaveTaken = ExistingLeaveTaken + actualLeaveDays;
 
