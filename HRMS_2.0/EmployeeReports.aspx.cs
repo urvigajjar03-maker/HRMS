@@ -90,7 +90,12 @@ namespace HRMS_2._0
                 string Emps_IDStr = ReportingToStr(EmpRowID);
 
                 DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
-                dataService.FillCombo("Select RowID,EmpFirstName + ' ' +  EmpSurname As EmpFirstName From Master_EmployeeMaster Where RowID In(" + Emps_IDStr + ") And [Left]='N' And DivisionRowId In(1,3) Order By EmpFirstName + ' '  + EmpSurname", drpEmployeeName);
+
+                //string divisionIds = (EmpRowID == 535) ? "2" : "1,2,3";
+                string divisionIds = "1,2,3";
+                string StrQuery = @"SELECT RowID,EmpFirstName + ' ' + EmpSurname AS EmpFirstName FROM Master_EmployeeMaster WHERE RowID IN (" + Emps_IDStr + @") AND [Left] = 'N' AND 
+                                    DivisionRowId IN (" + divisionIds + @") ORDER BY EmpFirstName + ' ' + EmpSurname";
+                dataService.FillCombo(StrQuery, drpEmployeeName);
                 dataService.FillComboDT(BindDropDowns.Tables[1], drpMonth);
                 drpEmployeeName.SelectedValue = EmpRowID.ToString();
                 drpMonth.SelectedValue = DateTime.Now.Month.ToString();
