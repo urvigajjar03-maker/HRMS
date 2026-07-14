@@ -402,6 +402,60 @@ namespace HRMS_2._0
         protected global::System.Web.UI.WebControls.Literal litMessage;
 
         /// <summary>
+        /// btnPersonalWorkMinutesSummary control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnPersonalWorkMinutesSummary;
+
+        /// <summary>
+        /// btnAttendanceSummary control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAttendanceSummary;
+
+        /// <summary>
+        /// btnAttendanceAnalysis control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAttendanceAnalysis;
+
+        /// <summary>
+        /// btnLeaveSummary control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnLeaveSummary;
+
+        /// <summary>
+        /// BtndSubordinatesApplicationDecisionAwaited control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button BtndSubordinatesApplicationDecisionAwaited;
+
+        /// <summary>
+        /// btnSubordinatesApplicationAwaited control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnSubordinatesApplicationAwaited;
+
+        /// <summary>
         /// lblDate control.
         /// </summary>
         /// <remarks>

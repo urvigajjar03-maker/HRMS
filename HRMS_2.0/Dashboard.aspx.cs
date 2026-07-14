@@ -100,17 +100,23 @@ namespace HRMS_2._0
                     EmpRowID = (int)HttpContext.Current.Session["Session_EmployeeRowID"];
                     DepartmentRowID = (int)HttpContext.Current.Session["Session_DepartmentRowID"];
                     ReportingToEmpID = (int)HttpContext.Current.Session["Session_ReportingTo"];
+
                     ClearMessageBox();
                     GetTodaysAttendance();
 
                     if (!IsPostBack)
                     {
-                        gdAttendanceAnalysis.ShowHeader = false;
-                        FactoryDashboardAndBirthDayMenuLock();
-                        BindGrids();
-                        BindWorkAnniversary();
-                    }
+                        if (Session["DashboardLoaded"] == null)
+                        {
+                            divSubordinatesApplicationAwaited.Visible = false;
+                            gdAttendanceAnalysis.ShowHeader = false;
+                            FactoryDashboardAndBirthDayMenuLock();
 
+                            BindOwnAttendance();
+                            ScriptManager.RegisterStartupScript(this, GetType(), "Load1", "setTimeout(function(){ document.getElementById('" + btnPersonalWorkMinutesSummary.ClientID + "').click(); },100);", true);
+                            BindWorkAnniversary();
+                        }
+                    }
                     BindTodayBdayListName();
                 }
             }
@@ -131,195 +137,6 @@ namespace HRMS_2._0
             }
             //Common.DBClose();
         }
-        public void BindGrids()
-        {
-            try
-            {
-                //Main SP for getting aa Table
-                litMessage.Visible = false;
-                SqlParameter[] parameters = { new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = 0 } };
-                DTDashBoard = dataService.CallStoredProcedureDataTable("Tran_GetDashboard_K_WithPendingAPP_Min", parameters);
-
-                for (int i = 0; i < DTDashBoard.Rows.Count; i++)
-                {
-                    string ParaStr = "";
-                    GridHeader = DTDashBoard.Rows[i]["Title"].ToString();
-                    SPname = DTDashBoard.Rows[i]["Details"].ToString();
-                    Text_Procedure = DTDashBoard.Rows[i]["Text_Procedure"].ToString();
-                    ParameterName = DTDashBoard.Rows[i]["ParameterName"].ToString();
-                    DisplayNo = Convert.ToInt32(DTDashBoard.Rows[i]["DisplaySrNo"]);
-
-                    int ParCount = ParameterName.Split(',').Length;
-                    string[] S = ParameterName.Split(',');
-                    for (int i2 = 0; i2 < ParCount; i2++)
-                    {
-                        if (S[i2] == "EmployeeRowID")
-                        {
-                            ParaStr += EmpRowID.ToString() + ",";
-                        }
-
-                        if (S[i2] == "DepartmentRowID")
-                        {
-                            ParaStr += DepartmentRowID.ToString() + ",";
-                        }
-
-                        if (S[i2] == "EmployeeRowIDStr")
-                        {
-                            ParaStr += EmpRowIDStr + ",";
-                        }
-                    }
-                    ParaStr = ParaStr.Substring(0, ParaStr.Length - 1);
-
-                    //OwnAttendenceApplication
-                    if (DisplayNo == 1)
-                    {
-                        SqlParameter[] OWnparameters = {
-                            new SqlParameter("@EmployeeRowID", SqlDbType.BigInt) { Value = ParaStr }
-                        };
-                        DataSet DSOwnAttendenceApplication = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //DashBoard_TMS_GetAttendancePendingStatusNew_Min
-                        DTOwnAttendenceApplication = DSOwnAttendenceApplication.Tables[1];
-
-                        gdOwnAttendenceApplication.DataSource = DTOwnAttendenceApplication;
-                        gdOwnAttendenceApplication.DataBind();
-                    }
-
-                    //Subordinates Application - Decision Awaited
-                    if (DisplayNo == 2)
-                    {
-                        SqlParameter[] OWnparameters = {
-                        new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
-                        new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = ParaStr }
-                    };
-
-                        DataSet DSSubordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //Dashboard_TMS_GetNoPunchLeaveListForHOD_Self
-                        DTSubordinates_DecisionAwaited = DSSubordinates_DecisionAwaited.Tables[1];
-
-                        if (DTSubordinates_DecisionAwaited.Rows.Count <= 0)
-                        {
-                            divSubordinatesDecisionAwaited.Visible = false;
-                        }
-                        else
-                        {
-                            divSubordinatesDecisionAwaited.Visible = true;
-                            gdSubordinates_DecisionAwaited.DataSource = DTSubordinates_DecisionAwaited;
-                            gdSubordinates_DecisionAwaited.DataBind();
-                        }
-                    }
-
-                    //Subordinates - Application Awaited
-                    if (DisplayNo == 3)
-                    {
-                        SqlParameter[] OWnparameters = {
-                            new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = ParaStr }
-                        };
-
-                        DataSet DSSubordinates_ApplicationAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //DashBoard_TMS_GetAttendancePendingStatusNew_PendingAPP_ForSubordinates
-                        DTSubordinates_ApplicationAwaited = DSSubordinates_ApplicationAwaited.Tables[1];
-
-                        if (DTSubordinates_ApplicationAwaited.Rows.Count <= 0)
-                        {
-                            divSubordinatesApplicationAwaited.Visible = false;
-                        }
-                        else
-                        {
-                            divSubordinatesApplicationAwaited.Visible = true;
-                            gdSubordinates_ApplicationAwaited.DataSource = DTSubordinates_ApplicationAwaited;
-                            gdSubordinates_ApplicationAwaited.DataBind();
-                        }
-                    }
-
-                    //if (AdminOrLoginUser == "Admin")
-                    //{
-                    //    //Sub-Subordinates Application - Decision Awaited
-                    //    if (DisplayNo == 4)
-                    //    {
-                    //        SqlParameter[] OWnparameters = {
-                    //            new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
-                    //            new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = ParaStr }
-                    //        };
-
-                    //        DataSet DSSub_Subordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //Dashboard_TMS_GetNoPunchLeaveListForHOD_Subordinates
-                    //        DTSub_Subordinates_DecisionAwaited = DSSub_Subordinates_DecisionAwaited.Tables[1];
-                    //        DTSub_Subordinates_DecisionAwaited.DefaultView.Sort = "SrNo ASC";
-
-                    //        if (DTSub_Subordinates_DecisionAwaited.Rows.Count <= 0)
-                    //        {
-                    //            divSub_SubordinatesApplicationAwaited.Visible = false;
-                    //        }
-                    //        else
-                    //        {
-                    //            divSub_SubordinatesApplicationAwaited.Visible = true;
-
-                    //            gdSub_Subordinates_DecisionAwaited.DataSource = DTSub_Subordinates_DecisionAwaited;
-                    //            gdSub_Subordinates_DecisionAwaited.DataBind();
-                    //        }
-                    //    }
-                    //}
-
-                    //Personal Work Minutes Summary
-                    if (DisplayNo == 5)
-                    {
-                        SqlParameter[] OWnparameters = {
-                        new SqlParameter("@EmpStr   ", SqlDbType.VarChar) { Value = ParaStr },
-                        new SqlParameter("@Month", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
-                        new SqlParameter("@Year", SqlDbType.VarChar) { Value = DateTime.Now.Year },
-                        new SqlParameter("@IsOnlyForSave", SqlDbType.VarChar) { Value = "" }
-                    };
-
-                        DTPersonalWorkMinutesSummary = dataService.CallStoredProcedureDataTable("Dashboard_AttendanceMinutesSymmary_New", OWnparameters); //Dashboard_AttendanceMinutesSummary
-                        gdPersonalWorkMinutesSummary.DataSource = DTPersonalWorkMinutesSummary;
-                        gdPersonalWorkMinutesSummary.DataBind();
-                    }
-
-                    if (DisplayNo == 6)
-                    {
-                        SqlParameter[] OWnparameters = {
-                        new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = ParaStr }
-                        };
-
-                        DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters); //DeshBoard_LMS_Balance
-                        if (DTLeaveSummary.Rows.Count > 0)
-                        {
-                            lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
-                            lblLeaveDays.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
-                        }
-                    }
-
-                    if (DisplayNo == 7)
-                    {
-                        SqlParameter[] OWnparameters = {
-                        new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = ParaStr },
-                        new SqlParameter("@CurrentMonth", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
-                        new SqlParameter("@CurrentYear", SqlDbType.VarChar) { Value = DateTime.Now.Year },
-                        new SqlParameter("@FromType", SqlDbType.VarChar) { Value = "DASHBOARD" }
-                    };
-
-                        DTAttendanceSummary = dataService.CallStoredProcedureDataTable(SPname, OWnparameters); //Dashboard_AttendanceMonthlySummary 
-                        gdAttendanceSummary.DataSource = DTAttendanceSummary;
-                        gdAttendanceSummary.DataBind();
-                    }
-
-                    if (DisplayNo == 8)
-                    {
-                        SqlParameter[] OWnparameters = {
-                        new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = ParaStr },
-                        new SqlParameter("@CurrentMonth", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
-                        new SqlParameter("@CurrentYear", SqlDbType.VarChar) { Value = DateTime.Now.Year },
-                        new SqlParameter("@FromType", SqlDbType.VarChar) { Value = "DASHBOARD" }
-                    };
-
-                        DTAttendanceAnalysis = dataService.CallStoredProcedureDataTable(SPname, OWnparameters); //Dashboard_MonthlyAttendanceAnalysis
-                        gdAttendanceAnalysis.DataSource = DTAttendanceAnalysis;
-                        gdAttendanceAnalysis.DataBind();
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                ShowError(ex.Message);
-            }
-        }
         public void BindGridsSubSubGrid(string AdminOrLoginUser)
         {
             //Main SP for getting aa Table
@@ -327,6 +144,7 @@ namespace HRMS_2._0
             {
                 //Sub-Subordinates Application - Decision Awaited
                 litMessage.Visible = false;
+                divSub_SubordinatesApplicationAwaited.Visible = false;
                 if (AdminOrLoginUser == "Admin")
                 {
                     string ParaStr = dataService.ReportingToStrActiveEmp(9999);
@@ -533,7 +351,7 @@ namespace HRMS_2._0
             GetTodaysAttendance();
         }
 
-        #region "Row Databound"
+        #region Row Databound
         protected void gdOwnAttendenceApplication_RowDataBound(object sender, GridViewRowEventArgs e)
         {
             try
@@ -785,7 +603,7 @@ namespace HRMS_2._0
         }
         #endregion
 
-        #region "Row Command"
+        #region Row Command
         protected void gdOwnAttendenceApplication_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             try
@@ -1098,7 +916,7 @@ namespace HRMS_2._0
                         //UpdateApplicationStatus(LeaveLogMasterID, EmpRowID, applicationNo, status, remarks, LeaveStatusID);
 
                         UpdateApplicationStatus(EmpRowID, applicationNo, status, remarks, AppStatus);
-                        BindGrids();
+                        BindSubordinatesApplicationDecisionAwaited();
                     }
                 }
                 else if (e.CommandName == "ViewData")
@@ -1139,7 +957,7 @@ namespace HRMS_2._0
                     else
                     {
                         UpdateApplicationStatus(EmpRowID, applicationNo, status, remarks, AppStatus);
-                        BindGrids();
+                        BindGridsSubSubGrid("Admin");
                     }
                 }
                 else if (e.CommandName == "ViewData")
@@ -1158,7 +976,7 @@ namespace HRMS_2._0
         }
         #endregion
 
-        #region "Row Created"
+        #region Row Created
         protected void gdAttendanceAnalysis_RowCreated(object sender, GridViewRowEventArgs e)
         {
             try
@@ -1224,7 +1042,7 @@ namespace HRMS_2._0
         }
         #endregion
 
-        #region "Hide/Show tab"
+        #region Hide/Show tab
         public void SetVisibility(LinkButton lnkIn, LinkButton lnkOut, Label lblIn, Label lblOut, string showLnkIn, string showLnkOut, string showLblIn, string showLblOut)
         {
             lnkIn.Style.Add("display", showLnkIn);
@@ -1266,7 +1084,7 @@ namespace HRMS_2._0
         }
         #endregion
 
-        #region "Button Event"
+        #region Button Event
         protected void lnkLeave_Click(object sender, EventArgs e)
         {
             try
@@ -1293,7 +1111,7 @@ namespace HRMS_2._0
         }
         #endregion
 
-        #region "On Duty"
+        #region On Duty
         public void ModeDropDownBindOnDuty()
         {
             try
@@ -1561,7 +1379,7 @@ namespace HRMS_2._0
                 if (RowCount > 0)
                 {
                     ShowError("Duplicate On Duty Application Number. Already exists..!");
-                    BindGrids();
+                    BindOwnAttendance();
                     return;
                 }
 
@@ -1657,7 +1475,7 @@ namespace HRMS_2._0
                                 SendMsgWhatsAPPOnDuty(txtOnDutyAppNumber.Text, ETD, ETR, txtOnDutyPalceVisit.Text, txtOnDutyReason.Text, Convert.ToDateTime(txtOnDutyAppForDate.Text).ToString("dd'/'MM'/'yy"), EmpRowID);
                                 ShowSuccess("On Duty Data added Successfully..!");
                                 btnOnDutySave.Enabled = true;
-                                BindGrids();
+                                BindOwnAttendance();
                                 ClearOnDuty();
                                 return;
                             }
@@ -1665,7 +1483,7 @@ namespace HRMS_2._0
                             {
                                 ShowSuccess("Mail/Message already sent for this Application Number...!");
                                 btnOnDutySave.Enabled = true;
-                                BindGrids();
+                                BindOwnAttendance();
                                 return;
                             }
                         }
@@ -1674,14 +1492,14 @@ namespace HRMS_2._0
                     {
                         ShowError("Someting Went Wrong. Try again later..!");
                         btnOnDutySave.Enabled = true;
-                        BindGrids();
+                        BindOwnAttendance();
                         return;
                     }
                 }
             }
             catch (Exception ex)
             {
-                BindGrids();
+                BindOwnAttendance();
                 btnOnDutySave.Enabled = true;
                 ShowError(ex.Message);
             }
@@ -1708,7 +1526,7 @@ namespace HRMS_2._0
                     btnOnDutySave.Visible = true;
                     btnOnDutyEdit.Visible = false;
                     btnOnDutyDelete.Visible = false;
-                    BindGrids();
+                    BindOwnAttendance();
                 }
             }
             catch (Exception ex)
@@ -1759,7 +1577,7 @@ namespace HRMS_2._0
                         {
                             ShowSuccess("On-Duty Record Edit Successfully..!");
                             btnOnDutyEdit.Enabled = true;
-                            BindGrids();
+                            BindOwnAttendance();
                         }
                         else
                         {
@@ -1924,7 +1742,7 @@ namespace HRMS_2._0
         }
         #endregion
 
-        #region "No Punch"
+        #region No Punch
         public void ModeDropDownBindNoPunch()
         {
             LiteralNoPunch.Visible = false;
@@ -2077,7 +1895,7 @@ namespace HRMS_2._0
                 if (RowCount > 0)
                 {
                     ShowError("Duplicate No Punch Application Number. Already exists..!");
-                    BindGrids();
+                    BindOwnAttendance();
                     return;
                 }
 
@@ -2202,7 +2020,7 @@ namespace HRMS_2._0
                                 LiteralNoPunch.Visible = true;
                                 LiteralNoPunch.Text = dataService.DisplayMessageTextSuccess("On No-Punch Data added Successfully..!");
                                 btnNoPunchSave.Enabled = true;
-                                BindGrids();
+                                BindOwnAttendance();
                                 ClearNoPunch();
                                 return;
                             }
@@ -2211,31 +2029,31 @@ namespace HRMS_2._0
                                 litMessage.Visible = true;
                                 litMessage.Text = dataService.DisplayMessageTextSuccess("Mail/Message already sent for this Application Number...!");
                                 btnNoPunchSave.Enabled = true;
-                                BindGrids();
+                                BindOwnAttendance();
                                 return;
                             }
                         }
-                        BindGrids();
+                        BindOwnAttendance();
                     }
                     else
                     {
                         LiteralNoPunch.Visible = true;
                         LiteralNoPunch.Text = dataService.DisplayMessageTextdanger("Someting Went Wrong. Try again later..!");
                         btnNoPunchSave.Enabled = true;
-                        BindGrids();
+                        BindOwnAttendance();
                         return;
                     }
                 }
                 else
                 {
-                    BindGrids();
+                    BindOwnAttendance();
                     LiteralNoPunch.Visible = true;
                     btnNoPunchSave.Enabled = true;
                 }
             }
             catch (Exception ex)
             {
-                BindGrids();
+                BindOwnAttendance();
                 LiteralNoPunch.Visible = true;
                 btnNoPunchSave.Enabled = true;
                 LiteralNoPunch.Text = dataService.DisplayMessageTextdanger(ex.Message);
@@ -2308,7 +2126,7 @@ namespace HRMS_2._0
                             LiteralNoPunch.Visible = true;
                             LiteralNoPunch.Text = dataService.DisplayMessageTextSuccess("No-Punch Record Edit Successfully..!");
                             btnNoPunchEdit.Enabled = true;
-                            BindGrids();
+                            BindOwnAttendance();
                         }
                         else
                         {
@@ -2344,7 +2162,7 @@ namespace HRMS_2._0
                             new SqlParameter("@AppNumber", SqlDbType.VarChar) { Value = txtNoPunchAppNumber.Text.Trim()}
                       };
                     dataService.CallStoredProcedure("HRMS_TMS_AttendanceApplicationDelete", deleteLogMasterparameters);
-                    BindGrids();
+                    BindOwnAttendance();
                     txtNoPunchRemarks.Text = "";
                     txtOnPunchTimeData.Text = "00:00";
                     btnNoPunchSave.Visible = true;
@@ -2562,7 +2380,7 @@ namespace HRMS_2._0
         }
         #endregion
 
-        #region "Common Function"
+        #region Common Function
         public DataTable GetDuplicate(string AppNumber, int Status)
         {
             SqlParameter[] parameters = {
@@ -2738,8 +2556,472 @@ namespace HRMS_2._0
         }
         #endregion
 
+        #region Button-Events For Binding
+
+        //------------------------------------------------- Own Attendance Application
+        public void BindOwnAttendance()
+        {
+            try
+            {
+                //-------------------------- Own Attendance Application
+                SqlParameter[] OWnparameters = { new SqlParameter("@EmployeeRowID", SqlDbType.BigInt) { Value = EmpRowID } };
+                DataSet DSOwnAttendenceApplication = dataService.CallStoredProcedureDataSet("DashBoard_TMS_GetAttendancePendingStatusNew_Min", OWnparameters);
+                DTOwnAttendenceApplication = DSOwnAttendenceApplication.Tables[1];
+
+                gdOwnAttendenceApplication.DataSource = DTOwnAttendenceApplication;
+                gdOwnAttendenceApplication.DataBind();
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                ShowError(ex.Message);
+            }
+        }
+        //------------------------------------------------- Personal Work Minutes Summary
+        public void BindPersonalWorkMinutesSummary()
+        {
+            try
+            {
+                if (Session["DTPersonalWorkMinutesSummary"] == null)
+                {
+                    SqlParameter[] OWnparameters = {
+                        new SqlParameter("@EmpStr", SqlDbType.VarChar) { Value = EmpRowID },
+                        new SqlParameter("@Month", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
+                        new SqlParameter("@Year", SqlDbType.VarChar) { Value = DateTime.Now.Year },
+                        new SqlParameter("@IsOnlyForSave", SqlDbType.VarChar) { Value = "" }
+                    };
+                    DTPersonalWorkMinutesSummary = dataService.CallStoredProcedureDataTable("Dashboard_AttendanceMinutesSymmary_New", OWnparameters);
+                    Session["DTPersonalWorkMinutesSummary"] = DTPersonalWorkMinutesSummary;
+                }
+                gdPersonalWorkMinutesSummary.DataSource = Session["DTPersonalWorkMinutesSummary"];
+                gdPersonalWorkMinutesSummary.DataBind();
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                ShowError(ex.Message);
+            }
+        }
+        //------------------------------------------------- Subordinates Application - Decision Awaited
+        public void BindSubordinatesApplicationDecisionAwaited()
+        {
+            try
+            {
+                if (Session["DTSubordinates_DecisionAwaited"] == null)
+                {
+                    SqlParameter[] OWnparameters ={
+                        new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
+                        new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = EmpRowIDStr }
+                    };
+                    DataSet DSSubordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet("Dashboard_TMS_GetNoPunchLeaveListForHOD_Self", OWnparameters);
+                    if (DSSubordinates_DecisionAwaited.Tables.Count > 1)
+                    {
+                        Session["DTSubordinates_DecisionAwaited"] = DSSubordinates_DecisionAwaited.Tables[1];
+                    }
+                }
+
+                DTSubordinates_DecisionAwaited = Session["DTSubordinates_DecisionAwaited"] as DataTable;
+                if (DTSubordinates_DecisionAwaited != null && DTSubordinates_DecisionAwaited.Rows.Count > 0)
+                {
+                    divSubordinatesDecisionAwaited.Visible = true;
+                    gdSubordinates_DecisionAwaited.DataSource = DTSubordinates_DecisionAwaited;
+                    gdSubordinates_DecisionAwaited.DataBind();
+                }
+                else
+                {
+                    divSubordinatesDecisionAwaited.Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                ShowError(ex.Message);
+            }
+        }
+        //------------------------------------------------- Subordinates - Application Awaited
+        public void BindSubordinatesApplicationAwaited()
+        {
+            try
+            {
+                if (Session["DTSubordinates_ApplicationAwaited"] == null)
+                {
+                    SqlParameter[] OWnparameters = { new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID } };
+                    DataSet DSSubordinates_ApplicationAwaited = dataService.CallStoredProcedureDataSet("DashBoard_TMS_GetAttendancePendingStatusNew_PendingAPP_ForSubordinates", OWnparameters);
+                    Session["DTSubordinates_ApplicationAwaited"] = DSSubordinates_ApplicationAwaited.Tables[1];
+                }
+
+                DTSubordinates_ApplicationAwaited = (DataTable)Session["DTSubordinates_ApplicationAwaited"];
+                if (DTSubordinates_ApplicationAwaited != null && DTSubordinates_ApplicationAwaited.Rows.Count > 0)
+                {
+                    divSubordinatesApplicationAwaited.Visible = true;
+                    gdSubordinates_ApplicationAwaited.DataSource = DTSubordinates_ApplicationAwaited;
+                    gdSubordinates_ApplicationAwaited.DataBind();
+                }
+                else
+                {
+                    divSubordinatesApplicationAwaited.Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                ShowError(ex.Message);
+            }
+        }
+        //------------------------------------------------- Attendance Summary
+        public void BindAttendanceSummary()
+        {
+            try
+            {
+                if (Session["DTAttendanceSummary"] == null)
+                {
+                    SqlParameter[] OWnparameters = {
+                        new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = EmpRowID },
+                        new SqlParameter("@CurrentMonth", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
+                        new SqlParameter("@CurrentYear", SqlDbType.VarChar) { Value = DateTime.Now.Year },
+                        new SqlParameter("@FromType", SqlDbType.VarChar) { Value = "DASHBOARD" }
+                    };
+                    DTAttendanceSummary = dataService.CallStoredProcedureDataTable("Dashboard_AttendanceMonthlySummary", OWnparameters);
+                    Session["DTAttendanceSummary"] = DTAttendanceSummary;
+                }
+                gdAttendanceSummary.DataSource = Session["DTAttendanceSummary"];
+                gdAttendanceSummary.DataBind();
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                ShowError(ex.Message);
+            }
+        }
+        //------------------------------------------------- Attendance Analysis
+        public void BindAttendanceAnalysis()
+        {
+            try
+            {
+               
+                if (Session["DTAttendanceAnalysis"] == null)
+                {
+                    SqlParameter[] OWnparameters = {
+                        new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = EmpRowID },
+                        new SqlParameter("@CurrentMonth", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
+                        new SqlParameter("@CurrentYear", SqlDbType.VarChar) { Value = DateTime.Now.Year },
+                        new SqlParameter("@FromType", SqlDbType.VarChar) { Value = "DASHBOARD" }
+                    };
+                    DTAttendanceAnalysis = dataService.CallStoredProcedureDataTable("Dashboard_MonthlyAttendanceAnalysis", OWnparameters);
+                    Session["DTAttendanceAnalysis"] = DTAttendanceAnalysis;
+                }
+                gdAttendanceAnalysis.DataSource = Session["DTAttendanceAnalysis"];
+                gdAttendanceAnalysis.DataBind();
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                ShowError(ex.Message);
+            }
+        }
+        //------------------------------------------------- Leave Balance
+        public void BindLeaveBalance()
+        {
+            try
+            {
+                
+                if (Session["DTLeaveBalance"] == null)
+                {
+                    SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = EmpRowID } };
+                    Session["DTLeaveBalance"] = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
+                }
+                DTLeaveSummary = (DataTable)Session["DTLeaveBalance"];
+                if (DTLeaveSummary.Rows.Count > 0)
+                {
+                    lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
+                    lblLeaveDays.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                ShowError(ex.Message);
+            }
+        }
+
+        protected void btnPersonalWorkMinutesSummary_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = true;
+                BindPersonalWorkMinutesSummary();
+                ScriptManager.RegisterStartupScript(this, GetType(), "Load3", "setTimeout(function(){document.getElementById('" + btnAttendanceSummary.ClientID + "').click();},100);", true);
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = false;
+                ShowError(ex.Message);
+            }
+        }
+        protected void btnAttendanceSummary_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = true;
+                BindAttendanceSummary();
+                ScriptManager.RegisterStartupScript(this, GetType(), "Load4", "setTimeout(function(){document.getElementById('" + btnAttendanceAnalysis.ClientID + "').click();},100);", true);
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = false;
+                ShowError(ex.Message);
+            }
+        }
+        protected void btnAttendanceAnalysis_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = true;
+                BindAttendanceAnalysis();
+                ScriptManager.RegisterStartupScript(this, GetType(), "Load5", "setTimeout(function(){document.getElementById('" + btnLeaveSummary.ClientID + "').click();},100);", true);
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = false;
+                ShowError(ex.Message);
+            }
+        }
+        protected void btnLeaveSummary_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = true;
+                BindLeaveBalance();
+                ScriptManager.RegisterStartupScript(this, GetType(), "Load5", "setTimeout(function(){document.getElementById('" + BtndSubordinatesApplicationDecisionAwaited.ClientID + "').click();},100);", true);
+
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = false;
+                ShowError(ex.Message);
+            }
+        }
+        protected void BtndSubordinatesApplicationDecisionAwaited_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = true;
+                BindSubordinatesApplicationDecisionAwaited();
+                ScriptManager.RegisterStartupScript(this, GetType(), "Load5", "setTimeout(function(){document.getElementById('" + btnSubordinatesApplicationAwaited.ClientID + "').click();},100);", true);
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = false;
+                ShowError(ex.Message);
+            }
+        }
+        protected void btnSubordinatesApplicationAwaited_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                litMessage.Visible = true;
+                BindSubordinatesApplicationAwaited();
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = false;
+                ShowError(ex.Message);
+            }
+        }
+       
+        #endregion
     }
 }
+
+//public void BindGrids()
+//{
+//    try
+//    {
+//        //Main SP for getting aa Table
+//        litMessage.Visible = false;
+//        SqlParameter[] parameters = { new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = 0 } };
+//        DTDashBoard = dataService.CallStoredProcedureDataTable("Tran_GetDashboard_K_WithPendingAPP_Min", parameters);
+
+//        for (int i = 0; i < DTDashBoard.Rows.Count; i++)
+//        {
+//            string ParaStr = "";
+//            GridHeader = DTDashBoard.Rows[i]["Title"].ToString();
+//            SPname = DTDashBoard.Rows[i]["Details"].ToString();
+//            Text_Procedure = DTDashBoard.Rows[i]["Text_Procedure"].ToString();
+//            ParameterName = DTDashBoard.Rows[i]["ParameterName"].ToString();
+//            DisplayNo = Convert.ToInt32(DTDashBoard.Rows[i]["DisplaySrNo"]);
+
+//            int ParCount = ParameterName.Split(',').Length;
+//            string[] S = ParameterName.Split(',');
+//            for (int i2 = 0; i2 < ParCount; i2++)
+//            {
+//                if (S[i2] == "EmployeeRowID")
+//                {
+//                    ParaStr += EmpRowID.ToString() + ",";
+//                }
+
+//                if (S[i2] == "DepartmentRowID")
+//                {
+//                    ParaStr += DepartmentRowID.ToString() + ",";
+//                }
+
+//                if (S[i2] == "EmployeeRowIDStr")
+//                {
+//                    ParaStr += EmpRowIDStr + ",";
+//                }
+//            }
+//            ParaStr = ParaStr.Substring(0, ParaStr.Length - 1);
+
+//            //OwnAttendenceApplication
+//            //if (DisplayNo == 1)
+//            //{
+//            //    SqlParameter[] OWnparameters = {
+//            //        new SqlParameter("@EmployeeRowID", SqlDbType.BigInt) { Value = ParaStr }
+//            //    };
+//            //    DataSet DSOwnAttendenceApplication = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //DashBoard_TMS_GetAttendancePendingStatusNew_Min
+//            //    DTOwnAttendenceApplication = DSOwnAttendenceApplication.Tables[1];
+
+//            //    gdOwnAttendenceApplication.DataSource = DTOwnAttendenceApplication;
+//            //    gdOwnAttendenceApplication.DataBind();
+//            //}
+
+//            //Subordinates Application - Decision Awaited
+//            //if (DisplayNo == 2)
+//            //{
+//            //    SqlParameter[] OWnparameters = {
+//            //    new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
+//            //    new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = ParaStr }
+//            //};
+
+//            //    DataSet DSSubordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //Dashboard_TMS_GetNoPunchLeaveListForHOD_Self
+//            //    DTSubordinates_DecisionAwaited = DSSubordinates_DecisionAwaited.Tables[1];
+
+//            //    if (DTSubordinates_DecisionAwaited.Rows.Count <= 0)
+//            //    {
+//            //        divSubordinatesDecisionAwaited.Visible = false;
+//            //    }
+//            //    else
+//            //    {
+//            //        divSubordinatesDecisionAwaited.Visible = true;
+//            //        gdSubordinates_DecisionAwaited.DataSource = DTSubordinates_DecisionAwaited;
+//            //        gdSubordinates_DecisionAwaited.DataBind();
+//            //    }
+//            //}
+
+//            ////Subordinates - Application Awaited
+//            //if (DisplayNo == 3)
+//            //{
+//            //    SqlParameter[] OWnparameters = {
+//            //        new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = ParaStr }
+//            //    };
+
+//            //    DataSet DSSubordinates_ApplicationAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //DashBoard_TMS_GetAttendancePendingStatusNew_PendingAPP_ForSubordinates
+//            //    DTSubordinates_ApplicationAwaited = DSSubordinates_ApplicationAwaited.Tables[1];
+
+//            //    if (DTSubordinates_ApplicationAwaited.Rows.Count <= 0)
+//            //    {
+//            //        divSubordinatesApplicationAwaited.Visible = false;
+//            //    }
+//            //    else
+//            //    {
+//            //        divSubordinatesApplicationAwaited.Visible = true;
+//            //        gdSubordinates_ApplicationAwaited.DataSource = DTSubordinates_ApplicationAwaited;
+//            //        gdSubordinates_ApplicationAwaited.DataBind();
+//            //    }
+//            //}
+
+//            //if (AdminOrLoginUser == "Admin")
+//            //{
+//            //    //Sub-Subordinates Application - Decision Awaited
+//            //    if (DisplayNo == 4)
+//            //    {
+//            //        SqlParameter[] OWnparameters = {
+//            //            new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
+//            //            new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = ParaStr }
+//            //        };
+
+//            //        DataSet DSSub_Subordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet(SPname, OWnparameters); //Dashboard_TMS_GetNoPunchLeaveListForHOD_Subordinates
+//            //        DTSub_Subordinates_DecisionAwaited = DSSub_Subordinates_DecisionAwaited.Tables[1];
+//            //        DTSub_Subordinates_DecisionAwaited.DefaultView.Sort = "SrNo ASC";
+
+//            //        if (DTSub_Subordinates_DecisionAwaited.Rows.Count <= 0)
+//            //        {
+//            //            divSub_SubordinatesApplicationAwaited.Visible = false;
+//            //        }
+//            //        else
+//            //        {
+//            //            divSub_SubordinatesApplicationAwaited.Visible = true;
+
+//            //            gdSub_Subordinates_DecisionAwaited.DataSource = DTSub_Subordinates_DecisionAwaited;
+//            //            gdSub_Subordinates_DecisionAwaited.DataBind();
+//            //        }
+//            //    }
+//            //}
+
+//            ////Personal Work Minutes Summary
+//            //if (DisplayNo == 5)
+//            //{
+//            //    SqlParameter[] OWnparameters = {
+//            //    new SqlParameter("@EmpStr   ", SqlDbType.VarChar) { Value = ParaStr },
+//            //    new SqlParameter("@Month", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
+//            //    new SqlParameter("@Year", SqlDbType.VarChar) { Value = DateTime.Now.Year },
+//            //    new SqlParameter("@IsOnlyForSave", SqlDbType.VarChar) { Value = "" }
+//            //};
+
+//            //    DTPersonalWorkMinutesSummary = dataService.CallStoredProcedureDataTable("Dashboard_AttendanceMinutesSymmary_New", OWnparameters); //Dashboard_AttendanceMinutesSummary
+//            //    gdPersonalWorkMinutesSummary.DataSource = DTPersonalWorkMinutesSummary;
+//            //    gdPersonalWorkMinutesSummary.DataBind();
+//            //}
+
+//            //if (DisplayNo == 6)
+//            //{
+//            //    SqlParameter[] OWnparameters = {
+//            //    new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = ParaStr }
+//            //    };
+
+//            //    DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters); //DeshBoard_LMS_Balance
+//            //    if (DTLeaveSummary.Rows.Count > 0)
+//            //    {
+//            //        lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
+//            //        lblLeaveDays.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+//            //    }
+//            //}
+
+//            //if (DisplayNo == 7)
+//            //{
+//            //    SqlParameter[] OWnparameters = {
+//            //    new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = ParaStr },
+//            //    new SqlParameter("@CurrentMonth", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
+//            //    new SqlParameter("@CurrentYear", SqlDbType.VarChar) { Value = DateTime.Now.Year },
+//            //    new SqlParameter("@FromType", SqlDbType.VarChar) { Value = "DASHBOARD" }
+//            //};
+
+//            //    DTAttendanceSummary = dataService.CallStoredProcedureDataTable(SPname, OWnparameters); //Dashboard_AttendanceMonthlySummary 
+//            //    gdAttendanceSummary.DataSource = DTAttendanceSummary;
+//            //    gdAttendanceSummary.DataBind();
+//            //}
+
+//            //if (DisplayNo == 8)
+//            //{
+//            //    SqlParameter[] OWnparameters = {
+//            //    new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = ParaStr },
+//            //    new SqlParameter("@CurrentMonth", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
+//            //    new SqlParameter("@CurrentYear", SqlDbType.VarChar) { Value = DateTime.Now.Year },
+//            //    new SqlParameter("@FromType", SqlDbType.VarChar) { Value = "DASHBOARD" }
+//            //};
+
+//            //    DTAttendanceAnalysis = dataService.CallStoredProcedureDataTable(SPname, OWnparameters); //Dashboard_MonthlyAttendanceAnalysis
+//            //    gdAttendanceAnalysis.DataSource = DTAttendanceAnalysis;
+//            //    gdAttendanceAnalysis.DataBind();
+//            //}
+//        }
+//    }
+//    catch (Exception ex)
+//    {
+//        litMessage.Visible = true;
+//        ShowError(ex.Message);
+//    }
+//}
 
 //protected void gdSubordinates_ApplicationAwaited_RowDataBound(object sender, GridViewRowEventArgs e)
 //{

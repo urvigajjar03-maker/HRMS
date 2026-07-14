@@ -26,18 +26,15 @@
             }
         }
     </style>
-
     <script>
         function openModal() {
             var myModal = new bootstrap.Modal(document.getElementById('MyLeaveApplication'));
             myModal.show();
         }
     </script>
-
     <script type="text/javascript">
         window.onload = function () {
             function updateWorkHours() {
-                debugger
                 var inEl = document.getElementById('<%= lblActualIn.ClientID %>');
                 var outEl = document.getElementById('<%= lblWorkHours.ClientID %>');
 
@@ -338,7 +335,15 @@
         </div>
         <asp:Literal ID="litMessage" runat="server" Visible="false"></asp:Literal>
 
+        <asp:Button ID="btnPersonalWorkMinutesSummary" runat="server" Style="display: none" OnClick="btnPersonalWorkMinutesSummary_Click" />
+        <asp:Button ID="btnAttendanceSummary" runat="server" Style="display: none" OnClick="btnAttendanceSummary_Click" />
+        <asp:Button ID="btnAttendanceAnalysis" runat="server" Style="display: none" OnClick="btnAttendanceAnalysis_Click" />
+        <asp:Button ID="btnLeaveSummary" runat="server" Style="display: none" OnClick="btnLeaveSummary_Click" />
+        <asp:Button ID="BtndSubordinatesApplicationDecisionAwaited" runat="server" Style="display: none" OnClick="BtndSubordinatesApplicationDecisionAwaited_Click" />
+        <asp:Button ID="btnSubordinatesApplicationAwaited" runat="server" Style="display: none" OnClick="btnSubordinatesApplicationAwaited_Click" />
+
         <!-- End Page Title -->
+
         <section class="section dashboard">
             <div class="row">
                 <div class="col-lg-12">
@@ -431,7 +436,6 @@
                                     <asp:BoundField DataField="ApplnFor" HeaderText="Application Status" ItemStyle-Width="100px" ApplyFormatInEditMode="false" />
                                 </Columns>
                             </asp:GridView>
-                            <%-- data-bs-toggle="modal" data-bs-target="#MyLeaveApplication"--%>
                         </div>
                     </div>
                 </div>
