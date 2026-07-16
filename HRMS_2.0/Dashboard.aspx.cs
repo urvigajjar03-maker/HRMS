@@ -2748,13 +2748,13 @@ namespace HRMS_2._0
         {
             try
             {
-                litMessage.Visible = true;
+                litMessage.Visible = false;
                 BindPersonalWorkMinutesSummary();
                 ScriptManager.RegisterStartupScript(this, GetType(), "Load3", "setTimeout(function(){document.getElementById('" + btnAttendanceSummary.ClientID + "').click();},100);", true);
             }
             catch (Exception ex)
             {
-                litMessage.Visible = false;
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -2762,13 +2762,13 @@ namespace HRMS_2._0
         {
             try
             {
-                litMessage.Visible = true;
+                litMessage.Visible = false;
                 BindAttendanceSummary();
                 ScriptManager.RegisterStartupScript(this, GetType(), "Load4", "setTimeout(function(){document.getElementById('" + btnAttendanceAnalysis.ClientID + "').click();},100);", true);
             }
             catch (Exception ex)
             {
-                litMessage.Visible = false;
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -2776,13 +2776,13 @@ namespace HRMS_2._0
         {
             try
             {
-                litMessage.Visible = true;
+                litMessage.Visible = false;
                 BindAttendanceAnalysis();
                 ScriptManager.RegisterStartupScript(this, GetType(), "Load5", "setTimeout(function(){document.getElementById('" + btnLeaveSummary.ClientID + "').click();},100);", true);
             }
             catch (Exception ex)
             {
-                litMessage.Visible = false;
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -2790,14 +2790,14 @@ namespace HRMS_2._0
         {
             try
             {
-                litMessage.Visible = true;
+                litMessage.Visible = false;
                 BindLeaveBalance();
                 ScriptManager.RegisterStartupScript(this, GetType(), "Load5", "setTimeout(function(){document.getElementById('" + BtndSubordinatesApplicationDecisionAwaited.ClientID + "').click();},100);", true);
 
             }
             catch (Exception ex)
             {
-                litMessage.Visible = false;
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -2805,13 +2805,13 @@ namespace HRMS_2._0
         {
             try
             {
-                litMessage.Visible = true;
+                litMessage.Visible = false;
                 BindSubordinatesApplicationDecisionAwaited();
                 ScriptManager.RegisterStartupScript(this, GetType(), "Load5", "setTimeout(function(){document.getElementById('" + btnSubordinatesApplicationAwaited.ClientID + "').click();},100);", true);
             }
             catch (Exception ex)
             {
-                litMessage.Visible = false;
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
@@ -2819,12 +2819,12 @@ namespace HRMS_2._0
         {
             try
             {
-                litMessage.Visible = true;
+                litMessage.Visible = false;
                 BindSubordinatesApplicationAwaited();
             }
             catch (Exception ex)
             {
-                litMessage.Visible = false;
+                litMessage.Visible = true;
                 ShowError(ex.Message);
             }
         }
