@@ -212,7 +212,7 @@ namespace HRMS_2._0
                 new SqlParameter("@D1", SqlDbType.VarChar) { Value = DateTime.Parse(txtLeaveFrom.Text).ToString("dd/MMM/yyyy") },
                 new SqlParameter("@D2", SqlDbType.VarChar) { Value = DateTime.Parse(txtLeaveTo.Text).ToString("dd/MMM/yyyy") },
                 new SqlParameter("@LeaveOption", SqlDbType.VarChar) { Value = opt },
-                new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = SessionEmpRowID }
+                new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = drpEmpList.SelectedValue }
                 };
                 dtTemp = dataService.CallStoredProcedureDataTable("TMS_GetLeaveDifference", parameters);
             }
