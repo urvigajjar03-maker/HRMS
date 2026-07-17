@@ -484,6 +484,19 @@ namespace HRMS_2._0.Models
             }
             return cbo;
         }
+        public CheckBoxList FillComboChkListDT(DataTable dt, CheckBoxList cbo)
+        {
+            cbo.DataSource = null;
+            cbo.Items.Clear();
+            if (dt.Rows.Count > 0)
+            {
+                cbo.DataSource = dt;
+                cbo.DataValueField = dt.Columns[0].ColumnName;
+                cbo.DataTextField = dt.Columns[1].ColumnName;
+                cbo.DataBind();
+            }
+            return cbo;
+        }
         public DropDownList FillComboDT(DataTable dt, DropDownList cbo)
         {
             cbo.DataSource = null;
@@ -829,17 +842,13 @@ namespace HRMS_2._0.Models
             {
                 string filePath = pdfPath(fileName);
 
-                var pageSize = PageSize.A4.Rotate();
-                Document document = new Document(pageSize, 10f, 10f, 10f, 10f);
+                Document document = new Document(PageSize.A4, 5f, 5f, 5f, 5f);
                 PdfWriter writer = PdfWriter.GetInstance(document, new FileStream(filePath, FileMode.Create));
 
-                /* VERY IMPORTANT */
                 writer.AddViewerPreference(PdfName.PRINTSCALING, PdfName.NONE);
                 writer.AddViewerPreference(PdfName.VIEWERPREFERENCES, PdfName.NONFULLSCREENPAGEMODE);
 
                 document.Open();
-                document.SetPageSize(PageSize.A4.Rotate());
-                document.NewPage();
 
                 using (StringReader sr = new StringReader(HTMLData))
                 {
@@ -848,19 +857,6 @@ namespace HRMS_2._0.Models
 
                 document.Close();
                 writer.Close();
-
-                //string filePath = pdfPath(fileName);
-                //var pageSize = PageSize.A4.Rotate();
-                //using (var document = new Document(pageSize, 10, 10, 10, 10))
-                //{
-                //    PdfWriter writer = PdfWriter.GetInstance(document, new FileStream(filePath, FileMode.Create));
-                //    document.Open();
-                //    using (var sr = new StringReader(HTMLData))
-                //    {
-                //        XMLWorkerHelper.GetInstance().ParseXHtml(writer, document, sr);
-                //    }
-                //    document.Close();
-                //}
             }
             catch (Exception ex)
             {
@@ -1277,6 +1273,46 @@ namespace HRMS_2._0.Models
     }
 }
 
+//try
+//{
+//    string filePath = pdfPath(fileName);
+
+//    var pageSize = PageSize.A4;
+//    Document document = new Document(pageSize, 10f, 10f, 10f, 10f);
+//    PdfWriter writer = PdfWriter.GetInstance(document, new FileStream(filePath, FileMode.Create));
+
+//    /* VERY IMPORTANT */
+//    writer.AddViewerPreference(PdfName.PRINTSCALING, PdfName.NONE);
+//    writer.AddViewerPreference(PdfName.VIEWERPREFERENCES, PdfName.NONFULLSCREENPAGEMODE);
+
+//    document.Open();
+//    document.NewPage();
+
+//    using (StringReader sr = new StringReader(HTMLData))
+//    {
+//        XMLWorkerHelper.GetInstance().ParseXHtml(writer, document, sr);
+//    }
+
+//    document.Close();
+//    writer.Close();
+
+//    //string filePath = pdfPath(fileName);
+//    //var pageSize = PageSize.A4.Rotate();
+//    //using (var document = new Document(pageSize, 10, 10, 10, 10))
+//    //{
+//    //    PdfWriter writer = PdfWriter.GetInstance(document, new FileStream(filePath, FileMode.Create));
+//    //    document.Open();
+//    //    using (var sr = new StringReader(HTMLData))
+//    //    {
+//    //        XMLWorkerHelper.GetInstance().ParseXHtml(writer, document, sr);
+//    //    }
+//    //    document.Close();
+//    //}
+//}
+//catch (Exception ex)
+//{
+//    throw new Exception("Error generating PDF: " + ex.Message);
+//}
 //public void PDFReportGenerate(string fileName, string HTMLData)
 //{
 //    try
