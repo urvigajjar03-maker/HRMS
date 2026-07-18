@@ -25055,7 +25055,7 @@ namespace HRMS_2._0
                         int IntR = TBTemp.Rows.Count;
                         int row = 1;
                         int col = 1;
-                        int lastCol = 34;
+                        int lastCol = 35;
 
                         var worksheet = wb.Worksheets.Add("Bonus_Exgratia");
                         string ReportTitle = TBTemp.Rows[0]["CompanyName"].ToString();
@@ -25108,6 +25108,12 @@ namespace HRMS_2._0
                         worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
                         worksheet.Column(col).Width = 30;
+                        col++;
+
+                        worksheet.Cell(row, col).Value = "Department";
+                        worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 20;
                         col++;
 
                         worksheet.Cell(row, col).Value = "Wages (Str.\nBasic + LTA)";
@@ -25221,7 +25227,7 @@ namespace HRMS_2._0
                         row++;
 
                         //-------------------------------------------------------------- New Row Header 02 ---------------------------------------------------------------------
-                        col = 7;
+                        col = 8;
                         //Apr
                         worksheet.Cell(row, col).Value = "Wages";
                         worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
@@ -25394,7 +25400,7 @@ namespace HRMS_2._0
                         row++;
 
                         //------------------------------------------------------------- New Row Header 03 -------------------------------------------------------------
-                        col = 8;
+                        col = 9;
                         //Apr
                         worksheet.Cell(row, col).Value = "Monthly";
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
@@ -25527,7 +25533,12 @@ namespace HRMS_2._0
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["EmpName"].ToString();
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
-                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["Department"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["WagesTotal_Structure"] != DBNull.Value ? Convert.ToDecimal(TBTemp.Rows[i]["WagesTotal_Structure"]) : 0;
@@ -25705,7 +25716,7 @@ namespace HRMS_2._0
                         worksheet.Row(row).Height = 19.5;
 
                         worksheet.Cell(row, 2).Value = "Total";
-                        for (int colT = 6; colT <= lastCol; colT++)
+                        for (int colT = 7; colT <= lastCol; colT++)
                         {
                             string colLetter = XLHelper.GetColumnLetterFromNumber(colT);
                             worksheet.Cell(row, colT).FormulaA1 = $"=SUM({colLetter}{SCol}:{colLetter}{ECol})";
@@ -25717,7 +25728,7 @@ namespace HRMS_2._0
 
                         //-------------------------------------------------------- Download ExcelSheets -----------------------------------------------------------------
                         worksheet.SheetView.FreezeRows(6);
-                        worksheet.SheetView.FreezeColumns(6);
+                        worksheet.SheetView.FreezeColumns(7);
 
                         string ReportName = "Bonus_Exgratia" + TBTemp.Rows[0]["SYear"].ToString() + "-" + TBTemp.Rows[0]["EYear"].ToString();
                         dataService.DownloadExcels(wb, ReportName);
@@ -26597,7 +26608,7 @@ namespace HRMS_2._0
                         int IntR = TBTemp.Rows.Count;
                         int row = 1;
                         int col = 1;
-                        int lastCol = 13;
+                        int lastCol = 14;
 
                         var worksheet = wb.Worksheets.Add("Gratuity");
                         string ReportTitle = TBTemp.Rows[0]["CompanyName"].ToString();
@@ -26661,6 +26672,12 @@ namespace HRMS_2._0
                         worksheet.Column(col).Width = 30;
                         col++;
 
+                        worksheet.Cell(row, col).Value = "Department";
+                        worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 20;
+                        col++;
+
                         worksheet.Cell(row, col).Value = "Grade";
                         worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
@@ -26681,7 +26698,7 @@ namespace HRMS_2._0
                         row++;
 
                         //-------------------------------------------------------------- New Row Header 02 ---------------------------------------------------------------------
-                        col = 8;
+                        col = 9;
 
                         worksheet.Cell(row, col).Value = Convert.ToDateTime(TBTemp.Rows[0]["EDate"]).ToString("dd/MM/yy");
                         worksheet.Range(row, col, row, col + 3).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
@@ -26703,7 +26720,7 @@ namespace HRMS_2._0
                         row++;
 
                         //-------------------------------------------------------------- New Row Header 03 ---------------------------------------------------------------------
-                        col = 8;
+                        col = 9;
 
                         worksheet.Cell(row, col).Value = "DOB";
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
@@ -26755,7 +26772,12 @@ namespace HRMS_2._0
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["EmpName"].ToString();
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
-                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["Department"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["GradeName"].ToString();
@@ -26813,10 +26835,10 @@ namespace HRMS_2._0
                         worksheet.Row(row).Height = 19.5;
 
                         worksheet.Cell(row, 2).Value = "Total";
-                        worksheet.Cell(row, 7).FormulaA1 = $"=SUM(G{SCol}:G{ECol})";
+                        worksheet.Cell(row, 8).FormulaA1 = $"=SUM(H{SCol}:H{ECol})";
 
 
-                        for (int colT = 10; colT <= lastCol; colT++)
+                        for (int colT = 11; colT <= lastCol; colT++)
                         {
                             string colLetter = XLHelper.GetColumnLetterFromNumber(colT);
                             worksheet.Cell(row, colT).FormulaA1 = $"=SUM({colLetter}{SCol}:{colLetter}{ECol})";
@@ -26828,7 +26850,7 @@ namespace HRMS_2._0
 
                         //-------------------------------------------------------- Download ExcelSheets -----------------------------------------------------------------
                         worksheet.SheetView.FreezeRows(6);
-                        worksheet.SheetView.FreezeColumns(5);
+                        worksheet.SheetView.FreezeColumns(6);
 
                         string ReportName = "Gratuity_" + Convert.ToDateTime(TBTemp.Rows[0]["EDate"]).ToString("dd/MM/yy");
                         dataService.DownloadExcels(wb, ReportName);
@@ -26867,7 +26889,7 @@ namespace HRMS_2._0
                         int IntR = TBTemp.Rows.Count;
                         int row = 1;
                         int col = 1;
-                        int lastCol = 13;
+                        int lastCol = 14;
 
                         var worksheet = wb.Worksheets.Add("Gratuity");
                         string ReportTitle = TBTemp.Rows[0]["CompanyName"].ToString();
@@ -26931,6 +26953,12 @@ namespace HRMS_2._0
                         worksheet.Column(col).Width = 30;
                         col++;
 
+                        worksheet.Cell(row, col).Value = "Department";
+                        worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                        worksheet.Column(col).Width = 20;
+                        col++;
+
                         worksheet.Cell(row, col).Value = "Grade";
                         worksheet.Range(row, col, row + 2, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
@@ -26951,7 +26979,7 @@ namespace HRMS_2._0
                         row++;
 
                         //-------------------------------------------------------------- New Row Header 02 ---------------------------------------------------------------------
-                        col = 8;
+                        col = 9;
 
                         worksheet.Cell(row, col).Value = Convert.ToDateTime(TBTemp.Rows[0]["EDate"]).ToString("dd/MM/yy");
                         worksheet.Range(row, col, row, col + 3).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
@@ -26973,7 +27001,7 @@ namespace HRMS_2._0
                         row++;
 
                         //-------------------------------------------------------------- New Row Header 03 ---------------------------------------------------------------------
-                        col = 8;
+                        col = 9;
 
                         worksheet.Cell(row, col).Value = "DOB";
                         worksheet.Range(row, col, row, col).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
@@ -27025,7 +27053,12 @@ namespace HRMS_2._0
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["EmpName"].ToString();
                             worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
-                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left).Alignment.SetWrapText();
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
+                            col++;
+
+                            worksheet.Cell(row, col).Value = TBTemp.Rows[i]["Department"].ToString();
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Left);
                             col++;
 
                             worksheet.Cell(row, col).Value = TBTemp.Rows[i]["GradeName"].ToString();
@@ -27083,10 +27116,10 @@ namespace HRMS_2._0
                         worksheet.Row(row).Height = 19.5;
 
                         worksheet.Cell(row, 2).Value = "Total";
-                        worksheet.Cell(row, 7).FormulaA1 = $"=SUM(G{SCol}:G{ECol})";
+                        worksheet.Cell(row, 8).FormulaA1 = $"=SUM(H{SCol}:H{ECol})";
 
 
-                        for (int colT = 10; colT <= lastCol; colT++)
+                        for (int colT = 11; colT <= lastCol; colT++)
                         {
                             string colLetter = XLHelper.GetColumnLetterFromNumber(colT);
                             worksheet.Cell(row, colT).FormulaA1 = $"=SUM({colLetter}{SCol}:{colLetter}{ECol})";
@@ -27098,7 +27131,7 @@ namespace HRMS_2._0
 
                         //-------------------------------------------------------- Download ExcelSheets -----------------------------------------------------------------
                         worksheet.SheetView.FreezeRows(6);
-                        worksheet.SheetView.FreezeColumns(5);
+                        worksheet.SheetView.FreezeColumns(6);
 
                         string ReportName = "Gratuity_" + Convert.ToDateTime(TBTemp.Rows[0]["EDate"]).ToString("dd/MM/yy");
                         dataService.DownloadExcels(wb, ReportName);
