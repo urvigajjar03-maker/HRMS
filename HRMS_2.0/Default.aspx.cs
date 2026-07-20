@@ -60,8 +60,7 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = false;
                 strHostName = Dns.GetHostName();
-                string IpAddress = Dns.GetHostEntry(strHostName).AddressList.FirstOrDefault(ip => ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)?.ToString();
-
+                string IpAddress = Request.UserHostAddress;
                 SqlParameter[] parameters = {
                     new SqlParameter("@UserName", SqlDbType.VarChar) { Value =  txtusername.Text },
                     new SqlParameter("@Pssword", SqlDbType.VarChar) { Value = txtpass.Text }
