@@ -149,8 +149,9 @@
                                     <asp:HiddenField ID="hdnDisabledDates" runat="server" />
                                     <asp:Button ID="btnManualPunch" runat="server" Text="Add Manual Punch" CssClass="btn btn-outline-primary" OnClick="btnManualPunch_Click" />
                                     <asp:Button ID="btnExportToExcel" runat="server" Text="Export to Excel" CssClass="btn btn-outline-primary" OnClick="btnExportToExcel_Click" />
-                                    <asp:Button ID="btnLockAttendance" runat="server" Text="Lock Attendance" CssClass="btn btn-outline-danger" OnClick="btnLockAttendance_Click" />
-                                    <asp:Button ID="btnUNLockAttendance" runat="server" Text="UnLock Attendance" CssClass="btn btn-outline-success" OnClick="btnUNLockAttendance_Click" Visible="false" />
+                                    <asp:Button ID="btnLockAttendance" runat="server" Text="Approved Attendance" CssClass="btn btn-outline-success" 
+                                        ToolTip="Once attendance is approved, it cannot be edited. Please verify all attendance details before approval...!" OnClick="btnLockAttendance_Click" />
+                                    <asp:Button ID="btnUNLockAttendance" runat="server" Text="UnLock Attendance" CssClass="btn btn-outline-danger" OnClick="btnUNLockAttendance_Click" Visible="false" />
                                 </div>
                                 <%--<div class="col-lg-3 text-end">
                                     <a href="https://docs.google.com/document/d/1RfUC_ZPdeJ8M7ZkuIYbGGkW6yEkp-rJ3_XfGbwvc2uc/edit?tab=t.zh6ksm7so6vt" target="_blank" rel="noopener noreferrer"
