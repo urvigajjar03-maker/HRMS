@@ -6003,7 +6003,7 @@ namespace HRMS_2._0
                         string ReportTitle = "PRINCIPAL EMPLOYER : " + TBTemp.Rows[0]["CompanyName"].ToString();
                         string ReportTitle1 = "O.T. REGISTER FOR THE MONTH : " + TBTemp.Rows[0]["MonthName"].ToString() + " - " + TBTemp.Rows[0]["PYear"].ToString();
                         var lightGreen = XLColor.LightGreen;
-                        var worksheet = wb.Worksheets.Add("Performance Based Incentive Report");
+                        var worksheet = wb.Worksheets.Add("Performance Incentive Report");
 
                         worksheet.Row(row).Height = 19.5;
                         row++; //1
@@ -6403,7 +6403,7 @@ namespace HRMS_2._0
                         string ReportTitle = "PRINCIPAL EMPLOYER : " + TBTemp.Rows[0]["CompanyName"].ToString();
                         string ReportTitle1 = "O.T. REGISTER FOR THE MONTH : " + TBTemp.Rows[0]["MonthName"].ToString() + " - " + TBTemp.Rows[0]["PYear"].ToString();
                         var lightGreen = XLColor.LightGreen;
-                        var worksheet = wb.Worksheets.Add("Performance Based Incentive Report");
+                        var worksheet = wb.Worksheets.Add("Performance Incentive Report");
 
                         worksheet.Row(row).Height = 19.5;
                         row++; //1
@@ -6711,7 +6711,7 @@ namespace HRMS_2._0
                         string ReportTitle = "PRINCIPAL EMPLOYER : " + TBTemp.Rows[0]["CompanyName"].ToString();
                         string ReportTitle1 = "Performance Based Incentive Statement FOR THE MONTH : " + TBTemp.Rows[0]["MonthName"].ToString() + " - " + TBTemp.Rows[0]["PYear"].ToString();
                         var lightGreen = XLColor.LightGreen;
-                        var worksheet = wb.Worksheets.Add("Performance Based Incentive Report");
+                        var worksheet = wb.Worksheets.Add("Performance Incentive Report");
 
                         worksheet.Row(row).Height = 19.5;
                         row++; //1
@@ -7111,7 +7111,7 @@ namespace HRMS_2._0
                         string ReportTitle = "PRINCIPAL EMPLOYER : " + TBTemp.Rows[0]["CompanyName"].ToString();
                         string ReportTitle1 = "Performance Based Incentive Statement FOR THE MONTH : " + TBTemp.Rows[0]["MonthName"].ToString() + " - " + TBTemp.Rows[0]["PYear"].ToString();
                         var lightGreen = XLColor.LightGreen;
-                        var worksheet = wb.Worksheets.Add("Performance Based Incentive Report");
+                        var worksheet = wb.Worksheets.Add("Performance Incentive Report");
 
                         worksheet.Row(row).Height = 19.5;
                         row++; //1
