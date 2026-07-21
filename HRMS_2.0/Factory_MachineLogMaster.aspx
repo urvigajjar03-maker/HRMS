@@ -107,7 +107,7 @@
                                         </div>
                                     </div>
                                     <div class="col-lg-4 d-flex d-flex gap-2 align-items-end">
-                                        <asp:Button ID="btnReTransfer" runat="server" Text="Re-Transfer Machine Log" CssClass="btn btn-outline-primary show-loader" OnClick="btnReTransfer_Click" />
+                                        <asp:Button ID="btnReTransfer" runat="server" Text="Re-Transfer Machine Log" CssClass="btn btn-outline-primary show-loader" OnClick="btnReTransfer_Click" Visible="false" />
                                         <asp:Button ID="btnManualPunch" runat="server" Text="Add Manual Punch" CssClass="btn btn-outline-primary show-loader" OnClick="btnManualPunch_Click" />
                                     </div>
                                 </div>
