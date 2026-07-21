@@ -414,7 +414,7 @@ namespace HRMS_2._0
         {
             try
             {
-                DateTime EffectiveDate = new DateTime(2026, 6, 1);
+                DateTime EffectiveDate = new DateTime(2026, 7, 1);
                 DateTime selectedDate;
                 string[] dateFormats = { "dd/MM/yy", "dd-MM-yy", "dd-MM-yy HH:mm:ss", "dd/MM/yy HH:mm:ss" };
                 if (!DateTime.TryParseExact(txtDate.Text.Trim(), dateFormats, new System.Globalization.CultureInfo("en-IN"), System.Globalization.DateTimeStyles.None, out selectedDate))
