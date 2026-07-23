@@ -14,6 +14,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Windows.Forms;
+using static HRMS_2._0.Models.Enum;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace HRMS_2._0
@@ -648,6 +649,14 @@ namespace HRMS_2._0
                     }
 
                     //-------------------------------------------- Approval ---------------------------------------------------------
+                    //-------------------------Direct Approval
+                    SqlParameter[] ApprovalLeaveparameters = {
+                        new SqlParameter("@LeaveLogMasterID", SqlDbType.Int) { Value = LogMasterLogID },
+                        new SqlParameter("@AppNumber", SqlDbType.VarChar) { Value = txtAppNumber.Text },
+                        new SqlParameter("@ApprovalEmpID", SqlDbType.VarChar) { Value = SessionEmpRowID }
+                    };
+                    dataService.CallStoredProcedure("HRMS2_FactoryLeaveApprovalByDefault", ApprovalLeaveparameters);
+
                     DataTable TestDT;
                     DataTable TempDT = dataService.GetDataTable($"SELECT * FROM TMS_LeaveLogMaster AS A, TMS_LeaveLogDetails AS B WHERE A.RowID = B.LeaveLogRowID AND A.RowID = {Convert.ToInt32(LogMasterLogID)}");
                     if (TempDT.Rows.Count > 0)
@@ -691,6 +700,8 @@ namespace HRMS_2._0
 
                             int DailyAttenRowID = Convert.ToInt32(dtAttendance.Rows[0]["RowID"]);
                             dataService.UpdateAttendanceStatus(DailyAttenRowID, Remark, SessionEmpRowID);
+
+
                         }
                     }
 
@@ -739,7 +750,7 @@ namespace HRMS_2._0
                     DataTable DTData = GetDuplicate(txtAppNumber.Text.Trim(), 5);
                     if (DTData.Rows.Count == 0)
                     {
-                        MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);  //Mail Sent
+                        //MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);  //Mail Sent
 
                         //string LeaveFrom = Convert.ToDateTime(txtLeaveFrom.Text).ToString("dd'/'MM'/'yy");
                         //string LeaveTO = Convert.ToDateTime(txtLeaveTo.Text).ToString("dd'/'MM'/'yy");
