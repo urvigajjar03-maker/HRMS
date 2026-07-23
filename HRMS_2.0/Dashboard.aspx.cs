@@ -95,7 +95,7 @@ namespace HRMS_2._0
                     LiteralonDuty.Visible = false;
                     LiteralNoPunch.Visible = false;
 
-                    EmpRowIDStr = dataService.ReportingToStrActiveEmp((int)HttpContext.Current.Session["Session_EmployeeRowID"]);
+                    EmpRowIDStr = dataService.ReportingToStrActiveEmpDiv((int)HttpContext.Current.Session["Session_EmployeeRowID"]);
                     EmpRowIDStr = "" + EmpRowIDStr + "";
                     EmpRowID = (int)HttpContext.Current.Session["Session_EmployeeRowID"];
                     DepartmentRowID = (int)HttpContext.Current.Session["Session_DepartmentRowID"];
@@ -147,7 +147,7 @@ namespace HRMS_2._0
                 divSub_SubordinatesApplicationAwaited.Visible = false;
                 if (AdminOrLoginUser == "Admin")
                 {
-                    string ParaStr = dataService.ReportingToStrActiveEmp(9999);
+                    string ParaStr = dataService.ReportingToStrActiveEmpDiv(9999);
                     SqlParameter[] OWnparameters = {
                         new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
                         new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = ParaStr }
@@ -2607,30 +2607,34 @@ namespace HRMS_2._0
         {
             try
             {
-                if (Session["DTSubordinates_DecisionAwaited"] == null)
+                SqlParameter[] OWnparameters =
                 {
-                    SqlParameter[] OWnparameters ={
-                        new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
-                        new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = EmpRowIDStr }
-                    };
-                    DataSet DSSubordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet("Dashboard_TMS_GetNoPunchLeaveListForHOD_Self", OWnparameters);
-                    if (DSSubordinates_DecisionAwaited.Tables.Count > 1)
-                    {
-                        Session["DTSubordinates_DecisionAwaited"] = DSSubordinates_DecisionAwaited.Tables[1];
-                    }
-                }
+                    new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
+                    new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = EmpRowIDStr }
+                };
+                DataSet DSSubordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet("Dashboard_TMS_GetNoPunchLeaveListForHOD_Self", OWnparameters);
+                DataTable DT_Subordinates_DecisionAwaited = DSSubordinates_DecisionAwaited.Tables[1];
 
-                DTSubordinates_DecisionAwaited = Session["DTSubordinates_DecisionAwaited"] as DataTable;
-                if (DTSubordinates_DecisionAwaited != null && DTSubordinates_DecisionAwaited.Rows.Count > 0)
+                if (DT_Subordinates_DecisionAwaited.Rows.Count > 0)
                 {
                     divSubordinatesDecisionAwaited.Visible = true;
-                    gdSubordinates_DecisionAwaited.DataSource = DTSubordinates_DecisionAwaited;
+                    gdSubordinates_DecisionAwaited.DataSource = DT_Subordinates_DecisionAwaited;
                     gdSubordinates_DecisionAwaited.DataBind();
                 }
                 else
                 {
                     divSubordinatesDecisionAwaited.Visible = false;
                 }
+
+                //if (Session["DTSubordinates_DecisionAwaited"] == null)
+                //{
+                //if (DSSubordinates_DecisionAwaited.Tables.Count > 1)
+                //{
+                //    Session["DTSubordinates_DecisionAwaited"] = DSSubordinates_DecisionAwaited.Tables[1];
+                //}
+                //}
+
+                //DTSubordinates_DecisionAwaited = Session["DTSubordinates_DecisionAwaited"] as DataTable;
             }
             catch (Exception ex)
             {
@@ -2698,7 +2702,7 @@ namespace HRMS_2._0
         {
             try
             {
-               
+
                 if (Session["DTAttendanceAnalysis"] == null)
                 {
                     SqlParameter[] OWnparameters = {
@@ -2724,7 +2728,7 @@ namespace HRMS_2._0
         {
             try
             {
-                
+
                 if (Session["DTLeaveBalance"] == null)
                 {
                     SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = EmpRowID } };
@@ -2828,7 +2832,7 @@ namespace HRMS_2._0
                 ShowError(ex.Message);
             }
         }
-       
+
         #endregion
     }
 }

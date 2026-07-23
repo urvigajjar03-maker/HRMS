@@ -432,6 +432,32 @@ namespace HRMS_2._0.Models
             }
             return result;
         }
+        public string ReportingToStrActiveEmpDiv(int EmpRowID)
+        {
+            DataTable spDataTable;
+
+            if (Session_AdminOrLoginUser == "Admin")
+            {
+                SqlParameter[] parameters = {
+                new SqlParameter("@EmpRowID", SqlDbType.Int) { Value =  9999 }
+            };
+                spDataTable = CallStoredProcedureDataTable("Tree_ReportToEmpStrListActive_Div", parameters);
+            }
+            else
+            {
+                SqlParameter[] parameters = {
+                new SqlParameter("@EmpRowID", SqlDbType.Int) { Value =  EmpRowID }
+            };
+                spDataTable = CallStoredProcedureDataTable("Tree_ReportToEmpStrListActive_Div", parameters);
+            }
+
+            string result = "";
+            if (spDataTable.Rows.Count > 0)
+            {
+                result = spDataTable.Rows[0][0].ToString();
+            }
+            return result;
+        }
         #endregion
 
         #region "Bind DropDown"
