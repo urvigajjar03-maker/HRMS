@@ -11,6 +11,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace HRMS_2._0
 {
@@ -112,6 +113,8 @@ namespace HRMS_2._0
                         int totalDays = DateTime.DaysInMonth(year, month);
 
                         var worksheet = wb.Worksheets.Add("Factory - Monthly Attendance");
+                        var detailSheet = wb.Worksheets.Add("Color Indicators Details");
+
                         string ReportTitle1 = "ATTENDENCE  SHEET  FOR  THE  MONTH OF ";
 
                         worksheet.Style.Font.FontName = "Calibri";
@@ -165,7 +168,7 @@ namespace HRMS_2._0
                         int colOTEnd = col + totalDays - 1;
                         var otRange = worksheet.Range(row, col, row, colOTEnd);
                         otRange.Merge();
-                        otRange.Value = "OT";
+                        otRange.Value = "Performance Based Incentive";
 
                         otRange.Style.Font.SetBold().Font.SetFontSize(12).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Border
                             .SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin);
@@ -178,15 +181,15 @@ namespace HRMS_2._0
                         //OT Summary
                         var OTSummaryRange = worksheet.Range(row, col, row, colOTEnd);
                         OTSummaryRange.Merge();
-                        OTSummaryRange.Value = "OT Summary";
+                        OTSummaryRange.Value = "Performance Based\nIncentive Summary";
                         OTSummaryRange.Style.Font.SetBold().Font.SetFontSize(12).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).
-                            Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
+                            Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
                         OTSummaryRange.Style.Border.LeftBorder = XLBorderStyleValues.Thick;
                         OTSummaryRange.Style.Border.RightBorder = XLBorderStyleValues.Thick;
                         col = colOTEnd;
                         col++;
 
-                        worksheet.Row(row).Height = 22;
+                        worksheet.Row(row).Height = 34;
                         row++; //4
 
                         //-------------------------------------------------------- Download ExcelSheets --------------------------------------------------------------------------------------------------------------
@@ -346,8 +349,7 @@ namespace HRMS_2._0
 
                         // OT Days
                         FillDayHeaders(worksheet, headerRow1, headerRow2, year, month, totalDays, ref col);
-
-                    
+            
                         worksheet.Row(row).Height = 19.5;
                         row++;
 
@@ -556,6 +558,33 @@ namespace HRMS_2._0
                             worksheet.Row(row).Height = 19.5;
                             row++;
                         }
+
+                        //------------------------------------------------------------- Detailed WorkSheet ---------------------------------------------------------------------------------------------------------------
+
+                        int legendRow = 1;
+
+                        detailSheet.Cell(legendRow, 1).Value = "Legend";
+                        detailSheet.Cell(legendRow, 1).Style.Font.Bold = true;
+
+                        // Week Off
+                        detailSheet.Cell(legendRow + 1, 1).Value = "W/O";
+                        detailSheet.Cell(legendRow + 1, 1).Style.Fill.BackgroundColor = XLColor.LightGray;
+                        detailSheet.Cell(legendRow + 1, 2).Value = "Week Off";
+
+                        // Present Week Off
+                        detailSheet.Cell(legendRow + 2, 1).Value = "W/O";
+                        detailSheet.Cell(legendRow + 2, 1).Style.Fill.BackgroundColor = XLColor.LightGreen;
+                        detailSheet.Cell(legendRow + 2, 2).Value = "Present Week Off Day";
+
+                        // Absent
+                        detailSheet.Cell(legendRow + 3, 1).Value = "AB";
+                        detailSheet.Cell(legendRow + 3, 1).Style.Fill.BackgroundColor = XLColor.LightSalmon;
+                        detailSheet.Cell(legendRow + 3, 2).Value = "Absent";
+
+                        // LWP
+                        detailSheet.Cell(legendRow + 4, 1).Value = "0";
+                        detailSheet.Cell(legendRow + 4, 1).Style.Fill.BackgroundColor = XLColor.PeachPuff;
+                        detailSheet.Cell(legendRow + 4, 2).Value = "Leave Without Pay (LWP)";
 
                         //-------------------------------------------------------- Download ExcelSheets --------------------------------------------------------------------------------------------------------------
                         string ReportName = "FactoryMonthlyAttendance_" + drpReport_Month.SelectedItem.Text + "_" + drpReport_Year.SelectedItem.Text;
