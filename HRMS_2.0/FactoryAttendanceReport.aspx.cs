@@ -411,7 +411,7 @@ namespace HRMS_2._0
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText().Fill.SetBackgroundColor(XLColor.LightGray);
                         col++;
 
-                        worksheet.Cell(row, col).Value = DTEmployeeAttendance.Rows[i]["InAct"] == DBNull.Value ? "" : Convert.ToDateTime(DTEmployeeAttendance.Rows[i]["InAct"]).ToString("hh:mm:ss");
+                        worksheet.Cell(row, col).Value = DTEmployeeAttendance.Rows[i]["InAct"] == DBNull.Value ? "" : Convert.ToDateTime(DTEmployeeAttendance.Rows[i]["InAct"]).ToString("HH:mm:ss");
                         worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText().Fill.SetBackgroundColor(XLColor.LightGray);
                         col++;
@@ -426,7 +426,7 @@ namespace HRMS_2._0
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText().Fill.SetBackgroundColor(XLColor.LightGray);
                         col++;
 
-                        worksheet.Cell(row, col).Value = DTEmployeeAttendance.Rows[i]["OutAct"] == DBNull.Value ? "" : Convert.ToDateTime(DTEmployeeAttendance.Rows[i]["OutAct"]).ToString("hh:mm:ss");
+                        worksheet.Cell(row, col).Value = DTEmployeeAttendance.Rows[i]["OutAct"] == DBNull.Value ? "" : Convert.ToDateTime(DTEmployeeAttendance.Rows[i]["OutAct"]).ToString("HH:mm:ss");
                         worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText().Fill.SetBackgroundColor(XLColor.LightGray);
                         col++;
