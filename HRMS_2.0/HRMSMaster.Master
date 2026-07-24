@@ -110,12 +110,12 @@
                     <!-- Brand Logos -->
                     <div class="d-flex align-items-center gap-2">
                         <asp:LinkButton ID="lnkBella" runat="server" OnClick="lnkBella_Click" Visible="false">
-                <img src="master_css/assets/img/Logo_BELLA.png" alt="Bella" class="brand-logo" title="Login to Bella" />
-                        </asp:LinkButton>
+                    <img src="master_css/assets/img/Logo_BELLA.png" alt="Bella" class="brand-logo" title="Login to Bella" />
+                            </asp:LinkButton>
 
-                        <asp:LinkButton ID="lnkjarvis" runat="server" OnClick="lnkjarvis_Click" Visible="false">
-                <img src="master_css/assets/img/JarvisLogo.png" alt="Jarvis" class="brand-logo" title="Login to Jarvis" />
-                        </asp:LinkButton>
+                            <asp:LinkButton ID="lnkjarvis" runat="server" OnClick="lnkjarvis_Click" Visible="false">
+                    <img src="master_css/assets/img/JarvisLogo.png" alt="Jarvis" class="brand-logo" title="Login to Jarvis" />
+                            </asp:LinkButton>
                     </div>
 
                     <!-- Profile -->

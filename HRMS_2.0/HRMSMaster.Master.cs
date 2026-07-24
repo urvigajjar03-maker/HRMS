@@ -54,8 +54,25 @@ namespace HRMS_2._0
                 //    DivisionBinding(Session_DivisionRowIDStr);
                 //    MasterDivisionBinding();
                 //}
+
                 //Admin
-                if (HttpContext.Current.Session["Session_AdminUser"].ToString() == "Admin")
+                //if (HttpContext.Current.Session["Session_AdminUser"].ToString() == "Admin")
+                //{
+                //    rdoAdmin.Checked = true;
+                //    rdouser.Checked = false;
+                //}
+                //else
+                //{
+                //    rdoAdmin.Checked = false;
+                //    rdouser.Checked = true;
+                //}
+
+                //SetAdminOrLoginUser();
+                //ProfilePIC(EmpRowID);
+                //SetReportingTo(EmpRowID, "R");
+                //BindMenu(HttpContext.Current.Session["Session_AdminUser"].ToString());
+
+                if (Convert.ToString(Session["Session_AdminUser"]) == "Admin")
                 {
                     rdoAdmin.Checked = true;
                     rdouser.Checked = false;
@@ -69,10 +86,9 @@ namespace HRMS_2._0
                 SetAdminOrLoginUser();
                 ProfilePIC(EmpRowID);
                 SetReportingTo(EmpRowID, "R");
-                BindMenu("LoginUser");
+                BindMenu(HttpContext.Current.Session["Session_AdminUser"].ToString());
 
                 MotivationQuotes();
-
                 HideShowWebsiteLogo(EmpRowID);
             }
             else
