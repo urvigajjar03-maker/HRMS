@@ -67,11 +67,11 @@ namespace HRMS_2._0
             try
             {
                 string EMPIDsString;
-                string ISAdmin = HttpContext.Current.Session["Session_DivisionRowID"].ToString();
-                if (ISAdmin == "Admin")
+                if (Convert.ToString(Session["Session_AdminUser"]) == "Admin")
                 {
                     EmpRowID = 9999;
                 }
+
                 SqlParameter[] SQLParameters = {
                     new SqlParameter("@EmpRowID", SqlDbType.VarChar) { Value = EmpRowID }
                 };
