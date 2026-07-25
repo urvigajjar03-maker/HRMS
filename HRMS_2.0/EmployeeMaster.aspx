@@ -257,6 +257,7 @@
                                                 <div class="col-lg-4 col-md-4">
                                                     <asp:DropDownList ID="drpGrade" runat="server" CssClass="form-select" Enabled="false"></asp:DropDownList>
                                                 </div>
+
                                             </div>
                                             <div class="row mt-3">
                                                 <div class="col-lg-2 col-md-4 d-flex align-items-center">
@@ -264,6 +265,10 @@
                                                 </div>
                                                 <div class="col-lg-4 col-md-4">
                                                     <asp:TextBox ID="txtMailid_Office" runat="server" CssClass="form-control" TextMode="Email"></asp:TextBox>
+                                                </div>
+                                                <div class="col-lg-6 col-md-4 d-flex align-items-center gap-2">
+                                                    <label for="chkIsPersonalWorkEligible" class="form-label fw-normal text-black mb-0 pb-1">Personal Work Minutes Not Applicable</label>
+                                                    <asp:CheckBox ID="chkIsPersonalWorkEligible" runat="server" />
                                                 </div>
                                             </div>
                                             <hr class="border border-dark border-1 opacity-75 border-dotted">

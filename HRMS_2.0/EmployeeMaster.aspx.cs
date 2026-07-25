@@ -527,6 +527,8 @@ namespace HRMS_2._0
                     int _OTEligible = row["OTEligible"] != DBNull.Value ? Convert.ToInt32(row["OTEligible"]) : 0;
                     int _COffEligible = row["COffEligible"] != DBNull.Value ? Convert.ToInt32(row["COffEligible"]) : 0;
                     //---------------------------------------------------------------------------- Company Info -----------------------------------------------------------------------
+
+                    chkIsPersonalWorkEligible.Checked = Convert.ToBoolean(row["IsPersonalWorkEligible"]);
                     drpCompanyList.SelectedValue = CompanyRowID.ToString();
 
                     if (row["DateOfJoining"] == DBNull.Value)
@@ -1124,6 +1126,7 @@ namespace HRMS_2._0
                     DateTime dtDateOfBirth, dtActualDOB, dtJoining, dtAnniversary, dtGroupJoining, dtConformation, dtResignation, dtLeft, dtPassportValid, dtWorkingSince;
 
                     int Isdeath = chkIsdeath.Checked ? 1 : 0;
+                    int IsPersonalWorkEligible = chkIsPersonalWorkEligible.Checked ? 1 : 0;
 
                     SqlParameter[] Empparameters = {
                         new SqlParameter("@RowID", SqlDbType.Int) { Value = SelectedempRowId },
@@ -1202,7 +1205,8 @@ namespace HRMS_2._0
                         new SqlParameter("@PlaceofVoting", SqlDbType.VarChar) { Value = txtPlaceofVoting.Text },
                         new SqlParameter("@OTEligible", SqlDbType.VarChar) { Value = drpOTEligible.SelectedValue },
                         new SqlParameter("@COffEligible", SqlDbType.VarChar) { Value = drpCOffEligible.SelectedValue },
-                        new SqlParameter("@Isdeath", SqlDbType.VarChar) { Value = Isdeath }
+                        new SqlParameter("@Isdeath", SqlDbType.VarChar) { Value = Isdeath },
+                        new SqlParameter("@IsPersonalWorkEligible", SqlDbType.VarChar) { Value = IsPersonalWorkEligible }
                     };
                     LastInsertedID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_MasterEmployee_InsertUpdate", Empparameters);
 
