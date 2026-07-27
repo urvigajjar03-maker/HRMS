@@ -176,6 +176,8 @@ namespace HRMS_2._0
                 dataService.FillComboDT(BindDropDowns.Tables[32], drpLunchTime);
                 dataService.FillComboDT(BindDropDowns.Tables[33], drpWeekOff);
 
+                dataService.FillCombo("Select Rowid,PersonalMintuesPolicy from HRMS2_PersonalMinutesPolicy_Master where isactive = 1", drpPersonalMintuesPolicy);
+
                 SetZonePanel();
 
                 dataService.FillCombo("Select RowID,Zone From Master_ZoneMaster", CboZone);
@@ -498,6 +500,7 @@ namespace HRMS_2._0
 
                     //--------------------------------------------------------------------------- MAster Employee -----------------------------------------------------------------------
                     int CompanyRowID = row["CompanyRowID"] != DBNull.Value ? Convert.ToInt32(row["CompanyRowID"]) : 0;
+                    int PersonalMintuesPolicy = row["PersonalMinPolicyRowID"] != DBNull.Value ? Convert.ToInt32(row["PersonalMinPolicyRowID"]) : 0;
                     int MasterDivisionID = row["MasterDivisionID"] != DBNull.Value ? Convert.ToInt32(row["MasterDivisionID"]) : 0;
                     int DivisionRowID = row["DivisionRowID"] != DBNull.Value ? Convert.ToInt32(row["DivisionRowID"]) : 0;
                     int departmentRowId = row["DepartmentRowID"] != DBNull.Value ? Convert.ToInt32(row["DepartmentRowID"]) : 0;
@@ -528,7 +531,8 @@ namespace HRMS_2._0
                     int _COffEligible = row["COffEligible"] != DBNull.Value ? Convert.ToInt32(row["COffEligible"]) : 0;
                     //---------------------------------------------------------------------------- Company Info -----------------------------------------------------------------------
 
-                    chkIsPersonalWorkEligible.Checked = Convert.ToBoolean(row["IsPersonalWorkEligible"]);
+                    //chkIsPersonalWorkEligible.Checked = Convert.ToBoolean(row["IsPersonalWorkEligible"]);
+                    drpPersonalMintuesPolicy.SelectedValue = PersonalMintuesPolicy.ToString();
                     drpCompanyList.SelectedValue = CompanyRowID.ToString();
 
                     if (row["DateOfJoining"] == DBNull.Value)
@@ -1126,7 +1130,7 @@ namespace HRMS_2._0
                     DateTime dtDateOfBirth, dtActualDOB, dtJoining, dtAnniversary, dtGroupJoining, dtConformation, dtResignation, dtLeft, dtPassportValid, dtWorkingSince;
 
                     int Isdeath = chkIsdeath.Checked ? 1 : 0;
-                    int IsPersonalWorkEligible = chkIsPersonalWorkEligible.Checked ? 1 : 0;
+                    //int IsPersonalWorkEligible = chkIsPersonalWorkEligible.Checked ? 1 : 0;
 
                     SqlParameter[] Empparameters = {
                         new SqlParameter("@RowID", SqlDbType.Int) { Value = SelectedempRowId },
@@ -1206,7 +1210,7 @@ namespace HRMS_2._0
                         new SqlParameter("@OTEligible", SqlDbType.VarChar) { Value = drpOTEligible.SelectedValue },
                         new SqlParameter("@COffEligible", SqlDbType.VarChar) { Value = drpCOffEligible.SelectedValue },
                         new SqlParameter("@Isdeath", SqlDbType.VarChar) { Value = Isdeath },
-                        new SqlParameter("@IsPersonalWorkEligible", SqlDbType.VarChar) { Value = IsPersonalWorkEligible }
+                        new SqlParameter("@PersonalMinPolicyRowID", SqlDbType.VarChar) { Value = int.TryParse(drpPersonalMintuesPolicy.SelectedValue, out int PersonalMintuesPolicyId) ? PersonalMintuesPolicyId : 0  }
                     };
                     LastInsertedID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_MasterEmployee_InsertUpdate", Empparameters);
 

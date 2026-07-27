@@ -266,10 +266,6 @@
                                                 <div class="col-lg-4 col-md-4">
                                                     <asp:TextBox ID="txtMailid_Office" runat="server" CssClass="form-control" TextMode="Email"></asp:TextBox>
                                                 </div>
-                                                <div class="col-lg-6 col-md-4 d-flex align-items-center gap-2">
-                                                    <label for="chkIsPersonalWorkEligible" class="form-label fw-normal text-black mb-0 pb-1">Personal Work Minutes Not Applicable</label>
-                                                    <asp:CheckBox ID="chkIsPersonalWorkEligible" runat="server" />
-                                                </div>
                                             </div>
                                             <hr class="border border-dark border-1 opacity-75 border-dotted">
                                             <div class="row mb-3">
@@ -682,7 +678,6 @@
                                                     <div class="row mb-3 mt-3">
                                                         <div class="col-lg-4 col-md-4 d-flex align-items-center">
                                                             <label for="drpWorkAsHOD" class="form-label fw-normal text-black mb-0">Work as HOD? <small class="text-muted">(ex. Subordinates Application)</small> </label>
-
                                                         </div>
                                                         <div class="col-lg-8 col-md-4">
                                                             <asp:DropDownList ID="drpWorkAsHOD" runat="server" CssClass="form-select">
@@ -741,6 +736,24 @@
                                                     <div class="row mt-3">
                                                         <div class="col-lg-12 col-md-4 align-items-center">
                                                             <asp:Button ID="btnSaveLunchandWeekoff" runat="server" Text="Save" CssClass="btn btn-outline-success btn-sm" OnClick="btnSaveLunchandWeekoff_Click" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="card shadow-sm rounded-3 mb-3">
+                                                <div class="card-header bg-primary-subtle text-primary d-flex justify-content-between align-items-center mt-3">
+                                                    <h5 class="mb-0">Personal Mintues Policy</h5>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="row mb-3 mt-3">
+                                                        <div class="col-lg-2 col-md-4 d-flex align-items-center">
+                                                            <label for="drpPersonalMintuesPolicy" class="form-label fw-normal text-black mb-0">Personal Mintues Policy </label>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-4">
+                                                            <asp:DropDownList ID="drpPersonalMintuesPolicy" runat="server" CssClass="form-select">
+                                                            </asp:DropDownList>
                                                         </div>
                                                     </div>
                                                 </div>
