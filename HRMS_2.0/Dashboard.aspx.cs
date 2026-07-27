@@ -2582,18 +2582,14 @@ namespace HRMS_2._0
         {
             try
             {
-                if (Session["DTPersonalWorkMinutesSummary"] == null)
-                {
-                    SqlParameter[] OWnparameters = {
-                        new SqlParameter("@EmpStr", SqlDbType.VarChar) { Value = EmpRowID },
-                        new SqlParameter("@Month", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
-                        new SqlParameter("@Year", SqlDbType.VarChar) { Value = DateTime.Now.Year },
-                        new SqlParameter("@IsOnlyForSave", SqlDbType.VarChar) { Value = "" }
-                    };
-                    DTPersonalWorkMinutesSummary = dataService.CallStoredProcedureDataTable("Dashboard_AttendanceMinutesSymmary_New", OWnparameters);
-                    Session["DTPersonalWorkMinutesSummary"] = DTPersonalWorkMinutesSummary;
-                }
-                gdPersonalWorkMinutesSummary.DataSource = Session["DTPersonalWorkMinutesSummary"];
+                SqlParameter[] OWnparameters = {
+                    new SqlParameter("@EmpStr", SqlDbType.VarChar) { Value = EmpRowID },
+                    new SqlParameter("@Month", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
+                    new SqlParameter("@Year", SqlDbType.VarChar) { Value = DateTime.Now.Year },
+                    new SqlParameter("@IsOnlyForSave", SqlDbType.VarChar) { Value = "" }
+                };
+                DTPersonalWorkMinutesSummary = dataService.CallStoredProcedureDataTable("Dashboard_AttendanceMinutesSymmary_New", OWnparameters);
+                gdPersonalWorkMinutesSummary.DataSource = DTPersonalWorkMinutesSummary;
                 gdPersonalWorkMinutesSummary.DataBind();
             }
             catch (Exception ex)
@@ -2647,14 +2643,9 @@ namespace HRMS_2._0
         {
             try
             {
-                if (Session["DTSubordinates_ApplicationAwaited"] == null)
-                {
-                    SqlParameter[] OWnparameters = { new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID } };
-                    DataSet DSSubordinates_ApplicationAwaited = dataService.CallStoredProcedureDataSet("DashBoard_TMS_GetAttendancePendingStatusNew_PendingAPP_ForSubordinates", OWnparameters);
-                    Session["DTSubordinates_ApplicationAwaited"] = DSSubordinates_ApplicationAwaited.Tables[1];
-                }
-
-                DTSubordinates_ApplicationAwaited = (DataTable)Session["DTSubordinates_ApplicationAwaited"];
+                SqlParameter[] OWnparameters = { new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID } };
+                DataSet DSSubordinates_ApplicationAwaited = dataService.CallStoredProcedureDataSet("DashBoard_TMS_GetAttendancePendingStatusNew_PendingAPP_ForSubordinates", OWnparameters);
+                DTSubordinates_ApplicationAwaited = DSSubordinates_ApplicationAwaited.Tables[1];
                 if (DTSubordinates_ApplicationAwaited != null && DTSubordinates_ApplicationAwaited.Rows.Count > 0)
                 {
                     divSubordinatesApplicationAwaited.Visible = true;
@@ -2677,18 +2668,14 @@ namespace HRMS_2._0
         {
             try
             {
-                if (Session["DTAttendanceSummary"] == null)
-                {
-                    SqlParameter[] OWnparameters = {
+                SqlParameter[] OWnparameters = {
                         new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = EmpRowID },
                         new SqlParameter("@CurrentMonth", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
                         new SqlParameter("@CurrentYear", SqlDbType.VarChar) { Value = DateTime.Now.Year },
                         new SqlParameter("@FromType", SqlDbType.VarChar) { Value = "DASHBOARD" }
                     };
-                    DTAttendanceSummary = dataService.CallStoredProcedureDataTable("Dashboard_AttendanceMonthlySummary", OWnparameters);
-                    Session["DTAttendanceSummary"] = DTAttendanceSummary;
-                }
-                gdAttendanceSummary.DataSource = Session["DTAttendanceSummary"];
+                DTAttendanceSummary = dataService.CallStoredProcedureDataTable("Dashboard_AttendanceMonthlySummary", OWnparameters);
+                gdAttendanceSummary.DataSource = DTAttendanceSummary; ;
                 gdAttendanceSummary.DataBind();
             }
             catch (Exception ex)
@@ -2702,19 +2689,14 @@ namespace HRMS_2._0
         {
             try
             {
-
-                if (Session["DTAttendanceAnalysis"] == null)
-                {
-                    SqlParameter[] OWnparameters = {
+                SqlParameter[] OWnparameters = {
                         new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = EmpRowID },
                         new SqlParameter("@CurrentMonth", SqlDbType.VarChar) { Value =  DateTime.Now.Month },
                         new SqlParameter("@CurrentYear", SqlDbType.VarChar) { Value = DateTime.Now.Year },
                         new SqlParameter("@FromType", SqlDbType.VarChar) { Value = "DASHBOARD" }
                     };
-                    DTAttendanceAnalysis = dataService.CallStoredProcedureDataTable("Dashboard_MonthlyAttendanceAnalysis", OWnparameters);
-                    Session["DTAttendanceAnalysis"] = DTAttendanceAnalysis;
-                }
-                gdAttendanceAnalysis.DataSource = Session["DTAttendanceAnalysis"];
+                DTAttendanceAnalysis = dataService.CallStoredProcedureDataTable("Dashboard_MonthlyAttendanceAnalysis", OWnparameters);
+                gdAttendanceAnalysis.DataSource = DTAttendanceAnalysis;
                 gdAttendanceAnalysis.DataBind();
             }
             catch (Exception ex)
@@ -2728,7 +2710,6 @@ namespace HRMS_2._0
         {
             try
             {
-
                 if (Session["DTLeaveBalance"] == null)
                 {
                     SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = EmpRowID } };
