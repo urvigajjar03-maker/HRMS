@@ -1222,6 +1222,8 @@ namespace HRMS_2._0
                         SaveContactDetails(LastInsertedID);
                         //Save Attchement
                         SaveFileAttachment(LastInsertedID);
+                        //Personal Policy Log
+                        SavePolicyEmployeeLOG(SelectedempRowId);
                     }
 
                     DataTable DtEmp = new DataTable();
@@ -1601,9 +1603,28 @@ namespace HRMS_2._0
         #endregion
 
         #region Basic Information
+        private void SavePolicyEmployeeLOG(int empRowId)
+        {
+            int personalWorkMin = 0;
+            DataTable dt = dataService.GetDataTable("SELECT PersonalMintues FROM HRMS2_PersonalMinutesPolicy_Master WHERE RowID = " + Convert.ToInt32(drpPersonalMintuesPolicy.SelectedValue));
+            if (dt.Rows.Count > 0)
+            {
+                personalWorkMin = Convert.ToInt32(dt.Rows[0]["PersonalMintues"]);
+            }
+
+            SqlParameter[] parameters = {
+                new SqlParameter("@EmpRowID", SqlDbType.Int) { Value = empRowId },
+                new SqlParameter("@GradeRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpGrade.SelectedValue) },
+                new SqlParameter("@PersonalMinPolicyRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpPersonalMintuesPolicy.SelectedValue) },
+                new SqlParameter("@Personalworkmin", SqlDbType.Int) { Value = personalWorkMin },
+                new SqlParameter("@WhoaddedEmpRowID", SqlDbType.Int) { Value = SessionEmpRowID },
+                new SqlParameter("@EffectiveFrom", SqlDbType.Date) { Value = DateTime.Now },
+                new SqlParameter("@isActive", SqlDbType.Bit) { Value = 1 }
+            };
+            dataService.CallStoredProcedureDataTableReturnID("HRMS2_InsertPersonalWorkMinutes", parameters);
+        }
 
         #region Address Details
-
         public void SaveaddressDetails(int empRowId)
         {
             try
