@@ -443,10 +443,12 @@ namespace HRMS_2._0
                     if (Convert.ToInt32(DTLeaveData.Rows[0]["LeaveOption"].ToString()) == 1)
                     {
                         rdoFullDay.Checked = true;
+                        rdoHalfDay.Checked = false;
                     }
                     else
                     {
-                        rdoHalfDay.Checked = false;
+                        rdoFullDay.Checked = false;
+                        rdoHalfDay.Checked = true;
                     }
 
                     txtTotalDays.Text = DTLeaveData.Rows[0]["TotalDays"].ToString();

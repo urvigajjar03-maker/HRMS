@@ -464,10 +464,12 @@ namespace HRMS_2._0
                     if (Convert.ToInt32(DTLeaveData.Rows[0]["LeaveOption"].ToString()) == 1)
                     {
                         rdoFullDay.Checked = true;
+                        rdoHalfDay.Checked = false;
                     }
                     else
                     {
-                        rdoHalfDay.Checked = false;
+                        rdoFullDay.Checked = false;
+                        rdoHalfDay.Checked = true;
                     }
 
                     txtTotalDays.Text = DTLeaveData.Rows[0]["TotalDays"].ToString();
@@ -865,11 +867,11 @@ namespace HRMS_2._0
                     string LeaveTO = Convert.ToDateTime(txtLeaveTo.Text).ToString("yyyy/MM/dd");
 
                     //Mail Sent
-                    MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);
+                    //MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);
 
-                    //Whats App
-                    SendMsgWhatsAPP(txtAppNumber.Text, txtLeavedays.Text, LeaveFrom, LeaveTO, txtReason.Text, EmpRowID);
-                    ClearData();
+                    ////Whats App
+                    //SendMsgWhatsAPP(txtAppNumber.Text, txtLeavedays.Text, LeaveFrom, LeaveTO, txtReason.Text, EmpRowID);
+                    //ClearData();
 
                     litMessage.Visible = true;
                     litMessage.Text = dataService.DisplayMessageTextSuccess("Leave Application Updated Successfully..!");
