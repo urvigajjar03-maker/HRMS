@@ -351,6 +351,9 @@ namespace HRMS_2._0
         protected string ValidateLeaveApplication()
         {
             var errorMessages = new List<string>();
+            DateTime fromDate = Convert.ToDateTime(txtLeaveFrom.Text);
+            DateTime toDate = Convert.ToDateTime(txtLeaveTo.Text);
+
             if (string.IsNullOrWhiteSpace(txtAppNumber.Text))
             {
                 errorMessages.Add("Employee Name Should Not Be Blank.");
@@ -370,6 +373,19 @@ namespace HRMS_2._0
                     }
                 }
             }
+
+            SqlParameter[] ValidationLeave =
+            {
+                new SqlParameter("@EmpRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpEmpList.SelectedValue) },
+                new SqlParameter("@FromDate", SqlDbType.Date) { Value = Convert.ToDateTime(fromDate).ToString("dd/MMM/yyyy") },
+                new SqlParameter("@ToDate", SqlDbType.Date) { Value = Convert.ToDateTime(toDate).ToString("dd/MMM/yyyy") }
+            };
+            DataTable dtLeave = dataService.CallStoredProcedureDataTable("HRMS2_FactoryCheckEmployeeMonthExists", ValidationLeave);
+            if (dtLeave.Rows.Count > 0)
+            {
+                errorMessages.Add("Leave entry already exists for this employee during the selected Date Range...!");
+            }
+
             if (rdoHalfDay.Checked && int.TryParse(txtTotalDays.Text, out int totalDays) && totalDays > 1)
             {
                 errorMessages.Add("Invalid Duration between From and To Date In HalfDay.");
@@ -385,8 +401,7 @@ namespace HRMS_2._0
 
             //------------------------------ Month Close // islocked ---------------------------------------------------------------------------- 
             DateTime requestDate = Convert.ToDateTime(txtAppDate.Text);
-            DateTime fromDate = Convert.ToDateTime(txtLeaveFrom.Text);
-            DateTime toDate = Convert.ToDateTime(txtLeaveTo.Text);
+
 
             int employeeRowID = Convert.ToInt32(drpEmpList.SelectedValue);
             int empPunchNo = dataService.EmpPunchNo(employeeRowID);
