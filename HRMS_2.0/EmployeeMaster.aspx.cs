@@ -176,7 +176,8 @@ namespace HRMS_2._0
                 dataService.FillComboDT(BindDropDowns.Tables[32], drpLunchTime);
                 dataService.FillComboDT(BindDropDowns.Tables[33], drpWeekOff);
 
-                dataService.FillCombo("Select Rowid,PersonalMintuesPolicy from HRMS2_PersonalMinutesPolicy_Master where isactive = 1", drpPersonalMintuesPolicy);
+                //dataService.FillCombo("Select Rowid,PersonalMintuesPolicy from HRMS2_PersonalMinutesPolicy_Master where isactive = 1", drpPersonalMintuesPolicy);
+                dataService.FillComboDT(BindDropDowns.Tables[37], drpPersonalMintuesPolicy);
 
                 SetZonePanel();
 
