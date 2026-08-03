@@ -767,7 +767,7 @@ namespace HRMS_2._0
                     DataTable DTData = GetDuplicate(txtAppNumber.Text.Trim(), 5);
                     if (DTData.Rows.Count == 0)
                     {
-                        //MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);  //Mail Sent
+                        MailSentForApproval(EmpRowID, txtAppNumber.Text, DayLeaveType);  //Mail Sent
 
                         //string LeaveFrom = Convert.ToDateTime(txtLeaveFrom.Text).ToString("dd'/'MM'/'yy");
                         //string LeaveTO = Convert.ToDateTime(txtLeaveTo.Text).ToString("dd'/'MM'/'yy");
