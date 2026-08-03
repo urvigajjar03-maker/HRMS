@@ -426,25 +426,25 @@ namespace HRMS_2._0
                                 switch (cellValue)
                                 {
                                     case "FULL_LWP":
-                                        cell.Value = Convert.ToInt16(0);
+                                        cell.Value = Convert.ToInt32(0);
                                         cell.Style.Fill.BackgroundColor = XLColor.PeachPuff;
                                         break;
 
                                     case "FULL_LOP":
-                                        cell.Value = Convert.ToInt16(0);
+                                        cell.Value = Convert.ToInt32(0);
                                         break;
 
                                     case "HALF_LWP":
-                                        cell.Value = Convert.ToInt16(0.5);
+                                        cell.Value = Convert.ToDouble(0.5);
                                         cell.Style.Fill.BackgroundColor = XLColor.PeachPuff;
                                         break;
 
                                     case "HALF_LOP":
-                                        cell.Value = Convert.ToInt16(0.5);
+                                        cell.Value = Convert.ToDouble(0.5);
                                         break;
 
                                     case "OD":
-                                        cell.Value = Convert.ToInt16(1);
+                                        cell.Value = Convert.ToInt32(1);
                                         break;
 
                                     case "W/O":
