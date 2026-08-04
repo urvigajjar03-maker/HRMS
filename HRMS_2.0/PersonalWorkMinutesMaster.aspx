@@ -182,9 +182,8 @@
     </main>
 </asp:Content>
 
-<%--<asp:TemplateField HeaderText="Effective From" ItemStyle-Width="30px" ItemStyle-CssClass="align-middle pe-1" HeaderStyle-CssClass="align-middle text-center pe-1"
-                                                HeaderStyle-BackColor="LightGray">
-                                                <ItemTemplate>
-                                                    <%# Eval("EffectiveFrom", "{0:dd/MM/yy}") %>
-                                                </ItemTemplate>
-                                            </asp:TemplateField>--%>
+<%--<asp:TemplateField HeaderText="Effective From" ItemStyle-Width="30px" ItemStyle-CssClass="align-middle pe-1" HeaderStyle-CssClass="align-middle text-center pe-1" HeaderStyle-BackColor="LightGray">
+        <ItemTemplate>
+            <%# Eval("EffectiveFrom", "{0:dd/MM/yy}") %>
+        </ItemTemplate>
+</asp:TemplateField>--%>
