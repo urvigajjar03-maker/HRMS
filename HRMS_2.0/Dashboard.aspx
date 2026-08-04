@@ -338,7 +338,6 @@
         <asp:Button ID="btnPersonalWorkMinutesSummary" runat="server" Style="display: none" OnClick="btnPersonalWorkMinutesSummary_Click" />
         <asp:Button ID="btnAttendanceSummary" runat="server" Style="display: none" OnClick="btnAttendanceSummary_Click" />
         <asp:Button ID="btnAttendanceAnalysis" runat="server" Style="display: none" OnClick="btnAttendanceAnalysis_Click" />
-        <asp:Button ID="btnLeaveSummary" runat="server" Style="display: none" OnClick="btnLeaveSummary_Click" />
         <asp:Button ID="BtndSubordinatesApplicationDecisionAwaited" runat="server" Style="display: none" OnClick="BtndSubordinatesApplicationDecisionAwaited_Click" />
         <asp:Button ID="btnSubordinatesApplicationAwaited" runat="server" Style="display: none" OnClick="btnSubordinatesApplicationAwaited_Click" />
 

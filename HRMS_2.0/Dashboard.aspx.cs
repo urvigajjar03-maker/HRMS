@@ -113,6 +113,7 @@ namespace HRMS_2._0
                             FactoryDashboardAndBirthDayMenuLock();
 
                             BindOwnAttendance();
+                            BindLeaveBalance();
                             ScriptManager.RegisterStartupScript(this, GetType(), "Load1", "setTimeout(function(){ document.getElementById('" + btnPersonalWorkMinutesSummary.ClientID + "').click(); },100);", true);
                             BindWorkAnniversary();
                         }
@@ -2563,7 +2564,6 @@ namespace HRMS_2._0
         {
             try
             {
-                //-------------------------- Own Attendance Application
                 SqlParameter[] OWnparameters = { new SqlParameter("@EmployeeRowID", SqlDbType.BigInt) { Value = EmpRowID } };
                 DataSet DSOwnAttendenceApplication = dataService.CallStoredProcedureDataSet("DashBoard_TMS_GetAttendancePendingStatusNew_Min", OWnparameters);
                 DTOwnAttendenceApplication = DSOwnAttendenceApplication.Tables[1];
@@ -2621,16 +2621,6 @@ namespace HRMS_2._0
                 {
                     divSubordinatesDecisionAwaited.Visible = false;
                 }
-
-                //if (Session["DTSubordinates_DecisionAwaited"] == null)
-                //{
-                //if (DSSubordinates_DecisionAwaited.Tables.Count > 1)
-                //{
-                //    Session["DTSubordinates_DecisionAwaited"] = DSSubordinates_DecisionAwaited.Tables[1];
-                //}
-                //}
-
-                //DTSubordinates_DecisionAwaited = Session["DTSubordinates_DecisionAwaited"] as DataTable;
             }
             catch (Exception ex)
             {
@@ -2710,12 +2700,8 @@ namespace HRMS_2._0
         {
             try
             {
-                if (Session["DTLeaveBalance"] == null)
-                {
-                    SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = EmpRowID } };
-                    Session["DTLeaveBalance"] = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
-                }
-                DTLeaveSummary = (DataTable)Session["DTLeaveBalance"];
+                SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = EmpRowID } };
+                DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
                 if (DTLeaveSummary.Rows.Count > 0)
                 {
                     lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
@@ -2728,7 +2714,6 @@ namespace HRMS_2._0
                 ShowError(ex.Message);
             }
         }
-
         protected void btnPersonalWorkMinutesSummary_Click(object sender, EventArgs e)
         {
             try
@@ -2763,22 +2748,7 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = false;
                 BindAttendanceAnalysis();
-                ScriptManager.RegisterStartupScript(this, GetType(), "Load5", "setTimeout(function(){document.getElementById('" + btnLeaveSummary.ClientID + "').click();},100);", true);
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                ShowError(ex.Message);
-            }
-        }
-        protected void btnLeaveSummary_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                litMessage.Visible = false;
-                BindLeaveBalance();
                 ScriptManager.RegisterStartupScript(this, GetType(), "Load5", "setTimeout(function(){document.getElementById('" + BtndSubordinatesApplicationDecisionAwaited.ClientID + "').click();},100);", true);
-
             }
             catch (Exception ex)
             {
