@@ -113,7 +113,6 @@ namespace HRMS_2._0
                             FactoryDashboardAndBirthDayMenuLock();
 
                             BindOwnAttendance();
-                            BindLeaveBalance();
                             ScriptManager.RegisterStartupScript(this, GetType(), "Load1", "setTimeout(function(){ document.getElementById('" + btnPersonalWorkMinutesSummary.ClientID + "').click(); },100);", true);
                             BindWorkAnniversary();
                         }
@@ -2603,6 +2602,7 @@ namespace HRMS_2._0
         {
             try
             {
+                divSubordinatesDecisionAwaited.Visible = false;
                 SqlParameter[] OWnparameters =
                 {
                     new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID },
@@ -2633,6 +2633,7 @@ namespace HRMS_2._0
         {
             try
             {
+                divSubordinatesApplicationAwaited.Visible = false;
                 SqlParameter[] OWnparameters = { new SqlParameter("@EmployeeRowID", SqlDbType.VarChar) { Value = EmpRowID } };
                 DataSet DSSubordinates_ApplicationAwaited = dataService.CallStoredProcedureDataSet("DashBoard_TMS_GetAttendancePendingStatusNew_PendingAPP_ForSubordinates", OWnparameters);
                 DTSubordinates_ApplicationAwaited = DSSubordinates_ApplicationAwaited.Tables[1];
@@ -2719,50 +2720,11 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
+                BindLeaveBalance();
                 BindPersonalWorkMinutesSummary();
-                ScriptManager.RegisterStartupScript(this, GetType(), "Load3", "setTimeout(function(){document.getElementById('" + btnAttendanceSummary.ClientID + "').click();},100);", true);
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                ShowError(ex.Message);
-            }
-        }
-        protected void btnAttendanceSummary_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                litMessage.Visible = false;
                 BindAttendanceSummary();
-                ScriptManager.RegisterStartupScript(this, GetType(), "Load4", "setTimeout(function(){document.getElementById('" + btnAttendanceAnalysis.ClientID + "').click();},100);", true);
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                ShowError(ex.Message);
-            }
-        }
-        protected void btnAttendanceAnalysis_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                litMessage.Visible = false;
                 BindAttendanceAnalysis();
-                ScriptManager.RegisterStartupScript(this, GetType(), "Load5", "setTimeout(function(){document.getElementById('" + BtndSubordinatesApplicationDecisionAwaited.ClientID + "').click();},100);", true);
-            }
-            catch (Exception ex)
-            {
-                litMessage.Visible = true;
-                ShowError(ex.Message);
-            }
-        }
-        protected void BtndSubordinatesApplicationDecisionAwaited_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                litMessage.Visible = false;
-                BindSubordinatesApplicationDecisionAwaited();
-                ScriptManager.RegisterStartupScript(this, GetType(), "Load5", "setTimeout(function(){document.getElementById('" + btnSubordinatesApplicationAwaited.ClientID + "').click();},100);", true);
+                ScriptManager.RegisterStartupScript(this, GetType(), "Load3", "setTimeout(function(){document.getElementById('" + btnSubordinatesApplicationAwaited.ClientID + "').click();},100);", true);
             }
             catch (Exception ex)
             {
@@ -2775,6 +2737,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
+                BindSubordinatesApplicationDecisionAwaited();
                 BindSubordinatesApplicationAwaited();
             }
             catch (Exception ex)

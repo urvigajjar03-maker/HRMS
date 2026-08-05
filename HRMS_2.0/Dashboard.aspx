@@ -334,15 +334,8 @@
             </nav>
         </div>
         <asp:Literal ID="litMessage" runat="server" Visible="false"></asp:Literal>
-
         <asp:Button ID="btnPersonalWorkMinutesSummary" runat="server" Style="display: none" OnClick="btnPersonalWorkMinutesSummary_Click" />
-        <asp:Button ID="btnAttendanceSummary" runat="server" Style="display: none" OnClick="btnAttendanceSummary_Click" />
-        <asp:Button ID="btnAttendanceAnalysis" runat="server" Style="display: none" OnClick="btnAttendanceAnalysis_Click" />
-        <asp:Button ID="BtndSubordinatesApplicationDecisionAwaited" runat="server" Style="display: none" OnClick="BtndSubordinatesApplicationDecisionAwaited_Click" />
         <asp:Button ID="btnSubordinatesApplicationAwaited" runat="server" Style="display: none" OnClick="btnSubordinatesApplicationAwaited_Click" />
-
-        <!-- End Page Title -->
-
         <section class="section dashboard">
             <div class="row">
                 <div class="col-lg-12">
