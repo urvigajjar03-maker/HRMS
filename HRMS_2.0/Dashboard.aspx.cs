@@ -1176,32 +1176,6 @@ namespace HRMS_2._0
                     strQry = "SELECT Month(GETDATE()) AS NMonth, Year(GETDATE()) AS NYear, Max(AppNumber) AS AppNumber FROM TMS_AttendanceApplication";
                 }
 
-
-                //if (!string.IsNullOrWhiteSpace(txtOnDutyAppForDate.Text) && DateTime.TryParse(txtOnDutyAppForDate.Text, out DateTime applicationDate))
-                //{
-                //    formattedDate = applicationDate.ToString("ddMMMyyyy");
-                //    formattedDateApp = applicationDate.ToString("MMyy");
-                //    if (applicationDate.Date == DateTime.Now.Date)
-                //    {
-                //        strQry = "Select Month(convert(datetime,'" + formattedDate + "',103)) As NMonth,Year(convert(varchar(10),'" + formattedDate + "',3)) As NYear,Max(AppNumber) As AppNumber from TMS_AttendanceApplication Where Year(AppDate) =Year('" + formattedDate + "') And Month(AppDate) =Month(convert(varchar(10),'" + formattedDate + "',3))";
-                //        //strQry = "SELECT MONTH(AppDate) AS NMonth, YEAR(AppDate) AS NYear, MAX(AppNumber) AS AppNumber " +
-                //        //         "FROM TMS_AttendanceApplication " +
-                //        //         "WHERE YEAR(AppDate) = YEAR(GETDATE()) AND MONTH(AppDate) = MONTH(GETDATE())";
-                //    }
-                //    else
-                //    {
-                //        strQry = "Select Month(convert(datetime,'" + formattedDate + "',103)) As NMonth,Year(convert(varchar(10),'" + formattedDate + "',3)) As NYear,Max(AppNumber) As AppNumber from TMS_AttendanceApplication Where AppNumber like '" + formattedDateApp + "%'";
-                //        //strQry = "SELECT MONTH(AppDate) AS NMonth, YEAR(AppDate) AS NYear, MAX(AppNumber) AS AppNumber " +
-                //        //         "FROM TMS_AttendanceApplication " +
-                //        //         $"WHERE AppNumber LIKE '{applicationDate:Myy}%'";
-                //    }
-                //}
-                //else
-                //{
-                //    strQry = "SELECT MONTH(GETDATE()) AS NMonth, YEAR(GETDATE()) AS NYear, MAX(AppNumber) AS AppNumber " +
-                //             "FROM TMS_AttendanceApplication";
-                //}
-
                 dt = dataService.GetDataTable(strQry);
 
                 if (dt.Rows.Count > 0)
@@ -1240,8 +1214,8 @@ namespace HRMS_2._0
                     txtOnDutyAppDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppLogDate"]).ToString("dd'/'MM'/'yy");
                     txtOnDutyAppForDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppDate"]).ToString("dd'/'MM'/'yy");
                     //txtOnDutyAppForDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppLogDate"]).ToString("dd'/'MM'/'yy");
-                    txtOnDutyETD.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETD"]).ToString("hh:mm");
-                    txtOnDutyETR.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETR"]).ToString("hh:mm");
+                    txtOnDutyETD.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETD"]).ToString("hh:mm:ss");
+                    txtOnDutyETR.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETR"]).ToString("hh:mm:ss");
                     drpAmPmETD.SelectedItem.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETD"]).ToString("tt");
                     drpAmPmETR.SelectedItem.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETR"]).ToString("tt");
                     txtOnDutyPalceVisit.Text = DTLeaveData.Rows[0]["OnDutyPlace"].ToString();
@@ -1276,7 +1250,7 @@ namespace HRMS_2._0
 
                         if (dt.Rows.Count > 0)
                         {
-                            txtOnDutyETR.Text = !string.IsNullOrEmpty(dt.Rows[0]["InTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["InTime"]).ToString("hh:mm") : "00:00";
+                            txtOnDutyETR.Text = !string.IsNullOrEmpty(dt.Rows[0]["InTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["InTime"]).ToString("hh:mm:ss") : "00:00";
                             drpAmPmETR.SelectedItem.Text = !string.IsNullOrEmpty(dt.Rows[0]["InTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["InTime"]).ToString("tt") : "AM";
                             txtOnDutyETD.Text = "00:00";
                             drpAmPmETD.SelectedValue = "0";
@@ -1289,7 +1263,7 @@ namespace HRMS_2._0
 
                         if (dt.Rows.Count > 0)
                         {
-                            txtOnDutyETD.Text = !string.IsNullOrEmpty(dt.Rows[0]["OutTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["OutTime"]).ToString("hh:mm") : "00:00";
+                            txtOnDutyETD.Text = !string.IsNullOrEmpty(dt.Rows[0]["OutTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["OutTime"]).ToString("hh:mm:ss") : "00:00";
                             drpAmPmETD.SelectedItem.Text = !string.IsNullOrEmpty(dt.Rows[0]["OutTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["OutTime"]).ToString("tt") : "AM";
                             txtOnDutyETR.Text = "00:00";
                             drpAmPmETR.SelectedValue = "1";
@@ -1387,8 +1361,8 @@ namespace HRMS_2._0
                 string Errror = ValidateLeaveApplication();
                 if (Errror == "")
                 {
-                    string ETD = Convert.ToDateTime(txtOnDutyETD.Text.Replace(".", ":")).ToString("hh:mm") + " " + drpAmPmETD.SelectedItem.Text;
-                    string ETR = Convert.ToDateTime(txtOnDutyETR.Text.Replace(".", ":")).ToString("hh:mm") + " " + drpAmPmETR.SelectedItem.Text;
+                    string ETD = Convert.ToDateTime(txtOnDutyETD.Text.Replace(".", ":")).ToString("hh:mm:ss") + " " + drpAmPmETD.SelectedItem.Text;
+                    string ETR = Convert.ToDateTime(txtOnDutyETR.Text.Replace(".", ":")).ToString("hh:mm:ss") + " " + drpAmPmETR.SelectedItem.Text;
 
                     SqlParameter[] InsertLogMasterparameters =
                     {
@@ -1546,8 +1520,8 @@ namespace HRMS_2._0
                 {
                     if (Convert.ToInt32(Session["OnDutyID"]) > 0)
                     {
-                        string ETD = Convert.ToDateTime(txtOnDutyETD.Text).ToString("hh:mm") + " " + drpAmPmETD.SelectedItem.Text;
-                        string ETR = Convert.ToDateTime(txtOnDutyETR.Text).ToString("hh:mm") + " " + drpAmPmETR.SelectedItem.Text;
+                        string ETD = Convert.ToDateTime(txtOnDutyETD.Text).ToString("hh:mm:ss") + " " + drpAmPmETD.SelectedItem.Text;
+                        string ETR = Convert.ToDateTime(txtOnDutyETR.Text).ToString("hh:mm:ss") + " " + drpAmPmETR.SelectedItem.Text;
 
                         SqlParameter[] InsertLogMasterparameters =
                         {
@@ -1826,7 +1800,7 @@ namespace HRMS_2._0
                     txtNoPunchAppDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppLogDate"]).ToString("dd'/'MM'/'yy");
                     //txtNoPunchApplicationForDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppLogDate"]).ToString("dd'/'MM'/'yy");
                     txtNoPunchApplicationForDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppDate"]).ToString("dd'/'MM'/'yy");
-                    txtOnPunchTimeData.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["NoPunchTime"]).ToString("hh:mm");
+                    txtOnPunchTimeData.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["NoPunchTime"]).ToString("hh:mm:ss");
                     drpNoPunchAMPM.SelectedItem.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["NoPunchTime"]).ToString("tt");
                     txtNoPunchRemarks.Text = DTLeaveData.Rows[0]["Remarks"].ToString();
 
@@ -1931,7 +1905,7 @@ namespace HRMS_2._0
                         NoPunchForText = "Out-Time";
                     }
 
-                    string NoPunchTime = Convert.ToDateTime(txtOnPunchTimeData.Text.Replace(".", ":")).ToString("hh:mm") + " " + drpNoPunchAMPM.SelectedItem.Text;
+                    string NoPunchTime = Convert.ToDateTime(txtOnPunchTimeData.Text.Replace(".", ":")).ToString("hh:mm:ss") + " " + drpNoPunchAMPM.SelectedItem.Text;
 
                     SqlParameter[] InsertLogMasterparameters =
                     {
@@ -2095,7 +2069,7 @@ namespace HRMS_2._0
                             NoPunchFor = 2;
                         }
 
-                        string NoPunchTime = Convert.ToDateTime(txtOnPunchTimeData.Text).ToString("hh:mm") + " " + drpNoPunchAMPM.SelectedItem.Text;
+                        string NoPunchTime = Convert.ToDateTime(txtOnPunchTimeData.Text).ToString("hh:mm:ss") + " " + drpNoPunchAMPM.SelectedItem.Text;
 
                         SqlParameter[] InsertLogMasterparameters =
                         {
