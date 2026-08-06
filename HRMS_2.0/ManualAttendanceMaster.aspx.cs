@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
 using System.Linq;
 using System.Net.Mail;
 using System.Web;
@@ -61,7 +62,7 @@ namespace HRMS_2._0
             }
         }
 
-        #region Common Function
+        #region Common Function 
         private void ShowSuccess(string message)
         {
             litMessage.Visible = true;
@@ -178,7 +179,7 @@ namespace HRMS_2._0
                     else
                     {
                         txt_transferIndate.Text = Convert.ToDateTime(row["InTime"]).ToString("dd/MM/yy");
-                        txt_transferInTime.Text = Convert.ToDateTime(row["InTime"]).ToString("T");
+                        txt_transferInTime.Text = Convert.ToDateTime(row["InTime"]).ToString("HH:mm:ss");
                     }
 
                     if (row["OutTime"] == DBNull.Value)
@@ -189,7 +190,7 @@ namespace HRMS_2._0
                     else
                     {
                         txt_transferOutdate.Text = Convert.ToDateTime(row["OutTime"]).ToString("dd/MM/yy");
-                        txt_transferOutTime.Text = Convert.ToDateTime(row["OutTime"]).ToString("T");
+                        txt_transferInTime.Text = Convert.ToDateTime(row["InTime"]).ToString("HH:mm:ss");
                     }
 
                     TxtEmpRowID.Text = Convert.ToInt32(row["EmpRowID"]).ToString();
@@ -393,6 +394,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
+                ShowTab(DivManualAttendance, btnManualAttendance);
                 FillAttendanceDetails();
             }
             catch (Exception ex)
@@ -546,20 +548,35 @@ namespace HRMS_2._0
 
                 int AtteRowID = int.TryParse(TxtRowID.Text, out int rowId) && rowId > 0 ? rowId : 0;
 
-                // ------------------ Set Data ------------------
-                if (!string.IsNullOrEmpty(txt_transferIndate.Text) && !string.IsNullOrEmpty(txt_transferInTime.Text))
+                //// ------------------ Set Data ------------------
+                //if (!string.IsNullOrEmpty(txt_transferIndate.Text) && !string.IsNullOrEmpty(txt_transferInTime.Text))
+                //{
+                //    if (DateTime.TryParse(txt_transferIndate.Text, out DateTime inDate) && DateTime.TryParse(txt_transferInTime.Text, out DateTime inTime))
+                //    {
+                //        _Intime = DateTime.ParseExact(inDate.ToString("dd/MM/yyyy") + " " + inTime.ToString("HH:mm"), "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                //    }
+                //}
+                //if (!string.IsNullOrEmpty(txt_transferOutdate.Text) && !string.IsNullOrEmpty(txt_transferOutTime.Text))
+                //{
+                //    if (DateTime.TryParse(txt_transferOutdate.Text, out DateTime outDate) && DateTime.TryParse(txt_transferOutTime.Text, out DateTime outTime))
+                //    {
+                //        _OutTime = DateTime.ParseExact(outDate.ToString("dd/MM/yyyy") + " " + outTime.ToString("HH:mm"), "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                //    }
+                //}
+
+                var dateFormats = new[] { "dd/MM/yy", "dd-MM-yy" };
+                var timeFormats = new[] { "HH:mm:ss", "HH:mm" };
+
+                if (DateTime.TryParseExact(txt_transferIndate.Text.Trim(), dateFormats,CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime inDate) &&
+                    DateTime.TryParseExact(txt_transferInTime.Text.Trim(), timeFormats,CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime inTime))
                 {
-                    if (DateTime.TryParse(txt_transferIndate.Text, out DateTime inDate) && DateTime.TryParse(txt_transferInTime.Text, out DateTime inTime))
-                    {
-                        _Intime = DateTime.ParseExact(inDate.ToString("dd/MMM/yyyy") + " " + inTime.ToString("HH:mm:ss"),"dd/MMM/yyyy HH:mm:ss",System.Globalization.CultureInfo.InvariantCulture);
-                    }
+                    _Intime = new DateTime(inDate.Year, inDate.Month, inDate.Day,inTime.Hour, inTime.Minute, inTime.Second);
                 }
-                if (!string.IsNullOrEmpty(txt_transferOutdate.Text) && !string.IsNullOrEmpty(txt_transferOutTime.Text))
+
+                if (DateTime.TryParseExact(txt_transferOutdate.Text.Trim(), dateFormats,CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime outDate) &&
+                    DateTime.TryParseExact(txt_transferOutTime.Text.Trim(), timeFormats,CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime outTime))
                 {
-                    if (DateTime.TryParse(txt_transferOutdate.Text, out DateTime outDate) && DateTime.TryParse(txt_transferOutTime.Text, out DateTime outTime))
-                    {
-                        _OutTime = DateTime.ParseExact(outDate.ToString("dd/MMM/yyyy") + " " + outTime.ToString("HH:mm:ss"),"dd/MMM/yyyy HH:mm:ss",System.Globalization.CultureInfo.InvariantCulture);
-                    }
+                    _OutTime = new DateTime(outDate.Year, outDate.Month, outDate.Day,outTime.Hour, outTime.Minute, outTime.Second);
                 }
 
                 _AutoDataTransfer = "M";
@@ -572,7 +589,7 @@ namespace HRMS_2._0
                         new SqlParameter("@EmpRowID", SqlDbType.VarChar) { Value = Convert.ToInt32(TxtEmpRowID.Text) },
                         new SqlParameter("@InTime", SqlDbType.DateTime) { Value = _Intime },
                         new SqlParameter("@OutTime", SqlDbType.DateTime) { Value = _OutTime },
-                        new SqlParameter("@AutoDataTransfer", SqlDbType.VarChar) { Value = _AutoDataTransfer },   
+                        new SqlParameter("@AutoDataTransfer", SqlDbType.VarChar) { Value = _AutoDataTransfer },
                     };
                     dataService.CallStoredProcedure("HRMS2_ManualAttendanceInsertUpdate", InsertLogMasterparameters);
                     FillEmployeeDTL();
@@ -590,18 +607,20 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
+                ShowTab(DivManualAttendance, btnManualAttendance);
+                //btnTransfer.Attributes["class"] = "nav-link w-15";
+                //DivTransfer.Attributes["class"] = "tab-pane fade profile-overview";
 
-                btnTransfer.Attributes["class"] = "nav-link w-15";
-                DivTransfer.Attributes["class"] = "tab-pane fade profile-overview";
-
-                btnManualAttendance.Attributes["class"] = "nav-link w-15 active";
-                DivManualAttendance.Attributes["class"] = "tab-pane fade profile-overview Show";
+                //btnManualAttendance.Attributes["class"] = "nav-link w-15 active";
+                //DivManualAttendance.Attributes["class"] = "tab-pane fade profile-overview Show";
+                BindDropdowns();
+                FillAttendanceDetails();
             }
             catch (Exception ex)
             {
                 ShowError(ex.Message);
             }
-        }       
+        }
         #endregion
 
         #region Grid Event
