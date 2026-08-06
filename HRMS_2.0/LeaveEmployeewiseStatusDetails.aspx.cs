@@ -1,4 +1,5 @@
-﻿using DocumentFormat.OpenXml.Drawing.Spreadsheet;
+﻿using DocumentFormat.OpenXml.Bibliography;
+using DocumentFormat.OpenXml.Drawing.Spreadsheet;
 using DocumentFormat.OpenXml.Wordprocessing;
 using HRMS_2._0.Models;
 using iText.Kernel.Pdf;
@@ -16,6 +17,7 @@ using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using static Google.Protobuf.Reflection.FieldOptions.Types;
+using static HRMS_2._0.Models.Enum;
 using Color = System.Drawing.Color;
 using ListItem = System.Web.UI.WebControls.ListItem;
 using TableCell = System.Web.UI.WebControls.TableCell;
@@ -482,29 +484,14 @@ namespace HRMS_2._0
                     if (_DeletedID > 0)
                     {
                         string empId = Convert.ToInt32(drpEmpList.SelectedValue).ToString();
-                        string month = Convert.ToInt32(drpEncashment_month.SelectedValue).ToString();
-                        string year = Convert.ToInt32(drpEncashment_Year.Text).ToString();
-                        string leaveTypeId = Convert.ToInt32(drpType.SelectedValue).ToString();
-
-                        DataTable DT = dataService.GetDataTable($"SELECT * FROM LMS_LeaveEncash WHERE EmpRowID = {empId} AND Month = {month} AND Year = {year} AND LeaveTypeRowId = {leaveTypeId}");
-                        if (DT.Rows.Count > 0)
+                        string StrQuery = $"DELETE FROM LMS_LeaveEncash WHERE RowID = {_DeletedID}";
+                        int DeleteRowID_ = dataService.GetQueryWithoutDT(StrQuery);
+                        if (DeleteRowID_ > 0)
                         {
-                            string StrQuery = $"DELETE FROM LMS_LeaveEncash WHERE EmpRowID = {empId} AND Month = {month} AND Year = {year} AND LeaveTypeRowId = {leaveTypeId}";
-                            int DeleteRowID_ = dataService.GetQueryWithoutDT(StrQuery);
-                            if (DeleteRowID_ > 0)
-                            {
-                                litMessage.Visible = true;
-                                litMessage.Text = dataService.DisplayMessageTextSuccess("Record deleted successfully.");
-                                BindGridEncashment();
-                                return;
-                            }
-                            else
-                            {
-                                litMessage.Visible = true;
-                                litMessage.Text = dataService.DisplayMessageTextdanger("No record found with the specified RowID.");
-                                BindGridEncashment();
-                                return;
-                            }
+                            litMessage.Visible = true;
+                            litMessage.Text = dataService.DisplayMessageTextSuccess("Record deleted successfully.");
+                            BindGridEncashment();
+                            return;
                         }
                         else
                         {
@@ -513,6 +500,37 @@ namespace HRMS_2._0
                             BindGridEncashment();
                             return;
                         }
+                        //string month = Convert.ToInt32(drpEncashment_month.SelectedValue).ToString();
+                        //string year = Convert.ToInt32(drpEncashment_Year.Text).ToString();
+                        //string leaveTypeId = Convert.ToInt32(drpType.SelectedValue).ToString();
+
+                        //DataTable DT = dataService.GetDataTable($"SELECT * FROM LMS_LeaveEncash WHERE EmpRowID = {empId} AND Month = {month} AND Year = {year} AND LeaveTypeRowId = {leaveTypeId}");
+                        //if (DT.Rows.Count > 0)
+                        //{
+                        //    string StrQuery = $"DELETE FROM LMS_LeaveEncash WHERE EmpRowID = {empId} AND Month = {month} AND Year = {year} AND LeaveTypeRowId = {leaveTypeId}";
+                        //    int DeleteRowID_ = dataService.GetQueryWithoutDT(StrQuery);
+                        //    if (DeleteRowID_ > 0)
+                        //    {
+                        //        litMessage.Visible = true;
+                        //        litMessage.Text = dataService.DisplayMessageTextSuccess("Record deleted successfully.");
+                        //        BindGridEncashment();
+                        //        return;
+                        //    }
+                        //    else
+                        //    {
+                        //        litMessage.Visible = true;
+                        //        litMessage.Text = dataService.DisplayMessageTextdanger("No record found with the specified RowID.");
+                        //        BindGridEncashment();
+                        //        return;
+                        //    }
+                        //}
+                        //else
+                        //{
+                        //    litMessage.Visible = true;
+                        //    litMessage.Text = dataService.DisplayMessageTextdanger("No record found with the specified RowID.");
+                        //    BindGridEncashment();
+                        //    return;
+                        //}
                     }
                 }         
                 if (e.CommandName == "_Select")
