@@ -862,6 +862,36 @@ namespace HRMS_2._0.Models
                 throw new Exception("Error generating PDF: " + ex.Message);
             }
         }
+        public void PDFReportGenerate_(string fileName, string htmlData)
+        {
+            try
+            {
+                string filePath = pdfPath(fileName);
+                var pageSize = iTextSharp.text.PageSize.A4.Rotate().Rotate().Rotate();
+
+                using (var fs = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.None))
+                using (var document = new iTextSharp.text.Document(pageSize, 5f, 5f, 5f, 5f))
+                {
+                    var writer = iTextSharp.text.pdf.PdfWriter.GetInstance(document, fs);
+                    writer.AddViewerPreference(iTextSharp.text.pdf.PdfName.PRINTSCALING, iTextSharp.text.pdf.PdfName.NONE);
+                    writer.AddViewerPreference(iTextSharp.text.pdf.PdfName.VIEWERPREFERENCES, iTextSharp.text.pdf.PdfName.NONFULLSCREENPAGEMODE);
+
+                    document.Open();
+
+                    using (var sr = new StringReader(htmlData))
+                    {
+                        iTextSharp.tool.xml.XMLWorkerHelper.GetInstance().ParseXHtml(writer, document, sr);
+                    }
+
+                    document.Close();
+                    writer.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error generating PDF: " + ex.Message, ex);
+            }
+        }
         public void PDFReportGenerateFactory(string fileName, string HTMLData)
         {
             try

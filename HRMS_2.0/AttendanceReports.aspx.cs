@@ -414,7 +414,7 @@ namespace HRMS_2._0
 
                     string[] GeneratePDFs = { HttpContext.Current.Server.MapPath("~/Report/TMS_AttendanceReportDepartmentGroup01_" + TodayDate + ".pdf") };
                     dataService.DeleteFileDirectory(GeneratePDFs);
-                    dataService.PDFReportGenerate("TMS_AttendanceReportDepartmentGroup01_" + TodayDate, htmlContent);
+                    dataService.PDFReportGenerate_("TMS_AttendanceReportDepartmentGroup01_" + TodayDate, htmlContent);
                     dataService.MergePDF(GeneratePDFs, "AttendanceReportDepartmentGroup");
                     dataService.DeleteFileDirectory(GeneratePDFs);
                 }
@@ -461,25 +461,25 @@ namespace HRMS_2._0
 
                 tableHtml += $@"
                 <tr>
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; width:7%; padding: 5px;'>{i + 1}</td>
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; width:7%; padding: 5px;'>{row["CompanyName"]}</td>
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; width:7%; padding: 7px;'>{DepartmentName}</td>
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; width:7%; padding: 8px;'>{row["EmployeeName"]}</td>
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; width:4%; padding: 4px;'>{row["Status"].ToString().TrimStart().TrimEnd()}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; width:7%; padding: 3px; width: 3%;'>{i + 1}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; width:7%; padding: 3px; width: 3%;'>{row["CompanyName"]}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; width:7%; padding: 3px; width: 15%;'>{DepartmentName}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; width:7%; padding: 3px; width: 20%;'>{row["EmployeeName"]}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; width:4%; padding: 3px; width: 4%;'>{row["Status"].ToString().TrimStart().TrimEnd()}</td>
 
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:8%; border-left: 1px solid #000000; background-color:{backgroundColour}; padding: 5px;'>{(row["InStd"] == DBNull.Value ? "N/A" : Convert.ToDateTime(row["InStd"]).ToString("hh:mm tt")).ToString().TrimStart().TrimEnd()}</td>
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:8%; background-color:{INTIMECOLOR}; padding: 5px;'>{(row["InAct"] == DBNull.Value ? "N/A" : Convert.ToDateTime(row["InAct"]).ToString("hh:mm tt")).ToString().TrimStart().TrimEnd()}</td>
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:8%; text-align:right; background-color:{backgroundColour}; padding: 5px;'>{row["DisplayInVar"].ToString().TrimStart().TrimEnd()}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:5%; border-left: 1px solid #000000; background-color:{backgroundColour}; padding: 3px;'>{(row["InStd"] == DBNull.Value ? "N/A" : Convert.ToDateTime(row["InStd"]).ToString("hh:mm tt")).ToString().TrimStart().TrimEnd()}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:6%; background-color:{INTIMECOLOR}; padding: 3px;'>{(row["InAct"] == DBNull.Value ? "N/A" : Convert.ToDateTime(row["InAct"]).ToString("hh:mm tt")).ToString().TrimStart().TrimEnd()}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:5%; text-align:right; background-color:{backgroundColour}; padding: 3px;'>{row["DisplayInVar"].ToString().TrimStart().TrimEnd()}</td>
 
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:8%; border-left: 1px solid #000000; background-color:{backgroundColour}; padding: 5px;'>{(row["OutStd"] == DBNull.Value ? "N/A" : Convert.ToDateTime(row["OutStd"]).ToString("hh:mm tt")).ToString().TrimStart().TrimEnd()}</td>
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:8%; background-color:{OutTIMECOLOR}; padding: 5px;'>{(row["OutAct"] == DBNull.Value ? "N/A" : Convert.ToDateTime(row["OutAct"]).ToString("hh:mm tt")).ToString().TrimStart().TrimEnd()}</td>
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:8%; text-align:right; background-color:{backgroundColour}; padding: 5px;'>{row["DisplayOutVar"].ToString().TrimStart().TrimEnd()}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:5%; border-left: 1px solid #000000; background-color:{backgroundColour}; padding: 3px;'>{(row["OutStd"] == DBNull.Value ? "N/A" : Convert.ToDateTime(row["OutStd"]).ToString("hh:mm tt")).ToString().TrimStart().TrimEnd()}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:6%; background-color:{OutTIMECOLOR}; padding: 3px;'>{(row["OutAct"] == DBNull.Value ? "N/A" : Convert.ToDateTime(row["OutAct"]).ToString("hh:mm tt")).ToString().TrimStart().TrimEnd()}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:5%; text-align:right; background-color:{backgroundColour}; padding: 3px;'>{row["DisplayOutVar"].ToString().TrimStart().TrimEnd()}</td>
 
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:5%; border-left: 1px solid #000000; background-color:{backgroundColour}; padding: 5px;'>{Convert.ToDouble(row["DisplayWrkStd"])}</td>
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:5%; background-color:{OutTIMECOLOR}; padding: 5px;'>{Convert.ToDouble(row["DisplayWrkAct"])}</td>
-                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:5%; text-align:right; background-color:{backgroundColour}; padding: 5px;'>{Convert.ToDouble(row["DisplayWrkVar"])}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:5%; border-left: 1px solid #000000; background-color:{backgroundColour}; padding: 3px;'>{Convert.ToDouble(row["DisplayWrkStd"])}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:5%; background-color:{OutTIMECOLOR}; padding: 3px;'>{Convert.ToDouble(row["DisplayWrkAct"])}</td>
+                    <td style='font-size: 11px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width:5%; text-align:right; background-color:{backgroundColour}; padding: 3px;'>{Convert.ToDouble(row["DisplayWrkVar"])}</td>
 
-                    <td style='font-size: 9px; border-bottom: 1px solid #000000; width:8%; padding: 5px;'>{row["Remark"].ToString().TrimStart().TrimEnd()}</td>
+                    <td style='font-size: 9px; border-bottom: 1px solid #000000; width:8%; padding: 3px;'>{row["Remark"].ToString().TrimStart().TrimEnd()}</td>
                 </tr>";
             }
             return tableHtml;
