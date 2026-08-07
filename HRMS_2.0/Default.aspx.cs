@@ -11,7 +11,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace HRMS_2._0
-{ 
+{
     public partial class Default : System.Web.UI.Page
     {
         Common dataService = new Common();
@@ -54,100 +54,203 @@ namespace HRMS_2._0
                 }
             }
         }
+        //protected void btnLogin_Click(object sender, EventArgs e)
+        //{
+        //    try
+        //    {
+        //        litMessage.Visible = false;
+        //        strHostName = Dns.GetHostName();
+        //        string IpAddress = Request.UserHostAddress;
+        //        SqlParameter[] parameters = {
+        //            new SqlParameter("@UserName", SqlDbType.VarChar) { Value =  txtusername.Text },
+        //            new SqlParameter("@Pssword", SqlDbType.VarChar) { Value = txtpass.Text }
+        //        };
+        //        spDataTable = dataService.CallStoredProcedureDataTable("HRMS_LoginDetails", parameters);
+        //        if (spDataTable.Rows.Count > 0)
+        //        {
+        //            try
+        //            {
+        //                litMessage.Visible = false;
+        //                if (ckb1.Checked)
+        //                {
+        //                    Response.Cookies["OPUID"].Value = Encrypt(txtusername.Text.Trim());
+        //                    Response.Cookies["OPPW"].Value = Encrypt(txtpass.Text);
+        //                    Response.Cookies["OPUID"].Expires = DateTime.Now.AddDays(30);
+        //                    Response.Cookies["OPPW"].Expires = DateTime.Now.AddDays(30);
+        //                }
+        //                else
+        //                {
+        //                    Response.Cookies["OPUID"].Expires = DateTime.Now.AddDays(-1);
+        //                    Response.Cookies["OPPW"].Expires = DateTime.Now.AddDays(-1);
+        //                }
+
+        //                //Log Histroy Stored
+        //                SqlParameter[] Sessionparameters = {
+        //                    new SqlParameter("@UserRowID", SqlDbType.Int) { Value = Convert.ToInt32(spDataTable.Rows[0]["RowID"]) },
+        //                    new SqlParameter("@IPAddress", SqlDbType.VarChar) { Value = IpAddress },
+        //                    new SqlParameter("@HostName", SqlDbType.VarChar) { Value = strHostName },
+        //                    new SqlParameter("@ThemeName", SqlDbType.VarChar) { Value = "Orange_HRMS" },
+        //                    new SqlParameter("@ModuleRowID", SqlDbType.Int) { Value = 1 },
+        //                    new SqlParameter("@AdminOrLoginUser", SqlDbType.VarChar) { Value = "LoginUser" }
+        //                };
+        //                dataService.CallStoredProcedure("HRMS_SessionLogDetails", Sessionparameters);
+
+        //                //added All Session
+        //                dataService.Session_AssignAllValues(IpAddress, Convert.ToInt32(spDataTable.Rows[0]["EmployeeRowId"]));
+
+        //                //Select Company
+        //                SqlParameter[] Cmpparameters = {
+        //                    new SqlParameter("@UserId", SqlDbType.Int) { Value =  dataService.Session_UserRowID }
+        //                };
+        //                CmpDataTable = dataService.CallStoredProcedureDataTable("Tran_SelectCompany", Cmpparameters);
+
+        //                //if (dataService.Session_EmployeeCompanyRowID == 3 && dataService.Session_DivisionRowID == 2)
+        //                if (dataService.Session_DivisionRowID == 2)
+        //                {
+        //                    litMessage.Visible = false;
+        //                    string query = @"SELECT RoleID FROM HRMS2_FactoryEmployeewiseRoleAssign WHERE isDelete = 0 AND EmpRowID = " + dataService.Session_EmployeeRowID;
+        //                    DataTable dtRole = dataService.GetDataTable(query);
+        //                    int roleID = (dtRole.Rows.Count > 0) ? Convert.ToInt32(dtRole.Rows[0]["RoleID"]) : 0;
+        //                    Session["Session_RoleID"] = roleID;
+        //                    if (roleID == 0)
+        //                    {
+        //                        litMessage.Visible = true;
+        //                        litMessage.Text = dataService.DisplayMessageTextdanger("Please assign a role to your account before login. Contact HR or Admin...!");
+        //                        return;
+        //                    }
+        //                    Response.Redirect("~/DashboardFactory.aspx", false);
+        //                }
+        //                else
+        //                {
+        //                    litMessage.Visible = false;
+        //                    Response.Redirect("~/Dashboard.aspx", false);
+        //                }
+        //            }
+        //            catch (Exception ex)
+        //            {
+        //                litMessage.Visible = true;
+        //                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+        //            }
+        //        }
+        //        else
+        //        {
+        //            Session["UserRowID"] = "";
+        //            Session["UserName"] = "";
+        //            Session["AccessCompany"] = "";
+        //            litMessage.Visible = true;
+        //            litMessage.Text = dataService.DisplayMessageTextdanger("Invalid Username or Password...");
+        //            return;
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        litMessage.Visible = true;
+        //        litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+        //    }
+        //}
         protected void btnLogin_Click(object sender, EventArgs e)
         {
+            litMessage.Visible = false;
+
             try
             {
-                litMessage.Visible = false;
-                strHostName = Dns.GetHostName();
-                string IpAddress = Request.UserHostAddress;
-                SqlParameter[] parameters = {
-                    new SqlParameter("@UserName", SqlDbType.VarChar) { Value =  txtusername.Text },
-                    new SqlParameter("@Pssword", SqlDbType.VarChar) { Value = txtpass.Text }
-                };
-                //spDataTable = dataService.CallStoredProcedureDataTable("CheckUserNameAndPassword", parameters);
-                spDataTable = dataService.CallStoredProcedureDataTable("HRMS_LoginDetails", parameters);
-                if (spDataTable.Rows.Count > 0)
+                string username = txtusername.Text.Trim();
+                string password = txtpass.Text;
+
+                if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
                 {
-                    try
+                    ShowError("Please enter both username and password.");
+                    return;
+                }
+
+                SqlParameter[] parameters = {
+                    new SqlParameter("@UserName", SqlDbType.VarChar) { Value = username },
+                    new SqlParameter("@Pssword", SqlDbType.VarChar) { Value = password }
+                };
+
+                DataTable loginTable = dataService.CallStoredProcedureDataTable("HRMS_LoginDetails", parameters);
+                if (loginTable.Rows.Count == 0)
+                {
+                    ClearLoginSession();
+                    ShowError("Invalid Username or Password...");
+                    return;
+                }
+
+                DataRow userRow = loginTable.Rows[0];
+                int employeeRowId = Convert.ToInt32(userRow["EmployeeRowId"]);
+                int userRowId = Convert.ToInt32(userRow["RowID"]);
+
+                HandleRememberMe(username, password);
+
+                string ipAddress = Request.UserHostAddress;
+                string hostName = Dns.GetHostName();
+
+                SqlParameter[] sessionParameters = {
+                    new SqlParameter("@UserRowID", SqlDbType.Int) { Value = userRowId },
+                    new SqlParameter("@IPAddress", SqlDbType.VarChar) { Value = ipAddress },
+                    new SqlParameter("@HostName", SqlDbType.VarChar) { Value = hostName },
+                    new SqlParameter("@ThemeName", SqlDbType.VarChar) { Value = "Orange_HRMS" },
+                    new SqlParameter("@ModuleRowID", SqlDbType.Int) { Value = 1 },
+                    new SqlParameter("@AdminOrLoginUser", SqlDbType.VarChar) { Value = "LoginUser" }
+                };
+                dataService.CallStoredProcedure("HRMS_SessionLogDetails", sessionParameters);
+
+                dataService.Session_AssignAllValues(ipAddress, employeeRowId);
+
+                if (dataService.Session_DivisionRowID == 2)
+                {
+                    int roleID = GetFactoryRoleId(employeeRowId);
+                    Session["Session_RoleID"] = roleID;
+
+                    if (roleID == 0)
                     {
-                        litMessage.Visible = false;
-                        if (ckb1.Checked)
-                        {
-                            Response.Cookies["OPUID"].Value = Encrypt(txtusername.Text.Trim());
-                            Response.Cookies["OPPW"].Value = Encrypt(txtpass.Text);
-                            Response.Cookies["OPUID"].Expires = DateTime.Now.AddDays(30);
-                            Response.Cookies["OPPW"].Expires = DateTime.Now.AddDays(30);
-                        }
-                        else
-                        {
-                            Response.Cookies["OPUID"].Expires = DateTime.Now.AddDays(-1);
-                            Response.Cookies["OPPW"].Expires = DateTime.Now.AddDays(-1);
-                        }
-
-                        //Log Histroy Stored
-                        SqlParameter[] Sessionparameters = {
-                            new SqlParameter("@UserRowID", SqlDbType.Int) { Value = Convert.ToInt32(spDataTable.Rows[0]["RowID"]) },
-                            new SqlParameter("@IPAddress", SqlDbType.VarChar) { Value = IpAddress },
-                            new SqlParameter("@HostName", SqlDbType.VarChar) { Value = strHostName },
-                            new SqlParameter("@ThemeName", SqlDbType.VarChar) { Value = "Orange_HRMS" },
-                            new SqlParameter("@ModuleRowID", SqlDbType.Int) { Value = 1 },
-                            new SqlParameter("@AdminOrLoginUser", SqlDbType.VarChar) { Value = "LoginUser" }
-                        };
-                        dataService.CallStoredProcedure("HRMS_SessionLogDetails", Sessionparameters);
-
-                        //added All Session
-                        dataService.Session_AssignAllValues(IpAddress, Convert.ToInt32(spDataTable.Rows[0]["EmployeeRowId"]));
-
-                        //Select Company
-                        SqlParameter[] Cmpparameters = {
-                            new SqlParameter("@UserId", SqlDbType.Int) { Value =  dataService.Session_UserRowID }
-                        };
-                        CmpDataTable = dataService.CallStoredProcedureDataTable("Tran_SelectCompany", Cmpparameters);
-
-                        //if (dataService.Session_EmployeeCompanyRowID == 3 && dataService.Session_DivisionRowID == 2)
-                        if (dataService.Session_DivisionRowID == 2)
-                        {
-                            litMessage.Visible = false;
-                            string query = @"SELECT RoleID FROM HRMS2_FactoryEmployeewiseRoleAssign WHERE isDelete = 0 AND EmpRowID = " + dataService.Session_EmployeeRowID;
-                            DataTable dtRole = dataService.GetDataTable(query);
-                            int roleID = (dtRole.Rows.Count > 0) ? Convert.ToInt32(dtRole.Rows[0]["RoleID"]) : 0;
-                            Session["Session_RoleID"] = roleID;
-                            if (roleID == 0)
-                            {
-                                litMessage.Visible = true;
-                                litMessage.Text = dataService.DisplayMessageTextdanger("Please assign a role to your account before login. Contact HR or Admin...!");
-                                return;
-                            }
-                            Response.Redirect("~/DashboardFactory.aspx", false);
-                        }
-                        else
-                        {
-                            litMessage.Visible = false;
-                            Response.Redirect("~/Dashboard.aspx", false);
-                        }
+                        ShowError("Please assign a role to your account before login. Contact HR or Admin...!");
+                        return;
                     }
-                    catch (Exception ex)
-                    {
-                        litMessage.Visible = true;
-                        litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
-                    }
+
+                    Response.Redirect("~/DashboardFactory.aspx", false);
                 }
                 else
                 {
-                    Session["UserRowID"] = "";
-                    Session["UserName"] = "";
-                    Session["AccessCompany"] = "";
-                    litMessage.Visible = true;
-                    litMessage.Text = dataService.DisplayMessageTextdanger("Invalid Username or Password...");
-                    return;
+                    Response.Redirect("~/Dashboard.aspx", false);
                 }
             }
             catch (Exception ex)
             {
-                litMessage.Visible = true;
-                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                ShowError(ex.Message);
             }
+        }
+        private void HandleRememberMe(string username, string password)
+        {
+            if (ckb1.Checked)
+            {
+                Response.Cookies["OPUID"].Value = Encrypt(username);
+                Response.Cookies["OPPW"].Value = Encrypt(password);
+                Response.Cookies["OPUID"].Expires = DateTime.Now.AddDays(30);
+                Response.Cookies["OPPW"].Expires = DateTime.Now.AddDays(30);
+            }
+            else
+            {
+                Response.Cookies["OPUID"].Expires = DateTime.Now.AddDays(-1);
+                Response.Cookies["OPPW"].Expires = DateTime.Now.AddDays(-1);
+            }
+        }
+        private int GetFactoryRoleId(int empRowId)
+        {
+            string query = $"SELECT TOP 1 RoleID FROM HRMS2_FactoryEmployeewiseRoleAssign WHERE isDelete = 0 AND EmpRowID = {empRowId}";
+            DataTable dtRole = dataService.GetDataTable(query);
+            return (dtRole.Rows.Count > 0) ? Convert.ToInt32(dtRole.Rows[0]["RoleID"]) : 0;
+        }
+        private void ClearLoginSession()
+        {
+            Session["UserRowID"] = "";
+            Session["UserName"] = "";
+            Session["AccessCompany"] = "";
+        }
+        private void ShowError(string message)
+        {
+            litMessage.Visible = true;
+            litMessage.Text = dataService.DisplayMessageTextdanger(message);
         }
         public static string Encrypt(string input)
         {
