@@ -768,117 +768,6 @@ namespace HRMS_2._0
                 ShowError(ex.Message);
             }
         }
-        //protected void gdOwnAttendenceApplication_RowCommand(object sender, GridViewCommandEventArgs e)
-        //{
-        //    try
-        //    {
-        //        DateTime rowTime;
-        //        string[] TimeDetails = e.CommandArgument.ToString().Split('|');
-
-        //        if (TimeDetails.Length > 0)
-        //        {
-        //            string timeValue = TimeDetails[0];
-        //            string dateValue = TimeDetails[1];
-        //            string ApplnFor = TimeDetails[2];
-        //            string TimeColour = TimeDetails[3];
-        //            string appNumber = TimeDetails[4];
-
-        //            lblAppDate.Text = dateValue;
-        //            txtOnDutyAppForDate.Text = dateValue;
-        //            txtNoPunchApplicationForDate.Text = dateValue;
-
-        //            DivRemoveClass("show active");
-
-        //            if (TimeColour == "Red")
-        //            {
-        //                if (timeValue == null || timeValue == "")
-        //                {
-        //                    SetTabVisibility("block", "block", "block", "block");
-        //                    DivAddClass("", "", "", "show active");
-        //                    GetMaxAppNumberOnDuty();
-        //                    GetMaxAppNumberNoPunch();
-        //                    GetOnDutyTime(EmpRowID, "InTime");
-        //                    GetNoPunchData(EmpRowID);
-        //                }
-        //                else if (e.CommandName == "Intime")
-        //                {
-        //                    if (TimeColour == "Red")
-        //                    {
-        //                        DateTime comparisonTime = DateTime.Today.AddHours(10);
-        //                        if (DateTime.TryParse(timeValue, out rowTime))
-        //                        {
-        //                            if (rowTime.TimeOfDay < comparisonTime.TimeOfDay)
-        //                            {
-        //                                SetTabVisibility("none", "none", "none", "block");
-        //                                DivAddClass("", "", "", "show active");
-        //                                GetMaxAppNumberOnDuty();
-        //                                GetOnDutyTime(EmpRowID, "InTime");
-        //                            }
-        //                            else
-        //                            {
-        //                                SetTabVisibility("none", "none", "block", "block");
-        //                                DivAddClass("", "", "", "show active");
-        //                                GetMaxAppNumberOnDuty();
-        //                                GetOnDutyTime(EmpRowID, "InTime");
-        //                                GetNoPunchData(EmpRowID);
-        //                            }
-        //                        }
-        //                    }
-        //                }
-        //                else if (e.CommandName == "Outtime")
-        //                {
-        //                    if (timeValue == "" && TimeColour == "Red")
-        //                    {
-        //                        SetTabVisibility("block", "none", "none", "none");
-        //                        DivAddClass("show active", "", "", "");
-        //                        GetMaxAppNumberNoPunch();
-        //                        GetAppNumberNoPunchData(appNumber);
-        //                    }
-        //                    else if (TimeColour == "Red")
-        //                    {
-        //                        SetTabVisibility("none", "none", "block", "block");
-        //                        DivAddClass("", "", "", "show active");
-        //                        GetMaxAppNumberOnDuty();
-        //                        GetOnDutyTime(EmpRowID, "OutTime");
-        //                    }
-
-        //                }
-        //            }
-        //            else if (TimeColour == "Yellow")
-        //            {
-        //                if (ApplnFor.Contains("Leave"))
-        //                {
-        //                    Response.Redirect("LeaveApplicationForm.aspx?Status=Leave&AppDate=" + dateValue + "&AppNumber=" + appNumber, false);
-        //                }
-        //                else if (ApplnFor.Contains("OnTour"))
-        //                {
-        //                    Response.Redirect("AttendanceApplicationFormDynamic.aspx?Status=OnTour&AppDate=" + dateValue + "&AppNumber=" + appNumber, false);
-        //                }
-        //                else if (ApplnFor.Contains("OnDuty"))
-        //                {
-        //                    SetTabVisibility("none", "none", "none", "block");
-        //                    DivAddClass("", "", "", "show active");
-        //                    GetMaxAppNumberOnDuty();
-        //                    GetAppNumberOnDutyData(appNumber);
-        //                }
-        //                else
-        //                {
-        //                    SetTabVisibility("block", "none", "none", "none");
-        //                    DivAddClass("show active", "", "", "");
-        //                    GetMaxAppNumberNoPunch();
-        //                    GetAppNumberNoPunchData(appNumber);
-        //                }
-        //            }
-
-        //            ScriptManager.RegisterStartupScript(this, this.GetType(), "Pop", $"openModal();", true);
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
-        //        //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
-        //    }
-        //}
         protected void gdSubordinates_DecisionAwaited_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             try
@@ -2725,6 +2614,118 @@ namespace HRMS_2._0
     }
 }
 
+
+//protected void gdOwnAttendenceApplication_RowCommand(object sender, GridViewCommandEventArgs e)
+//{
+//    try
+//    {
+//        DateTime rowTime;
+//        string[] TimeDetails = e.CommandArgument.ToString().Split('|');
+
+//        if (TimeDetails.Length > 0)
+//        {
+//            string timeValue = TimeDetails[0];
+//            string dateValue = TimeDetails[1];
+//            string ApplnFor = TimeDetails[2];
+//            string TimeColour = TimeDetails[3];
+//            string appNumber = TimeDetails[4];
+
+//            lblAppDate.Text = dateValue;
+//            txtOnDutyAppForDate.Text = dateValue;
+//            txtNoPunchApplicationForDate.Text = dateValue;
+
+//            DivRemoveClass("show active");
+
+//            if (TimeColour == "Red")
+//            {
+//                if (timeValue == null || timeValue == "")
+//                {
+//                    SetTabVisibility("block", "block", "block", "block");
+//                    DivAddClass("", "", "", "show active");
+//                    GetMaxAppNumberOnDuty();
+//                    GetMaxAppNumberNoPunch();
+//                    GetOnDutyTime(EmpRowID, "InTime");
+//                    GetNoPunchData(EmpRowID);
+//                }
+//                else if (e.CommandName == "Intime")
+//                {
+//                    if (TimeColour == "Red")
+//                    {
+//                        DateTime comparisonTime = DateTime.Today.AddHours(10);
+//                        if (DateTime.TryParse(timeValue, out rowTime))
+//                        {
+//                            if (rowTime.TimeOfDay < comparisonTime.TimeOfDay)
+//                            {
+//                                SetTabVisibility("none", "none", "none", "block");
+//                                DivAddClass("", "", "", "show active");
+//                                GetMaxAppNumberOnDuty();
+//                                GetOnDutyTime(EmpRowID, "InTime");
+//                            }
+//                            else
+//                            {
+//                                SetTabVisibility("none", "none", "block", "block");
+//                                DivAddClass("", "", "", "show active");
+//                                GetMaxAppNumberOnDuty();
+//                                GetOnDutyTime(EmpRowID, "InTime");
+//                                GetNoPunchData(EmpRowID);
+//                            }
+//                        }
+//                    }
+//                }
+//                else if (e.CommandName == "Outtime")
+//                {
+//                    if (timeValue == "" && TimeColour == "Red")
+//                    {
+//                        SetTabVisibility("block", "none", "none", "none");
+//                        DivAddClass("show active", "", "", "");
+//                        GetMaxAppNumberNoPunch();
+//                        GetAppNumberNoPunchData(appNumber);
+//                    }
+//                    else if (TimeColour == "Red")
+//                    {
+//                        SetTabVisibility("none", "none", "block", "block");
+//                        DivAddClass("", "", "", "show active");
+//                        GetMaxAppNumberOnDuty();
+//                        GetOnDutyTime(EmpRowID, "OutTime");
+//                    }
+
+//                }
+//            }
+//            else if (TimeColour == "Yellow")
+//            {
+//                if (ApplnFor.Contains("Leave"))
+//                {
+//                    Response.Redirect("LeaveApplicationForm.aspx?Status=Leave&AppDate=" + dateValue + "&AppNumber=" + appNumber, false);
+//                }
+//                else if (ApplnFor.Contains("OnTour"))
+//                {
+//                    Response.Redirect("AttendanceApplicationFormDynamic.aspx?Status=OnTour&AppDate=" + dateValue + "&AppNumber=" + appNumber, false);
+//                }
+//                else if (ApplnFor.Contains("OnDuty"))
+//                {
+//                    SetTabVisibility("none", "none", "none", "block");
+//                    DivAddClass("", "", "", "show active");
+//                    GetMaxAppNumberOnDuty();
+//                    GetAppNumberOnDutyData(appNumber);
+//                }
+//                else
+//                {
+//                    SetTabVisibility("block", "none", "none", "none");
+//                    DivAddClass("show active", "", "", "");
+//                    GetMaxAppNumberNoPunch();
+//                    GetAppNumberNoPunchData(appNumber);
+//                }
+//            }
+
+//            ScriptManager.RegisterStartupScript(this, this.GetType(), "Pop", $"openModal();", true);
+//        }
+//    }
+//    catch (Exception ex)
+//    {
+//        litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+//        //litMessage.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
+//    }
+//}
 //public void BindGrids()
 //{
 //    try
