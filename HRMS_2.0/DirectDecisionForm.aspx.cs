@@ -103,132 +103,60 @@ namespace HRMS_2._0
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
-        }
+        }        
         protected void btnSaveRecords_Click(object sender, EventArgs e)
         {
+            litMessage.Visible = false;
+
             try
             {
-                string HODApprovalValue = "";
-                string RemarksValue = "";
-                int ApprovedByHeadRowID = 0;
-                string txtOfficialMinValue = "";
-                int LogMasterLogID = 0;
-
-                litMessage.Visible = false;
                 foreach (GridViewRow gvr in gdDirectDecision.Rows)
                 {
-                    if (gvr.RowType == DataControlRowType.DataRow)
+                    if (gvr.RowType != DataControlRowType.DataRow)
+                        continue;
+
+                    var hdnRowId = (HiddenField)gvr.FindControl("hdnRowId");
+                    var hdnEmpRowId = (HiddenField)gvr.FindControl("hdnEmpRowId");
+                    var ddlApproval = (DropDownList)gvr.FindControl("drpDecisionby");
+                    var txtOfficialMin = (TextBox)gvr.FindControl("txtOfficialMin");
+                    var txtRemarks = (TextBox)gvr.FindControl("txtRemarks");
+
+                    if (hdnRowId == null || hdnEmpRowId == null || ddlApproval == null || txtOfficialMin == null || txtRemarks == null)
+                        continue;
+
+                    string rowIdText = hdnRowId.Value.Trim();
+                    string remarksValue = txtRemarks.Text.Trim();
+                    bool hasDecision = ddlApproval.SelectedIndex > 0;
+
+                    if (!hasDecision && string.IsNullOrWhiteSpace(remarksValue))
                     {
-                        HiddenField _RowID = (HiddenField)gvr.FindControl("hdnRowId");
-                        string RowID = _RowID.Value;
-
-                        if (((DropDownList)gvr.FindControl("drpDecisionby")).SelectedIndex <= 0 && string.IsNullOrEmpty(((TextBox)gvr.FindControl("txtRemarks")).Text))
-                        {
-                            DeleteDirectDecision(RowID);
-                            continue;
-                        }
-
-                        HiddenField _EmpRowID = (HiddenField)gvr.FindControl("hdnEmpRowId");
-                        int EmpRowID = Convert.ToInt32(_EmpRowID.Value);
-
-                        string EmployeeName = gvr.Cells[1].Text;
-                        string AppDate = gvr.Cells[2].Text;
-                        string Dayy = gvr.Cells[3].Text;
-                        string Intime = gvr.Cells[4].Text;
-                        string outTime = gvr.Cells[5].Text;
-                        string TotalPerMin = gvr.Cells[6].Text;
-
-                        //string APPDateVALUE = Convert.ToDateTime(AppDate).ToString("dd/MM/yy");
-
-                        DropDownList ddlApproval = (DropDownList)gvr.Cells[7].FindControl("drpDecisionby");
-                        int ApprovalByID = Convert.ToInt32(ddlApproval.SelectedValue);
-
-                        if (ApprovalByID == 1)
-                        {
-                            HODApprovalValue = "A";
-                            ApprovedByHeadRowID = SessionEmpRowID;
-                        }
-                        else if (ApprovalByID == 2)
-                        {
-                            HODApprovalValue = "R";
-                            ApprovedByHeadRowID = SessionEmpRowID;
-                        }
-                        else if (ApprovalByID == 3)
-                        {
-                            HODApprovalValue = "T";
-                            ApprovedByHeadRowID = SessionEmpRowID;
-                        }
-                        else
-                        {
-                            HODApprovalValue = "";
-                            ApprovedByHeadRowID = 0;
-                        }
-
-                        TextBox txtOfficialMin = (TextBox)gvr.Cells[8].FindControl("txtOfficialMin");
-                        txtOfficialMinValue = txtOfficialMin.Text.ToString();
-
-                        TextBox txtRemarks = (TextBox)gvr.Cells[9].FindControl("txtRemarks");
-                        RemarksValue = txtRemarks.Text.ToString();
-
-                        if (RowID == "")
-                        {
-                            SqlParameter[] parameters = {
-                                new SqlParameter("@RowId", SqlDbType.VarChar) { Value =  0 },
-                                new SqlParameter("@AppDate", SqlDbType.VarChar) { Value = Convert.ToDateTime(AppDate).ToString("dd/MMM/yyyy") },
-                                new SqlParameter("@EmployeeRowId", SqlDbType.VarChar) { Value = EmpRowID },
-                                new SqlParameter("@ApprovedByHeadRowID", SqlDbType.VarChar) { Value = ApprovedByHeadRowID },
-                                new SqlParameter("@HODApplicationApproval", SqlDbType.VarChar) { Value = HODApprovalValue },
-                                new SqlParameter("@Remarks", SqlDbType.VarChar) { Value = RemarksValue },
-                                new SqlParameter("@LogDateTime", SqlDbType.VarChar) { Value = Convert.ToDateTime(DateTime.Now).ToString("dd/MMM/yyyy") },
-                                new SqlParameter("@OfficialMin", SqlDbType.VarChar) { Value = txtOfficialMinValue }
-                            };
-                            LogMasterLogID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_TMS_AttendanceApplicationDirectDecisionByManagementAddUpdate", parameters);
-                        }
-                        else
-                        {
-                            SqlParameter[] parameters = {
-                                new SqlParameter("@RowId", SqlDbType.VarChar) { Value = RowID },
-                                new SqlParameter("@AppDate", SqlDbType.VarChar) { Value = Convert.ToDateTime(AppDate).ToString("dd/MMM/yyyy") },
-                                new SqlParameter("@EmployeeRowId", SqlDbType.VarChar) { Value = EmpRowID },
-                                new SqlParameter("@ApprovedByHeadRowID", SqlDbType.VarChar) { Value = ApprovedByHeadRowID },
-                                new SqlParameter("@HODApplicationApproval", SqlDbType.VarChar) { Value = HODApprovalValue },
-                                new SqlParameter("@Remarks", SqlDbType.VarChar) { Value = RemarksValue },
-                                new SqlParameter("@LogDateTime", SqlDbType.VarChar) { Value = Convert.ToDateTime(DateTime.Now).ToString("dd/MMM/yyyy") },
-                                new SqlParameter("@OfficialMin", SqlDbType.VarChar) { Value = txtOfficialMinValue }
-                            };
-                            dataService.CallStoredProcedure("HRMS2_TMS_AttendanceApplicationDirectDecisionByManagementAddUpdate", parameters);
-                        }
-
-                        //add here
-                        DataTable TempDT;
-                        DataTable TestDT;
-                        int rowId = LogMasterLogID;
-                        int employeeRowId = Convert.ToInt32(EmpRowID);
-                        string appDate = Convert.ToDateTime(AppDate).ToString("dd/MMM/yyyy");
-
-                        if (rowId <= 0)
-                        {
-                            TempDT = dataService.GetDataTable($"SELECT TOP 1 * FROM TMS_AttendanceApplicationDirectDecisionByManagement WHERE EmployeeRowId={employeeRowId} AND AppDate='{appDate}'");
-                        }
-                        else
-                        {
-                            TempDT = dataService.GetDataTable($"SELECT TOP 1 * FROM TMS_AttendanceApplicationDirectDecisionByManagement WHERE RowID={rowId}");
-                        }
-
-                        if (TempDT.Rows.Count > 0)
-                        {
-                            DateTime TempDate;
-                            for (int i = 0; i < TempDT.Rows.Count; i++)
-                            {
-                                TempDate = Convert.ToDateTime(TempDT.Rows[i]["AppDate"]);
-                                string formattedDate = TempDate.ToString("dd/MMM/yyyy");
-
-                                TestDT = dataService.GetDataTable($"TMS_DayClose_Check {Convert.ToInt32(TempDT.Rows[i]["EmployeeRowID"])},'{formattedDate}',{SessionEmpRowID}");
-                                TestDT = dataService.GetDataTable($"TMS_GetDailyAttendance {Convert.ToInt32(TempDT.Rows[i]["EmployeeRowID"])},'{TempDate:ddMMMyyyy}','Transfer'");
-                            }
-                        }
+                        DeleteDirectDecision(rowIdText);
+                        continue;
                     }
+
+                    if (!int.TryParse(hdnEmpRowId.Value, out int empRowId))
+                        continue;
+
+                    if (!DateTime.TryParse(gvr.Cells[2].Text.Trim(), out DateTime appDate))
+                        continue;
+
+                    var approvalInfo = GetApprovalInfo(ddlApproval.SelectedValue);
+                    var parameters = CreateDirectDecisionParameters(rowIdText,appDate,empRowId,approvalInfo.ApprovalCode,approvalInfo.ApprovedByHeadRowId,remarksValue,txtOfficialMin.Text.Trim());
+
+                    int logMasterLogId = 0;
+
+                    if (string.IsNullOrWhiteSpace(rowIdText))
+                    {
+                        logMasterLogId = dataService.CallStoredProcedureDataTableReturnID("HRMS2_TMS_AttendanceApplicationDirectDecisionByManagementAddUpdate",parameters);
+                    }
+                    else
+                    {
+                        dataService.CallStoredProcedure("HRMS2_TMS_AttendanceApplicationDirectDecisionByManagementAddUpdate",parameters);
+                    }
+
+                    RefreshAttendanceForDecision(rowIdText, logMasterLogId, empRowId, appDate);
                 }
+
                 BindGrids();
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, "Inserted Successfully...!", UIHelper.MessageType.Success);
@@ -237,6 +165,61 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = true;
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+        }
+        private (string ApprovalCode, int ApprovedByHeadRowId) GetApprovalInfo(string selectedValue)
+        {
+            switch (selectedValue)
+            {
+                case "1":
+                    return ("A", SessionEmpRowID);
+                case "2":
+                    return ("R", SessionEmpRowID);
+                case "3":
+                    return ("T", SessionEmpRowID);
+                default:
+                    return (string.Empty, 0);
+            }
+        }
+        private SqlParameter[] CreateDirectDecisionParameters(string rowIdText,DateTime appDate,int empRowId,string approvalCode,int approvedByHeadRowId,string remarks,string officialMin)
+        {
+            return new[]
+            {
+                new SqlParameter("@RowId", SqlDbType.Int) { Value = string.IsNullOrWhiteSpace(rowIdText) ? 0 : Convert.ToInt32(rowIdText) },
+                new SqlParameter("@AppDate", SqlDbType.VarChar) { Value = appDate.ToString("dd/MMM/yyyy") },
+                new SqlParameter("@EmployeeRowId", SqlDbType.Int) { Value = empRowId },
+                new SqlParameter("@ApprovedByHeadRowID", SqlDbType.Int) { Value = approvedByHeadRowId },
+                new SqlParameter("@HODApplicationApproval", SqlDbType.VarChar) { Value = approvalCode },
+                new SqlParameter("@Remarks", SqlDbType.VarChar) { Value = remarks },
+                new SqlParameter("@LogDateTime", SqlDbType.VarChar) { Value = DateTime.Now.ToString("dd/MMM/yyyy") },
+                new SqlParameter("@OfficialMin", SqlDbType.VarChar) { Value = officialMin }
+            };
+        }
+        private void RefreshAttendanceForDecision(string rowIdText, int logMasterLogId, int empRowId, DateTime appDate)
+        {
+            string query;
+            if (!string.IsNullOrWhiteSpace(rowIdText))
+            {
+                query = $"SELECT TOP 1 * FROM TMS_AttendanceApplicationDirectDecisionByManagement WHERE RowID={rowIdText}";
+            }
+            else
+            {
+                string appDateText = appDate.ToString("dd/MMM/yyyy");
+                query = $"SELECT TOP 1 * FROM TMS_AttendanceApplicationDirectDecisionByManagement WHERE EmployeeRowId={empRowId} AND AppDate='{appDateText}'";
+            }
+
+            DataTable tempDT = dataService.GetDataTable(query);
+            if (tempDT.Rows.Count == 0)
+                return;
+
+            foreach (DataRow row in tempDT.Rows)
+            {
+                int currentEmpRowId = Convert.ToInt32(row["EmployeeRowID"]);
+                DateTime currentAppDate = Convert.ToDateTime(row["AppDate"]);
+                string formattedDate = currentAppDate.ToString("dd/MMM/yyyy");
+
+                dataService.GetDataTable($"TMS_DayClose_Check {currentEmpRowId},'{formattedDate}',{SessionEmpRowID}");
+                dataService.GetDataTable($"TMS_GetDailyAttendance {currentEmpRowId},'{currentAppDate:ddMMMyyyy}','Transfer'");
             }
         }
         private void DeleteDirectDecision(string VRowId)
@@ -467,6 +450,142 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+
+        //protected void btnSaveRecords_Click(object sender, EventArgs e)
+        //{
+        //    try
+        //    {
+        //        string HODApprovalValue = "";
+        //        string RemarksValue = "";
+        //        int ApprovedByHeadRowID = 0;
+        //        string txtOfficialMinValue = "";
+        //        int LogMasterLogID = 0;
+
+        //        litMessage.Visible = false;
+        //        foreach (GridViewRow gvr in gdDirectDecision.Rows)
+        //        {
+        //            if (gvr.RowType == DataControlRowType.DataRow)
+        //            {
+        //                HiddenField _RowID = (HiddenField)gvr.FindControl("hdnRowId");
+        //                string RowID = _RowID.Value;
+
+        //                if (((DropDownList)gvr.FindControl("drpDecisionby")).SelectedIndex <= 0 && string.IsNullOrEmpty(((TextBox)gvr.FindControl("txtRemarks")).Text))
+        //                {
+        //                    DeleteDirectDecision(RowID);
+        //                    continue;
+        //                }
+
+        //                HiddenField _EmpRowID = (HiddenField)gvr.FindControl("hdnEmpRowId");
+        //                int EmpRowID = Convert.ToInt32(_EmpRowID.Value);
+
+        //                string EmployeeName = gvr.Cells[1].Text;
+        //                string AppDate = gvr.Cells[2].Text;
+        //                string Dayy = gvr.Cells[3].Text;
+        //                string Intime = gvr.Cells[4].Text;
+        //                string outTime = gvr.Cells[5].Text;
+        //                string TotalPerMin = gvr.Cells[6].Text;
+
+        //                //string APPDateVALUE = Convert.ToDateTime(AppDate).ToString("dd/MM/yy");
+
+        //                DropDownList ddlApproval = (DropDownList)gvr.Cells[7].FindControl("drpDecisionby");
+        //                int ApprovalByID = Convert.ToInt32(ddlApproval.SelectedValue);
+
+        //                if (ApprovalByID == 1)
+        //                {
+        //                    HODApprovalValue = "A";
+        //                    ApprovedByHeadRowID = SessionEmpRowID;
+        //                }
+        //                else if (ApprovalByID == 2)
+        //                {
+        //                    HODApprovalValue = "R";
+        //                    ApprovedByHeadRowID = SessionEmpRowID;
+        //                }
+        //                else if (ApprovalByID == 3)
+        //                {
+        //                    HODApprovalValue = "T";
+        //                    ApprovedByHeadRowID = SessionEmpRowID;
+        //                }
+        //                else
+        //                {
+        //                    HODApprovalValue = "";
+        //                    ApprovedByHeadRowID = 0;
+        //                }
+
+        //                TextBox txtOfficialMin = (TextBox)gvr.Cells[8].FindControl("txtOfficialMin");
+        //                txtOfficialMinValue = txtOfficialMin.Text.ToString();
+
+        //                TextBox txtRemarks = (TextBox)gvr.Cells[9].FindControl("txtRemarks");
+        //                RemarksValue = txtRemarks.Text.ToString();
+
+        //                if (RowID == "")
+        //                {
+        //                    SqlParameter[] parameters = {
+        //                        new SqlParameter("@RowId", SqlDbType.VarChar) { Value =  0 },
+        //                        new SqlParameter("@AppDate", SqlDbType.VarChar) { Value = Convert.ToDateTime(AppDate).ToString("dd/MMM/yyyy") },
+        //                        new SqlParameter("@EmployeeRowId", SqlDbType.VarChar) { Value = EmpRowID },
+        //                        new SqlParameter("@ApprovedByHeadRowID", SqlDbType.VarChar) { Value = ApprovedByHeadRowID },
+        //                        new SqlParameter("@HODApplicationApproval", SqlDbType.VarChar) { Value = HODApprovalValue },
+        //                        new SqlParameter("@Remarks", SqlDbType.VarChar) { Value = RemarksValue },
+        //                        new SqlParameter("@LogDateTime", SqlDbType.VarChar) { Value = Convert.ToDateTime(DateTime.Now).ToString("dd/MMM/yyyy") },
+        //                        new SqlParameter("@OfficialMin", SqlDbType.VarChar) { Value = txtOfficialMinValue }
+        //                    };
+        //                    LogMasterLogID = dataService.CallStoredProcedureDataTableReturnID("HRMS2_TMS_AttendanceApplicationDirectDecisionByManagementAddUpdate", parameters);
+        //                }
+        //                else
+        //                {
+        //                    SqlParameter[] parameters = {
+        //                        new SqlParameter("@RowId", SqlDbType.VarChar) { Value = RowID },
+        //                        new SqlParameter("@AppDate", SqlDbType.VarChar) { Value = Convert.ToDateTime(AppDate).ToString("dd/MMM/yyyy") },
+        //                        new SqlParameter("@EmployeeRowId", SqlDbType.VarChar) { Value = EmpRowID },
+        //                        new SqlParameter("@ApprovedByHeadRowID", SqlDbType.VarChar) { Value = ApprovedByHeadRowID },
+        //                        new SqlParameter("@HODApplicationApproval", SqlDbType.VarChar) { Value = HODApprovalValue },
+        //                        new SqlParameter("@Remarks", SqlDbType.VarChar) { Value = RemarksValue },
+        //                        new SqlParameter("@LogDateTime", SqlDbType.VarChar) { Value = Convert.ToDateTime(DateTime.Now).ToString("dd/MMM/yyyy") },
+        //                        new SqlParameter("@OfficialMin", SqlDbType.VarChar) { Value = txtOfficialMinValue }
+        //                    };
+        //                    dataService.CallStoredProcedure("HRMS2_TMS_AttendanceApplicationDirectDecisionByManagementAddUpdate", parameters);
+        //                }
+
+        //                //add here
+        //                DataTable TempDT;
+        //                DataTable TestDT;
+        //                int rowId = LogMasterLogID;
+        //                int employeeRowId = Convert.ToInt32(EmpRowID);
+        //                string appDate = Convert.ToDateTime(AppDate).ToString("dd/MMM/yyyy");
+
+        //                if (rowId <= 0)
+        //                {
+        //                    TempDT = dataService.GetDataTable($"SELECT TOP 1 * FROM TMS_AttendanceApplicationDirectDecisionByManagement WHERE EmployeeRowId={employeeRowId} AND AppDate='{appDate}'");
+        //                }
+        //                else
+        //                {
+        //                    TempDT = dataService.GetDataTable($"SELECT TOP 1 * FROM TMS_AttendanceApplicationDirectDecisionByManagement WHERE RowID={rowId}");
+        //                }
+
+        //                if (TempDT.Rows.Count > 0)
+        //                {
+        //                    DateTime TempDate;
+        //                    for (int i = 0; i < TempDT.Rows.Count; i++)
+        //                    {
+        //                        TempDate = Convert.ToDateTime(TempDT.Rows[i]["AppDate"]);
+        //                        string formattedDate = TempDate.ToString("dd/MMM/yyyy");
+
+        //                        TestDT = dataService.GetDataTable($"TMS_DayClose_Check {Convert.ToInt32(TempDT.Rows[i]["EmployeeRowID"])},'{formattedDate}',{SessionEmpRowID}");
+        //                        TestDT = dataService.GetDataTable($"TMS_GetDailyAttendance {Convert.ToInt32(TempDT.Rows[i]["EmployeeRowID"])},'{TempDate:ddMMMyyyy}','Transfer'");
+        //                    }
+        //                }
+        //            }
+        //        }
+        //        BindGrids();
+        //        litMessage.Visible = true;
+        //        UIMessage.ShowMessage(this, litMessage, "Inserted Successfully...!", UIHelper.MessageType.Success);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        litMessage.Visible = true;
+        //        UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+        //    }
+        //}
     }
 }
 
