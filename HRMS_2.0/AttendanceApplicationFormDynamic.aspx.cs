@@ -135,8 +135,8 @@ namespace HRMS_2._0
                 if (Errror == "")
                 {
                     litMessage.Visible = false;
-                    string DepatureTiming = Convert.ToDateTime(txtDepatureTiming.Text).ToString("hh:mm") + " " + DrpDepatureTiming.SelectedItem.Text;
-                    string ArrivalTiming = Convert.ToDateTime(txtArrivalTiming.Text).ToString("hh:mm") + " " + DrpArrivalTiming.SelectedItem.Text;
+                    string DepatureTiming = Convert.ToDateTime(txtDepatureTiming.Text).ToString("hh:mm:ss") + " " + DrpDepatureTiming.SelectedItem.Text;
+                    string ArrivalTiming = Convert.ToDateTime(txtArrivalTiming.Text).ToString("hh:mm:ss") + " " + DrpArrivalTiming.SelectedItem.Text;
 
                     SqlParameter[] InsertLogMasterparameters =
                     {
@@ -266,8 +266,8 @@ namespace HRMS_2._0
                         string ArrivalModeValue = drpArrivalMode.SelectedValue;
 
                         litMessage.Visible = false;
-                        string DepatureTiming = Convert.ToDateTime(txtDepatureTiming.Text).ToString("hh:mm") + " " + DrpDepatureTiming.SelectedItem.Text;
-                        string ArrivalTiming = Convert.ToDateTime(txtArrivalTiming.Text).ToString("hh:mm") + " " + DrpArrivalTiming.SelectedItem.Text;
+                        string DepatureTiming = Convert.ToDateTime(txtDepatureTiming.Text).ToString("hh:mm:ss") + " " + DrpDepatureTiming.SelectedItem.Text;
+                        string ArrivalTiming = Convert.ToDateTime(txtArrivalTiming.Text).ToString("hh:mm:ss") + " " + DrpArrivalTiming.SelectedItem.Text;
 
                         SqlParameter[] InsertLogMasterparameters =
                         {
@@ -468,8 +468,8 @@ namespace HRMS_2._0
                     txtOnTourPalceVisit.Text = DTLeaveData.Rows[0]["OnTourDeparturePlaceofVisit"].ToString();
                     txtDepatureTiming.Text = DTLeaveData.Rows[0]["OnTourDepartureTiming"].ToString();
 
-                    txtDepatureTiming.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnTourDepartureTiming"]).ToString("hh:mm");
-                    txtArrivalTiming.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnTourArrivalTiming"]).ToString("hh:mm");
+                    txtDepatureTiming.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnTourDepartureTiming"]).ToString("hh:mm:ss");
+                    txtArrivalTiming.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnTourArrivalTiming"]).ToString("hh:mm:ss");
                     DrpDepatureTiming.SelectedItem.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnTourDepartureTiming"]).ToString("tt");
                     DrpArrivalTiming.SelectedItem.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnTourArrivalTiming"]).ToString("tt");
 
