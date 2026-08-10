@@ -1342,8 +1342,8 @@ namespace HRMS_2._0
                             DataTable DTData = GetDuplicate(txtOnDutyAppNumber.Text.Trim(), 2);
                             if (DTData.Rows.Count == 0)
                             {
-                                //MailSentForApprovalOnDuty(EmpRowID, txtOnDutyAppNumber.Text);
-                                //SendMsgWhatsAPPOnDuty(txtOnDutyAppNumber.Text, ETD, ETR, txtOnDutyPalceVisit.Text, txtOnDutyReason.Text, Convert.ToDateTime(txtOnDutyAppForDate.Text).ToString("dd'/'MM'/'yy"), EmpRowID);
+                                MailSentForApprovalOnDuty(EmpRowID, txtOnDutyAppNumber.Text);
+                                SendMsgWhatsAPPOnDuty(txtOnDutyAppNumber.Text, ETD, ETR, txtOnDutyPalceVisit.Text, txtOnDutyReason.Text, Convert.ToDateTime(txtOnDutyAppForDate.Text).ToString("dd'/'MM'/'yy"), EmpRowID);
                                 ShowSuccess("On Duty Data added Successfully..!");
                                 btnOnDutySave.Enabled = true;
                                 BindOwnAttendance();
