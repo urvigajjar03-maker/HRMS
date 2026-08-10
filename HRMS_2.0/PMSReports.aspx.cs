@@ -8177,17 +8177,42 @@ namespace HRMS_2._0
                 DivRemoveClass();
                 DivPF();
                 DivPF_PFReport11ColumnsReport();
+                DataTable TBTemp = new DataTable();
 
-                SqlParameter[] _DTEmpList = {
-                   new SqlParameter("@CompanyRowID", SqlDbType.VarChar) { Value = drpPFReport11Columns_CompanyList.SelectedValue },
-                   new SqlParameter("@PMonth", SqlDbType.VarChar) { Value = drpPFReport11Columns_Month.SelectedValue },
-                   new SqlParameter("@PYear", SqlDbType.VarChar) { Value = drpPFReport11Columns_Year.SelectedValue },
-                   new SqlParameter("@ReportType", SqlDbType.VarChar) { Value = "PF" },
-                   new SqlParameter("@GradeRowIdStr", SqlDbType.VarChar) { Value = GradeRowIDStr },
-                   new SqlParameter("@div", SqlDbType.VarChar) { Value = Session_DivisionRowIDStr },
-                   new SqlParameter("@Masterdiv", SqlDbType.VarChar) { Value = Session_MasterDivisionRowIDSelected },
-                };
-                DataTable TBTemp = dataService.CallStoredProcedureDataTable("HRMS2_PMS_PayRollRegister_PF11ColumnsICL", _DTEmpList);
+                int selMonth = Convert.ToInt32(drpPFReport11Columns_Month.SelectedValue);
+                int selYear = Convert.ToInt32(drpPFReport11Columns_Year.SelectedValue);
+
+                DateTime selectedDate = new DateTime(selYear, selMonth, 1);
+                DateTime currentDate = DateTime.Now;
+                DateTime financialStartDate = new DateTime(2026, 4, 1);
+
+                if (selectedDate >= new DateTime(currentDate.Year, currentDate.Month, 1) || selectedDate >= financialStartDate)
+                {
+                    SqlParameter[] _DTEmpList = {
+                       new SqlParameter("@CompanyRowID", SqlDbType.VarChar) { Value = drpPFReport11Columns_CompanyList.SelectedValue },
+                       new SqlParameter("@PMonth", SqlDbType.VarChar) { Value = drpPFReport11Columns_Month.SelectedValue },
+                       new SqlParameter("@PYear", SqlDbType.VarChar) { Value = drpPFReport11Columns_Year.SelectedValue },
+                       new SqlParameter("@ReportType", SqlDbType.VarChar) { Value = "PF" },
+                       new SqlParameter("@GradeRowIdStr", SqlDbType.VarChar) { Value = GradeRowIDStr },
+                       new SqlParameter("@div", SqlDbType.VarChar) { Value = Session_DivisionRowIDStr },
+                       new SqlParameter("@Masterdiv", SqlDbType.VarChar) { Value = Session_MasterDivisionRowIDSelected },
+                    };
+                    TBTemp = dataService.CallStoredProcedureDataTable("HRMS2_PMS_PayRollRegister_PF11ColumnsICL_2026", _DTEmpList);
+                }
+                else
+                {
+                    SqlParameter[] _DTEmpList = {
+                       new SqlParameter("@CompanyRowID", SqlDbType.VarChar) { Value = drpPFReport11Columns_CompanyList.SelectedValue },
+                       new SqlParameter("@PMonth", SqlDbType.VarChar) { Value = drpPFReport11Columns_Month.SelectedValue },
+                       new SqlParameter("@PYear", SqlDbType.VarChar) { Value = drpPFReport11Columns_Year.SelectedValue },
+                       new SqlParameter("@ReportType", SqlDbType.VarChar) { Value = "PF" },
+                       new SqlParameter("@GradeRowIdStr", SqlDbType.VarChar) { Value = GradeRowIDStr },
+                       new SqlParameter("@div", SqlDbType.VarChar) { Value = Session_DivisionRowIDStr },
+                       new SqlParameter("@Masterdiv", SqlDbType.VarChar) { Value = Session_MasterDivisionRowIDSelected },
+                    };
+                    TBTemp = dataService.CallStoredProcedureDataTable("HRMS2_PMS_PayRollRegister_PF11ColumnsICL", _DTEmpList);
+                }
+
                 if (TBTemp.Rows.Count > 0)
                 {
                     using (XLWorkbook wb = new XLWorkbook())
