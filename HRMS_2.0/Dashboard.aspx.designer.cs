@@ -240,15 +240,6 @@ namespace HRMS_2._0
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl DivNoPunch;
 
         /// <summary>
-        /// txtNoPunchAppDate control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label txtNoPunchAppDate;
-
-        /// <summary>
         /// LiteralNoPunch control.
         /// </summary>
         /// <remarks>
@@ -256,6 +247,15 @@ namespace HRMS_2._0
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal LiteralNoPunch;
+
+        /// <summary>
+        /// txtNoPunchAppDate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label txtNoPunchAppDate;
 
         /// <summary>
         /// txtNoPunchAppNumber control.

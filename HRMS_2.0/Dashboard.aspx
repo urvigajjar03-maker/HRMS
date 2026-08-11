@@ -31,6 +31,15 @@
             var myModal = new bootstrap.Modal(document.getElementById('MyLeaveApplication'));
             myModal.show();
         }
+
+        function openModalNoPunch() {
+            var modal = new bootstrap.Modal(document.getElementById('MyLeaveApplication'));
+            modal.show();
+
+            var tab = new bootstrap.Tab(document.getElementById('NoPunchtab'));
+            tab.show();
+        }
+
     </script>
     <script type="text/javascript">
         window.onload = function () {
@@ -135,10 +144,10 @@
                                     <div class="col-lg-12">
                                         <div class="card">
                                             <div class="card-body">
+                                                <br />
                                                 <asp:Literal ID="LiteralonDuty" runat="server" Visible="false"></asp:Literal>
                                                 <div class="row mb-3">
                                                     <label for="inputText" class="col-sm-9 card-title text-center">Application For On Duty</label>
-                                                    <%-- <h5 class="card-title text-center">Application For On Duty</h5>--%>
                                                     <label for="inputText" class="col-sm-3 col-form-label d-flex align-items-end pe-3">
                                                         <label for="inputText" class="col-sm-1 col-form-label d-flex align-items-end pe-5">Date</label>
                                                         <asp:Label CssClass="form-control spandisabled w-75" ID="txtOnDutyAppDate" runat="server"></asp:Label>
@@ -150,10 +159,6 @@
                                                     <div class="col-sm-3">
                                                         <asp:TextBox CssClass="form-control" ID="txtOnDutyAppNumber" runat="server" Enabled="false"></asp:TextBox>
                                                     </div>
-                                                    <%-- <label for="inputText" class="col-sm-1 col-form-label d-flex align-items-end pe-3">Date</label>
-                                                        <div class="col-sm-2">
-                                                            <asp:Label CssClass="form-control spandisabled" ID="txtOnDutyAppDate" runat="server"></asp:Label>
-                                                        </div>--%>
                                                     <label for="inputText" class="col-sm-2 col-form-label d-flex">Application For</label>
                                                     <div class="col-sm-3">
                                                         <asp:Label CssClass="form-control spandisabled" ID="txtOnDutyAppForDate" runat="server"></asp:Label>
@@ -226,26 +231,21 @@
                                     <div class="col-lg-12">
                                         <div class="card">
                                             <div class="card-body">
-                                                <%--<h5 class="card-title text-center">Application For No Punch</h5>--%>
+                                                <br />
+                                                <asp:Literal ID="LiteralNoPunch" runat="server" Visible="false"></asp:Literal>
                                                 <div class="row mb-3">
                                                     <label for="inputText" class="col-sm-9 card-title text-center">Application For No Punch</label>
-                                                    <%-- <h5 class="card-title text-center">Application For On Duty</h5>--%>
                                                     <label for="inputText" class="col-sm-3 col-form-label d-flex align-items-end pe-3">
                                                         <label for="inputText" class="col-sm-1 col-form-label d-flex align-items-end pe-5">Date</label>
                                                         <asp:Label CssClass="form-control spandisabled w-75" ID="txtNoPunchAppDate" runat="server"></asp:Label>
                                                     </label>
                                                 </div>
                                                 <br />
-                                                <asp:Literal ID="LiteralNoPunch" runat="server" Visible="false"></asp:Literal>
                                                 <div class="row mb-3">
                                                     <label for="inputText" class="col-sm-2 col-form-label">Application Number</label>
                                                     <div class="col-sm-2">
                                                         <asp:TextBox CssClass="form-control" ID="txtNoPunchAppNumber" runat="server" Enabled="false"></asp:TextBox>
                                                     </div>
-                                                    <%--  <label for="inputText" class="col-sm-2 col-form-label d-flex align-items-end pe-3">Date</label>
-                                                        <div class="col-sm-2">
-                                                            <asp:Label CssClass="form-control spandisabled" ID="txtNoPunchAppDate" runat="server"></asp:Label>
-                                                        </div>--%>
                                                     <label for="inputText" class="col-sm-2 col-form-label d-flex align-items-end">Application For</label>
                                                     <div class="col-sm-2">
                                                         <asp:Label CssClass="form-control spandisabled" ID="txtNoPunchApplicationForDate" runat="server"></asp:Label>

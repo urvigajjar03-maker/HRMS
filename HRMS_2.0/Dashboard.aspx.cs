@@ -268,6 +268,34 @@ namespace HRMS_2._0
             litMessage.Visible = true;
             litMessage.Text = dataService.DisplayMessageTextdanger(message);
         }
+        private void ShowSuccessOnDuty(string message)
+        {
+            litMessage.Visible = false;
+            LiteralNoPunch.Visible = false;
+            LiteralonDuty.Visible = true;
+            LiteralonDuty.Text = dataService.DisplayMessageTextSuccess(message);
+        }
+        private void ShowErrorOnDuty(string message)
+        {
+            litMessage.Visible = false;
+            LiteralNoPunch.Visible = false;
+            LiteralonDuty.Visible = true;
+            LiteralonDuty.Text = dataService.DisplayMessageTextdanger(message);
+        }
+        private void ShowSuccessNoPunch(string message)
+        {
+            litMessage.Visible = false;
+            LiteralonDuty.Visible = false;
+            LiteralNoPunch.Visible = true;
+            LiteralNoPunch.Text = dataService.DisplayMessageTextSuccess(message);
+        }
+        private void ShowErrorNoPunch(string message)
+        {
+            litMessage.Visible = false;
+            LiteralonDuty.Visible = false;
+            LiteralNoPunch.Visible = true;
+            LiteralNoPunch.Text = dataService.DisplayMessageTextdanger(message);
+        }
         public void GetTodaysAttendance()
         {
             try
@@ -1029,7 +1057,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                ShowError(ex.Message);
+                ShowErrorOnDuty(ex.Message);
             }
         }
         private void GetMaxAppNumberOnDuty()
@@ -1091,7 +1119,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                ShowError(ex.Message);
+                ShowErrorOnDuty(ex.Message);
             }
         }
         protected void GetAppNumberOnDutyData(string appNumber)
@@ -1110,7 +1138,6 @@ namespace HRMS_2._0
                     txtOnDutyAppNumber.Text = DTLeaveData.Rows[0]["AppNumber"].ToString();
                     txtOnDutyAppDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppLogDate"]).ToString("dd'/'MM'/'yy");
                     txtOnDutyAppForDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppDate"]).ToString("dd'/'MM'/'yy");
-                    //txtOnDutyAppForDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppLogDate"]).ToString("dd'/'MM'/'yy");
                     txtOnDutyETD.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETD"]).ToString("hh:mm:ss");
                     txtOnDutyETR.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETR"]).ToString("hh:mm:ss");
                     drpAmPmETD.SelectedItem.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETD"]).ToString("tt");
@@ -1125,7 +1152,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                ShowError(ex.Message);
+                ShowErrorOnDuty(ex.Message);
             }
         }
         protected void GetOnDutyTime(int EmpRowID, string _ParaInOut)
@@ -1170,7 +1197,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                ShowError(ex.Message);
+                ShowErrorOnDuty(ex.Message);
             }
         }
         protected void btnOnDutyReset_Click(object sender, EventArgs e)
@@ -1186,9 +1213,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                ShowError(ex.Message);
-                //LiteralonDuty.Visible = true;
-                //LiteralonDuty.Text = "<div class='alert alert-danger'>" + ex.Message + "</div>";
+                ShowErrorOnDuty(ex.Message);
             }
         }
         protected string ValidateLeaveApplication()
@@ -1200,10 +1225,6 @@ namespace HRMS_2._0
             {
                 errorMessages.Add("Application Number Should Not Be Blank.");
             }
-            //if (string.IsNullOrWhiteSpace(txtOnDutyAppDate.Text))
-            //{
-            //    errorMessages.Add("Application Date Should Not Be Blank.");
-            //}
             if (string.IsNullOrWhiteSpace(txtOnDutyAppForDate.Text))
             {
                 errorMessages.Add("Application For Date Should Not Be Blank.");
@@ -1212,11 +1233,13 @@ namespace HRMS_2._0
             {
                 errorMessages.Add("Place of Visit Should Not Be Blank.");
             }
-            if (string.IsNullOrWhiteSpace(txtOnDutyETD.Text))
+            //if (string.IsNullOrWhiteSpace(txtOnDutyETD.Text))
+            if (txtOnDutyETD.Text.Trim() == "00:00" || txtOnDutyETD.Text.Trim() == "")
             {
                 errorMessages.Add("ETD Time Should Not Be Blank");
             }
-            if (string.IsNullOrWhiteSpace(txtOnDutyETR.Text))
+            //if (string.IsNullOrWhiteSpace(txtOnDutyETR.Text))
+            if (txtOnDutyETR.Text.Trim() == "00:00" || txtOnDutyETR.Text.Trim() == "")
             {
                 errorMessages.Add("ETR Time Should Not Be Blank");
             }
@@ -1228,8 +1251,8 @@ namespace HRMS_2._0
             if (errorMessages.Any())
             {
                 LiteralonDuty.Visible = true;
-                litMessage.Visible = true;
-                return litMessage.Text = dataService.DisplayMessageTextdanger(string.Join("<br/>", errorMessages));   /* $"<div class='alert alert-danger'>{string.Join("<br/>", errorMessages)}</div>";*/
+                litMessage.Visible = false;
+                return LiteralonDuty.Text = dataService.DisplayMessageTextdanger(string.Join("<br/>", errorMessages));
             }
             else
             {
@@ -1249,7 +1272,7 @@ namespace HRMS_2._0
                 int RowCount = Convert.ToInt32(dataService.GetDataTable("SELECT COUNT(*) FROM TMS_AttendanceApplication WHERE AppNumber = '" + txtOnDutyAppNumber.Text.Trim() + "' AND EmployeeRowId = " + EmpRowID).Rows[0][0]);
                 if (RowCount > 0)
                 {
-                    ShowError("Duplicate On Duty Application Number. Already exists..!");
+                    ShowErrorOnDuty("Duplicate On Duty Application Number. Already exists..!");
                     BindOwnAttendance();
                     return;
                 }
@@ -1296,10 +1319,12 @@ namespace HRMS_2._0
                             EmpRowID_DirectApproval = Convert.ToInt32(DTReportinggNoSendMail.Rows[0]["EmpRowID"]);
                             if (EmpRowID == EmpRowID_DirectApproval)
                             {
-                                SqlParameter[] _DirectApprovalpara = { new SqlParameter("@LeaveRowid", SqlDbType.VarChar) { Value = LogMasterLogID },
+                                SqlParameter[] _DirectApprovalpara =
+                                {
+                                    new SqlParameter("@LeaveRowid", SqlDbType.VarChar) { Value = LogMasterLogID },
                                     new SqlParameter("@ApprovalEmpID", SqlDbType.VarChar) { Value = ReportingToEmpID },
                                     new SqlParameter("@leavetype", SqlDbType.VarChar) { Value = 2 }
-                                    };
+                                };
                                 dataService.CallStoredProcedureDataTable("HRMS2_SPDirectLeaveApproval", _DirectApprovalpara);
 
                                 //Approval
@@ -1344,7 +1369,7 @@ namespace HRMS_2._0
                             {
                                 MailSentForApprovalOnDuty(EmpRowID, txtOnDutyAppNumber.Text);
                                 SendMsgWhatsAPPOnDuty(txtOnDutyAppNumber.Text, ETD, ETR, txtOnDutyPalceVisit.Text, txtOnDutyReason.Text, Convert.ToDateTime(txtOnDutyAppForDate.Text).ToString("dd'/'MM'/'yy"), EmpRowID);
-                                ShowSuccess("On Duty Data added Successfully..!");
+                                ShowSuccessOnDuty("On Duty Data added Successfully..!");
                                 btnOnDutySave.Enabled = true;
                                 BindOwnAttendance();
                                 ClearOnDuty();
@@ -1352,7 +1377,7 @@ namespace HRMS_2._0
                             }
                             else
                             {
-                                ShowSuccess("Mail/Message already sent for this Application Number...!"); 
+                                ShowSuccessOnDuty("Mail/Message already sent for this Application Number...!");
                                 btnOnDutySave.Enabled = true;
                                 BindOwnAttendance();
                                 return;
@@ -1361,18 +1386,25 @@ namespace HRMS_2._0
                     }
                     else
                     {
-                        ShowError("Someting Went Wrong. Try again later..!");
+                        ShowErrorOnDuty("Someting Went Wrong. Try again later..!");
                         btnOnDutySave.Enabled = true;
                         BindOwnAttendance();
+                        ScriptManager.RegisterStartupScript(this, GetType(), "ShowLeaveApplicationModal", "openModal();", true);
                         return;
                     }
+                }
+                else
+                {
+                    btnOnDutySave.Enabled = true;
+                    ScriptManager.RegisterStartupScript(this, GetType(), "ShowLeaveApplicationModal", "openModal();", true);
                 }
             }
             catch (Exception ex)
             {
                 BindOwnAttendance();
                 btnOnDutySave.Enabled = true;
-                ShowError(ex.Message);
+                ShowErrorOnDuty(ex.Message);
+                ScriptManager.RegisterStartupScript(this, GetType(), "ShowLeaveApplicationModal", "openModal();", true);
             }
         }
         protected void btnOnDutyDelete_Click(object sender, EventArgs e)
@@ -1402,7 +1434,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                ShowError(ex.Message);
+                ShowErrorOnDuty(ex.Message);
             }
         }
         protected void btnOnDutyEdit_Click(object sender, EventArgs e)
@@ -1446,13 +1478,13 @@ namespace HRMS_2._0
                         int LogMasterLogID = dataService.CallStoredProcedureDataTableReturnID("HRMS_TMS_AttendanceApplicationAddUpdate", InsertLogMasterparameters);
                         if (LogMasterLogID > 0)
                         {
-                            ShowSuccess("On-Duty Record Edit Successfully..!");
+                            ShowSuccessOnDuty("On-Duty Record Edit Successfully..!");
                             btnOnDutyEdit.Enabled = true;
                             BindOwnAttendance();
                         }
                         else
                         {
-                            ShowError("Someting Went Wrong. Try again later..!");
+                            ShowErrorOnDuty("Someting Went Wrong. Try again later..!");
                             btnOnDutyEdit.Enabled = true;
                             return;
                         }
@@ -1462,7 +1494,7 @@ namespace HRMS_2._0
             catch (Exception ex)
             {
                 btnOnDutyEdit.Enabled = true;
-                ShowError(ex.Message);
+                ShowErrorOnDuty(ex.Message);
             }
         }
         public void MailSentForApprovalOnDuty(int EmpRowID, string AppNumber)
@@ -1565,28 +1597,28 @@ namespace HRMS_2._0
 
                             dataService.SendEmail(mail);
                             MailLog(EmpRowID, MailFrom, MailTo, MailCC, MailBCC, "Mail Sent Successfully.", "Success", AppNumber, "OnDutyMail");
-                            ShowSuccess("Mail Sent Successfully..!");
+                            ShowSuccessOnDuty("Mail Sent Successfully..!");
                             return;
                         }
                     }
                     else
                     {
                         MailLog(EmpRowID, MailFrom, MailTo, MailCC, MailBCC, "Mail From not Getting. Please Re-login and try.!", "Fail", AppNumber, "OnDutyMail");
-                        ShowError("Mail From not Getting. Please Re-login and try..!");
+                        ShowErrorOnDuty("Mail From not Getting. Please Re-login and try..!");
                         return;
                     }
                 }
                 else
                 {
                     MailLog(EmpRowID, MailFrom, MailTo, MailCC, MailBCC, "Employee ID Or APPNumber not Getting. Please Re-login and try.!", "Fail", AppNumber, "OnDutyMail");
-                    ShowError("Employee ID Or APPNumber not Getting. Please Re-login and try.!");
+                    ShowErrorOnDuty("Employee ID Or APPNumber not Getting. Please Re-login and try.!");
                     return;
                 }
             }
             catch (Exception ex)
             {
                 MailLog(EmpRowID, MailFrom, MailTo, MailCC, MailBCC, ex.Message, "Fail", AppNumber, "OnDutyMail");
-                ShowError(ex.Message);
+                ShowErrorOnDuty(ex.Message);
             }
         }
         public void SendMsgWhatsAPPOnDuty(string AppNumber, string ETD, string ETR, string placeofVisist, string onDutyReason, string appDate, int EmpRowID)
@@ -1616,8 +1648,10 @@ namespace HRMS_2._0
         #region No Punch
         public void ModeDropDownBindNoPunch()
         {
-            LiteralNoPunch.Visible = false;
             litMessage.Visible = false;
+            LiteralonDuty.Visible = false;
+            LiteralNoPunch.Visible = false;
+
             var Timesss = System.Enum.GetValues(typeof(TimeModeTT)).Cast<TimeModeTT>().Select(Time => new { Text = Time.ToString(), Value = (int)Time }).ToList();
             drpNoPunchAMPM.DataSource = Timesss;
             drpNoPunchAMPM.DataTextField = "Text";
@@ -1626,8 +1660,10 @@ namespace HRMS_2._0
         }
         private void GetMaxAppNumberNoPunch()
         {
-            LiteralNoPunch.Visible = false;
             litMessage.Visible = false;
+            LiteralonDuty.Visible = false;
+            LiteralNoPunch.Visible = false;
+
             DataTable dt;
             string strQry = "";
             txtNoPunchAppDate.Text = DateTime.Now.ToString("dd'/'MM'/'yy");
@@ -1682,8 +1718,10 @@ namespace HRMS_2._0
         {
             try
             {
-                LiteralNoPunch.Visible = false;
                 litMessage.Visible = false;
+                LiteralonDuty.Visible = false;
+                LiteralNoPunch.Visible = false;
+
                 SqlParameter[] parameters = {
                     new SqlParameter("@AppNumber", SqlDbType.VarChar) { Value = appNumber }
                 };
@@ -1695,7 +1733,6 @@ namespace HRMS_2._0
 
                     txtNoPunchAppNumber.Text = DTLeaveData.Rows[0]["AppNumber"].ToString();
                     txtNoPunchAppDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppLogDate"]).ToString("dd'/'MM'/'yy");
-                    //txtNoPunchApplicationForDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppLogDate"]).ToString("dd'/'MM'/'yy");
                     txtNoPunchApplicationForDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppDate"]).ToString("dd'/'MM'/'yy");
                     txtOnPunchTimeData.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["NoPunchTime"]).ToString("hh:mm:ss");
                     drpNoPunchAMPM.SelectedItem.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["NoPunchTime"]).ToString("tt");
@@ -1710,16 +1747,16 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                LiteralNoPunch.Visible = true;
-                LiteralNoPunch.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                ShowErrorNoPunch(ex.Message);
             }
         }
         protected void GetNoPunchData(int EmpRowID)
         {
             try
             {
-                LiteralNoPunch.Visible = false;
                 litMessage.Visible = false;
+                LiteralonDuty.Visible = false;
+                LiteralNoPunch.Visible = false;
 
                 if (string.IsNullOrEmpty(txtNoPunchApplicationForDate.Text))
                     return;
@@ -1750,8 +1787,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                LiteralNoPunch.Visible = true;
-                LiteralNoPunch.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                ShowErrorNoPunch(ex.Message);
             }
         }
         protected void btnNoPunchSave_Click(object sender, EventArgs e)
@@ -1759,13 +1795,14 @@ namespace HRMS_2._0
             try
             {
                 btnNoPunchSave.Enabled = false;
-                LiteralNoPunch.Visible = false;
                 litMessage.Visible = false;
+                LiteralonDuty.Visible = false;
+                LiteralNoPunch.Visible = false;
 
                 int RowCount = Convert.ToInt32(dataService.GetDataTable("SELECT COUNT(*) FROM TMS_AttendanceApplication WHERE AppNumber = '" + txtNoPunchAppNumber.Text.Trim() + "' AND EmployeeRowId = " + EmpRowID).Rows[0][0]);
                 if (RowCount > 0)
                 {
-                    ShowError("Duplicate No Punch Application Number. Already exists..!");
+                    ShowErrorNoPunch("Duplicate No Punch Application Number. Already exists..!");
                     BindOwnAttendance();
                     return;
                 }
@@ -1886,10 +1923,8 @@ namespace HRMS_2._0
                             if (DTData.Rows.Count == 0)
                             {
                                 MailSentForApprovalNoPunch(EmpRowID, txtNoPunchAppNumber.Text);
-                                //Whats App
                                 SendMsgWhatsAPPNoPunch(txtNoPunchAppNumber.Text, Convert.ToDateTime(txtNoPunchApplicationForDate.Text).ToString("dd'/'MM'/'yy"), NoPunchReasonText, NoPunchForText, NoPunchTime, txtNoPunchRemarks.Text, EmpRowID);
-                                LiteralNoPunch.Visible = true;
-                                LiteralNoPunch.Text = dataService.DisplayMessageTextSuccess("On No-Punch Data added Successfully..!");
+                                ShowSuccessNoPunch("On No-Punch Data added Successfully..!");
                                 btnNoPunchSave.Enabled = true;
                                 BindOwnAttendance();
                                 ClearNoPunch();
@@ -1897,10 +1932,9 @@ namespace HRMS_2._0
                             }
                             else
                             {
-                                litMessage.Visible = true;
-                                litMessage.Text = dataService.DisplayMessageTextSuccess("Mail/Message already sent for this Application Number...!");
-                                btnNoPunchSave.Enabled = true;
                                 BindOwnAttendance();
+                                ShowSuccessNoPunch("Mail/Message already sent for this Application Number...!");
+                                btnNoPunchSave.Enabled = true;
                                 return;
                             }
                         }
@@ -1908,26 +1942,23 @@ namespace HRMS_2._0
                     }
                     else
                     {
-                        LiteralNoPunch.Visible = true;
-                        LiteralNoPunch.Text = dataService.DisplayMessageTextdanger("Someting Went Wrong. Try again later..!");
-                        btnNoPunchSave.Enabled = true;
                         BindOwnAttendance();
+                        ShowErrorNoPunch("Someting Went Wrong. Try again later..!");
+                        btnNoPunchSave.Enabled = true;
                         return;
                     }
                 }
                 else
                 {
-                    BindOwnAttendance();
-                    LiteralNoPunch.Visible = true;
                     btnNoPunchSave.Enabled = true;
+                    ScriptManager.RegisterStartupScript(this, GetType(), "ShowLeaveApplicationModal", "openModalNoPunch();", true);
                 }
             }
             catch (Exception ex)
             {
                 BindOwnAttendance();
-                LiteralNoPunch.Visible = true;
                 btnNoPunchSave.Enabled = true;
-                LiteralNoPunch.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                ShowErrorNoPunch(ex.Message);
             }
         }
         protected void btnNoPunchEdit_Click(object sender, EventArgs e)
@@ -1935,8 +1966,9 @@ namespace HRMS_2._0
             try
             {
                 btnNoPunchEdit.Enabled = false;
-                LiteralNoPunch.Visible = false;
                 litMessage.Visible = false;
+                LiteralonDuty.Visible = false;
+                LiteralNoPunch.Visible = false;
 
                 int NoPunchReason = 0;
                 int NoPunchFor = 0;
@@ -1945,7 +1977,6 @@ namespace HRMS_2._0
                 {
                     if (Convert.ToInt32(Session["NoPunchID"]) > 0)
                     {
-
                         //Reason
                         if (rdoForgetPunch.Checked)
                         {
@@ -1994,15 +2025,13 @@ namespace HRMS_2._0
                         int LogMasterLogID = dataService.CallStoredProcedureDataTableReturnID("HRMS_TMS_AttendanceApplicationAddUpdate", InsertLogMasterparameters);
                         if (LogMasterLogID > 0)
                         {
-                            LiteralNoPunch.Visible = true;
-                            LiteralNoPunch.Text = dataService.DisplayMessageTextSuccess("No-Punch Record Edit Successfully..!");
+                            ShowSuccessNoPunch("No-Punch Record Edit Successfully..!");
                             btnNoPunchEdit.Enabled = true;
                             BindOwnAttendance();
                         }
                         else
                         {
-                            LiteralNoPunch.Visible = true;
-                            LiteralNoPunch.Text = dataService.DisplayMessageTextdanger("Someting Went Wrong. Try again later..!");
+                            ShowErrorNoPunch("Someting Went Wrong. Try again later..!");
                             btnNoPunchEdit.Enabled = true;
                             return;
                         }
@@ -2011,17 +2040,17 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                LiteralNoPunch.Visible = true;
-                btnNoPunchEdit.Enabled = true;
-                LiteralNoPunch.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                ShowErrorNoPunch(ex.Message);
             }
         }
         protected void btnNoPunchDelete_Click(object sender, EventArgs e)
         {
             try
             {
-                LiteralNoPunch.Visible = false;
                 litMessage.Visible = false;
+                LiteralonDuty.Visible = false;
+                LiteralNoPunch.Visible = false;
+
                 DataTable DTLeaveData = dataService.GetDataTable("select * from TMS_AttendanceApplication where EmployeeRowId = " + EmpRowID + " and AppNumber=" + txtNoPunchAppNumber.Text);
                 if (DTLeaveData.Rows.Count > 0)
                 {
@@ -2043,8 +2072,7 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                LiteralNoPunch.Visible = true;
-                LiteralNoPunch.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                ShowErrorNoPunch(ex.Message);
             }
         }
         protected void btnNoPunchReset_Click(object sender, EventArgs e)
@@ -2057,28 +2085,25 @@ namespace HRMS_2._0
             }
             catch (Exception ex)
             {
-                LiteralNoPunch.Visible = true;
-                LiteralNoPunch.Text = dataService.DisplayMessageTextdanger(ex.Message);
+                ShowErrorNoPunch(ex.Message);
             }
         }
         public string ValidateLeaveApplicationNoPunch()
         {
-            LiteralNoPunch.Visible = false;
             litMessage.Visible = false;
+            LiteralonDuty.Visible = false;
+            LiteralNoPunch.Visible = false;
+
             var errorMessages = new List<string>();
             if (string.IsNullOrWhiteSpace(txtNoPunchAppNumber.Text))
             {
                 errorMessages.Add("Application Number Should Not Be Blank.");
             }
-            //if (string.IsNullOrWhiteSpace(txtNoPunchAppDate.Text))
-            //{
-            //    errorMessages.Add("Application Date Should Not Be Blank.");
-            //}
             if (string.IsNullOrWhiteSpace(txtNoPunchApplicationForDate.Text))
             {
                 errorMessages.Add("Application For Date Should Not Be Blank.");
             }
-            if (string.IsNullOrWhiteSpace(txtOnPunchTimeData.Text))
+            if (txtOnPunchTimeData.Text.Trim() == "00:00" || txtOnPunchTimeData.Text.Trim() == "")
             {
                 errorMessages.Add("Punch Time Should Not Be Blank.");
             }
@@ -2089,19 +2114,25 @@ namespace HRMS_2._0
 
             if (errorMessages.Any())
             {
+                litMessage.Visible = false;
+                LiteralonDuty.Visible = false;
                 LiteralNoPunch.Visible = true;
                 return LiteralNoPunch.Text = dataService.DisplayMessageTextdanger(string.Join("<br/>", errorMessages));  //$"<div class='alert alert-danger'>{string.Join("<br/>", errorMessages)}</div>";
             }
             else
             {
+                litMessage.Visible = false;
+                LiteralonDuty.Visible = false;
                 LiteralNoPunch.Visible = false;
                 return LiteralNoPunch.Text = "";
             }
         }
         public void MailSentForApprovalNoPunch(int EmpRowID, string AppNumber)
         {
-            LiteralNoPunch.Visible = false;
             litMessage.Visible = false;
+            LiteralonDuty.Visible = false;
+            LiteralNoPunch.Visible = false;
+
             string Body;
             MailMessage mail = new MailMessage();
             string MailFrom = "";
@@ -2211,35 +2242,36 @@ namespace HRMS_2._0
                     else
                     {
                         MailLog(EmpRowID, MailFrom, MailTo, MailCC, MailBCC, "Mail From not Getting. Please Re-login and try..!", "Fail", AppNumber, "NoPunchMail");
-                        ShowError("Mail From not Getting. Please Re-login and try..!");
+                        ShowErrorNoPunch("Mail From not Getting. Please Re-login and try..!");
                         return;
                     }
                 }
                 else
                 {
                     MailLog(EmpRowID, MailFrom, MailTo, MailCC, MailBCC, "Employee ID Or APPNumber not Getting. Please Re-login and try..!", "Fail", AppNumber, "NoPunchMail");
-                    ShowError("Employee ID Or APPNumber not Getting. Please Re-login and try..!");
+                    ShowErrorNoPunch("Employee ID Or APPNumber not Getting. Please Re-login and try..!");
                     return;
                 }
             }
             catch (Exception ex)
             {
                 MailLog(EmpRowID, MailFrom, MailTo, MailCC, MailBCC, ex.Message, "Fail", AppNumber, "NoPunchMail");
-                ShowError(ex.Message);
+                ShowErrorNoPunch(ex.Message);
             }
         }
         public void SendMsgWhatsAPPNoPunch(string AppNumber, string appDate, string Reason, string NoPunchInOutTime, string noPunchTime, string Remarks, int EmpRowID)
         {
             try
             {
-                LiteralNoPunch.Visible = false;
                 litMessage.Visible = false;
+                LiteralonDuty.Visible = false;
+                LiteralNoPunch.Visible = false;
                 string DVaribaleData = AppNumber + "," + appDate + "," + Reason + "," + NoPunchInOutTime + "," + noPunchTime + "," + Remarks;
                 dataService.WhatsAppMessageSent("hrms_nopunchmsg", DVaribaleData, EmpRowID);
             }
             catch (Exception ex)
             {
-                ShowError(ex.Message);
+                ShowErrorNoPunch(ex.Message);
             }
         }
         public void ClearNoPunch()
@@ -2480,12 +2512,12 @@ namespace HRMS_2._0
                     new SqlParameter("@EmployeeRowIDStr", SqlDbType.VarChar) { Value = EmpRowIDStr }
                 };
                 DataSet DSSubordinates_DecisionAwaited = dataService.CallStoredProcedureDataSet("Dashboard_TMS_GetNoPunchLeaveListForHOD_Self", OWnparameters);
-                DataTable DT_Subordinates_DecisionAwaited = DSSubordinates_DecisionAwaited.Tables[1];
+                DTSubordinates_DecisionAwaited = DSSubordinates_DecisionAwaited.Tables[1];
 
-                if (DT_Subordinates_DecisionAwaited.Rows.Count > 0)
+                if (DTSubordinates_DecisionAwaited.Rows.Count > 0)
                 {
                     divSubordinatesDecisionAwaited.Visible = true;
-                    gdSubordinates_DecisionAwaited.DataSource = DT_Subordinates_DecisionAwaited;
+                    gdSubordinates_DecisionAwaited.DataSource = DTSubordinates_DecisionAwaited;
                     gdSubordinates_DecisionAwaited.DataBind();
                 }
                 else
@@ -2621,7 +2653,6 @@ namespace HRMS_2._0
         #endregion
     }
 }
-
 
 //protected void gdOwnAttendenceApplication_RowCommand(object sender, GridViewCommandEventArgs e)
 //{
