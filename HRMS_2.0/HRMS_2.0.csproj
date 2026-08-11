@@ -408,6 +408,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Data.Services" />
     <Reference Include="System.Diagnostics.DiagnosticSource, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Diagnostics.DiagnosticSource.9.0.0\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
     </Reference>
@@ -485,6 +486,9 @@
       <HintPath>..\packages\System.Net.Http.4.1.0\lib\net46\System.Net.Http.dll</HintPath>
       <Private>True</Private>
       <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.9\lib\net45\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
     <Reference Include="System.Net.Http.WinHttpHandler, Version=7.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Net.Http.WinHttpHandler.7.0.0\lib\net462\System.Net.Http.WinHttpHandler.dll</HintPath>
@@ -602,6 +606,12 @@
     <Reference Include="System.Core" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.9\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.9\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Drawing" />
@@ -670,8 +680,10 @@
     <Content Include="ExgratiaAddNew.aspx" />
     <Content Include="ExgratiaList.aspx" />
     <Content Include="ExtensionNumber.aspx" />
+    <Content Include="FactoryAttendance.aspx" />
     <Content Include="FactoryAttendanceReport.aspx" />
     <Content Include="FactoryEmployeeMonthlyAttendanceReport.aspx" />
+    <Content Include="FactoryEmployeeOTApproval.aspx" />
     <Content Include="FactoryLeaveApplication.aspx" />
     <Content Include="FactoryLeaveApplicationList.aspx" />
     <Content Include="FactoryManualPunchMaster.aspx" />
@@ -1097,6 +1109,8 @@
     <Content Include="PDFTemplates\TMS_AttendanceReportDepartmentGroup.html" />
     <Content Include="PDFTemplates\TMS_SummaryReport_Companywise.html" />
     <Content Include="PDFTemplates\TMS_SummaryReport_Departmentwise.html" />
+    <Content Include="PersonalMinutesPolicyMaster.aspx" />
+    <Content Include="PersonalWorkMinutesMaster.aspx" />
     <Content Include="PMSAdvance.aspx" />
     <Content Include="PMSAdvanceMaster.aspx" />
     <Content Include="PMSArrears.aspx" />
@@ -1366,6 +1380,13 @@
     <Compile Include="ExtensionNumber.aspx.designer.cs">
       <DependentUpon>ExtensionNumber.aspx</DependentUpon>
     </Compile>
+    <Compile Include="FactoryAttendance.aspx.cs">
+      <DependentUpon>FactoryAttendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FactoryAttendance.aspx.designer.cs">
+      <DependentUpon>FactoryAttendance.aspx</DependentUpon>
+    </Compile>
     <Compile Include="FactoryAttendanceReport.aspx.cs">
       <DependentUpon>FactoryAttendanceReport.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1379,6 +1400,13 @@
     </Compile>
     <Compile Include="FactoryEmployeeMonthlyAttendanceReport.aspx.designer.cs">
       <DependentUpon>FactoryEmployeeMonthlyAttendanceReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FactoryEmployeeOTApproval.aspx.cs">
+      <DependentUpon>FactoryEmployeeOTApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FactoryEmployeeOTApproval.aspx.designer.cs">
+      <DependentUpon>FactoryEmployeeOTApproval.aspx</DependentUpon>
     </Compile>
     <Compile Include="FactoryHRMSMaster.Master.cs">
       <DependentUpon>FactoryHRMSMaster.Master</DependentUpon>
@@ -1728,6 +1756,20 @@
     </Compile>
     <Compile Include="PayrollManualList.aspx.designer.cs">
       <DependentUpon>PayrollManualList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PersonalMinutesPolicyMaster.aspx.cs">
+      <DependentUpon>PersonalMinutesPolicyMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PersonalMinutesPolicyMaster.aspx.designer.cs">
+      <DependentUpon>PersonalMinutesPolicyMaster.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PersonalWorkMinutesMaster.aspx.cs">
+      <DependentUpon>PersonalWorkMinutesMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PersonalWorkMinutesMaster.aspx.designer.cs">
+      <DependentUpon>PersonalWorkMinutesMaster.aspx</DependentUpon>
     </Compile>
     <Compile Include="PMSAdvance.aspx.cs">
       <DependentUpon>PMSAdvance.aspx</DependentUpon>
