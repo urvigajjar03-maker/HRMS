@@ -96,6 +96,11 @@
 </head>
 <body>
     <form id="form1" runat="server">
+        <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
+            <div class="d-flex justify-content-center align-items-center h-100">
+                <div class="spinner-border text-light" style="width: 3rem; height: 3rem;"></div>
+            </div>
+        </div>
         <!-- ======= Header ======= -->
         <header id="header" class="header fixed-top d-flex align-items-center">
             <div class="d-flex align-items-center justify-content-between">
@@ -237,7 +242,7 @@
             <div id="divRoleInfo" runat="server" class="text-center py-2 border-bottom">
                 <span class="text-muted small">Logged in as :</span>
                 <span class="ms-1">
-                    <asp:Label ID="lblRoleName" runat="server"  CssClass="fw-bold text-dark ms-1"></asp:Label>
+                    <asp:Label ID="lblRoleName" runat="server" CssClass="fw-bold text-dark ms-1"></asp:Label>
                 </span>
             </div>
             <div id="divMenu" runat="server"></div>

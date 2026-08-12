@@ -89,12 +89,44 @@
                 height: 32px;
             }
         }
+
+        .loader-logo {
+            width: 100px;
+            height: 50px;
+            object-fit: contain;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
     </style>
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
 <body id="bodyMain" runat="server">
     <form id="form1" runat="server">
+        <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
+            <div class="d-flex justify-content-center align-items-center h-100">
+                <div class="text-center">
+                    <img src="<%= ResolveUrl("~/master_css/assets/img/Italia_Logo.bmp") %>" alt="Loading..." class="loader-logo" />
+                    <%--<div class="text-white mt-1">
+                        Loading...
+                    </div>--%>
+                </div>
+            </div>
+        </div>
+
         <!-- ======= Header ======= -->
         <header id="header" class="header fixed-top d-flex align-items-center">
             <div class="d-flex align-items-center justify-content-between">
@@ -111,11 +143,11 @@
                     <div class="d-flex align-items-center gap-2">
                         <asp:LinkButton ID="lnkBella" runat="server" OnClick="lnkBella_Click" Visible="false">
                     <img src="master_css/assets/img/Logo_BELLA.png" alt="Bella" class="brand-logo" title="Login to Bella" />
-                            </asp:LinkButton>
+                        </asp:LinkButton>
 
-                            <asp:LinkButton ID="lnkjarvis" runat="server" OnClick="lnkjarvis_Click" Visible="false">
+                        <asp:LinkButton ID="lnkjarvis" runat="server" OnClick="lnkjarvis_Click" Visible="false">
                     <img src="master_css/assets/img/JarvisLogo.png" alt="Jarvis" class="brand-logo" title="Login to Jarvis" />
-                            </asp:LinkButton>
+                        </asp:LinkButton>
                     </div>
 
                     <!-- Profile -->
