@@ -1,6 +1,8 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/HRMSMaster.Master" AutoEventWireup="true" CodeBehind="Dashboard.aspx.cs" Inherits="HRMS_2._0.Dashboard" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <script src="NewCss/vendor/jquery/jquery-3.2.1.min.js"></script>
+    <script src="master_css/assets/js/hrmsJs.js"></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <style>
@@ -196,10 +198,10 @@
                                                     </div>
                                                 </div>
                                                 <div class="text-left">
-                                                    <asp:Button ID="btnOnDutySave" runat="server" Text="Save" class="btn btn-success" OnClick="btnOnDutySave_Click"></asp:Button>
-                                                    <asp:Button ID="btnOnDutyEdit" runat="server" Text="Edit" class="btn btn-primary" Visible="false" OnClick="btnOnDutyEdit_Click"></asp:Button>
-                                                    <asp:Button ID="btnOnDutyDelete" runat="server" Text="Delete" class="btn btn-danger" Visible="false" OnClick="btnOnDutyDelete_Click"></asp:Button>
-                                                    <asp:Button ID="btnOnDutyReset" runat="server" Text="Reset" class="btn btn-secondary" OnClick="btnOnDutyReset_Click"></asp:Button>
+                                                    <asp:Button ID="btnOnDutySave" runat="server" Text="Save" class="btn btn-success show-loader" OnClick="btnOnDutySave_Click"></asp:Button>
+                                                    <asp:Button ID="btnOnDutyEdit" runat="server" Text="Edit" class="btn btn-primary show-loader" Visible="false" OnClick="btnOnDutyEdit_Click"></asp:Button>
+                                                    <asp:Button ID="btnOnDutyDelete" runat="server" Text="Delete" class="btn btn-danger show-loader" Visible="false" OnClick="btnOnDutyDelete_Click"></asp:Button>
+                                                    <asp:Button ID="btnOnDutyReset" runat="server" Text="Reset" class="btn btn-secondary show-loader" OnClick="btnOnDutyReset_Click"></asp:Button>
                                                 </div>
                                             </div>
                                         </div>
@@ -287,10 +289,10 @@
                                                     </div>
                                                 </div>
                                                 <div class="text-left">
-                                                    <asp:Button ID="btnNoPunchSave" runat="server" Text="Save" class="btn btn-success" OnClick="btnNoPunchSave_Click"></asp:Button>
-                                                    <asp:Button ID="btnNoPunchEdit" runat="server" Text="Edit" class="btn btn-primary" OnClick="btnNoPunchEdit_Click" Visible="false"></asp:Button>
-                                                    <asp:Button ID="btnNoPunchDelete" runat="server" Text="Delete" class="btn btn-danger" OnClick="btnNoPunchDelete_Click" Visible="false"></asp:Button>
-                                                    <asp:Button ID="btnNoPunchReset" runat="server" Text="Reset" class="btn btn-secondary" OnClick="btnNoPunchReset_Click"></asp:Button>
+                                                    <asp:Button ID="btnNoPunchSave" runat="server" Text="Save" class="btn btn-success show-loader" OnClick="btnNoPunchSave_Click"></asp:Button>
+                                                    <asp:Button ID="btnNoPunchEdit" runat="server" Text="Edit" class="btn btn-primary show-loader" OnClick="btnNoPunchEdit_Click" Visible="false"></asp:Button>
+                                                    <asp:Button ID="btnNoPunchDelete" runat="server" Text="Delete" class="btn btn-danger show-loader" OnClick="btnNoPunchDelete_Click" Visible="false"></asp:Button>
+                                                    <asp:Button ID="btnNoPunchReset" runat="server" Text="Reset" class="btn btn-secondary show-loader" OnClick="btnNoPunchReset_Click"></asp:Button>
                                                 </div>
                                             </div>
                                         </div>
@@ -334,8 +336,8 @@
             </nav>
         </div>
         <asp:Literal ID="litMessage" runat="server" Visible="false"></asp:Literal>
-        <asp:Button ID="btnPersonalWorkMinutesSummary" runat="server" Style="display: none" OnClick="btnPersonalWorkMinutesSummary_Click" />
-        <asp:Button ID="btnSubordinatesApplicationAwaited" runat="server" Style="display: none" OnClick="btnSubordinatesApplicationAwaited_Click" />
+        <asp:Button ID="btnPersonalWorkMinutesSummary" runat="server" Style="display: none" OnClick="btnPersonalWorkMinutesSummary_Click" CssClass="show-loader" />
+        <asp:Button ID="btnSubordinatesApplicationAwaited" runat="server" Style="display: none" OnClick="btnSubordinatesApplicationAwaited_Click" CssClass="show-loader" />
         <section class="section dashboard">
             <div class="row">
                 <div class="col-lg-12">
@@ -528,9 +530,9 @@
                                     <asp:TemplateField HeaderText="Action" ItemStyle-Width="200px" ItemStyle-CssClass="align-middle" HeaderStyle-CssClass="align-middle">
                                         <ItemTemplate>
                                             <div class="d-flex align-items-center gap-1">
-                                                <asp:LinkButton ID="btnViewDetails" runat="server" Text="View" CommandName="ViewData" CommandArgument='<%# Eval("ApplnNo") + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-info btn-sm" />
-                                                <asp:LinkButton ID="btnApprove" runat="server" Text="Approval" CommandName="Approve" CommandArgument='<%# Eval("ApplnNo")  + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-success btn-sm" />
-                                                <asp:LinkButton ID="btnReject" runat="server" Text="Reject" CommandName="Reject" CommandArgument='<%# Eval("ApplnNo") + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-danger btn-sm" />
+                                                <asp:LinkButton ID="btnViewDetails" runat="server" Text="View" CommandName="ViewData" CommandArgument='<%# Eval("ApplnNo") + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-info btn-sm loader-control" />
+                                                <asp:LinkButton ID="btnApprove" runat="server" Text="Approval" CommandName="Approve" CommandArgument='<%# Eval("ApplnNo")  + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-success btn-sm loader-control" />
+                                                <asp:LinkButton ID="btnReject" runat="server" Text="Reject" CommandName="Reject" CommandArgument='<%# Eval("ApplnNo") + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-danger btn-sm loader-control" />
                                             </div>
                                         </ItemTemplate>
                                     </asp:TemplateField>
@@ -586,9 +588,9 @@
                                     <asp:TemplateField HeaderText="Action" ItemStyle-Width="170px" HeaderStyle-CssClass="align-middle" ItemStyle-CssClass="align-middle">
                                         <ItemTemplate>
                                             <div class="d-flex gap-2">
-                                                <asp:LinkButton ID="btnSubViewDetails" runat="server" Text="View" CommandName="ViewData" CommandArgument='<%# Eval("ApplnNo") + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-info btn-sm" />
-                                                <asp:LinkButton ID="btnSubApprove" runat="server" Text="Approval" CommandName="Approve" CommandArgument='<%# Eval("ApplnNo")  + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-success btn-sm" />
-                                                <asp:LinkButton ID="btnSubReject" runat="server" Text="Reject" CommandName="Reject" CommandArgument='<%# Eval("ApplnNo") + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-danger btn-sm" />
+                                                <asp:LinkButton ID="btnSubViewDetails" runat="server" Text="View" CommandName="ViewData" CommandArgument='<%# Eval("ApplnNo") + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-info btn-sm loader-control" />
+                                                <asp:LinkButton ID="btnSubApprove" runat="server" Text="Approval" CommandName="Approve" CommandArgument='<%# Eval("ApplnNo")  + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-success btn-sm loader-control" />
+                                                <asp:LinkButton ID="btnSubReject" runat="server" Text="Reject" CommandName="Reject" CommandArgument='<%# Eval("ApplnNo") + "|" + Eval("ApplnFor")  %>' CssClass="btn btn-outline-danger btn-sm loader-control" />
                                             </div>
                                         </ItemTemplate>
                                     </asp:TemplateField>

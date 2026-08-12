@@ -84,11 +84,6 @@
             background-color: LightSeaGreen !important;
         }
     </style>
-    <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
-        <div class="d-flex justify-content-center align-items-center h-100">
-            <div class="spinner-border text-light" style="width: 3rem; height: 3rem;"></div>
-        </div>
-    </div>
     <main id="main" class="main">
         <div class="pagetitle">
             <h1>Payment</h1>

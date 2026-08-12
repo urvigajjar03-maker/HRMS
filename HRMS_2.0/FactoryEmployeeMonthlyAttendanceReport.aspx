@@ -29,12 +29,7 @@
                 }
             }, 500);
         }
-     </script>
-    <div id="pageLoader" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
-        <div class="d-flex justify-content-center align-items-center h-100">
-            <div class="spinner-border text-light" style="width: 3rem; height: 3rem;"></div>
-        </div>
-    </div>
+    </script>
     <main id="main" class="main">
         <div class="pagetitle">
             <h1>Factory Employee Monthly Attendance Report</h1>
@@ -56,7 +51,7 @@
                                     <label class="form-label fw-bold">Master Division</label>
                                     <div class="border rounded p-2 bg-white">
                                         <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="d-flex gap-1 loader-control"
-                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged"/>
+                                            AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" />
                                     </div>
                                 </div>
                             </div>
