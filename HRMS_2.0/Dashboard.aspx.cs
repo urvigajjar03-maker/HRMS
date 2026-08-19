@@ -491,6 +491,15 @@ namespace HRMS_2._0
                         }
                     }
 
+                    //added 13/08/2026 one date to added application
+                    if (ApplnStatus == "Allowed")
+                    {
+                        if (InTimeColor == "Red" && OutTimeColor == "Lime")
+                        {
+                            SetVisibility(lnkApplnStatusIn, lnkApplnStatusOut, lblApplnStatusIn, lblApplnStatusOut, "block", "none", "none", "block");
+                        }
+                    }
+
                     if (InTimeColor != null)
                     {
                         e.Row.Cells[3].Style.Add("background-color", InTimeColor);
