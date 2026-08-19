@@ -18,6 +18,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    <asp:Literal ID="litMessage" runat="server" Visible="false"></asp:Literal>
                     <asp:Panel ID="panelMulti" runat="server" Style="display: block">
                         <div class="card shadow-none">
                             <div class="card-body">
@@ -33,8 +34,8 @@
                                         <asp:TextBox ID="txtAdd_City" runat="server" CssClass="form-control"></asp:TextBox>
                                     </div>
                                     <div class="text-left pt-2">
-                                        <asp:Button ID="btnsaveCity" runat="server" CssClass="btn btn-outline-success" Text="Save" OnClick="btnsaveCity_Click"></asp:Button>
-                                        <asp:Button ID="btnUpdateCity" runat="server" CssClass="btn btn-outline-success" Text="Update" OnClick="btnUpdateCity_Click" Visible="false"></asp:Button>
+                                        <asp:Button ID="btnsaveCity" runat="server" CssClass="btn btn-outline-success show-loader" Text="Save" OnClick="btnsaveCity_Click"></asp:Button>
+                                        <asp:Button ID="btnUpdateCity" runat="server" CssClass="btn btn-outline-success show-loader" Text="Update" OnClick="btnUpdateCity_Click" Visible="false"></asp:Button>
                                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
                                     </div>
                                 </div>
@@ -57,7 +58,6 @@
                 </ol>
             </nav>
         </div>
-        <asp:Literal ID="litMessage" runat="server" Visible="false"></asp:Literal>
         <section class="section">
             <div class="row">
                 <div class="col-lg-12">
@@ -67,7 +67,7 @@
                                 <div class="col-lg-1 col-md-4 label mt-2">City</div>
                                 <div class="col-lg-4 col-md-8 d-flex align-items-center gap-2">
                                     <asp:TextBox ID="txtCityname" runat="server" CssClass="form-control" AutoPostBack="true" OnTextChanged="txtCityname_TextChanged"></asp:TextBox>
-                                    <asp:Button ID="btnOpenMultiModal" runat="server" Text="Add New City" CssClass="btn btn-primary" OnClick="btnOpenMultiModal_Click" />
+                                    <asp:Button ID="btnOpenMultiModal" runat="server" Text="Add New City" CssClass="btn btn-primary show-loader" OnClick="btnOpenMultiModal_Click" />
                                 </div>
                             </div>
                             <br />

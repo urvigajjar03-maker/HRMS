@@ -49,7 +49,7 @@
                                         <br />
                                         <div class="row mt-1">
                                             <div class="col-6 col-md-12">
-                                                <asp:Button ID="btnAddNewCompany" runat="server" class="btn btn-outline-primary" Text="Add New Company Details" OnClick="btnAddNewCompany_Click"></asp:Button>
+                                                <asp:Button ID="btnAddNewCompany" runat="server" class="btn btn-outline-primary show-loader" Text="Add New Company Details" OnClick="btnAddNewCompany_Click"></asp:Button>
                                             </div>
                                         </div>
                                         <div class="row g-2 mt-3">
@@ -66,8 +66,8 @@
                                                 <asp:DropDownList ID="drpPincode" runat="server" CssClass="form-select"></asp:DropDownList>
                                             </div>
                                             <div class="col-6 col-md-2">
-                                                <asp:Button ID="btnFilter" runat="server" Text="Filter" CssClass="btn btn-outline-primary mt-4" OnClick="btnFilter_Click" />
-                                                <asp:Button ID="btnclearFilter" runat="server" Text="Clear Filter" CssClass="btn btn-outline-primary align-bottom mt-4" OnClick="btnclearFilter_Click" />
+                                                <asp:Button ID="btnFilter" runat="server" Text="Filter" CssClass="btn btn-outline-primary mt-4 show-loader" OnClick="btnFilter_Click" />
+                                                <asp:Button ID="btnclearFilter" runat="server" Text="Clear Filter" CssClass="btn btn-outline-primary align-bottom mt-4 show-loader" OnClick="btnclearFilter_Click" />
                                             </div>
                                         </div>
                                         <br />
@@ -216,34 +216,44 @@
                                                     <div class="card-body">
                                                         <div class="row g-3 mt-2">
                                                             <div class="col-md-3">
-                                                                <label class="form-label fw-semibold">PF No</label><asp:TextBox ID="TxtPFNo" runat="server" CssClass="form-control"></asp:TextBox></div>
+                                                                <label class="form-label fw-semibold">PF No</label><asp:TextBox ID="TxtPFNo" runat="server" CssClass="form-control"></asp:TextBox>
+                                                            </div>
                                                             <div class="col-md-3">
-                                                                <label class="form-label fw-semibold">ESI No</label><asp:TextBox ID="TxtESINo" runat="server" CssClass="form-control"></asp:TextBox></div>
+                                                                <label class="form-label fw-semibold">ESI No</label><asp:TextBox ID="TxtESINo" runat="server" CssClass="form-control"></asp:TextBox>
+                                                            </div>
                                                             <div class="col-md-3">
-                                                                <label class="form-label fw-semibold">PT Reg No</label><asp:TextBox ID="TxtPTRegNo" runat="server" CssClass="form-control"></asp:TextBox></div>
+                                                                <label class="form-label fw-semibold">PT Reg No</label><asp:TextBox ID="TxtPTRegNo" runat="server" CssClass="form-control"></asp:TextBox>
+                                                            </div>
                                                             <div class="col-md-3">
-                                                                <label class="form-label fw-semibold">PT Emp Reg No</label><asp:TextBox ID="TxtPTEmpRegNo" runat="server" CssClass="form-control"></asp:TextBox></div>
+                                                                <label class="form-label fw-semibold">PT Emp Reg No</label><asp:TextBox ID="TxtPTEmpRegNo" runat="server" CssClass="form-control"></asp:TextBox>
+                                                            </div>
 
                                                             <div class="col-md-3">
-                                                                <label class="form-label fw-semibold">TDS No</label><asp:TextBox ID="TxtTDSNo" runat="server" CssClass="form-control"></asp:TextBox></div>
+                                                                <label class="form-label fw-semibold">TDS No</label><asp:TextBox ID="TxtTDSNo" runat="server" CssClass="form-control"></asp:TextBox>
+                                                            </div>
                                                             <div class="col-md-3">
-                                                                <label class="form-label fw-semibold">PAN No</label><asp:TextBox ID="TxtPANNo" runat="server" CssClass="form-control"></asp:TextBox></div>
+                                                                <label class="form-label fw-semibold">PAN No</label><asp:TextBox ID="TxtPANNo" runat="server" CssClass="form-control"></asp:TextBox>
+                                                            </div>
                                                             <div class="col-md-3">
-                                                                <label class="form-label fw-semibold">Comp Regi No</label><asp:TextBox ID="TxtCompRegiNo" runat="server" CssClass="form-control"></asp:TextBox></div>
+                                                                <label class="form-label fw-semibold">Comp Regi No</label><asp:TextBox ID="TxtCompRegiNo" runat="server" CssClass="form-control"></asp:TextBox>
+                                                            </div>
                                                             <div class="col-md-3">
-                                                                <label class="form-label fw-semibold">Comp Regi Addr</label><asp:TextBox ID="TxtCompRegiAddr" runat="server" CssClass="form-control"></asp:TextBox></div>
+                                                                <label class="form-label fw-semibold">Comp Regi Addr</label><asp:TextBox ID="TxtCompRegiAddr" runat="server" CssClass="form-control"></asp:TextBox>
+                                                            </div>
 
                                                             <div class="col-md-3">
-                                                                <label class="form-label fw-semibold">Licence No</label><asp:TextBox ID="TxtLicenceNo" runat="server" CssClass="form-control"></asp:TextBox></div>
+                                                                <label class="form-label fw-semibold">Licence No</label><asp:TextBox ID="TxtLicenceNo" runat="server" CssClass="form-control"></asp:TextBox>
+                                                            </div>
                                                             <div class="col-md-3">
-                                                                <label class="form-label fw-semibold">Expiry Date</label><asp:TextBox ID="TxtExpiryDate" runat="server" CssClass="form-control"></asp:TextBox></div>
+                                                                <label class="form-label fw-semibold">Expiry Date</label><asp:TextBox ID="TxtExpiryDate" runat="server" CssClass="form-control"></asp:TextBox>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <!-- Buttons -->
                                                 <div class="d-flex gap-2 pt-3 mt-2">
-                                                    <asp:Button ID="btnSave" runat="server" CssClass="btn btn-outline-success" Text="Save" OnClick="btnSave_Click" />
-                                                    <asp:Button ID="btnBacktoLISt" runat="server" CssClass="btn btn-outline-secondary" Text="Back to List" OnClick="btnBacktoLISt_Click" />
+                                                    <asp:Button ID="btnSave" runat="server" CssClass="btn btn-outline-success show-loader" Text="Save" OnClick="btnSave_Click" />
+                                                    <asp:Button ID="btnBacktoLISt" runat="server" CssClass="btn btn-outline-secondary show-loader" Text="Back to List" OnClick="btnBacktoLISt_Click" />
                                                 </div>
                                             </div>
                                         </div>

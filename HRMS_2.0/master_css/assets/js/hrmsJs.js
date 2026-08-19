@@ -115,20 +115,6 @@ $(document).ready(function () {
     $(document).on("change", ".loader-control, .loader-control input[type=radio]",
         function () { $("#pageLoader").show(); }
     );
-
-    // RadioButtonList loader
-    //$(document).on("change", ".radio-loader input[type=radio]", function () {
-    //    $("#pageLoader").show();
-    //});
-
-    //// Textbox loader
-    //$(document).on("change", ".text-loader", function () {
-    //    $("#pageLoader").show();
-    //});
-
-    //$(document).on("change", ".dropdown-loader", function () {
-    //    $("#pageLoader").show();
-    //});
 });
 
 // Global functions

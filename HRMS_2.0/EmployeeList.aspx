@@ -56,21 +56,21 @@
                                 <div class="col-lg-4 d-flex flex-column">
                                     <label class="fw-bold">Master Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
-                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow"
+                                        <asp:RadioButtonList ID="rdoMasterDivisionList" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="loader-control"
                                             AutoPostBack="true" OnSelectedIndexChanged="rdoMasterDivisionList_SelectedIndexChanged" />
                                     </div>
                                 </div>
                                 <div class="col-lg-2 d-flex flex-column">
                                     <label class="fw-bold">Division</label>
                                     <div class="border border-2 rounded-2 border-secondary position-relative radio-group d-flex p-2">
-                                        <asp:CheckBoxList ID="ChkDivisionOptions" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow"
+                                        <asp:CheckBoxList ID="ChkDivisionOptions" runat="server" DataValueField="RowID" RepeatDirection="Horizontal" RepeatLayout="Flow" CssClass="loader-control"
                                             AutoPostBack="true" OnSelectedIndexChanged="ChkDivisionOptions_SelectedIndexChanged" />
                                     </div>
                                 </div>
                             </div>
                             <div class="row mt-1">
                                 <div class="col-6 col-md-12">
-                                    <asp:Button ID="btnAddNewEmployeemaster" runat="server" Text="Add New Employee Master" CssClass="btn btn-outline-success align-bottom mt-4" OnClick="btnAddNewEmployeemaster_Click" />
+                                    <asp:Button ID="btnAddNewEmployeemaster" runat="server" Text="Add New Employee Master" CssClass="btn btn-outline-success align-bottom mt-4 show-loader" OnClick="btnAddNewEmployeemaster_Click" />
                                 </div>
                             </div>
                             <div class="row g-2 mt-3">
@@ -95,8 +95,8 @@
                                     <asp:DropDownList ID="drpDepartment" runat="server" CssClass="form-select"></asp:DropDownList>
                                 </div>
                                 <div class="col-6 col-md-2">
-                                    <asp:Button ID="btnFilter" runat="server" Text="Filter" CssClass="btn btn-outline-primary mt-4" OnClick="btnFilter_Click" />
-                                    <asp:Button ID="btnclearFilter" runat="server" Text="Clear Filter" CssClass="btn btn-outline-primary align-bottom mt-4" OnClick="btnclearFilter_Click" />
+                                    <asp:Button ID="btnFilter" runat="server" Text="Filter" CssClass="btn btn-outline-primary mt-4 show-loader" OnClick="btnFilter_Click" />
+                                    <asp:Button ID="btnclearFilter" runat="server" Text="Clear Filter" CssClass="btn btn-outline-primary align-bottom mt-4 show-loader" OnClick="btnclearFilter_Click" />
                                 </div>
                             </div>
                             <div class="row mt-3 table-responsive">

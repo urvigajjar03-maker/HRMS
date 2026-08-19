@@ -138,6 +138,7 @@ namespace HRMS_2._0
                 if (string.IsNullOrWhiteSpace(txtAdd_Country.Text))
                 {
                     ShowError("Country Name Should Not Be Blank....!");
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Pop", $"showMultiModal();", true);
                     return;
                 }
                 SqlParameter[] parameters = {

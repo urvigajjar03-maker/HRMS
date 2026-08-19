@@ -110,49 +110,52 @@ namespace HRMS_2._0
                 DataTable dtFind;
                 string Errror = ValidateUserDetailApplication();
 
-                if (Errror == "")
+                if (Errror != "")
                 {
-                    foreach (GridViewRow gvr in GridUsersDivisionassign.Rows)
-                    {
-                        HiddenField hdfCompanyRowId = (HiddenField)gvr.FindControl("hdfComapanyRowid");
-                        int companyRowId = Convert.ToInt32(hdfCompanyRowId.Value);
-
-                        CheckBox chkHO = (CheckBox)gvr.FindControl("ChkHO");
-                        CheckBox chkField = (CheckBox)gvr.FindControl("ChkField");
-                        CheckBox chkFactory = (CheckBox)gvr.FindControl("ChkFactory");
-
-                        if (chkHO != null && chkHO.Checked)
-                        {
-                            dtFind = dataService.GetDataTable("SELECT RowID FROM Master_DivisionwiseCompanyList WHERE CompanyRowID=" + companyRowId + " AND DivisionRowID=1");
-                            if (dtFind.Rows.Count > 0)
-                                accessStr += dtFind.Rows[0]["RowID"].ToString() + ",";
-                        }
-                        if (chkField != null && chkField.Checked)
-                        {
-                            dtFind = dataService.GetDataTable("SELECT RowID FROM Master_DivisionwiseCompanyList WHERE CompanyRowID=" + companyRowId + " AND DivisionRowID=3");
-                            if (dtFind.Rows.Count > 0)
-                                accessStr += dtFind.Rows[0]["RowID"].ToString() + ",";
-                        }
-                        if (chkFactory != null && chkFactory.Checked)
-                        {
-                            dtFind = dataService.GetDataTable("SELECT RowID FROM Master_DivisionwiseCompanyList WHERE CompanyRowID=" + companyRowId + " AND DivisionRowID=2");
-                            if (dtFind.Rows.Count > 0)
-                                accessStr += dtFind.Rows[0]["RowID"].ToString() + ",";
-                        }
-                    }
-
-                    SqlParameter[] parameters = {
-                        new SqlParameter("@RowId", SqlDbType.Int) { Value = 0 },
-                        new SqlParameter("@UserName", SqlDbType.VarChar) { Value = txtUD_UserName.Text.Trim() },
-                        new SqlParameter("@Password", SqlDbType.VarChar) { Value = txtUD_UserPassword.Text.Trim() },
-                        new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeCompany.SelectedValue) },
-                        new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeName.SelectedValue) },
-                        new SqlParameter("@AccessCompany", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeCompany.SelectedValue) },
-                        new SqlParameter("@WorkCompany", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeCompany.SelectedValue) },
-                        new SqlParameter("@AccessDivisionCompanyRowIDStr", SqlDbType.VarChar) { Value = accessStr.TrimEnd(',') }
-                    };
-                    dataService.CallStoredProcedureDataTableReturnID("HRMS2_UserMasterAddUpdate", parameters);
+                    return;
                 }
+
+                // Save Code
+                foreach (GridViewRow gvr in GridUsersDivisionassign.Rows)
+                {
+                    HiddenField hdfCompanyRowId = (HiddenField)gvr.FindControl("hdfComapanyRowid");
+                    int companyRowId = Convert.ToInt32(hdfCompanyRowId.Value);
+
+                    CheckBox chkHO = (CheckBox)gvr.FindControl("ChkHO");
+                    CheckBox chkField = (CheckBox)gvr.FindControl("ChkField");
+                    CheckBox chkFactory = (CheckBox)gvr.FindControl("ChkFactory");
+
+                    if (chkHO != null && chkHO.Checked)
+                    {
+                        dtFind = dataService.GetDataTable("SELECT RowID FROM Master_DivisionwiseCompanyList WHERE CompanyRowID=" + companyRowId + " AND DivisionRowID=1");
+                        if (dtFind.Rows.Count > 0)
+                            accessStr += dtFind.Rows[0]["RowID"].ToString() + ",";
+                    }
+                    if (chkField != null && chkField.Checked)
+                    {
+                        dtFind = dataService.GetDataTable("SELECT RowID FROM Master_DivisionwiseCompanyList WHERE CompanyRowID=" + companyRowId + " AND DivisionRowID=3");
+                        if (dtFind.Rows.Count > 0)
+                            accessStr += dtFind.Rows[0]["RowID"].ToString() + ",";
+                    }
+                    if (chkFactory != null && chkFactory.Checked)
+                    {
+                        dtFind = dataService.GetDataTable("SELECT RowID FROM Master_DivisionwiseCompanyList WHERE CompanyRowID=" + companyRowId + " AND DivisionRowID=2");
+                        if (dtFind.Rows.Count > 0)
+                            accessStr += dtFind.Rows[0]["RowID"].ToString() + ",";
+                    }
+                }
+
+                SqlParameter[] parameters = {
+                    new SqlParameter("@RowId", SqlDbType.Int) { Value = 0 },
+                    new SqlParameter("@UserName", SqlDbType.VarChar) { Value = txtUD_UserName.Text.Trim() },
+                    new SqlParameter("@Password", SqlDbType.VarChar) { Value = txtUD_UserPassword.Text.Trim() },
+                    new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeCompany.SelectedValue) },
+                    new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeName.SelectedValue) },
+                    new SqlParameter("@AccessCompany", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeCompany.SelectedValue) },
+                    new SqlParameter("@WorkCompany", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeCompany.SelectedValue) },
+                    new SqlParameter("@AccessDivisionCompanyRowIDStr", SqlDbType.VarChar) { Value = accessStr.TrimEnd(',') }
+                };
+                dataService.CallStoredProcedureDataTableReturnID("HRMS2_UserMasterAddUpdate", parameters);
 
                 int UserRowID = Session["UserRowID"] == null ? 0 : Convert.ToInt32(Session["UserRowID"]);
                 SetCompany(UserRowID);

@@ -141,14 +141,14 @@
                                     <div class="row">
                                         <div class="col-lg-2 col-md-4 label"></div>
                                         <div class="col-lg-2 col-md-8">
-                                            <asp:DropDownList ID="drpPresentCity" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="drpPresentCity" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                         </div>
                                         <div class="col-lg-2 col-md-8">
                                             <asp:TextBox ID="txtPresentPincode" runat="server" Enabled="false" CssClass="form-control" MaxLength="6"></asp:TextBox>
                                         </div>
                                         <div class="col-lg-2 col-md-4 label"></div>
                                         <div class="col-lg-2 col-md-8">
-                                            <asp:DropDownList ID="drpPermanentCity" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="drpPermanentCity" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                         </div>
                                         <div class="col-lg-2 col-md-8">
                                             <asp:TextBox ID="txtPermanentPincode" runat="server" Enabled="false" CssClass="form-control" MaxLength="6"></asp:TextBox>
@@ -157,17 +157,17 @@
                                     <div class="row">
                                         <div class="col-lg-2 col-md-4 label"></div>
                                         <div class="col-lg-2 col-md-8">
-                                            <asp:DropDownList ID="drpPresentState" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="drpPresentState" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                         </div>
                                         <div class="col-lg-2 col-md-8">
-                                            <asp:DropDownList ID="drpPresentCountry" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="drpPresentCountry" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                         </div>
                                         <div class="col-lg-2 col-md-4 label"></div>
                                         <div class="col-lg-2 col-md-8">
-                                            <asp:DropDownList ID="drpPermanentState" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="drpPermanentState" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                         </div>
                                         <div class="col-lg-2 col-md-8">
-                                            <asp:DropDownList ID="drpPermanentCountry" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="drpPermanentCountry" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                         </div>
                                     </div>
                                     <div class="row" id="divSame" runat="server" visible="false">
@@ -186,7 +186,7 @@
                                         </div>
                                         <div class="col-lg-2 col-md-4 label">Blood Group</div>
                                         <div class="col-lg-4 col-md-8">
-                                            <asp:DropDownList ID="drpBloodGroup" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="drpBloodGroup" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                         </div>
                                     </div>
                                     <div class="row">
@@ -212,7 +212,7 @@
                                     <div class="row">
                                         <div class="col-lg-2 col-md-4 label">Marital Status</div>
                                         <div class="col-lg-4 col-md-8">
-                                            <asp:DropDownList ID="DrpMaritalStatus" runat="server" Enabled="false" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="DrpMaritalStatus_SelectedIndexChanged"></asp:DropDownList>
+                                            <asp:DropDownList ID="DrpMaritalStatus" runat="server" Enabled="false" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="DrpMaritalStatus_SelectedIndexChanged"></asp:DropDownList>
                                         </div>
                                         <div class="col-lg-2 col-md-4 label" id="divDateofMaritalStatus" runat="server" visible="false">Date of Marriage</div>
                                         <div class="col-lg-4 col-md-8">
@@ -310,7 +310,7 @@
                                     <div class="row">
                                         <div class="col-lg-2 col-md-4 label">Bank Name</div>
                                         <div class="col-lg-4 col-md-8">
-                                            <asp:DropDownList ID="drpbankname" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="drpbankname" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                         </div>
                                         <div class="col-lg-2 col-md-4 label">Name in Bank</div>
                                         <div class="col-lg-4 col-md-8">
@@ -357,7 +357,7 @@
                                             <div class="row">
                                                 <div class="col-lg-2 col-md-4 label">Degree</div>
                                                 <div class="col-lg-4 col-md-8">
-                                                    <asp:DropDownList ID="drpDegree" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                                    <asp:DropDownList ID="drpDegree" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                                 </div>
                                                 <div class="col-lg-2 col-md-4 label">Major Subject</div>
                                                 <div class="col-lg-4 col-md-8">
@@ -513,17 +513,17 @@
                                     <div class="row">
                                         <div class="col-lg-2 col-md-4 label">Department</div>
                                         <div class="col-lg-4 col-md-8">
-                                            <asp:DropDownList ID="drpDepartment" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="drpDepartment" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                         </div>
                                         <div class="col-lg-2 col-md-4 label">Designation (Current)</div>
                                         <div class="col-lg-4 col-md-8">
-                                            <asp:DropDownList ID="drpDesignation" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="drpDesignation" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-2 col-md-4 label">Grade</div>
                                         <div class="col-lg-4 col-md-8">
-                                            <asp:DropDownList ID="drpGrade" runat="server" Enabled="false" CssClass="form-control"></asp:DropDownList>
+                                            <asp:DropDownList ID="drpGrade" runat="server" Enabled="false" CssClass="form-select"></asp:DropDownList>
                                         </div>
                                         <div class="col-lg-2 col-md-4 label">Monthly CTC (Current)</div>
                                         <div class="col-lg-4 col-md-8">
@@ -555,7 +555,7 @@
                                                 <asp:HiddenField ID="hdfLanguageID" runat="server" Visible="false"></asp:HiddenField>
                                                 <div class="col-lg-3 col-md-4 label">Language Name</div>
                                                 <div class="col-lg-9 col-md-8">
-                                                    <asp:DropDownList ID="drpLanguage" runat="server" CssClass="form-control"></asp:DropDownList>
+                                                    <asp:DropDownList ID="drpLanguage" runat="server" CssClass="form-select"></asp:DropDownList>
                                                 </div>
                                             </div>
                                             <div class="row">

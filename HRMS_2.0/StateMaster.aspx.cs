@@ -104,6 +104,7 @@ namespace HRMS_2._0
                 if (string.IsNullOrWhiteSpace(txtAdd_State.Text))
                 {
                     ShowError("State Name Should Not Be Blank....!");
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Pop", $"showMultiModal();", true);
                     return;
                 }
                 SqlParameter[] parameters = {
@@ -120,6 +121,7 @@ namespace HRMS_2._0
                 else
                 {
                     ShowError("Failed to insert the State record into the database...!");
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Pop", $"showMultiModal();", true);
                 }
             }
             catch (Exception ex)
@@ -152,11 +154,13 @@ namespace HRMS_2._0
                     else
                     {
                         ShowError("Failed to insert the State record into the database...!");
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Pop", $"showMultiModal();", true);
                     }
                 }
                 else
                 {
                     ShowError("The State RowID could not be retrieved at this time. Kindly try again later...!");
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Pop", $"showMultiModal();", true);
                 }
             }
             catch (Exception ex)

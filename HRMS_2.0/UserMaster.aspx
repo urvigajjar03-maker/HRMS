@@ -123,9 +123,9 @@
                                         </div>
                                         <div class="row mb-3">
                                             <div class="text-start">
-                                                <asp:Button ID="btnSaveUserDetail" runat="server" Text="Save User Detail" CssClass="btn btn-outline-success btn-sm" OnClick="btnSaveUserDetail_Click" />
-                                                <asp:Button ID="btnClearUserDetail" runat="server" Text="Clear" CssClass="btn btn-outline-danger btn-sm" OnClick="btnClearUserDetail_Click" />
-                                                <a href="UserMasterList.aspx" class="btn btn-outline-secondary btn-sm">Back to List</a>
+                                                <asp:Button ID="btnSaveUserDetail" runat="server" Text="Save User Detail" CssClass="btn btn-outline-success show-loader" OnClick="btnSaveUserDetail_Click" />
+                                                <asp:Button ID="btnClearUserDetail" runat="server" Text="Clear" CssClass="btn btn-outline-danger show-loader" OnClick="btnClearUserDetail_Click" />
+                                                <a href="UserMasterList.aspx" class="btn btn-outline-secondary show-loader">Back to List</a>
                                             </div>
                                         </div>
                                     </div>
@@ -188,9 +188,9 @@
                                         </div>
                                         <div class="row mb-3">
                                             <div class="text-start">
-                                                <asp:Button ID="btnSaveuserPermission" runat="server" Text="Save" CssClass="btn btn-outline-success btn-sm" OnClick="btnSaveuserPermission_Click" />
+                                                <asp:Button ID="btnSaveuserPermission" runat="server" Text="Save" CssClass="btn btn-outline-success show-loader" OnClick="btnSaveuserPermission_Click" />
                                                 <%--<asp:Button ID="btnDeleteuserPermission" runat="server" Text="Delete" CssClass="btn btn-outline-danger btn-sm" OnClick="btnDeleteuserPermission_Click" />--%>
-                                                <a href="UserMasterList.aspx" class="btn btn-outline-secondary btn-sm">Back to List</a>
+                                                <a href="UserMasterList.aspx" class="btn btn-outline-secondary">Back to List</a>
                                             </div>
                                         </div>
                                         <div class="row mt-4">

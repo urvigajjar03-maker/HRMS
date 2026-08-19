@@ -21,21 +21,7 @@
             initializeDatePicker("<%= txtDateofMaritalStatus.ClientID %>");
             initializeDatePicker("<%= txtPassportUpto.ClientID %>");
             initializeDatePicker("<%= txtItaliaGroupDOJ.ClientID %>");
-
-            // Show loader on any button click
-            //$("input[type=submit], button").click(function () {
-            //    $("#pageLoader").show();
-            //});
         });
-
-        // Loader functions
-        //function showLoader() {
-        //    $("#pageLoader").show();
-        //}
-
-        //function hideLoader() {
-        //    $("#pageLoader").hide();
-        //}
     </script>
     <main id="main" class="main">
         <div class="pagetitle">
@@ -247,9 +233,9 @@
                                     </div>
                                     <div class="row">
                                         <div class="text-left">
-                                            <asp:Button ID="btnProfileEdit" runat="server" Text="Edit Profile" class="btn btn-success" OnClick="btnProfileEdit_Click"></asp:Button>
-                                            <asp:Button ID="BtnProfileUpdate" runat="server" Text="Update Profile" class="btn btn-success" OnClick="BtnProfileUpdate_Click" Visible="false"></asp:Button>
-                                            <asp:Button ID="btnProfileReset" runat="server" Text="Reset" class="btn btn-secondary" OnClick="btnProfileReset_Click"></asp:Button>
+                                            <asp:Button ID="btnProfileEdit" runat="server" Text="Edit Profile" class="btn btn-success show-loader" OnClick="btnProfileEdit_Click"></asp:Button>
+                                            <asp:Button ID="BtnProfileUpdate" runat="server" Text="Update Profile" class="btn btn-success show-loader" OnClick="BtnProfileUpdate_Click" Visible="false"></asp:Button>
+                                            <asp:Button ID="btnProfileReset" runat="server" Text="Reset" class="btn btn-secondary show-loader" OnClick="btnProfileReset_Click"></asp:Button>
                                         </div>
                                     </div>
                                 </div>
@@ -308,9 +294,9 @@
                                     </div>
                                     <div class="row">
                                         <div class="text-left">
-                                            <asp:Button ID="btnIdentificationEdit" runat="server" Text="Edit Identification Details" class="btn btn-success" OnClick="btnIdentificationEdit_Click"></asp:Button>
-                                            <asp:Button ID="btnIdentificationUpdate" runat="server" Text="Update Identification Details" class="btn btn-success" OnClick="btnIdentificationUpdate_Click" Visible="false"></asp:Button>
-                                            <asp:Button ID="btnIdentificationReset" runat="server" Text="Reset" class="btn btn-secondary" OnClick="btnIdentificationReset_Click"></asp:Button>
+                                            <asp:Button ID="btnIdentificationEdit" runat="server" Text="Edit Identification Details" class="btn btn-success show-loader" OnClick="btnIdentificationEdit_Click"></asp:Button>
+                                            <asp:Button ID="btnIdentificationUpdate" runat="server" Text="Update Identification Details" class="btn btn-success show-loader" OnClick="btnIdentificationUpdate_Click" Visible="false"></asp:Button>
+                                            <asp:Button ID="btnIdentificationReset" runat="server" Text="Reset" class="btn btn-secondary show-loader" OnClick="btnIdentificationReset_Click"></asp:Button>
                                         </div>
                                     </div>
                                 </div>
@@ -343,9 +329,9 @@
                                     </div>
                                     <div class="row">
                                         <div class="text-left">
-                                            <asp:Button ID="btnBanksDetailsEdit" runat="server" Text="Edit Bank Details" class="btn btn-success" OnClick="btnBanksDetailsEdit_Click"></asp:Button>
-                                            <asp:Button ID="btnBanksDetailsUpdate" runat="server" Text="Update Bank Details" class="btn btn-success" OnClick="btnBanksDetailsUpdate_Click" Visible="false"></asp:Button>
-                                            <asp:Button ID="btnBanksDetailsReset" runat="server" Text="Reset" class="btn btn-secondary" OnClick="btnBanksDetailsReset_Click"></asp:Button>
+                                            <asp:Button ID="btnBanksDetailsEdit" runat="server" Text="Edit Bank Details" class="btn btn-success show-loader" OnClick="btnBanksDetailsEdit_Click"></asp:Button>
+                                            <asp:Button ID="btnBanksDetailsUpdate" runat="server" Text="Update Bank Details" class="btn btn-success show-loader" OnClick="btnBanksDetailsUpdate_Click" Visible="false"></asp:Button>
+                                            <asp:Button ID="btnBanksDetailsReset" runat="server" Text="Reset" class="btn btn-secondary show-loader" OnClick="btnBanksDetailsReset_Click"></asp:Button>
                                         </div>
                                     </div>
                                 </div>
@@ -390,9 +376,9 @@
                                             </div>
                                             <div class="row">
                                                 <div class="text-left">
-                                                    <asp:Button ID="btnEducationupdate" runat="server" Text="Edit Education Details" class="btn btn-success" OnClick="btnEducationupdate_Click"></asp:Button>
-                                                    <asp:Button ID="btnEducationReset" runat="server" Text="Reset" class="btn btn-secondary" OnClick="btnEducationReset_Click"></asp:Button>
-                                                    <asp:Button ID="btnEducationCancel" runat="server" Text="Cancel Education Details" class="btn btn-danger" OnClick="btnEducationCancel_Click"></asp:Button>
+                                                    <asp:Button ID="btnEducationupdate" runat="server" Text="Edit Education Details" class="btn btn-success show-loader" OnClick="btnEducationupdate_Click"></asp:Button>
+                                                    <asp:Button ID="btnEducationReset" runat="server" Text="Reset" class="btn btn-secondary show-loader" OnClick="btnEducationReset_Click"></asp:Button>
+                                                    <asp:Button ID="btnEducationCancel" runat="server" Text="Cancel Education Details" class="btn btn-danger show-loader" OnClick="btnEducationCancel_Click"></asp:Button>
                                                 </div>
                                             </div>
                                         </div>
@@ -470,9 +456,9 @@
                                                     </div>
                                                     <div class="row">
                                                         <div class="text-left">
-                                                            <asp:Button ID="btnEmergencyContactEdit" runat="server" Text="Edit Emergency Contact Details No 1" class="btn btn-success" OnClick="btnEmergencyContactEdit_Click"></asp:Button>
-                                                            <asp:Button ID="btnEmergencyContactUpdate" runat="server" Text="Update Emergency Contact Details No 1" class="btn btn-success" OnClick="btnEmergencyContactUpdate_Click" Visible="false"></asp:Button>
-                                                            <asp:Button ID="btnEmergencyContactReset" runat="server" Text="Reset" class="btn btn-secondary" OnClick="btnEmergencyContactReset_Click"></asp:Button>
+                                                            <asp:Button ID="btnEmergencyContactEdit" runat="server" Text="Edit Emergency Contact Details No 1" class="btn btn-success show-loader" OnClick="btnEmergencyContactEdit_Click"></asp:Button>
+                                                            <asp:Button ID="btnEmergencyContactUpdate" runat="server" Text="Update Emergency Contact Details No 1" class="btn btn-success show-loader" OnClick="btnEmergencyContactUpdate_Click" Visible="false"></asp:Button>
+                                                            <asp:Button ID="btnEmergencyContactReset" runat="server" Text="Reset" class="btn btn-secondary show-loader" OnClick="btnEmergencyContactReset_Click"></asp:Button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -504,9 +490,9 @@
                                                     </div>
                                                     <div class="row">
                                                         <div class="text-left">
-                                                            <asp:Button ID="btnEmergencyContactEdit02" runat="server" Text="Edit Emergency Contact Details No 2" class="btn btn-success" OnClick="btnEmergencyContactEdit02_Click"></asp:Button>
-                                                            <asp:Button ID="btnEmergencyContactUpdate02" runat="server" Text="Update Emergency Contact Details No 2" class="btn btn-success" OnClick="btnEmergencyContactUpdate02_Click" Visible="false"></asp:Button>
-                                                            <asp:Button ID="btnEmergencyContactReset02" runat="server" Text="Reset" class="btn btn-secondary" OnClick="btnEmergencyContactReset02_Click"></asp:Button>
+                                                            <asp:Button ID="btnEmergencyContactEdit02" runat="server" Text="Edit Emergency Contact Details No 2" class="btn btn-success show-loader" OnClick="btnEmergencyContactEdit02_Click"></asp:Button>
+                                                            <asp:Button ID="btnEmergencyContactUpdate02" runat="server" Text="Update Emergency Contact Details No 2" class="btn btn-success show-loader" OnClick="btnEmergencyContactUpdate02_Click" Visible="false"></asp:Button>
+                                                            <asp:Button ID="btnEmergencyContactReset02" runat="server" Text="Reset" class="btn btn-secondary show-loader" OnClick="btnEmergencyContactReset02_Click"></asp:Button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -545,13 +531,6 @@
                                             <asp:HiddenField ID="lblDisplayText" runat="server"></asp:HiddenField>
                                         </div>
                                     </div>
-                                    <%--<div class="row">
-                                            <div class="text-left">
-                                                <asp:Button ID="btnEmploymentDetailsEdit" runat="server" Text="Edit Employment Details Details" class="btn btn-success" OnClick="btnEmploymentDetailsEdit_Click"></asp:Button>
-                                                <asp:Button ID="btnEmploymentDetailsUpdate" runat="server" Text="Update Employment Details Details" class="btn btn-success" OnClick="btnEmploymentDetailsUpdate_Click" Visible="false"></asp:Button>
-                                                <asp:Button ID="btnEmploymentDetailsreset" runat="server" Text="Reset" class="btn btn-secondary" OnClick="btnEmploymentDetailsreset_Click"></asp:Button>
-                                            </div>
-                                        </div>--%>
                                 </div>
                                 <div class="tab-pane fade profile-overview" id="profileOthers" runat="server" role="tabpanel" aria-labelledby="btnprofileOthers" clientidmode="Static">
                                     <br />
@@ -591,8 +570,8 @@
                                                 </div>
                                             </div>
                                             <div class="text-left">
-                                                <asp:Button ID="btnSavLanguage" runat="server" class="btn btn-success" Text="Save Languages" OnClick="btnSavLanguage_Click" />
-                                                <asp:Button ID="btncancel" runat="server" class="btn btn-danger" Text="Cancel" OnClick="btncancel_Click" />
+                                                <asp:Button ID="btnSavLanguage" runat="server" class="btn btn-success show-loader" Text="Save Languages" OnClick="btnSavLanguage_Click" />
+                                                <asp:Button ID="btncancel" runat="server" class="btn btn-danger show-loader" Text="Cancel" OnClick="btncancel_Click" />
                                             </div>
                                         </div>
                                     </div>
@@ -606,27 +585,18 @@
                                                         <ItemTemplate>
                                                             <asp:CheckBox ID="cbwrite" runat="server" Checked='<%# Convert.ToBoolean(Eval("WRITE")) %>' Enabled="false" />
                                                         </ItemTemplate>
-                                                        <%-- <EditItemTemplate>
-                                                                <asp:CheckBox ID="chkEditwrite" runat="server" Checked='<%# Convert.ToBoolean(Eval("WRITE")) %>' />
-                                                            </EditItemTemplate>--%>
                                                     </asp:TemplateField>
                                                     <asp:TemplateField HeaderText="Read" ItemStyle-Width="100px" HeaderStyle-HorizontalAlign="Center"
                                                         ItemStyle-HorizontalAlign="Center">
                                                         <ItemTemplate>
                                                             <asp:CheckBox ID="cbread" runat="server" Checked='<%# Convert.ToBoolean(Eval("READ")) %>' Enabled="false" />
                                                         </ItemTemplate>
-                                                        <%--  <EditItemTemplate>
-                                                                <asp:CheckBox ID="chkEditread" runat="server" Checked='<%# Convert.ToBoolean(Eval("READ")) %>' />
-                                                            </EditItemTemplate>--%>
                                                     </asp:TemplateField>
                                                     <asp:TemplateField HeaderText="Speak" ItemStyle-Width="100px" HeaderStyle-HorizontalAlign="Center"
                                                         ItemStyle-HorizontalAlign="Center">
                                                         <ItemTemplate>
                                                             <asp:CheckBox ID="cbspeak" runat="server" Checked='<%# Convert.ToBoolean(Eval("SPEAK")) %>' Enabled="false" />
                                                         </ItemTemplate>
-                                                        <%-- <EditItemTemplate>
-                                                                <asp:CheckBox ID="chkEditspeak" runat="server" Checked='<%# Convert.ToBoolean(Eval("SPEAK")) %>' />
-                                                            </EditItemTemplate>--%>
                                                     </asp:TemplateField>
                                                     <asp:TemplateField HeaderText="Understand" ItemStyle-Width="100px" HeaderStyle-HorizontalAlign="Center"
                                                         ItemStyle-HorizontalAlign="Center">
@@ -634,9 +604,6 @@
                                                             <asp:CheckBox ID="cbunderstand" runat="server" Checked='<%# Convert.ToBoolean(Eval("UNDERSTAND")) %>'
                                                                 Enabled="false" />
                                                         </ItemTemplate>
-                                                        <%-- <EditItemTemplate>
-                                                                <asp:CheckBox ID="chkEditunderstand" runat="server" Checked='<%# Convert.ToBoolean(Eval("UNDERSTAND")) %>' />
-                                                            </EditItemTemplate>--%>
                                                     </asp:TemplateField>
                                                     <asp:TemplateField HeaderText="Action" ItemStyle-Width="100px" HeaderStyle-HorizontalAlign="Center" ItemStyle-HorizontalAlign="Center">
                                                         <ItemTemplate>
@@ -645,55 +612,6 @@
                                                     </asp:TemplateField>
                                                 </Columns>
                                             </asp:GridView>
-                                            <%-- <asp:GridView ID="gvLanguages" runat="server" AutoGenerateColumns="False" CssClass="table table-bordered table-hover" OnRowEditing="gvLanguages_RowEditing"
-                                                    OnRowUpdating="gvLanguages_RowUpdating" DataKeyNames="RowId" OnRowCancelingEdit="gvLanguages_RowCancelingEdit">
-                                                    <Columns>
-                                                        <asp:TemplateField HeaderText="RowId" Visible="false">
-                                                            <EditItemTemplate>
-                                                                <asp:HiddenField ID="hfRowId" runat="server" Value='<%# Eval("RowId") %>' />
-                                                            </EditItemTemplate>
-                                                        </asp:TemplateField>
-                                                        <asp:BoundField DataField="LanguageName" HeaderText="Language Name" ReadOnly="True" />
-                                                        <asp:TemplateField HeaderText="Write" ItemStyle-Width="100px" HeaderStyle-HorizontalAlign="Center"
-                                                            ItemStyle-HorizontalAlign="Center">
-                                                            <ItemTemplate>
-                                                                <asp:CheckBox ID="cbwrite" runat="server" Checked='<%# Convert.ToBoolean(Eval("WRITE")) %>' Enabled="false" />
-                                                            </ItemTemplate>
-                                                            <EditItemTemplate>
-                                                                <asp:CheckBox ID="chkEditwrite" runat="server" Checked='<%# Convert.ToBoolean(Eval("WRITE")) %>' />
-                                                            </EditItemTemplate>
-                                                        </asp:TemplateField>
-                                                        <asp:TemplateField HeaderText="Read" ItemStyle-Width="100px" HeaderStyle-HorizontalAlign="Center"
-                                                            ItemStyle-HorizontalAlign="Center">
-                                                            <ItemTemplate>
-                                                                <asp:CheckBox ID="cbread" runat="server" Checked='<%# Convert.ToBoolean(Eval("READ")) %>' Enabled="false" />
-                                                            </ItemTemplate>
-                                                            <EditItemTemplate>
-                                                                <asp:CheckBox ID="chkEditread" runat="server" Checked='<%# Convert.ToBoolean(Eval("READ")) %>' />
-                                                            </EditItemTemplate>
-                                                        </asp:TemplateField>
-                                                        <asp:TemplateField HeaderText="Speak" ItemStyle-Width="100px" HeaderStyle-HorizontalAlign="Center"
-                                                            ItemStyle-HorizontalAlign="Center">
-                                                            <ItemTemplate>
-                                                                <asp:CheckBox ID="cbspeak" runat="server" Checked='<%# Convert.ToBoolean(Eval("SPEAK")) %>' Enabled="false" />
-                                                            </ItemTemplate>
-                                                            <EditItemTemplate>
-                                                                <asp:CheckBox ID="chkEditspeak" runat="server" Checked='<%# Convert.ToBoolean(Eval("SPEAK")) %>' />
-                                                            </EditItemTemplate>
-                                                        </asp:TemplateField>
-                                                        <asp:TemplateField HeaderText="Understand" ItemStyle-Width="100px" HeaderStyle-HorizontalAlign="Center"
-                                                            ItemStyle-HorizontalAlign="Center">
-                                                            <ItemTemplate>
-                                                                <asp:CheckBox ID="cbunderstand" runat="server" Checked='<%# Convert.ToBoolean(Eval("UNDERSTAND")) %>'
-                                                                    Enabled="false" />
-                                                            </ItemTemplate>
-                                                            <EditItemTemplate>
-                                                                <asp:CheckBox ID="chkEditunderstand" runat="server" Checked='<%# Convert.ToBoolean(Eval("UNDERSTAND")) %>' />
-                                                            </EditItemTemplate>
-                                                        </asp:TemplateField>
-                                                        <asp:CommandField ShowEditButton="True" ShowDeleteButton="false" />
-                                                    </Columns>
-                                                </asp:GridView>--%>
                                         </div>
                                     </div>
                                 </div>
@@ -704,5 +622,4 @@
             </div>
         </section>
     </main>
-    <%--   </form>--%>
 </asp:Content>
