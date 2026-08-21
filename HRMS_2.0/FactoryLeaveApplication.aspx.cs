@@ -1015,8 +1015,6 @@ namespace HRMS_2._0
                     MailFrom = dataService.GlobalMailFrom;
                     MailTo = dataService.GetDataTable("Select MailID_Office from Master_EmployeeMaster where DepartmentRowID = 29 and [Left] = 'N' and DivisionRowID = 2 and MailID_Office <> '' and " +
                           "MasterDivisionID = 1 ").Rows[0][0].ToString();
-                    //MailTo = dataService.GetDataTable("Select MailID_Office from Master_EmployeeMaster where DepartmentRowID = 29 and [Left] = 'N' and DivisionRowID = 2 and MailID_Office <> '' and " +
-                    //      "MasterDivisionID = " + rdoMasterDivisionList.SelectedValue).Rows[0][0].ToString();
 
                     if (MailFrom != "")
                     {
@@ -1043,11 +1041,12 @@ namespace HRMS_2._0
                                 mail.Subject = "Leave Application Request of " + DTMAILTO_Details.Rows[0]["EmpName"];
 
                                 Body = "<p>Respected Sir/Ma'am, </p>";
-                                Body += "<p>I kindly request Leave Approval for the following details:</p>";
+                                Body += "<p>This is for your information regarding the leave details of the following employee:</p>";
                                 Body += "<ul>";
 
                                 Body += "<h3>Employee Details</h3>";
                                 Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Employee Name: </b>" + DTMAILTO_Details.Rows[0]["EmpName"] + "</li>";
+                                Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Master Division: </b>" + DTMAILTO_Details.Rows[0]["MainDivisionName"] + "</li>";
                                 Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Department Name: </b>" + DTMAILTO_Details.Rows[0]["DeptName"] + "</li>";
                                 Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Designation Name: </b>" + DTMAILTO_Details.Rows[0]["Designation"] + "</li>";
 

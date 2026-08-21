@@ -1585,6 +1585,7 @@ namespace HRMS_2._0
 
                             Body += "<h3>Employee Details</h3>";
                             Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Employee Name: </b>" + DTMAILTO_Details.Rows[0]["EmpName"] + "</li>";
+                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Master Division: </b>" + DTMAILTO_Details.Rows[0]["MainDivisionName"] + "</li>";
                             Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Department Name: </b>" + DTMAILTO_Details.Rows[0]["DeptName"] + "</li>";
                             Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Designation Name: </b>" + DTMAILTO_Details.Rows[0]["Designation"] + "</li>";
 
@@ -2236,6 +2237,7 @@ namespace HRMS_2._0
 
                             Body += "<h3>Employee Details</h3>";
                             Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Employee Name: </b>" + DTMAILTO_Details.Rows[0]["EmpName"] + "</li>";
+                            Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Master Division: </b>" + DTMAILTO_Details.Rows[0]["MainDivisionName"] + "</li>";
                             Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Department Name: </b>" + DTMAILTO_Details.Rows[0]["DeptName"] + "</li>";
                             Body += "<li style='margin-top:5px;font-family:sans-serif;'><b>Designation Name: </b>" + DTMAILTO_Details.Rows[0]["Designation"] + "</li>";
 
