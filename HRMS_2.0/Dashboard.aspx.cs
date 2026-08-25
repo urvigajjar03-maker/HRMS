@@ -182,7 +182,7 @@ namespace HRMS_2._0
                 //Today B-DayList   
                 SqlParameter[] parameters = {
                     new SqlParameter("@TodayOrTomorrow", SqlDbType.VarChar) { Value = "Today" },
-                    new SqlParameter("@DivStr", SqlDbType.VarChar) { Value = "1,3" }
+                    new SqlParameter("@DivStr", SqlDbType.VarChar) { Value = "1,2,3" }
                 };
                 DataTable DTTodayList = dataService.CallStoredProcedureDataTable("TMS_BirthdayList_Today", parameters);
                 bdayImage.ImageUrl = domain + "master_css/assets/img/BdayPic.png";
@@ -198,7 +198,7 @@ namespace HRMS_2._0
                 //Tomorrow B-DayList
                 SqlParameter[] parametersTom = {
                     new SqlParameter("@TodayOrTomorrow", SqlDbType.VarChar) { Value = "Tomorrow" },
-                    new SqlParameter("@DivStr", SqlDbType.VarChar) { Value = "1,3" }
+                    new SqlParameter("@DivStr", SqlDbType.VarChar) { Value = "1,2,3" }
                 };
                 DataTable DTToMList = dataService.CallStoredProcedureDataTable("TMS_BirthdayList_Today", parametersTom);
                 GdTom.DataSource = DTToMList;
