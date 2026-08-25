@@ -76,7 +76,7 @@
                             <div class="row g-2 mt-3">
                                 <div class="col-12 col-md-2">
                                     <label class="fw-semibold">Employee Name</label>
-                                    <asp:TextBox ID="txtEmployeeList" runat="server" CssClass="form-control"></asp:TextBox>
+                                    <asp:TextBox ID="txtEmployeeList" runat="server" CssClass="form-control" AutoPostBack="true" OnTextChanged="txtEmployeeList_TextChanged"></asp:TextBox>
                                 </div>
                                 <div class="col-12 col-md-2">
                                     <label class="fw-semibold">Type</label>

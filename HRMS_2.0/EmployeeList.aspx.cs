@@ -66,12 +66,30 @@ namespace HRMS_2._0
 
                 DataTable DTDiv = dataService.GetDataTable("Select RowID, DivisionName From Master_DivisionMaster Order by RowID");
                 dataService.FillComboChkbox(DTDiv, ChkDivisionOptions);
-                Session_DivisionRowIDStr = string.Join(",", DTDiv.AsEnumerable().Select(r => r["RowID"].ToString()));
-
-                foreach (System.Web.UI.WebControls.ListItem item in ChkDivisionOptions.Items)
+                if (Convert.ToInt32(EmpRowID) == 535) //Anchit Sir iD
                 {
-                    item.Selected = true;
+                    // Only Factory Division
+                    Session_DivisionRowIDStr = DTDiv.AsEnumerable().Where(r => r["DivisionName"].ToString().Equals("Factory", StringComparison.OrdinalIgnoreCase)).Select(r => r["RowID"].ToString()).FirstOrDefault();
+                    foreach (System.Web.UI.WebControls.ListItem item in ChkDivisionOptions.Items)
+                    {
+                        item.Selected = item.Text.Equals("Factory", StringComparison.OrdinalIgnoreCase);
+                    }
                 }
+                else
+                {
+                    // All Divisions
+                    Session_DivisionRowIDStr = string.Join(",",DTDiv.AsEnumerable().Select(r => r["RowID"].ToString()));
+                    foreach (System.Web.UI.WebControls.ListItem item in ChkDivisionOptions.Items)
+                    {
+                        item.Selected = true;
+                    }
+                }
+                //Session_DivisionRowIDStr = string.Join(",", DTDiv.AsEnumerable().Select(r => r["RowID"].ToString()));
+
+                //foreach (System.Web.UI.WebControls.ListItem item in ChkDivisionOptions.Items)
+                //{
+                //    item.Selected = true;
+                //}
 
                 SetDivStr();
                 DataSet BindDropDowns = dataService.CallStoredProcedureDataSet("HRMS2_BindingDropDowns", null);
@@ -192,6 +210,37 @@ namespace HRMS_2._0
         #endregion
 
         #region Button
+        protected void txtEmployeeList_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                DataSet DTEmpList;
+                litMessage.Visible = false;
+                SqlParameter[] EmpListparameters = {
+                        new SqlParameter("@SearchBy", SqlDbType.VarChar) { Value = "EmployeeName" },
+                        new SqlParameter("@SearchValue", SqlDbType.VarChar) { Value = txtEmployeeList.Text.ToString().TrimStart().TrimEnd() },
+                        new SqlParameter("@div", SqlDbType.VarChar) { Value = Session_DivisionRowIDSelected},
+                        new SqlParameter("@MasterdivId", SqlDbType.VarChar) { Value = rdoMasterDivisionList.SelectedValue }
+                };
+                DTEmpList = dataService.CallStoredProcedureDataSet("HRMS2_Master_GetEmployeeDTL", EmpListparameters);
+                if (DTEmpList != null && DTEmpList.Tables.Count > 0)
+                {
+                    gdActiveEmployeeList.DataSource = DTEmpList.Tables[0];
+                    gdActiveEmployeeList.DataBind();
+                }
+
+                if (DTEmpList != null && DTEmpList.Tables.Count > 1)
+                {
+                    gd_LeftEmployeeList.DataSource = DTEmpList.Tables[1];
+                    gd_LeftEmployeeList.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
+            }
+        }
         protected void btnFilter_Click(object sender, EventArgs e)
         {
             try
@@ -352,6 +401,8 @@ namespace HRMS_2._0
             }
         }
         #endregion
+
+       
     }
 }
 
