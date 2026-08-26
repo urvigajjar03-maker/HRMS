@@ -87,23 +87,25 @@
                 </div>
                 <div class="modal-body">
                     <h3 class="card-title text-center">List of Next 30 days</h3>
-                    <asp:GridView ID="Gd_UpcomingBdayList" runat="server" CssClass="table table-bordered p-md-0 fs-09" AutoGenerateColumns="false">
-                        <Columns>
-                            <asp:TemplateField HeaderText="Sr. No.">
-                                <ItemTemplate>
-                                    <%# Container.DataItemIndex + 1 %>
-                                </ItemTemplate>
-                            </asp:TemplateField>
-                            <asp:BoundField DataField="Division" HeaderText="Division" />
-                            <asp:BoundField DataField="Company" HeaderText="Company" />
-                            <asp:BoundField DataField="EmpID" HeaderText="EmpID" />
-                            <asp:BoundField DataField="EmpName" HeaderText="EmpName" />
-                            <asp:BoundField DataField="BirthDay" HeaderText="BirthDay" />
-                            <asp:BoundField DataField="WeekDay" HeaderText="WeekDay" />
-                            <asp:BoundField DataField="DepartmentName" HeaderText="Department Name" />
-                            <asp:BoundField DataField="PostingLocation" HeaderText="City" />
-                        </Columns>
-                    </asp:GridView>
+                    <div style="height: 500px; overflow-y: auto; overflow-x: auto;">
+                        <asp:GridView ID="Gd_UpcomingBdayList" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false">
+                            <Columns>
+                                <asp:TemplateField HeaderText="Sr. No.">
+                                    <ItemTemplate>
+                                        <%# Container.DataItemIndex + 1 %>
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:BoundField DataField="Division" HeaderText="Division" />
+                                <asp:BoundField DataField="Company" HeaderText="Company" />
+                                <asp:BoundField DataField="EmpID" HeaderText="EmpID" />
+                                <asp:BoundField DataField="EmpName" HeaderText="EmpName" />
+                                <asp:BoundField DataField="BirthDay" HeaderText="BirthDay" />
+                                <asp:BoundField DataField="WeekDay" HeaderText="WeekDay" />
+                                <asp:BoundField DataField="DepartmentName" HeaderText="Department Name" />
+                                <asp:BoundField DataField="PostingLocation" HeaderText="City" />
+                            </Columns>
+                        </asp:GridView>
+                    </div>
                 </div>
             </div>
         </div>
