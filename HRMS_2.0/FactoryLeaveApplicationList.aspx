@@ -1,8 +1,9 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/FactoryHRMSMaster.Master" AutoEventWireup="true" CodeBehind="FactoryLeaveApplicationList.aspx.cs" Inherits="HRMS_2._0.FactoryLeaveApplicationList" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-        <main id="main" class="main">
+    <main id="main" class="main">
         <div class="pagetitle">
             <h1>Leave Application List</h1>
             <nav>
@@ -38,26 +39,28 @@
                             <div class="row">
                                 <div class="card-body table-responsive">
                                     <div class="col-md-12 p-0" style="height: 400px; overflow-y: auto;">
-                                        <asp:GridView ID="gdleaveApplication" runat="server" CssClass="table table-bordered p-md-0 fs-09" AutoGenerateColumns="false" OnRowCommand="gdleaveApplication_RowCommand"><%--OnRowDataBound="gdleaveApplication_RowDataBound"--%>
+                                        <asp:GridView ID="gdleaveApplication" runat="server" CssClass="table table-bordered p-md-0 fs-09 gridview-freeze" AutoGenerateColumns="false" OnRowCommand="gdleaveApplication_RowCommand">
+                                            <%--OnRowDataBound="gdleaveApplication_RowDataBound"--%>
                                             <Columns>
-                                                <asp:TemplateField HeaderText="Sr. No." ItemStyle-Width="50px">
+                                                <asp:TemplateField HeaderText="Sr. No." ItemStyle-Width="50px" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
                                                     <ItemTemplate>
                                                         <%# Container.DataItemIndex + 1 %>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Application Number" ItemStyle-Width="50px">
+                                                <asp:TemplateField HeaderText="Application Number" ItemStyle-Width="50px" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray">
                                                     <ItemTemplate>
                                                         <asp:LinkButton ID="lnkAppNumber" runat="server" CommandName="ViewData" CommandArgument='<%# Eval("AppNumber") + "|" + Eval("LeaveApplicationDate") %>' CssClass="link-primary">
                                                         <%# Eval("AppNumber") %> 
                                                         </asp:LinkButton>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:BoundField DataField="EmployeeName" HeaderText="Employee Name" ItemStyle-Width="150px" ApplyFormatInEditMode="false" />
-                                                <asp:BoundField DataField="LeaveApplicationDate" HeaderText="Leave Application Date" ItemStyle-Width="150px" ApplyFormatInEditMode="false" DataFormatString="{0:dd/MM/yy}" />
-                                                <asp:BoundField DataField="LeaveDetails" HeaderText="Leave Details" ItemStyle-Width="80px" ApplyFormatInEditMode="false" />
-                                                <asp:BoundField DataField="LeaveFrom" HeaderText="Leave From" ItemStyle-Width="50px" ApplyFormatInEditMode="false" DataFormatString="{0:dd/MM/yy}" />
-                                                <asp:BoundField DataField="LeaveTo" HeaderText="Leave To" ItemStyle-Width="50px" ApplyFormatInEditMode="false" DataFormatString="{0:dd/MM/yy}" />
-                                                <asp:BoundField DataField="TotalLeaveDays" HeaderText="Total Leave Days" ItemStyle-Width="50px" ApplyFormatInEditMode="false" />
+                                                <asp:BoundField DataField="MasterDivName" HeaderText="Division" ItemStyle-Width="50px" ApplyFormatInEditMode="false" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="EmployeeName" HeaderText="Employee Name" ItemStyle-Width="150px" ApplyFormatInEditMode="false" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="LeaveApplicationDate" HeaderText="Leave Application Date" ItemStyle-Width="150px" ApplyFormatInEditMode="false" DataFormatString="{0:dd/MM/yy}" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="LeaveDetails" HeaderText="Leave Details" ItemStyle-Width="80px" ApplyFormatInEditMode="false" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="LeaveFrom" HeaderText="Leave From" ItemStyle-Width="50px" ApplyFormatInEditMode="false" DataFormatString="{0:dd/MM/yy}" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="LeaveTo" HeaderText="Leave To" ItemStyle-Width="50px" ApplyFormatInEditMode="false" DataFormatString="{0:dd/MM/yy}" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
+                                                <asp:BoundField DataField="TotalLeaveDays" HeaderText="Total Leave Days" ItemStyle-Width="50px" ApplyFormatInEditMode="false" ItemStyle-CssClass="align-middle text-center" HeaderStyle-CssClass="align-middle text-center" HeaderStyle-BackColor="LightGray" />
                                             </Columns>
                                         </asp:GridView>
                                     </div>
