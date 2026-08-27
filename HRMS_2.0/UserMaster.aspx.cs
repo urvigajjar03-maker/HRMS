@@ -145,12 +145,20 @@ namespace HRMS_2._0
                     }
                 }
 
+                int employeeId = Convert.ToInt32(drpUD_EmployeeName.SelectedValue);
+                DataTable dt = dataService.GetDataTable("SELECT RowID FROM Master_UserMaster WHERE EmployeeRowID = " + employeeId);
+                int rowId = 0;
+
+                if (dt.Rows.Count > 0)
+                {
+                    rowId = Convert.ToInt32(dt.Rows[0]["RowID"]);
+                }
                 SqlParameter[] parameters = {
-                    new SqlParameter("@RowId", SqlDbType.Int) { Value = 0 },
+                    new SqlParameter("@RowId", SqlDbType.Int) { Value = rowId },
                     new SqlParameter("@UserName", SqlDbType.VarChar) { Value = txtUD_UserName.Text.Trim() },
                     new SqlParameter("@Password", SqlDbType.VarChar) { Value = txtUD_UserPassword.Text.Trim() },
                     new SqlParameter("@CompanyRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeCompany.SelectedValue) },
-                    new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeName.SelectedValue) },
+                    new SqlParameter("@EmployeeRowID", SqlDbType.Int) { Value = employeeId },
                     new SqlParameter("@AccessCompany", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeCompany.SelectedValue) },
                     new SqlParameter("@WorkCompany", SqlDbType.Int) { Value = Convert.ToInt32(drpUD_EmployeeCompany.SelectedValue) },
                     new SqlParameter("@AccessDivisionCompanyRowIDStr", SqlDbType.VarChar) { Value = accessStr.TrimEnd(',') }
