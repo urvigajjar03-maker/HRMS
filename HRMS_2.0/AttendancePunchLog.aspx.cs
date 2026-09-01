@@ -501,7 +501,7 @@ namespace HRMS_2._0
                     return;
                 }
 
-               DateTime finalTime = DateTime.ParseExact(TxtInOutTime.Text + " " + drpAmPmETD.SelectedItem.Text, "hh:mm:ss tt", CultureInfo.InvariantCulture);
+               DateTime finalTime = DateTime.ParseExact(TxtInOutTime.Text + " " + drpAmPmETD.SelectedItem.Text, "hh:mm tt", CultureInfo.InvariantCulture);
                string displayTime = finalTime.ToString("hh:mm:ss tt");
 
                 //SQLServer
