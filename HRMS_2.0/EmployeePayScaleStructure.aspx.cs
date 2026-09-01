@@ -3313,6 +3313,53 @@ namespace HRMS_2._0
                             txtCurrentESICTobasic.Text = Convert.ToDouble(ESICPer).ToString();
                             txtCurrentESICCoContributionTobasic.Text = Convert.ToDouble(ESICCompanyPer).ToString();
                         }
+
+                        //----------------------- add new button----------------------------
+                        txtPreviousbasicTotal.Text = DT.Rows[0]["BasicAmt_PMTotal"].ToString();
+                        txtPreviousAnnualLTASubTotal.Text = DT.Rows[0]["LTAAmt"].ToString();
+
+                        double basic = Convert.ToDouble(string.IsNullOrWhiteSpace(DT.Rows[0]["BasicAmt_PMTotal"].ToString()) ? "0" : DT.Rows[0]["BasicAmt_PMTotal"].ToString());
+                        double lta = Convert.ToDouble(string.IsNullOrWhiteSpace(DT.Rows[0]["LTAAmt"].ToString()) ? "0" : DT.Rows[0]["LTAAmt"].ToString());
+                        double HRAAmt = Convert.ToDouble(string.IsNullOrWhiteSpace(DT.Rows[0]["HRAAmt"].ToString()) ? "0" : DT.Rows[0]["HRAAmt"].ToString());
+                        double TransportAmt = Convert.ToDouble(string.IsNullOrWhiteSpace(DT.Rows[0]["TransportAmt"].ToString()) ? "0" : DT.Rows[0]["TransportAmt"].ToString());
+
+                        txtPreviousSubTotal_BasicLTA.Text = (basic + lta).ToString("0");
+
+                        txtPreviousHRATotal.Text = DT.Rows[0]["HRAAmt"].ToString();
+                        txtPreviousTransportSubTotal.Text = DT.Rows[0]["TransportAmt"].ToString();
+
+                        txtPreviousAllowancesTotal.Text = (HRAAmt + TransportAmt).ToString("0");
+
+                        txtPreviousMonthlyBonusExGratiaTotal.Text = DT.Rows[0]["MonthlyBonusExGratiaAmt"].ToString();
+                        txtPreviousGROSSTAKEHOMETotal.Text = DT.Rows[0]["GrossTakeHomeAmt_PMTotal"].ToString();
+                        txtPreviousLessDeductionsTotal.Text = DT.Rows[0]["LessAmt_PMTotal"].ToString();
+                        txtPreviousESICSubTotal.Text = DT.Rows[0]["ESICAmt"].ToString();
+                        txtPreviousEPFFPFSubTotal.Text = DT.Rows[0]["EPFAmt"].ToString();
+                        txtPreviousProfessionalTaxSubTotal.Text = DT.Rows[0]["PTAmt"].ToString();
+                        txtPreviousIncomeTaxSubTotal.Text = DT.Rows[0]["TDSAmt"].ToString();
+                        txtPreviousNETTAKEHOMETotal.Text = DT.Rows[0]["NetTakeHomeAmt_PMTotal"].ToString();
+                        txtPreviousAnnualEarningsTotal.Text = DT.Rows[0]["AnnualAmt_PMTotal"].ToString();
+                        txtPreviousEPFSubTotal.Text = DT.Rows[0]["EPFCompanyAmt"].ToString();
+                        txtPreviousGROSSEARNINGSTotal.Text = DT.Rows[0]["GrossEarnings_PMTotal"].ToString();
+                        txtPreviousOthersTotal.Text = DT.Rows[0]["OthersAmt_PMTotal"].ToString();
+                        txtPreviousESICCoContributionSubTotal.Text = DT.Rows[0]["ESICCompanyAmt"].ToString();
+                        txtPreviousLeaveSubTotal.Text = DT.Rows[0]["LeaveAmt"].ToString();
+                        txtPreviousGratuitySubTotal.Text = DT.Rows[0]["GratuityAmt"].ToString();
+                        txtPreviousCTCTotal.Text = DT.Rows[0]["CTC_PMTotal"].ToString();
+                        txtPreviousCarCostEligibility5yearAmountPA.Text = DT.Rows[0]["CarCostAmt_PATotal"].ToString();
+                        txtPreviousNOTIONALAmountPA.Text = DT.Rows[0]["NCTC_PATotal"].ToString();
+                        txtPreviousVARIABLESALARYTotal.Text = DT.Rows[0]["VariableSalaryPMTotal"].ToString();
+                        txtPreviousVARIABLEAmountPA.Text = DT.Rows[0]["VariableSalaryPATotal"].ToString();
+
+                        txtPreviousGROSSTAKEHOMEAmountPA.Text = (Convert.ToDecimal(txtPreviousGROSSTAKEHOMETotal.Text) * 12).ToString("0");
+                        txtPreviousLessDeductionsAmountPA.Text = (Convert.ToDecimal(txtPreviousLessDeductionsTotal.Text) * 12).ToString("0");
+                        txtPreviousNETTAKEHOMEAmountPA.Text = (Convert.ToDecimal(txtPreviousNETTAKEHOMETotal.Text) * 12).ToString("0");
+                        txtPreviousAnnualEarningsAmountPA.Text = (Convert.ToDecimal(txtPreviousAnnualEarningsTotal.Text) * 12).ToString("0");
+                        txtPreviousGROSSEARNINGSAmountPA.Text = (Convert.ToDecimal(txtPreviousGROSSEARNINGSTotal.Text) * 12).ToString("0");
+                        txtPreviousOthersAmountPA.Text = (Convert.ToDecimal(txtPreviousOthersTotal.Text) * 12).ToString("0");
+                        txtPreviousCTCAmountPA.Text = (Convert.ToDecimal(txtPreviousCTCTotal.Text) * 12).ToString("0");
+
+
                     }
                     catch (Exception ex)
                     {
@@ -3336,8 +3383,9 @@ namespace HRMS_2._0
                         return;
                     }
                 }
-                LblCTCDiff.Text = (Convert.ToDouble(string.IsNullOrWhiteSpace(txtCurrentCTCTotal.Text) ? "0" : txtCurrentCTCTotal.Text) - Convert.ToDouble(txtPreviousCTCTotal.Text)).ToString("0");
-
+                //LblCTCDiff.Text = (Convert.ToDouble(string.IsNullOrWhiteSpace(txtCurrentCTCTotal.Text) ? "0" : txtCurrentCTCTotal.Text) - Convert.ToDouble(txtPreviousCTCTotal.Text)).ToString("0");
+                LblCTCDiff.Text = (Convert.ToDouble(string.IsNullOrWhiteSpace(txtCurrentCTCTotal.Text) ? "0" : txtCurrentCTCTotal.Text) -
+                                   Convert.ToDouble(string.IsNullOrWhiteSpace(txtPreviousCTCTotal.Text) ? "0" : txtPreviousCTCTotal.Text)).ToString("0");
 
                 litMessage.Visible = false;
                 txtCurrentbasicToBasic.Text = "0";
@@ -3396,6 +3444,8 @@ namespace HRMS_2._0
 
                 txtCurrentCTCTotal.Text = "0";
                 txtCurrentCTCAmountPA.Text = "0";
+
+
             }
             catch (Exception ex)
             {
