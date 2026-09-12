@@ -6,6 +6,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Net;
 using System.Security.Cryptography;
+using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -279,28 +280,48 @@ namespace HRMS_2._0
         }
         public static string Decrypt(string input)
         {
-            byte[] results;
-            System.Text.UTF8Encoding UTF8 = new System.Text.UTF8Encoding();
-            MD5CryptoServiceProvider HashProvider = new MD5CryptoServiceProvider();
-            byte[] TDESKey = HashProvider.ComputeHash(UTF8.GetBytes("password"));
-            TripleDESCryptoServiceProvider TDESAlgorithm = new TripleDESCryptoServiceProvider();
-            TDESAlgorithm.Key = TDESKey;
-            TDESAlgorithm.Mode = CipherMode.ECB;
-            TDESAlgorithm.Padding = PaddingMode.PKCS7;
-            byte[] dataToDecrypt = Convert.FromBase64String(input);
+            if (string.IsNullOrWhiteSpace(input))
+                return string.Empty;
 
             try
             {
-                ICryptoTransform decryptor = TDESAlgorithm.CreateDecryptor();
-                results = decryptor.TransformFinalBlock(dataToDecrypt, 0, dataToDecrypt.Length);
-            }
-            finally
-            {
-                TDESAlgorithm.Clear();
-                HashProvider.Clear();
-            }
+                byte[] results;
 
-            return UTF8.GetString(results);
+                UTF8Encoding UTF8 = new UTF8Encoding();
+
+                using (MD5CryptoServiceProvider HashProvider = new MD5CryptoServiceProvider())
+                using (TripleDESCryptoServiceProvider TDESAlgorithm = new TripleDESCryptoServiceProvider())
+                {
+                    byte[] TDESKey = HashProvider.ComputeHash(
+                        UTF8.GetBytes("password")
+                    );
+
+                    TDESAlgorithm.Key = TDESKey;
+                    TDESAlgorithm.Mode = CipherMode.ECB;
+                    TDESAlgorithm.Padding = PaddingMode.PKCS7;
+
+                    byte[] dataToDecrypt = Convert.FromBase64String(input);
+
+                    using (ICryptoTransform decryptor = TDESAlgorithm.CreateDecryptor())
+                    {
+                        results = decryptor.TransformFinalBlock(
+                            dataToDecrypt,
+                            0,
+                            dataToDecrypt.Length
+                        );
+                    }
+                }
+
+                return UTF8.GetString(results);
+            }
+            catch (FormatException)
+            {
+                return string.Empty;
+            }
+            catch (CryptographicException)
+            {
+                return string.Empty;
+            }
         }
     }
 }
