@@ -639,6 +639,7 @@ namespace HRMS_2._0
                     new SqlParameter("@SDate", SqlDbType.DateTime) { Value = SDate }
                 };
                 DataTable DTList = dataService.CallStoredProcedureDataTable("HRMS2_FactoryEmployeeLeaveAssignment", _List);
+                //DataTable DTList = dataService.CallStoredProcedureDataTable("HRMS2_FactoryEmployeeLeaveAssignment_0909", _List);
                 GdMachineLog.DataSource = DTList;
                 GdMachineLog.DataBind();
                 ViewState["GridData"] = DTList;
@@ -956,12 +957,3 @@ namespace HRMS_2._0
         #endregion
     }
 }
-
-//public void EnabledList()
-//{
-//    btnSaveAll.Enabled = false;
-//    btnManualPunch.Enabled = false;
-//    GdMachineLog.Enabled = false;
-//    btnLockAttendance.Enabled = false;
-//    btnUNLockAttendance.Enabled = true;
-//}

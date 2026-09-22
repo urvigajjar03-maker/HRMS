@@ -339,9 +339,26 @@ namespace HRMS_2._0
                     string date = Convert.ToDateTime(DataBinder.Eval(e.Row.DataItem, "LogDate")).ToString("dd/MM/yy");
                     string punchStatus = DataBinder.Eval(e.Row.DataItem, "PunchStatus").ToString();
                     int EmpPunchNo = Convert.ToInt32(DataBinder.Eval(e.Row.DataItem, "PunchNo").ToString());
-                    string _TimeWise = Convert.ToDateTime(DataBinder.Eval(e.Row.DataItem, "TimeWise")).ToString("HH:mm");
+                    string _TimeWise = Convert.ToString(DataBinder.Eval(e.Row.DataItem, "TimeWise"));
+
                     HiddenField HDF_Islocked = (HiddenField)e.Row.FindControl("HDF_Islocked");
-                    bool isLocked = Convert.ToBoolean(HDF_Islocked.Value);
+                    bool isLocked = false;
+
+                    if (HDF_Islocked != null && !string.IsNullOrEmpty(HDF_Islocked.Value))
+                    {
+                        string lockValue = HDF_Islocked.Value.Trim();
+                        isLocked = lockValue == "1" || lockValue.Equals("true", StringComparison.OrdinalIgnoreCase);
+                    }
+
+                    if (!string.IsNullOrEmpty(_TimeWise) && !_TimeWise.Contains("To"))
+                    {
+                        DateTime timeValue;
+
+                        if (DateTime.TryParse(_TimeWise, out timeValue))
+                        {
+                            _TimeWise = timeValue.ToString("HH:mm");
+                        }
+                    }
 
                     DropDownList ddlAction = (DropDownList)e.Row.FindControl("ddlAction");
                     if (ddlAction != null && !string.IsNullOrEmpty(punchStatus))
@@ -356,14 +373,13 @@ namespace HRMS_2._0
                             cell.Style.Add("background-color", "#f8d7da");
                         }
                     }
-
                     string transferType = DataBinder.Eval(e.Row.DataItem, "TransferType").ToString();
                     if (transferType == "Manual")
                     {
                         e.Row.Cells[8].CssClass += "align-middle text-center text-purple";
                     }
 
-                    //Attendance Locked
+                    //--------------------- Attendance Locked ---------------------------
                     if (isLocked)
                     {
                         foreach (System.Web.UI.WebControls.TableCell cell in e.Row.Cells)
@@ -381,16 +397,25 @@ namespace HRMS_2._0
                     }
                     else
                     {
-                        //foreach (System.Web.UI.WebControls.TableCell cell in e.Row.Cells)
-                        //{
-                        //    cell.Style.Remove("background-color");
-                        //    cell.Style.Remove("cursor");
-                        //}
-
                         if (ddlAction != null)
                         {
                             ddlAction.Enabled = true;
                         }
+                    }
+
+                    //--------------------- OD Application ----------------------------
+                    if (punchStatus.Contains("OD Application"))
+                    {
+                        foreach (System.Web.UI.WebControls.TableCell cell in e.Row.Cells)
+                        {
+                            cell.Style.Add("background-color", "#ADD8E6");
+                            cell.Style.Add("cursor", "not-allowed");
+                        }
+                        if (ddlAction != null)
+                        {
+                            ddlAction.Enabled = false;
+                        }
+                        e.Row.ToolTip = "OD Application";
                     }
                 }
             }

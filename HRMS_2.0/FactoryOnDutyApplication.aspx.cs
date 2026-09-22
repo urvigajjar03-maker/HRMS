@@ -243,8 +243,8 @@ namespace HRMS_2._0
                     txtOnDutyAppNumber.Text = DTLeaveData.Rows[0]["AppNumber"].ToString();
                     txtOnDutyAppDate.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppLogDate"]).ToString("dd'/'MM'/'yy");
                     txtOnDutyAppForDate1.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["AppDate"]).ToString("dd'/'MM'/'yy");
-                    txtOnDutyETD.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETD"]).ToString("hh:mm");
-                    txtOnDutyETR.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETR"]).ToString("hh:mm");
+                    txtOnDutyETD.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETD"]).ToString("hh:mm:ss");
+                    txtOnDutyETR.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETR"]).ToString("hh:mm:ss");
                     drpAmPmETD.SelectedItem.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETD"]).ToString("tt");
                     drpAmPmETR.SelectedItem.Text = Convert.ToDateTime(DTLeaveData.Rows[0]["OnDutyETR"]).ToString("tt");
                     txtOnDutyPalceVisit.Text = DTLeaveData.Rows[0]["OnDutyPlace"].ToString();
@@ -279,7 +279,7 @@ namespace HRMS_2._0
 
                         if (dt.Rows.Count > 0)
                         {
-                            txtOnDutyETR.Text = !string.IsNullOrEmpty(dt.Rows[0]["InTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["InTime"]).ToString("hh:mm") : "00:00";
+                            txtOnDutyETR.Text = !string.IsNullOrEmpty(dt.Rows[0]["InTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["InTime"]).ToString("hh:mm:ss") : "00:00";
                             drpAmPmETR.SelectedItem.Text = !string.IsNullOrEmpty(dt.Rows[0]["InTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["InTime"]).ToString("tt") : "AM";
                             txtOnDutyETD.Text = "00:00";
                             drpAmPmETD.SelectedValue = "0";
@@ -292,7 +292,7 @@ namespace HRMS_2._0
 
                         if (dt.Rows.Count > 0)
                         {
-                            txtOnDutyETD.Text = !string.IsNullOrEmpty(dt.Rows[0]["OutTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["OutTime"]).ToString("hh:mm") : "00:00";
+                            txtOnDutyETD.Text = !string.IsNullOrEmpty(dt.Rows[0]["OutTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["OutTime"]).ToString("hh:mm:ss") : "00:00";
                             drpAmPmETD.SelectedItem.Text = !string.IsNullOrEmpty(dt.Rows[0]["OutTime"].ToString()) ? Convert.ToDateTime(dt.Rows[0]["OutTime"]).ToString("tt") : "AM";
                             txtOnDutyETR.Text = "00:00";
                             drpAmPmETR.SelectedValue = "1";
@@ -376,8 +376,8 @@ namespace HRMS_2._0
                 string Errror = ValidateLeaveApplication();
                 if (Errror == "")
                 {
-                    string ETD = Convert.ToDateTime(txtOnDutyETD.Text.Replace(".", ":")).ToString("hh:mm") + " " + drpAmPmETD.SelectedItem.Text;
-                    string ETR = Convert.ToDateTime(txtOnDutyETR.Text.Replace(".", ":")).ToString("hh:mm") + " " + drpAmPmETR.SelectedItem.Text;
+                    string ETD = Convert.ToDateTime(txtOnDutyETD.Text.Replace(".", ":")).ToString("hh:mm:ss") + " " + drpAmPmETD.SelectedItem.Text;
+                    string ETR = Convert.ToDateTime(txtOnDutyETR.Text.Replace(".", ":")).ToString("hh:mm:ss") + " " + drpAmPmETR.SelectedItem.Text;
 
                     SqlParameter[] InsertLogMasterparameters =
                     {
@@ -473,9 +473,12 @@ namespace HRMS_2._0
                             {
                                 MailSentForApprovalOnDuty(EmpRowID, txtOnDutyAppNumber.Text);
                                 SendMsgWhatsAPPOnDuty(txtOnDutyAppNumber.Text, ETD, ETR, txtOnDutyPalceVisit.Text, txtOnDutyReason.Text, Convert.ToDateTime(txtOnDutyAppForDate1.Text).ToString("dd'/'MM'/'yy"), EmpRowID);
-                                UIMessage.ShowMessage(this, litMessage, "On Duty Data added Successfully...!", UIHelper.MessageType.Success);
+                                //UIMessage.ShowMessage(this, litMessage, "On Duty Data added Successfully...!", UIHelper.MessageType.Success);
+                                litMessage.Visible = true;
+                                litMessage.Text = dataService.DisplayMessageTextSuccess("On Duty Data added Successfully..!");
                                 btnOnDutySave.Enabled = true;
                                 ClearOnDuty();
+                                //Response.Redirect("DashboardFactory.aspx", false);
                                 return;
                             }
                             else
@@ -559,8 +562,8 @@ namespace HRMS_2._0
                     int EmpRowID = Convert.ToInt32(drpEmpList.SelectedValue);
                     if (Convert.ToInt32(Session["OnDutyID"]) > 0)
                     {
-                        string ETD = Convert.ToDateTime(txtOnDutyETD.Text).ToString("hh:mm") + " " + drpAmPmETD.SelectedItem.Text;
-                        string ETR = Convert.ToDateTime(txtOnDutyETR.Text).ToString("hh:mm") + " " + drpAmPmETR.SelectedItem.Text;
+                        string ETD = Convert.ToDateTime(txtOnDutyETD.Text).ToString("hh:mm:ss") + " " + drpAmPmETD.SelectedItem.Text;
+                        string ETR = Convert.ToDateTime(txtOnDutyETR.Text).ToString("hh:mm:ss") + " " + drpAmPmETR.SelectedItem.Text;
 
                         SqlParameter[] InsertLogMasterparameters =
                         {
