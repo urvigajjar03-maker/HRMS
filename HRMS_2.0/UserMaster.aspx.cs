@@ -55,8 +55,17 @@ namespace HRMS_2._0
 
                         if (Request.QueryString["UserRowID"] != null)
                         {
+                            string decryptedId = "";
                             string encryptedId = Request.QueryString["UserRowID"].ToString();
-                            string decryptedId = dataService.DecryptNEW(encryptedId);
+                            if (!string.IsNullOrEmpty(encryptedId))
+                            {
+                                encryptedId = encryptedId.Replace(" ", "+");
+                                decryptedId = dataService.DecryptNEW(encryptedId);
+                            }
+                            else
+                            {
+                                decryptedId = dataService.DecryptNEW(encryptedId);
+                            }
                             SelectedUserRowID = Convert.ToInt32(decryptedId);
                             Session["UserRowID"] = SelectedUserRowID.ToString();
                             SetCompany(SelectedUserRowID);
