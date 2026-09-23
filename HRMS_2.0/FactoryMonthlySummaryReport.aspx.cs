@@ -152,7 +152,7 @@ namespace HRMS_2._0
                         attendanceRange.Style.Border.LeftBorder = XLBorderStyleValues.Thick;
                         col = colmainH01;
                         col++;
-                        colmainH01 = colmainH01 + 6;
+                        colmainH01 = colmainH01 + 7;
 
                         //Attendance Summary
                         var attendanceSummaryRange = worksheet.Range(row, col, row, colmainH01);
@@ -274,6 +274,13 @@ namespace HRMS_2._0
                         worksheet.Column(col).Width = 5;
                         col++;
 
+                        worksheet.Cell(row, col).Value = "Paid\nHoliday";
+                        worksheet.Range(row, col, row + 1, col).Merge().Style.Font.SetBold().Border.SetBottomBorder(XLBorderStyleValues.Thick).Border.SetTopBorder(XLBorderStyleValues.Thin).
+                            Border.SetRightBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
+                            Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.WrapText = true;
+                        worksheet.Column(col).Width = 6;
+                        col++;
+
                         worksheet.Cell(row, col).Value = "TOTAL LEAVE";
                         worksheet.Range(row, col, row, col + 1).Merge().Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center);
@@ -331,7 +338,7 @@ namespace HRMS_2._0
                         // Attendance Days
                         FillDayHeaders(worksheet, headerRow1, headerRow2, year, month, totalDays, ref col);
 
-                        col = col + 2;
+                        col = col + 3;
                         worksheet.Cell(row, col).Value = "LWP"; //78
                         worksheet.Range(headerRow2, col, headerRow2, col).Merge().Style.Font.SetBold().Border.SetBottomBorder(XLBorderStyleValues.Thick).Border.SetTopBorder(XLBorderStyleValues.Thin).
                             Border.SetRightBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).
@@ -493,6 +500,11 @@ namespace HRMS_2._0
                             .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
                             col++;
 
+                            worksheet.Cell(row, col).Value = GetDecimalValue(TBTemp.Rows[i]["PaidHoliday"]);
+                            worksheet.Range(row, col, row, col).Style.Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
+                            .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
+                            col++;
+
                             worksheet.Cell(row, col).Value = GetDecimalValue(TBTemp.Rows[i]["LWPDays"]);
                             worksheet.Range(row, col, row, col).Merge().Style.Border.SetTopBorder(XLBorderStyleValues.Thin).Border.SetLeftBorder(XLBorderStyleValues.Thin).Border.SetRightBorder(XLBorderStyleValues.Thin).
                                 Border.SetBottomBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
@@ -514,7 +526,7 @@ namespace HRMS_2._0
                             .Border.SetLeftBorder(XLBorderStyleValues.Thin).Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Center).Alignment.SetWrapText();
                             col++;
 
-                            attendanceEndIndex = col - 2;
+                            attendanceEndIndex = col - 3;
                             int OTEndIndex = attendanceEndIndex + totalDays;
 
                             //-------------------------------------------------------------------- OT Months
