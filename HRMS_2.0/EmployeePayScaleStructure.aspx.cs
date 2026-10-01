@@ -1275,20 +1275,30 @@ namespace HRMS_2._0
                         txtSubTotal_BasicLTA.Text = (Convert.ToDouble(txtCurrentbasicTotal.Text) + Convert.ToDouble(txtCurrentAnnualLTASubTotal.Text)).ToString();
 
                         //ESIC Condition
-                        if (rdoDivisionOptions.SelectedValue == "1") //onlty for HO
+                        if (rdoDivisionOptions.SelectedValue == "1") //only for HO
                         {
+                            int employeeRowID = Convert.ToInt32(hdfEmployeeRowID.Value);
+                            bool isExceptionEmployee = employeeRowID == 2730 || employeeRowID == 1191 || employeeRowID == 3041 || employeeRowID == 2941;
+
                             if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) <= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "NON-ESIC")
                             {
                                 litMessage.Visible = true;
                                 litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as ESIC..!");
                                 return;
                             }
-                            else if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) >= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "ESIC")
+                            else if (!isExceptionEmployee && Convert.ToDouble(txtSubTotal_BasicLTA.Text) >= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "ESIC")
                             {
                                 litMessage.Visible = true;
                                 litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as Non-ESIC..!");
                                 return;
                             }
+
+                            //else if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) >= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "ESIC")
+                            //{
+                            //    litMessage.Visible = true;
+                            //    litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as Non-ESIC..!");
+                            //    return;
+                            //}
                         }
 
                         //PF Condition Subtotal
