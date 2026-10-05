@@ -190,7 +190,7 @@ namespace HRMS_2._0
                     else
                     {
                         txt_transferOutdate.Text = Convert.ToDateTime(row["OutTime"]).ToString("dd/MM/yy");
-                        txt_transferInTime.Text = Convert.ToDateTime(row["InTime"]).ToString("HH:mm:ss");
+                        txt_transferOutTime.Text = Convert.ToDateTime(row["OutTime"]).ToString("HH:mm:ss");
                     }
 
                     TxtEmpRowID.Text = Convert.ToInt32(row["EmpRowID"]).ToString();
