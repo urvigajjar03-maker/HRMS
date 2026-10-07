@@ -1260,13 +1260,16 @@ namespace HRMS_2._0
                             txtCurrentbasicTotal.Text = (Math.Round(basicvalue / 10, 0) * 10).ToString();
                         }
 
-                        //PF Condition Basic 
-                        if (drpPFDetails.SelectedItem.Text == "NON-PF" && Convert.ToDouble(txtCurrentbasicTotal.Text) <= EPFBasicLimit)
+                        //========================= PF Condition Basic 
+                        //---As informed by Samir Sir,identified for a specific Non-PF employee 02/10/2026 Only for one Employee
+                        if (hdfEmployeeRowID.Value != "2253")
                         {
-                            //txtCurrentbasicTotal.Text  = (Math.Ceiling(EPFBasicLimit / 25.0) * 25).ToString();
-                            txtCurrentbasicTotal.Text = (Convert.ToDecimal(EPFBasicLimit) + 25).ToString();
+                            if (drpPFDetails.SelectedItem.Text == "NON-PF" && Convert.ToDouble(txtCurrentbasicTotal.Text) <= EPFBasicLimit)
+                            {
+                                //txtCurrentbasicTotal.Text  = (Math.Ceiling(EPFBasicLimit / 25.0) * 25).ToString();
+                                txtCurrentbasicTotal.Text = (Convert.ToDecimal(EPFBasicLimit) + 25).ToString();
+                            }
                         }
-
                         //========================= LTA 
                         txtCurrentAnnualLTASubTotal.Text = ((Convert.ToDouble(txtCurrentbasicTotal.Text) * Convert.ToDouble(txtCurrentAnnualLTAToBasic.Text)) / 100).ToString();
                         txtCurrentAnnualLTASubTotal.Text = (Math.Round(Convert.ToDouble(txtCurrentAnnualLTASubTotal.Text), 0)).ToString();
@@ -1301,13 +1304,23 @@ namespace HRMS_2._0
                             //}
                         }
 
-                        //PF Condition Subtotal
+                        //========================= PF Condition Subtotal
+
+                        //if (hdfEmployeeRowID.Value == "2253")
+                        //{
+                        //    litMessage.Visible = true;
+                        //    litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type is PF OR Change to lower Grade ..!");
+                        //    return;
+                        //}
+                        //else
+                        //{
                         if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) < EPFBasicLimit && drpPFDetails.SelectedItem.Text == "NON-PF")
                         {
                             litMessage.Visible = true;
                             litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type is PF OR Change to lower Grade ..!");
                             return;
                         }
+                        //}
 
                         //========================= HRA 
                         double HRAvalue = (Convert.ToDouble(txtCurrentbasicTotal.Text) * Convert.ToDouble(txtCurrentHRAToBasic.Text)) / 100;
@@ -1365,17 +1378,38 @@ namespace HRMS_2._0
                         double minWages = MinWages;
                         double epfLimit = EPFBasicLimit;
 
-                        //esic
-                        if (Convert.ToDecimal(_basicSubTotal) < Convert.ToDecimal(ESICGrossLimit))
+                        int employeeRowID = Convert.ToInt32(hdfEmployeeRowID.Value);
+                        bool isExceptionEmployee = employeeRowID == 2730 || employeeRowID == 1191 || employeeRowID == 3041 || employeeRowID == 2941;
+                        if (!isExceptionEmployee)
+                        {
+                            if (Convert.ToDecimal(_basicSubTotal) < Convert.ToDecimal(ESICGrossLimit))
+                            {
+                                CurrentESICSubTotal = Math.Round((Convert.ToDecimal(_basicSubTotal) * CurrentESICTobasic) / 100, 0, MidpointRounding.AwayFromZero);
+                                txtCurrentESICSubTotal.Text = CurrentESICSubTotal.ToString("0");
+                            }
+                            else
+                            {
+                                CurrentESICSubTotal = 0;
+                                txtCurrentESICSubTotal.Text = "0";
+                            }
+                        }
+                        else
                         {
                             CurrentESICSubTotal = Math.Round((Convert.ToDecimal(_basicSubTotal) * CurrentESICTobasic) / 100, 0, MidpointRounding.AwayFromZero);
                             txtCurrentESICSubTotal.Text = CurrentESICSubTotal.ToString("0");
                         }
-                        else
-                        {
-                            CurrentESICSubTotal = 0;
-                            txtCurrentESICSubTotal.Text = "0";
-                        }
+
+                        //esic
+                        //if (Convert.ToDecimal(_basicSubTotal) < Convert.ToDecimal(ESICGrossLimit))
+                        //{
+                        //    CurrentESICSubTotal = Math.Round((Convert.ToDecimal(_basicSubTotal) * CurrentESICTobasic) / 100, 0, MidpointRounding.AwayFromZero);
+                        //    txtCurrentESICSubTotal.Text = CurrentESICSubTotal.ToString("0");
+                        //}
+                        //else
+                        //{
+                        //    CurrentESICSubTotal = 0;
+                        //    txtCurrentESICSubTotal.Text = "0";
+                        //}
 
                         //pF
                         if (effectedFrom > referenceDate)
@@ -3265,6 +3299,10 @@ namespace HRMS_2._0
                             drpDesignation.SelectedValue = DT.Rows[0]["DesigRowId"].ToString();
                         }
 
+                        drpPFDetails.Items.Clear();
+                        drpPFDetails.Items.Add(new ListItem("--Select--", "0"));
+                        drpPFDetails.Items.Add(new ListItem("PF", "1"));
+                        drpPFDetails.Items.Add(new ListItem("NON-PF", "2"));
                         drpPFDetails.SelectedItem.Text = DT.Rows[0]["GradeType"].ToString();
 
 
@@ -3369,7 +3407,7 @@ namespace HRMS_2._0
                         txtPreviousOthersAmountPA.Text = (Convert.ToDecimal(txtPreviousOthersTotal.Text) * 12).ToString("0");
                         txtPreviousCTCAmountPA.Text = (Convert.ToDecimal(txtPreviousCTCTotal.Text) * 12).ToString("0");
 
-
+                        TxtCheckOn.Text = DT.Rows[0]["CTC_PMTotal"].ToString();
                     }
                     catch (Exception ex)
                     {
@@ -4725,6 +4763,8 @@ namespace HRMS_2._0
 
                         chksameGTH.Checked = Convert.ToInt32(DT.Rows[0]["MinimumWagesEffectFromGTH"]) == 1;
 
+                        TxtCheckOn.Text = DT.Rows[0]["CTC_PMTotal"].ToString();
+
                         SetDesignationCombo();
                         drpDesignation.SelectedValue = Convert.ToInt32(DT.Rows[0]["DesigRowId"]) <= 0 ? "-1" : DT.Rows[0]["DesigRowId"].ToString();
 
@@ -4876,6 +4916,12 @@ namespace HRMS_2._0
                         //SetPercent(txtCurrentSpecialAllowanceTobasic, DT.Rows[0]["Per_SpecialAllowanceAmt"]);
                         SetPercent(txtCurrentESICTobasic, DT.Rows[0]["Per_ESICAmt"]);
                         SetPercent(txtCurrentEPFFPFTobasic, DT.Rows[0]["Per_EPFAmt"]);
+
+                        lblGrossDiff.Text = (Convert.ToDouble(txtCurrentGROSSTAKEHOMETotal.Text) - Convert.ToDouble(txtPreviousGROSSTAKEHOMETotal.Text)).ToString("0");
+                        lblNETtakeDiff.Text = (Convert.ToDouble(txtCurrentNETTAKEHOMETotal.Text) - Convert.ToDouble(txtPreviousNETTAKEHOMETotal.Text)).ToString("0");
+                        lblgrosseaDiff.Text = (Convert.ToDouble(txtCurrentGROSSEARNINGSTotal.Text) - Convert.ToDouble(txtPreviousGROSSEARNINGSTotal.Text)).ToString("0");
+
+
                     }
                     catch (Exception ex)
                     {
@@ -5128,7 +5174,7 @@ namespace HRMS_2._0
                 litMessage.Visible = true;
                 litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
             }
-        }
+        } 
         protected void txtPreviousMedicalSubTotal_TextChanged(object sender, EventArgs e)
         {
             try
@@ -5859,6 +5905,7 @@ namespace HRMS_2._0
                 {
                     DivRemoveClass();
                     DivStructure();
+                    DrpCheckOn.SelectedValue = "4";
                     FillPayStructureDTL(Convert.ToInt32(TxtEmployeePayStructureRowID.Value));
                     TxtPayScaleStruRowId.Value = TxtEmployeePayStructureRowID.Value.ToString();
                     FillPayStructureDTL_Previous(Convert.ToInt32(hdfEmployeeRowID.Value), Convert.ToInt32(TxtPayScaleStruRowId.Value));
