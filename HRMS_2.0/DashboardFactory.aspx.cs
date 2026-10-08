@@ -38,6 +38,10 @@ namespace HRMS_2._0
 
                     if (!IsPostBack)
                     {
+                        if (Session["TimeFormat"] == null)
+                            Session["TimeFormat"] = "12";
+
+                        chk24HourFormat.Checked = Session["TimeFormat"].ToString() == "24";
                         dataService.FillComboRadioList("Select RowID,MainDivisionName From Master_MainDivisionMaster Order by RowID", rdoMasterDivisionList);
                         rdoMasterDivisionList.SelectedValue = "0";
                         BindDropdown();
@@ -350,8 +354,12 @@ namespace HRMS_2._0
             }
 
             // Time
-            string inTime = dr["InTime"] == DBNull.Value ? "--" : Convert.ToDateTime(dr["InTime"]).ToString("hh:mm tt");
-            string outTime = dr["OutTime"] == DBNull.Value ? "--" : Convert.ToDateTime(dr["OutTime"]).ToString("hh:mm tt");
+            string format = Session["TimeFormat"]?.ToString() ?? "12";
+            string inTime = dr["InTime"] == DBNull.Value ? "--" : Convert.ToDateTime(dr["InTime"]).ToString(format == "24" ? "HH:mm" : "hh:mm tt");
+            string outTime = dr["OutTime"] == DBNull.Value ? "--" : Convert.ToDateTime(dr["OutTime"]).ToString(format == "24" ? "HH:mm" : "hh:mm tt");
+
+            //string inTime = dr["InTime"] == DBNull.Value ? "--" : Convert.ToDateTime(dr["InTime"]).ToString("hh:mm tt");
+            //string outTime = dr["OutTime"] == DBNull.Value ? "--" : Convert.ToDateTime(dr["OutTime"]).ToString("hh:mm tt");
 
             // WH & OT
             string workingHours = "";
@@ -517,29 +525,6 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
-        //public void LeaveSummary(int Selected_EmpID)
-        //{
-        //    try
-        //    {
-        //        litMessage.Visible = false;
-        //        SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = Selected_EmpID } };
-        //        DataTable DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
-        //        if (DTLeaveSummary.Rows.Count > 0)
-        //        {
-        //            lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
-        //            lblLeaveDays.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
-        //        }
-        //        else
-        //        {
-        //            lblLeaveDays.Text = "0";
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        litMessage.Visible = true;
-        //        UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
-        //    }
-        //}
         public void LeaveSummary(int Selected_EmpID)
         {
             try
@@ -600,5 +585,48 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+        protected void chk24HourFormat_CheckedChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                int selectedMonth = Convert.ToInt32(drpMonth.SelectedValue);
+                int year = DateTime.Now.Year;
+
+                Session["TimeFormat"] = chk24HourFormat.Checked ? "24" : "12";
+                LoadAttendance(selectedMonth, year, Convert.ToInt32(drpEmpList.SelectedValue));
+                CalAttendance.DataBind();
+
+            }
+            catch (Exception ex)
+            {
+                litMessage.Visible = true;
+                UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+            }
+
+        }
     }
 }
+
+//public void LeaveSummary(int Selected_EmpID)
+//{
+//    try
+//    {
+//        litMessage.Visible = false;
+//        SqlParameter[] OWnparameters = { new SqlParameter("@EmpRowId", SqlDbType.VarChar) { Value = Selected_EmpID } };
+//        DataTable DTLeaveSummary = dataService.CallStoredProcedureDataTable("DeshBoard_LMS_Balance", OWnparameters);
+//        if (DTLeaveSummary.Rows.Count > 0)
+//        {
+//            lblmonth.Text = DTLeaveSummary.Rows[0]["MonthName"].ToString();
+//            lblLeaveDays.Text = DTLeaveSummary.Rows[0]["LClBal"].ToString();
+//        }
+//        else
+//        {
+//            lblLeaveDays.Text = "0";
+//        }
+//    }
+//    catch (Exception ex)
+//    {
+//        litMessage.Visible = true;
+//        UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
+//    }
+//}

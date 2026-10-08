@@ -13,6 +13,14 @@
                 const labels = rdoContainer.querySelectorAll("label[for^='ContentPlaceHolder1_rdoMasterDivisionList']");
                 labels.forEach(label => label.classList.add('me-2'));
             }
+
+            const container = document.getElementById("ContentPlaceHolder1_chk24HourFormat");
+            if (container) {
+                const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach(cb => cb.classList.add('me-1'));
+                const labels = container.querySelectorAll("label[for^='ContentPlaceHolder1_chk24HourFormat']");
+                labels.forEach(label => label.classList.add('me-2'));
+            }
         });
     </script>
     <style>
@@ -148,6 +156,10 @@
                                                 </asp:DropDownList>
                                             </div>
                                         </div>
+                                        <asp:CheckBox ID="chk24HourFormat" runat="server" AutoPostBack="true" OnCheckedChanged="chk24HourFormat_CheckedChanged" />
+                                        <label class="form-check-label" for="chk24HourFormat">
+                                            24 Hours Format
+                                        </label>
                                     </div>
                                 </div>
                             </div>
