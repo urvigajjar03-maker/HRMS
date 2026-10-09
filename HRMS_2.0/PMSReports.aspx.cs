@@ -9984,8 +9984,8 @@ namespace HRMS_2._0
                         worksheet.Range(row, 3, row, lastCol).Style.Font.SetBold().Border.SetOutsideBorder(XLBorderStyleValues.Thin).Border.SetInsideBorder(XLBorderStyleValues.Thin)
                         .Alignment.SetVertical(XLAlignmentVerticalValues.Center).Alignment.SetHorizontal(XLAlignmentHorizontalValues.Right).NumberFormat.SetFormat("#,##0").Alignment.SetWrapText();
 
-                        worksheet.Cell(row, 12).FormulaA1 = $"=SUM(I{SCol}:I{ECol})";
-                        worksheet.Cell(row, 13).FormulaA1 = $"=SUM(J{SCol}:J{ECol})";
+                        worksheet.Cell(row, 12).FormulaA1 = $"=SUM(L{SCol}:L{ECol})";
+                        worksheet.Cell(row, 13).FormulaA1 = $"=SUM(M{SCol}:M{ECol})";
                         worksheet.Cell(row, 14).FormulaA1 = $"=ROUND(I{row}*{ESICCompPer}%, 0)";
                         worksheet.Cell(row, 15).Value = worksheet.Cell(row, 12).GetDouble() + worksheet.Cell(row, 13).GetDouble();
                         row++;
