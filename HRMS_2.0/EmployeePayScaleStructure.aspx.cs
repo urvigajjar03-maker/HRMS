@@ -46,6 +46,7 @@ namespace HRMS_2._0
         public double ESICCompanyPer = 3.75;
         public double ESICGrossLimit = 15000;
         public double EPFBasicLimit = 6500;
+        public double PFBasicLimit = 25000;
         public double MinWages = 0;
         public double LeavePerValue = 4.17;
         public string UpdatedLeaveFDate = "01/APR/2025";
@@ -295,14 +296,15 @@ namespace HRMS_2._0
                 gdAppliedStructure.DataSource = null;
                 gdAppliedStructure.DataBind();
 
-                if (rdoDivisionOptions.SelectedValue == "2")
-                {
-                    drpESICDetails.Enabled = false;
-                }
-                else
-                {
-                    drpESICDetails.Enabled = true;
-                }
+                //change as par samir sir 14/10/2026
+                //if (rdoDivisionOptions.SelectedValue == "2")
+                //{
+                //    drpESICDetails.Enabled = false;
+                //}
+                //else
+                //{
+                //    drpESICDetails.Enabled = true;
+                //}
                 //if (rdoDivisionOptions.SelectedValue == "3" || rdoDivisionOptions.SelectedValue == "2")
                 //{
                 //    drpESICDetails.Enabled = false;
@@ -641,11 +643,14 @@ namespace HRMS_2._0
             DataTable DT;
             int Session_DivisionRowIDSelected = Convert.ToInt32(HttpContext.Current.Session["Session_DivisionRowIDSelected"].ToString());
 
-            if (string.IsNullOrWhiteSpace(lblDate.Text))
+            //if (string.IsNullOrWhiteSpace(lblDate.Text))
+            //    return;
+            //DT = dataService.GetDataTable("SELECT TOP 1 * FROM PMS_MinimumWages WHERE ApplyFrom <= '" + Convert.ToDateTime(lblDate.Text).ToString("dd/MMM/yyyy") + "' AND DivisionRowID = " + Session_DivisionRowIDSelected + " ORDER BY RowID DESC");
+           
+            //Chnage by samir sir : 14/10/2026
+            if (string.IsNullOrWhiteSpace(txtEffectiveDate.Text))
                 return;
-            DT = dataService.GetDataTable("SELECT TOP 1 * FROM PMS_MinimumWages WHERE ApplyFrom <= '" + Convert.ToDateTime(lblDate.Text).ToString("dd/MMM/yyyy") + "' AND DivisionRowID = " + Session_DivisionRowIDSelected + " ORDER BY RowID DESC");
-
-            //DT = dataService.GetDataTable("SELECT TOP 1 * FROM PMS_MinimumWages WHERE ApplyFrom <= '" + Convert.ToDateTime(lblDate.Text).ToString("dd/MMM/yyyy") + "' AND DivisionRowID = " + Session_DivisionRowIDSelected + " ORDER BY Apply From DESC");
+            DT = dataService.GetDataTable("SELECT TOP 1 * FROM PMS_MinimumWages WHERE ApplyFrom <= '" + Convert.ToDateTime(txtEffectiveDate.Text).ToString("dd/MMM/yyyy") + "' AND DivisionRowID = " + Session_DivisionRowIDSelected + " ORDER BY RowID DESC");
             if (DT.Rows.Count > 0)
             {
                 LblMinimumwages.Text = "Minimum Wages : " + Convert.ToDecimal(DT.Rows[0]["Wages"]).ToString("0");
@@ -1277,32 +1282,92 @@ namespace HRMS_2._0
                         //========================= Wages (1+2) = (Basic (including DA) + LTA) 
                         txtSubTotal_BasicLTA.Text = (Convert.ToDouble(txtCurrentbasicTotal.Text) + Convert.ToDouble(txtCurrentAnnualLTASubTotal.Text)).ToString();
 
-                        //ESIC Condition
-                        if (rdoDivisionOptions.SelectedValue == "1") //only for HO
-                        {
-                            int employeeRowID = Convert.ToInt32(hdfEmployeeRowID.Value);
-                            bool isExceptionEmployee = employeeRowID == 2730 || employeeRowID == 1191 || employeeRowID == 3041 || employeeRowID == 2941;
+                        ////ESIC Condition
+                        //if (rdoDivisionOptions.SelectedValue == "1") //only for HO
+                        //{
 
-                            if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) <= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "NON-ESIC")
+                            int PayScaleStruRowId = Convert.ToInt32(TxtPayScaleStruRowId.Value);
+                            DataTable dt = dataService.GetDataTable("SELECT Arrears_EffectedFrom FROM PMS_EmployeeSalStructure WHERE Rowid = " + PayScaleStruRowId);
+                            DateTime DTEffevtivedate = DateTime.MinValue;
+                            if (dt.Rows.Count > 0 && dt.Rows[0][0] != DBNull.Value)
                             {
-                                litMessage.Visible = true;
-                                litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as ESIC..!");
-                                return;
+                                DTEffevtivedate = Convert.ToDateTime(dt.Rows[0][0]);
                             }
-                            else if (!isExceptionEmployee && Convert.ToDouble(txtSubTotal_BasicLTA.Text) >= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "ESIC")
-                            {
-                                litMessage.Visible = true;
-                                litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as Non-ESIC..!");
-                                return;
-                            }
+                            DateTime ManullyeffectiveDate = new DateTime(2026, 10, 1); //as par samir sir guidance added  
 
-                            //else if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) >= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "ESIC")
-                            //{
-                            //    litMessage.Visible = true;
-                            //    litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as Non-ESIC..!");
-                            //    return;
-                            //}
-                        }
+                            if (DTEffevtivedate >= ManullyeffectiveDate)
+                            {
+                                if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) <= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "NON-ESIC")
+                                {
+                                    litMessage.Visible = true;
+                                    litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as ESIC..!");
+                                    return;
+                                }
+                                else if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) >= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "ESIC")
+                                {
+                                    litMessage.Visible = true;
+                                    litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as Non-ESIC..!");
+                                    return;
+                                }
+                            }
+                            else
+                            {
+                                int employeeRowID = Convert.ToInt32(hdfEmployeeRowID.Value);
+                                bool isExceptionEmployee = employeeRowID == 2730 || employeeRowID == 1191 || employeeRowID == 3041 || employeeRowID == 2941;
+
+                                if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) <= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "NON-ESIC")
+                                {
+                                    litMessage.Visible = true;
+                                    litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as ESIC..!");
+                                    return;
+                                }
+                                else if (!isExceptionEmployee && Convert.ToDouble(txtSubTotal_BasicLTA.Text) >= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "ESIC")
+                                {
+                                    litMessage.Visible = true;
+                                    litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as Non-ESIC..!");
+                                    return;
+                                }
+                            }
+                        //}
+
+
+                        ////ESIC Condition ------------- effective date : 09/01/2026 samir sir guidance added for exception employee
+                        //if (rdoDivisionOptions.SelectedValue == "1") //only for HO
+                        //{
+                        //    int employeeRowID = Convert.ToInt32(hdfEmployeeRowID.Value);
+                        //    bool isExceptionEmployee = employeeRowID == 2730 || employeeRowID == 1191 || employeeRowID == 3041 || employeeRowID == 2941;
+
+                        //    if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) <= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "NON-ESIC")
+                        //    {
+                        //        litMessage.Visible = true;
+                        //        litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as ESIC..!");
+                        //        return;
+                        //    }
+                        //    else if (!isExceptionEmployee && Convert.ToDouble(txtSubTotal_BasicLTA.Text) >= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "ESIC")
+                        //    {
+                        //        litMessage.Visible = true;
+                        //        litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as Non-ESIC..!");
+                        //        return;
+                        //    }
+                        //}
+
+
+                        ////ESIC Condition
+                        //if (rdoDivisionOptions.SelectedValue == "1") //only for HO
+                        //{
+                        //    if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) <= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "NON-ESIC")
+                        //    {
+                        //        litMessage.Visible = true;
+                        //        litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as ESIC..!");
+                        //        return;
+                        //    }
+                        //    else if (!isExceptionEmployee && Convert.ToDouble(txtSubTotal_BasicLTA.Text) >= ESICGrossLimit && drpESICDetails.SelectedItem.Text == "ESIC")
+                        //    {
+                        //        litMessage.Visible = true;
+                        //        litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as Non-ESIC..!");
+                        //        return;
+                        //    }
+                        //}
 
                         //========================= PF Condition Subtotal
 
@@ -1320,6 +1385,13 @@ namespace HRMS_2._0
                             litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type is PF OR Change to lower Grade ..!");
                             return;
                         }
+                        if (Convert.ToDouble(txtSubTotal_BasicLTA.Text) <= PFBasicLimit && drpPFDetails.SelectedItem.Text == "NON-PF")
+                        {
+                            litMessage.Visible = true;
+                            litMessage.Text = dataService.DisplayMessageTextdanger("Please Select Type as PF..!");
+                            return;
+                        }
+                   
                         //}
 
                         //========================= HRA 
@@ -4313,6 +4385,7 @@ namespace HRMS_2._0
             try
             {
                 litMessage.Visible = false;
+                SetMinimumWages();
                 RetriveOldStructureNew();
                 DrpCheckOn.SelectedValue = "4";
                 //RetriveOldStructure();
@@ -5174,7 +5247,7 @@ namespace HRMS_2._0
                 litMessage.Visible = true;
                 litMessage.Text = dataService.DisplayMessageTextdanger(ex.Message);
             }
-        } 
+        }
         protected void txtPreviousMedicalSubTotal_TextChanged(object sender, EventArgs e)
         {
             try
@@ -5475,7 +5548,7 @@ namespace HRMS_2._0
             {
                 litMessage.Visible = false;
                 //'Minimum Wages : 
-                SetMinimumWages();
+                //SetMinimumWages(); //change by samnir sir 14/10/2056
             }
             catch (Exception ex)
             {
@@ -5492,7 +5565,7 @@ namespace HRMS_2._0
                 string OldGradeName = "";
                 double OldSlabValue = 0;
                 string OldValue = "";
-
+               
                 int OldGradeIndex = Convert.ToInt32(drpGrade.SelectedIndex.ToString());
                 int OldSlabIndex = Convert.ToInt32(drpSlab.SelectedIndex.ToString());
                 int OldValueIndex = Convert.ToInt32(drpSlabValue.SelectedIndex.ToString());
@@ -5512,6 +5585,7 @@ namespace HRMS_2._0
                 //    OldValue = drpSlabValue.SelectedItem.Text;
                 //}
 
+                SetMinimumWages();
                 SetGrade();
                 SetCboGrade();
 
