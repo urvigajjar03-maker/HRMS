@@ -151,11 +151,26 @@ namespace HRMS_2._0
                 UIMessage.ShowMessage(this, litMessage, ex.Message, UIHelper.MessageType.Error);
             }
         }
+        public bool IsMonthClosed(int month, int year, int EmpRowID)
+        {
+            DataTable dt = dataService.GetDataTable("SELECT COUNT(*) FROM PMS_Payroll WHERE PMonth = " + month + " AND PYear = " + year + " AND EmployeeRowId = " + EmpRowID);
+            int rowCount = Convert.ToInt32(dt.Rows[0][0]);
+            return rowCount > 0;
+        }
         protected void btnSaveRecords_Click(object sender, EventArgs e)
         {
             try
             {
                 litMessage.Visible = false;
+
+                DateTime requestDate = Convert.ToDateTime(txtDate.Text);
+                if (IsMonthClosed(requestDate.Month, requestDate.Year, EmpRowID))
+                {
+                    litMessage.Visible = true;
+                    UIMessage.ShowMessage(this, litMessage,$"Payroll for {requestDate.Month:D2}/{requestDate.Year} is already closed...!",UIHelper.MessageType.Error);
+                    return;
+                }
+
                 foreach (GridViewRow gvr in Gd_MultiInOut.Rows)
                 {
                     if (gvr.RowType == DataControlRowType.DataRow)
