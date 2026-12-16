@@ -952,7 +952,7 @@
                                                             <td class="td3 p-0 bg-info-subtle bg-gradient"></td>
                                                             <td class="td4 p-0 bg-warning-subtle bg-gradient"></td>
                                                             <td class="td5 p-0 bg-warning-subtle bg-gradient">
-                                                                <asp:TextBox ID="txtCurrentVARIABLESALARYTotal" runat="server" CssClass="form-control text-end fw-semibold" ReadOnly="true"></asp:TextBox>
+                                                                <asp:TextBox ID="txtCurrentVARIABLESALARYTotal" runat="server" CssClass="form-control text-end fw-semibold"></asp:TextBox>
                                                             </td>
                                                             <td class="td6 p-0 bg-warning-subtle bg-gradient">
                                                                 <asp:TextBox ID="txtCurrentVARIABLEAmountPA" runat="server" CssClass="form-control text-end fw-semibold bg-secondary bg-gradient" Text="0" ReadOnly="true"></asp:TextBox></td>
